@@ -1,0 +1,11 @@
+﻿node_modules/
+dist/
+site/
+.wrangler/
+*-review.png
+draft-export/
+*.zip
+# old iterations / temporary review images (kept locally only)
+artifacts/
+renders/review/
+renders/wire/

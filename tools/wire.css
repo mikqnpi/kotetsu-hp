@@ -1,0 +1,39 @@
+/* Wireframe skin: strip decoration/illustration, keep layout, text and brand tint */
+html,body{background:#FFFDF9 !important}
+*,*::before,*::after{
+  background-image:none !important; box-shadow:none !important; text-shadow:none !important;
+  filter:none !important; backdrop-filter:none !important; border-radius:6px !important;
+  animation:none !important; transition:none !important;
+}
+*::before,*::after{content:none !important}
+body *{font-family:'Zen Maru Gothic','Yu Gothic',sans-serif !important}
+section,header,footer,nav,article,aside,main,div,ul,li,figure,form,a,button,input,textarea,label,details,summary,table{
+  background-color:transparent !important; color:#2E2528 !important;
+}
+section,header,footer,nav,article,aside,form,figure,li,button,input,textarea,a[class]{
+  outline:2px solid #6B5A5F; outline-offset:-2px;
+}
+section{background-color:#FFFDF9 !important}
+section:nth-of-type(even){background-color:#FDEBEE !important}
+header,footer{background-color:#F0E6DC !important}
+div[class]{outline:1px dashed #A8969B; outline-offset:-1px}
+a[class],button{background-color:#FBD3D9 !important}
+h1,h2,h3,h4{color:#C4344F !important;font-weight:700 !important;letter-spacing:.04em !important;transform:none !important}
+/* image / illustration / video slots -> grey box with diagonal cross */
+[data-slot],.ph,.slot,.thumb,.tv-screen,.avatar,.portrait,.frame{
+  background:linear-gradient(to top right,transparent calc(50% - 1px),#9C8B90 50%,transparent calc(50% + 1px)),
+             linear-gradient(to top left,transparent calc(50% - 1px),#9C8B90 50%,transparent calc(50% + 1px)),#E9E2DD !important;
+  background-image:linear-gradient(to top right,transparent calc(50% - 1px),#9C8B90 50%,transparent calc(50% + 1px)),
+             linear-gradient(to top left,transparent calc(50% - 1px),#9C8B90 50%,transparent calc(50% + 1px)) !important;
+  outline:2px solid #6B5A5F !important;
+}
+[data-slot]>*,.ph>*,.avatar>*,.portrait>*,.tv-screen>.ph>*{visibility:hidden !important}
+/* decorative SVG (icons stay readable at small size, big illustrations hidden) */
+svg{opacity:.55}
+section svg[width],section>svg,#intro{display:none !important}
+img{opacity:.0}
+
+/* keep wide fallback fonts from pushing layouts past the viewport */
+body *{min-width:0 !important}
+h1,h2,h3{overflow-wrap:anywhere}
+h1{font-size:min(1em,17vw) !important}

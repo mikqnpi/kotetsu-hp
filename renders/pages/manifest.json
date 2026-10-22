@@ -1,0 +1,32 @@
+{
+  "01-paint-art": {
+    "pc": {
+      "slices": 10,
+      "height": 9935
+    },
+    "sp": {
+      "slices": 11,
+      "height": 14972
+    }
+  },
+  "02-kennel-room": {
+    "pc": {
+      "slices": 9,
+      "height": 8769
+    },
+    "sp": {
+      "slices": 10,
+      "height": 13132
+    }
+  },
+  "03-walk-stamp": {
+    "pc": {
+      "slices": 11,
+      "height": 10843
+    },
+    "sp": {
+      "slices": 11,
+      "height": 14806
+    }
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>こてつ 公式サイト デザイン叩き台 v5 — 3 worlds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Zen+Maru+Gothic:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EE;--milk:#FFFDF9;--pink:#FBD3D9;--rose:#E8667F;--deep:#C4344F;--ink:#2E2528;--sub:#7A5E64;--line:#EBDDD2}
+*{box-sizing:border-box}
+html{background:var(--cream)}
+body{margin:0;color:var(--ink);font:15px/1.85 'Zen Maru Gothic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 48px}
+.mono{font:500 11px/1.4 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+header{padding:56px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;border-bottom:1px solid var(--line)}
+header .mono{color:var(--rose);margin:0 0 18px}
+h1{margin:0;font:400 clamp(52px,7vw,104px)/.95 Yellowtail,cursive;color:var(--deep);letter-spacing:.01em}
+h1 span{color:var(--ink)}
+.lead{margin:0;max-width:480px;color:var(--sub)}
+.lead strong{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:16px;color:var(--sub)}
+.list{display:grid;gap:80px;padding:56px 0 24px}
+.card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+.card:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.card:nth-child(even) .shots{order:2}
+.shot{display:block;border-radius:20px;overflow:hidden;background:var(--milk);box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(80,40,50,.4);aspect-ratio:1440/900}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+.shot:hover img{transform:scale(1.02)}
+.intro{display:block;margin-top:14px;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.intro img{width:100%;display:block}
+.cap{margin:6px 4px 0;color:var(--sub);font-size:12px}
+.meta .num{font:400 56px/1 Yellowtail,cursive;color:var(--rose)}
+h2{margin:6px 0 0;font-weight:700;font-size:28px;line-height:1.3}
+h2 small{display:block;font-weight:500;font-size:13px;color:var(--sub);letter-spacing:.06em;margin-top:6px}
+.desc{margin:16px 0 0}
+dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+dt{color:var(--rose);font-weight:700}
+dd{margin:0;color:var(--sub)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--milk);font-size:13px;font-weight:500;transition:border-color .2s}
+.links a:first-child{background:var(--ink);color:var(--milk);border-color:var(--ink)}
+.links a:hover{border-color:var(--rose)}
+.ref{margin-top:56px;padding:28px 32px;border:1px dashed var(--line);border-radius:18px;background:var(--milk);display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:13px;color:var(--sub)}
+.ref h3{margin:0 0 6px;color:var(--ink);font-size:14px}
+.ref p{margin:0}
+footer{padding:32px 0 56px;color:var(--sub);font-size:13px}
+footer a{color:var(--rose);border-bottom:1px solid currentColor}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  header{grid-template-columns:1fr;gap:20px;padding:40px 0 28px}
+  .card,.card:nth-child(even){grid-template-columns:1fr}
+  .card:nth-child(even) .shots{order:0}
+  .list{gap:64px}
+  .ref{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="mono">Kotetsu official site — design study v5</p>
+      <h1>Three worlds,<br><span>one Kotetsu.</span></h1>
+    </div>
+    <div>
+      <p class="lead">こてつさんの実際のデザイン（赤いボブ、垂れ耳、黒いブルゾンの肉球ワッペン）と、本人の発信から決めた<strong>3つの世界</strong>です。どの案も<strong>オープニング演出つき</strong>、TOPから<strong>配信・歌・ボイス・プロフィール・お仕事</strong>へ迷わず行ける入口を、その世界の形で設計しました。</p>
+      <div class="legend mono"><span>Colored wireframe</span><span>PC 1440 / SP 390</span><span>Silhouette &amp; info = placeholder</span></div>
+      <p style="margin:18px 0 0"><a href="renders/pages/index.html" style="display:inline-flex;padding:11px 22px;border-radius:999px;background:var(--deep);color:#fff;font-weight:700">全ページを画像で順に見る（PC・スマホ） →</a></p>
+    </div>
+  </header>
+
+  <main class="list" id="list">
+    <article class="card">
+      <div class="shots">
+        <a class="shot" href="patterns/01-paint-art/index.html"><img src="renders/01-paint-art-hero.png" alt="01 Paint Art のファーストビュー" loading="lazy"></a>
+        <a class="intro" href="patterns/01-paint-art/index.html"><img src="renders/01-paint-art-intro.jpg" alt="01 のオープニング演出のコマ送り" loading="lazy"></a>
+        <p class="cap">オープニング（約2秒）：刷毛が走る → 肉球スタンプ → サインが書かれる → ペンキが拭い去ってサイトが現れる</p>
+      </div>
+      <div class="meta">
+        <span class="num">01</span>
+        <h2>Paint Art<small>ペンキアート — サイト全体が一枚のキャンバス</small></h2>
+        <p class="desc">こてつさん自身のイラストの言葉（赤いペンキの飛沫・刷毛・肉球スタンプ・筆記体のサイン）で、サイト全体を描いた案。入口は5つのペンキ溜まり。動画は立ち絵の足元を斜めに断ち切る刷毛の帯の中に置きます。</p>
+        <dl><dt>入口</dt><dd>5つのペンキ溜まりスタンプ（触れると絵の具が広がる）</dd><dt>動画</dt><dd>斜めの刷毛帯に16:9＋タブ</dd><dt>仕掛け</dt><dd>肉球の足跡トレイル、クリックで絵の具の飛沫</dd></dl>
+        <div class="links"><a href="patterns/01-paint-art/index.html">HTMLで見る →</a><a href="renders/01-paint-art-pc.png">PC 全体画像</a><a href="renders/01-paint-art-sp.png">SP 全体画像</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shots">
+        <a class="shot" href="patterns/02-kennel-room/index.html"><img src="renders/02-kennel-room-hero.png" alt="02 犬小屋ゲーム部屋 のファーストビュー" loading="lazy"></a>
+        <a class="intro" href="patterns/02-kennel-room/index.html"><img src="renders/02-kennel-room-intro.jpg" alt="02 のオープニング演出のコマ送り" loading="lazy"></a>
+        <p class="cap">オープニング（約2秒）：ゲーム機の電源ON → 「KOTETSU'S ROOM」起動画面 → 画面が広がって部屋が現れる</p>
+      </div>
+      <div class="meta">
+        <span class="num">02</span>
+        <h2>Kennel Game Room<small>犬小屋ゲーム部屋 — 部屋のモノが入口</small></h2>
+        <p class="desc">こてつさんの拠点名そのまま。部屋の断面図に5つのモノ（TV＝配信、レコード＝歌、マイク＝ボイス、名札と首輪＝プロフィール、バッグ＝お仕事）を置き、触れば行ける。窓の外の空は時間で変わります。</p>
+        <dl><dt>入口</dt><dd>部屋のオブジェ5つ（一言説明つき）</dd><dt>動画</dt><dd>ブラウン管TV＋リモコンでCH切替</dd><dt>仕掛け</dt><dd>尻尾がゆれる、昼→夕→夜の窓、吹き出し</dd></dl>
+        <div class="links"><a href="patterns/02-kennel-room/index.html">HTMLで見る →</a><a href="renders/02-kennel-room-pc.png">PC 全体画像</a><a href="renders/02-kennel-room-sp.png">SP 全体画像</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shots">
+        <a class="shot" href="patterns/03-walk-stamp/index.html"><img src="renders/03-walk-stamp-hero.png" alt="03 こてとお散歩 のファーストビュー" loading="lazy"></a>
+        <a class="intro" href="patterns/03-walk-stamp/index.html"><img src="renders/03-walk-stamp-intro.jpg" alt="03 のオープニング演出のコマ送り" loading="lazy"></a>
+        <p class="cap">オープニング（約2秒）：ドッグタグが回って競り上がる → 肉球の火花 → 白く光って散歩マップが現れる</p>
+      </div>
+      <div class="meta">
+        <span class="num">03</span>
+        <h2>Walk &amp; Stamp<small>こてとお散歩 — 肉球スタンプラリー</small></h2>
+        <p class="desc">#こてとお散歩 をスタンプラリーに。赤いリード（リボン）が5つの立ち寄り先を結ぶ散歩マップがTOP。回るたびに肉球スタンプが溜まり、全部集めると「わんとも認定カード」。buchikui のカード演出の直系です。</p>
+        <dl><dt>入口</dt><dd>散歩マップ上の5スポット</dd><dt>動画</dt><dd>「休憩ベンチ」に大きな16:9</dd><dt>仕掛け</dt><dd>スタンプ収集、リードに沿って進むスクロール</dd></dl>
+        <div class="links"><a href="patterns/03-walk-stamp/index.html">HTMLで見る →</a><a href="renders/03-walk-stamp-pc.png">PC 全体画像</a><a href="renders/03-walk-stamp-sp.png">SP 全体画像</a></div>
+      </div>
+    </article>
+  </main>
+
+  <section class="ref" aria-label="共通の前提">
+    <div><h3>実キャラに準拠</h3><p>赤いボブ、垂れ耳（ブラウン）、尻尾、黒フードのブルゾン＋肉球ワッペン、首輪の肉球チャーム。立ち絵は顔なしの仮シルエットで、素材が揃い次第、差し替えられるスロット構成です。</p></div>
+    <div><h3>差し替え・追加更新</h3><p>画像は専用スロット（縦横比と名前を固定）、色・文言は先頭の変数にまとめています。新衣装・記念ボイスなどの追加用に「準備中」枠を用意済み。夜宵こた名義・R18系は掲載していません。</p></div>
+  </section>
+
+  <footer>
+    <p>各案は単体のHTMLです（サーバー不要）。動画・音声の再生、フォーム送信、外部SNSへの接続は行いません。数字・日付・実績はすべて仮。画像生成AIは使用していません。<br>調査の記録：<a href="docs/kotetsu-research.md">kotetsu-research.md</a>　／　参考サイトの分析：<a href="docs/analysis-buchikui.md">analysis-buchikui.md</a>　／　ブリーフ：<a href="docs/brief-v5.md">brief-v5.md</a><br>前回の猫耳版（v4）は artifacts/v4-cat-set/ に退避しています。</p>
+  </footer>
+</div>
+</body>
+</html>
