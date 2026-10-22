@@ -8,7 +8,9 @@
     "preview": "vite --host 127.0.0.1",
     "render:roughs": "node tools/render-roughs.mjs",
     "render:overview": "node tools/overview.mjs",
-    "test:smoke": "node tools/render-roughs.mjs"
+    "test:smoke": "node tools/render-roughs.mjs",
+    "build:site": "node tools/build-site.mjs",
+    "deploy": "node tools/build-site.mjs && npx wrangler pages deploy site --project-name kotetsu-hp --branch main --commit-dirty=true"
   },
   "devDependencies": {
     "vite": "^6.1.0",
