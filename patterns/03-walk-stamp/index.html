@@ -25,7 +25,12 @@
   │ 色・書体は :root の CSS 変数、文言は「▼COPY:xxx 〜 ▲COPY:xxx」コメントで囲った各ブロックを書き換えるだけ。            │
   │ 追加コンテンツ（新衣装・記念ボイス等）は class="soon" の「準備中」枠をコピーして追加。                                │
   │ 通常ナビ（#gn）と5入口（.stop）は data-stop キーで連動。スタンプ状態は localStorage 'kotetsu-walk-stamps'。            │
-  │ URL: ?intro=0 でオープニング即スキップ / ?intro=hold で撮影用に残す / ?slots=1 でスロット確認モード。                  │
+  │ 【装飾 v9】町並みの装飾はすべて data-decor 付き（bg=地 / seam=境目 / prop=小物 / peek=こてつの気配 / fx=仕掛け）。       │
+   │   各セクション冒頭の「▼DECOR」コメントの下に並ぶ。増減は該当の要素を削除/複製するだけ（本文には影響なし）。              │
+   │   位置は style の --l --r --t --b と幅 --w（SPは --sl --sr --st --sb --sw。class="m" の付いた小物だけSPに出る）。         │
+   │   小物の絵は <symbol id="s-…">（DECOR DEFS）。境目は pat-hedge / pat-cross / pat-fence / pat-cobble 等のパターン。       │
+   │   クリックできる仕掛け＝ data-decor-interactive（消火栓 #hydrant・ハト .pg）。散歩道の描画は JS の buildRail()。         │
+   │ URL: ?intro=0 でオープニング即スキップ / ?intro=hold で撮影用に残す / ?slots=1 でスロット確認モード。                  │
   └──────────────────────────────────────────────────────────────┘
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,9 +116,8 @@ ul,ol{padding:0;list-style:none}
 
 /* ───────── PAGE / RAIL ───────── */
 .page{position:relative}
-.rail{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
-.walker{position:absolute;left:0;top:0;z-index:2;width:42px;height:74px;display:none;pointer-events:none;will-change:transform}
-.motion .walker{display:block}
+.rail{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.walker{position:absolute;left:0;top:0;z-index:2;width:52px;height:61px;display:block;pointer-events:none;will-change:transform}
 .walker svg{width:100%;height:100%}
 .wrap{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 40px 0 calc(40px + var(--gut))}
 .sec{position:relative;padding:110px 0 100px;--band:var(--milk);background:var(--band)}
@@ -407,6 +411,57 @@ ul,ol{padding:0;list-style:none}
 #cert-modal .box{position:relative;width:min(560px,100%);text-align:center}
 #cert-modal h2{font:400 26px/1.4 var(--f-disp);color:#fff;margin-bottom:18px}
 #cert-modal .close{margin-top:22px}
+
+/* ───────── DECOR v9 : 散歩道の町並み（data-decor で全部拾える）─────────
+   L0 bg=地 / L1 seam=境目 / L2 prop=散らし / L3 peek=こてつの気配 / L4 fx=仕掛け。すべて aria-hidden・pointer-events:none。
+   位置は --l --r --t --b（PC）と --sl --sr --st --sb --sw（SP）。SPは .m が付いた小物だけ表示。 */
+body{overflow-x:clip}
+.page{overflow-x:clip}
+.kv,.sec,.goal{overflow-x:clip}
+.sec::before,.goal::before{display:none}
+.bench .blanket{display:none}
+[data-decor]{pointer-events:none}
+[data-decor-interactive]{pointer-events:auto}
+.sec-head h2{width:fit-content;max-width:100%}
+.d{position:absolute;display:block;left:var(--l,auto);right:var(--r,auto);top:var(--t,auto);bottom:var(--b,auto);width:var(--w,120px);height:auto;z-index:2;
+  transform:translate3d(0,var(--py,0px),0) rotate(var(--rot,0deg)) scaleX(var(--fx,1))}
+.d svg{display:block;width:100%;height:auto}
+.bgd{position:absolute;inset:0;z-index:0;overflow:hidden}
+.bgd>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.bgd .blk rect{fill:rgba(255,255,255,.5);stroke:#E4D3C5;stroke-width:2;stroke-dasharray:8 7}
+.bgd .msym circle{fill:none;stroke:#D9C3B6;stroke-width:2}
+.bgd .msym text{font:700 17px var(--f-disp);fill:#D2B8AA;text-anchor:middle;dominant-baseline:central}
+.bgd .shade{fill:#E7B9C3;opacity:.28}
+.seam{position:absolute;left:0;right:0;z-index:1;overflow:visible}
+.seam>svg{display:block;width:100%;overflow:visible}
+.seam.hz{z-index:4}
+.pg{transition:transform .9s cubic-bezier(.3,.7,.3,1),opacity .9s}
+.pg.fly{transform:translate3d(170px,-230px,0) rotate(-14deg) scaleX(var(--fx,1));opacity:0}
+.hyd{cursor:pointer}
+.wag{transform-origin:50% 100%;animation:wag 3.4s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:translate3d(0,var(--py,0px),0) rotate(-6deg)}50%{transform:translate3d(0,var(--py,0px),0) rotate(7deg)}}
+.fountain i{position:absolute;left:50%;top:66.5%;width:62%;height:15%;margin:-7.5% 0 0 -31%;border:2.5px solid rgba(255,255,255,.95);border-radius:50%;opacity:0;animation:rip 4.4s ease-out infinite}
+.fountain i+i{animation-delay:2.2s}
+@keyframes rip{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.04)}}
+.cshadow{position:absolute;left:-14%;top:-120px;width:560px;height:230px;border-radius:50%;z-index:1;background:radial-gradient(closest-side,rgba(124,85,96,.11),rgba(124,85,96,0));animation:cdrift 80s linear infinite}
+@keyframes cdrift{from{transform:translateX(0)}to{transform:translateX(1900px)}}
+.kun{position:absolute;left:0;top:0;z-index:6;background:#FFFDF9;border:2px solid var(--ink);border-radius:18px;padding:7px 13px 6px;font:400 15px/1.3 var(--f-hand);color:var(--ink);white-space:nowrap;opacity:0;transform:translate(0,8px) scale(.9);transition:opacity .25s,transform .25s}
+.kun::after{content:"";position:absolute;left:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:9px solid var(--ink);border-left:0}
+.kun.show{opacity:1;transform:none}
+.bunt{height:110px}
+.counter .bell{width:84px;height:69px;top:-44px;right:16px}
+.board .leg{position:absolute;bottom:-86px;width:20px;height:86px;border:2px solid var(--ink);border-top:0;background:var(--camel);z-index:-1;border-radius:0 0 4px 4px}
+.song-art{position:relative}
+.song-art svg.d{width:var(--w,120px);filter:none}
+@media (max-width:900px){
+  .d{display:none;left:var(--sl,auto);right:var(--sr,auto);top:var(--st,auto);bottom:var(--sb,auto);width:var(--sw,calc(var(--w)*.55))}
+  .d.m{display:block}
+  .song-art svg.d{width:var(--sw,calc(var(--w)*.55))}
+  .walker{width:40px;height:47px}
+  .counter .bell{width:64px;height:52px;top:-32px}
+  .board .leg{bottom:-60px;height:60px}
+}
+@media (prefers-reduced-motion:reduce){.wag,.fountain i,.cshadow{animation:none!important}.cshadow{left:38%}.pg{transition:none}.fountain i{opacity:.6;transform:scale(.7)}.fountain i+i{display:none}}
 
 /* ───────── ?slots=1 確認モード（通常表示には影響しない）───────── */
 html.show-slots [data-slot]{outline:2px dashed #2F7BFF;outline-offset:-2px}
@@ -730,6 +785,383 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </defs>
 </svg>
 
+<!-- ▼ DECOR DEFS（v9 装飾：パターン＝地・境目 / シンボル＝町の小物）。すべてインラインSVG。輪郭は #2E2528 2px。 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- 境目: 生け垣（A: 緑に花ぽつぽつ） -->
+    <g id="hc-a"><circle cx="22" cy="44" r="22" fill="#B9D8AC"/><circle cx="56" cy="36" r="26" fill="#CFE5C4"/><circle cx="94" cy="43" r="24" fill="#B9D8AC"/><circle cx="128" cy="34" r="25" fill="#CFE5C4"/><circle cx="158" cy="46" r="22" fill="#B9D8AC"/><circle cx="-2" cy="46" r="22" fill="#B9D8AC"/></g>
+    <pattern id="pat-hedge" width="160" height="76" patternUnits="userSpaceOnUse">
+      <use href="#hc-a" stroke="#2E2528" stroke-width="4.4"/><use href="#hc-a" stroke="none"/>
+      <rect y="48" width="160" height="22" fill="#9CC48C"/><path d="M0 69.5H160" stroke="#2E2528" stroke-width="2.2"/>
+      <g fill="#E3F0D9"><circle cx="46" cy="26" r="6"/><circle cx="118" cy="22" r="5"/><circle cx="84" cy="34" r="4"/><circle cx="14" cy="38" r="4"/></g>
+      <g stroke="#7FB070" stroke-width="2" fill="none" stroke-linecap="round"><path d="M34 54q4-7 9 0"/><path d="M104 56q4-7 9 0"/><path d="M142 52q4-7 9 0"/><path d="M70 58q4-7 9 0"/></g>
+      <g fill="#F7C0CA"><circle cx="30" cy="40" r="3.6"/><circle cx="72" cy="22" r="3.6"/><circle cx="110" cy="44" r="3.6"/><circle cx="140" cy="28" r="3.6"/><circle cx="8" cy="52" r="3"/></g>
+      <g fill="#FFFDF9"><circle cx="30" cy="40" r="1.4"/><circle cx="72" cy="22" r="1.4"/><circle cx="110" cy="44" r="1.4"/><circle cx="140" cy="28" r="1.4"/></g>
+    </pattern>
+    <!-- 境目: 生け垣（B: 桃の花が満開・玉ぼけ） -->
+    <g id="hc-b"><circle cx="30" cy="46" r="24" fill="#CFE5C4"/><circle cx="72" cy="38" r="22" fill="#B9D8AC"/><circle cx="112" cy="44" r="26" fill="#CFE5C4"/><circle cx="154" cy="38" r="23" fill="#B9D8AC"/><circle cx="192" cy="46" r="22" fill="#CFE5C4"/><circle cx="-8" cy="46" r="22" fill="#CFE5C4"/></g>
+    <pattern id="pat-hedge-b" width="200" height="76" patternUnits="userSpaceOnUse">
+      <use href="#hc-b" stroke="#2E2528" stroke-width="4.4"/><use href="#hc-b" stroke="none"/>
+      <rect y="50" width="200" height="20" fill="#9CC48C"/><path d="M0 69.5H200" stroke="#2E2528" stroke-width="2.2"/>
+      <g fill="#F4A9B7"><circle cx="20" cy="30" r="6"/><circle cx="48" cy="46" r="5"/><circle cx="76" cy="26" r="6.4"/><circle cx="104" cy="40" r="5"/><circle cx="130" cy="28" r="6"/><circle cx="162" cy="42" r="5.4"/><circle cx="186" cy="30" r="5"/></g>
+      <g fill="#FDEBEE"><circle cx="20" cy="30" r="2.4"/><circle cx="76" cy="26" r="2.6"/><circle cx="130" cy="28" r="2.4"/><circle cx="162" cy="42" r="2.2"/><circle cx="58" cy="36" r="3"/><circle cx="144" cy="52" r="3"/></g>
+      <g stroke="#7FB070" stroke-width="2" fill="none" stroke-linecap="round"><path d="M36 58q4-7 9 0"/><path d="M96 58q4-7 9 0"/><path d="M152 58q4-7 9 0"/></g>
+    </pattern>
+    <!-- 境目: 横断歩道 -->
+    <pattern id="pat-cross" width="64" height="70" patternUnits="userSpaceOnUse">
+      <rect width="64" height="70" fill="#DDD0CA"/><rect y="0" width="64" height="3" fill="#7C5560" opacity=".55"/><rect y="67" width="64" height="3" fill="#7C5560" opacity=".55"/>
+      <rect x="10" y="9" width="28" height="52" rx="3" fill="#FFFDF9" stroke="#7C5560" stroke-width="1.6"/>
+    </pattern>
+    <!-- 境目: 道路（標識の足元）-->
+    <pattern id="pat-road" width="64" height="30" patternUnits="userSpaceOnUse">
+      <rect width="64" height="30" fill="#EADFD3"/><rect width="64" height="3" fill="#7C5560" opacity=".5"/><rect y="27" width="64" height="3" fill="#7C5560" opacity=".5"/>
+      <rect x="10" y="13" width="30" height="4" rx="2" fill="#FFFDF9"/>
+    </pattern>
+    <!-- 境目: 白い柵 -->
+    <pattern id="pat-fence" width="40" height="64" patternUnits="userSpaceOnUse">
+      <rect y="28" width="40" height="7" fill="#E8C9A0"/><rect y="46" width="40" height="7" fill="#E8C9A0"/><path d="M0 28.5H40M0 34.5H40M0 46.5H40M0 52.5H40" stroke="#2E2528" stroke-width="2"/>
+      <path d="M7 64V16L16 6L25 16V64z" fill="#FFFDF9" stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 24V60" stroke="#EAD7C8" stroke-width="2"/>
+    </pattern>
+    <pattern id="pat-bloom" width="120" height="52" patternUnits="userSpaceOnUse">
+      <g stroke="#7FB070" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M18 52V28M54 52V22M92 52V30M112 52V34"/></g>
+      <g stroke="#2E2528" stroke-width="2" fill="#E8667F"><circle cx="18" cy="24" r="8"/><circle cx="54" cy="18" r="9" fill="#FBD3D9"/><circle cx="92" cy="26" r="8" fill="#FFFDF9"/><circle cx="112" cy="30" r="6" fill="#E8667F"/></g>
+      <g fill="#F6D46B"><circle cx="18" cy="24" r="2.6"/><circle cx="54" cy="18" r="3"/><circle cx="92" cy="26" r="2.6"/></g>
+      <path d="M18 46q-12-4-12-14q12 2 12 14zM54 46q12-6 12-16q-12 4-12 16z" fill="#CFE5C4" stroke="#2E2528" stroke-width="1.6" stroke-linejoin="round"/>
+    </pattern>
+    <!-- 境目: 石畳 -->
+    <pattern id="pat-cobble" width="64" height="40" patternUnits="userSpaceOnUse">
+      <rect width="64" height="40" fill="#EFE0D2"/>
+      <g stroke="#B79B8B" stroke-width="1.8"><rect x="3" y="3" width="28" height="15" rx="6" fill="#F7EADF"/><rect x="35" y="3" width="26" height="15" rx="6" fill="#F3E2D4"/><rect x="-13" y="22" width="28" height="15" rx="6" fill="#F3E2D4"/><rect x="19" y="22" width="26" height="15" rx="6" fill="#F8ECE2"/><rect x="51" y="22" width="28" height="15" rx="6" fill="#F7EADF"/></g>
+    </pattern>
+    <!-- ゴールテープ（チェッカー）-->
+    <pattern id="pat-check" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#FFFDF9"/><rect width="12" height="12" fill="#C4344F"/><rect x="12" y="12" width="12" height="12" fill="#C4344F"/>
+    </pattern>
+
+    <!-- 地（L0）: 地面の質感 -->
+    <pattern id="pat-grass" width="56" height="48" patternUnits="userSpaceOnUse">
+      <g stroke="#B9D8AC" stroke-width="2" fill="none" stroke-linecap="round"><path d="M10 22q1-8-3-12M10 22q2-6 6-8M10 22q-1-6-6-6"/><path d="M40 44q1-8-3-12M40 44q2-6 6-8M40 44q-1-6-6-6"/></g>
+      <circle cx="30" cy="12" r="1.8" fill="#DDEED2"/><circle cx="50" cy="26" r="1.6" fill="#F7C0CA"/>
+    </pattern>
+    <pattern id="pat-gravel" width="52" height="52" patternUnits="userSpaceOnUse">
+      <g><ellipse cx="8" cy="10" rx="3.4" ry="2.4" fill="#E6D6C7"/><ellipse cx="30" cy="6" rx="2.2" ry="1.6" fill="#DCC8B6"/><ellipse cx="44" cy="22" rx="3.6" ry="2.6" fill="#EBDCCD"/><ellipse cx="16" cy="32" rx="2.6" ry="1.8" fill="#DCC8B6"/><ellipse cx="36" cy="44" rx="3.2" ry="2.2" fill="#E6D6C7"/><ellipse cx="4" cy="48" rx="2" ry="1.4" fill="#EBDCCD"/><circle cx="26" cy="24" r="1.4" fill="#D6C0AD"/></g>
+    </pattern>
+    <pattern id="pat-flower" width="88" height="76" patternUnits="userSpaceOnUse">
+      <g transform="translate(16 18)"><g fill="#F9D3DB"><circle cy="-6" r="4.6"/><circle cx="5.7" cy="-1.8" r="4.6"/><circle cx="3.5" cy="4.8" r="4.6"/><circle cx="-3.5" cy="4.8" r="4.6"/><circle cx="-5.7" cy="-1.8" r="4.6"/></g><circle r="2.6" fill="#F6D46B"/></g>
+      <g transform="translate(60 54) scale(.8)"><g fill="#FFFDF9" stroke="#EAD7C8" stroke-width="1"><circle cy="-6" r="4.6"/><circle cx="5.7" cy="-1.8" r="4.6"/><circle cx="3.5" cy="4.8" r="4.6"/><circle cx="-3.5" cy="4.8" r="4.6"/><circle cx="-5.7" cy="-1.8" r="4.6"/></g><circle r="2.6" fill="#E8667F"/></g>
+      <path d="M38 40q6-6 10 0q-5 4-10 0zM74 12q6-6 10 0q-5 4-10 0z" fill="#CFE5C4"/>
+    </pattern>
+    <pattern id="pat-tile" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#F9DDE2" opacity=".55"/><rect x="32" y="32" width="32" height="32" fill="#F9DDE2" opacity=".55"/>
+    </pattern>
+    <pattern id="pat-contour" width="600" height="380" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#E6D6C8" stroke-width="1.8">
+        <path d="M0 70C100 20 200 120 300 70S500 120 600 70"/><path d="M0 112C100 62 200 162 300 112S500 162 600 112" opacity=".7"/>
+        <path d="M0 250C110 200 190 300 300 250S490 300 600 250"/><path d="M0 292C110 242 190 342 300 292S490 342 600 292" opacity=".7"/>
+        <path d="M0 336C110 286 190 386 300 336S490 386 600 336" opacity=".5"/>
+      </g>
+    </pattern>
+
+    <!-- ハト（前向き / 振り向き）-->
+    <symbol id="s-pigeon" viewBox="0 0 92 80">
+      <g stroke="#2E2528" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M36 62v11M48 62v11M30 74h12M42 74h12" fill="none" stroke="#C4344F"/>
+        <path d="M16 44L3 56L19 55L9 66L28 59Z" fill="#A99AA5"/>
+        <ellipse cx="42" cy="44" rx="28" ry="20" fill="#D5C9D0"/>
+        <path d="M24 42Q42 28 60 43Q46 60 26 52Z" fill="#B7A8B3"/>
+        <circle cx="68" cy="26" r="12.5" fill="#C9BCC4"/>
+        <ellipse cx="60" cy="40" rx="9" ry="7" fill="#E8A7B6" stroke="none" opacity=".85"/>
+        <path d="M79 25L90 29L79 33Z" fill="#E8C9A0"/>
+        <circle cx="72" cy="23" r="2.2" fill="#2E2528" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="s-pigeon2" viewBox="0 0 92 80">
+      <g stroke="#2E2528" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M36 62v11M48 62v11M30 74h12M42 74h12" fill="none" stroke="#C4344F"/>
+        <path d="M16 44L3 56L19 55L9 66L28 59Z" fill="#A99AA5"/>
+        <ellipse cx="42" cy="44" rx="28" ry="20" fill="#D5C9D0"/>
+        <path d="M24 42Q42 28 60 43Q46 60 26 52Z" fill="#B7A8B3"/>
+        <path d="M56 36Q66 30 62 22" fill="none" stroke="#C9BCC4" stroke-width="9"/>
+        <circle cx="58" cy="16" r="12" fill="#C9BCC4"/>
+        <ellipse cx="62" cy="42" rx="8" ry="6" fill="#E8A7B6" stroke="none" opacity=".85"/>
+        <path d="M47 14L36 18L47 22Z" fill="#E8C9A0"/>
+        <circle cx="52" cy="13" r="2.2" fill="#2E2528" stroke="none"/>
+      </g>
+    </symbol>
+    <!-- 街灯 -->
+    <symbol id="s-lamp" viewBox="0 0 80 210">
+      <circle cx="56" cy="30" r="26" fill="#FFE9A8" opacity=".35"/>
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 206h30l-4-16H22z" fill="#C99A68"/><rect x="29" y="48" width="8" height="144" rx="3" fill="#7C5560"/>
+        <rect x="24" y="170" width="18" height="22" rx="3" fill="#7C5560"/>
+        <path d="M33 52Q33 24 56 22" fill="none" stroke-width="7" stroke="#2E2528"/><path d="M33 52Q33 24 56 22" fill="none" stroke-width="3.4" stroke="#7C5560"/>
+        <path d="M44 14h24l-3 22H47z" fill="#FFF3C4"/><path d="M40 14Q56 -2 72 14z" fill="#C4344F"/><path d="M52 14v22M60 14v22" stroke="#E8C9A0" stroke-width="1.6"/>
+      </g>
+    </symbol>
+    <!-- 自販機 -->
+    <symbol id="s-vend" viewBox="0 0 104 196">
+      <ellipse cx="52" cy="192" rx="48" ry="4" fill="#7C5560" opacity=".15"/>
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="6" y="6" width="92" height="184" rx="10" fill="#E8667F"/><rect x="6" y="6" width="92" height="22" rx="10" fill="#C4344F"/>
+        <text x="40" y="22" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="11" letter-spacing="1" fill="#fff" stroke="none">わんわん</text>
+        <rect x="14" y="36" width="58" height="102" rx="4" fill="#FFFDF9"/>
+        <path d="M14 70H72M14 104H72" stroke-width="1.8"/>
+        <g stroke-width="1.6"><rect x="20" y="44" width="10" height="22" rx="3" fill="#FBD3D9"/><rect x="34" y="44" width="10" height="22" rx="3" fill="#E8C9A0"/><rect x="48" y="44" width="10" height="22" rx="3" fill="#9DB7E6"/><rect x="62" y="44" width="6" height="22" rx="3" fill="#FBD3D9"/>
+          <rect x="20" y="78" width="10" height="22" rx="3" fill="#E8C9A0"/><rect x="34" y="78" width="10" height="22" rx="3" fill="#FBD3D9"/><rect x="48" y="78" width="10" height="22" rx="3" fill="#C4344F"/><rect x="62" y="78" width="6" height="22" rx="3" fill="#9DB7E6"/>
+          <rect x="20" y="112" width="10" height="22" rx="3" fill="#9DB7E6"/><rect x="34" y="112" width="10" height="22" rx="3" fill="#FBD3D9"/><rect x="48" y="112" width="10" height="22" rx="3" fill="#E8C9A0"/></g>
+        <circle cx="86" cy="46" r="5" fill="#FFFDF9"/><circle cx="86" cy="66" r="5" fill="#FFFDF9"/><circle cx="86" cy="86" r="5" fill="#FFFDF9"/><rect x="80" y="104" width="12" height="22" rx="3" fill="#2E2528"/>
+        <rect x="14" y="148" width="58" height="26" rx="5" fill="#2E2528"/><path d="M20 160h46" stroke="#FBD3D9" stroke-width="2"/>
+      </g>
+      <use href="#paw" x="76" y="152" width="18" height="18" style="fill:#FDEBEE"/>
+    </symbol>
+    <!-- タンポポ / 綿毛 -->
+    <symbol id="s-dande" viewBox="0 0 56 96">
+      <g stroke="#2E2528" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M28 94Q24 66 29 40" fill="none" stroke="#7FB070" stroke-width="3.4"/>
+        <path d="M26 90Q8 84 4 68Q20 70 26 82z" fill="#CFE5C4"/><path d="M28 86Q44 82 52 66Q36 66 28 78z" fill="#B9D8AC"/>
+        <circle cx="30" cy="30" r="17" fill="#F6D46B"/>
+        <path d="M30 13l3 6 6-3-1 7 7 1-5 5 6 5-7 1 2 7-7-2-3 6-3-6-7 2 2-7-7-1 6-5-5-5 7-1-1-7 6 3z" fill="#F2B84B" stroke="none"/>
+        <circle cx="30" cy="30" r="7" fill="#FFE9A8"/>
+      </g>
+    </symbol>
+    <symbol id="s-puff" viewBox="0 0 56 96">
+      <g stroke="#2E2528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 94Q24 66 29 42" fill="none" stroke="#7FB070" stroke-width="3.4"/>
+        <path d="M26 90Q8 84 4 68Q20 70 26 82z" fill="#CFE5C4"/>
+        <circle cx="30" cy="30" r="17" fill="#FFFDF9"/>
+        <path d="M30 30L30 8M30 30L44 14M30 30L14 14M30 30L48 28M30 30L12 30M30 30L44 46M30 30L16 46" stroke="#C9B6BC" stroke-width="1.6" fill="none"/>
+        <g fill="#FFFDF9" stroke-width="1.4"><circle cx="30" cy="8" r="3"/><circle cx="44" cy="14" r="3"/><circle cx="14" cy="14" r="3"/><circle cx="48" cy="28" r="3"/><circle cx="12" cy="30" r="3"/></g>
+      </g>
+    </symbol>
+    <symbol id="s-leaf" viewBox="0 0 44 44">
+      <path d="M22 4L26 15L38 11L33 22L41 27L30 31L32 41L22 35L12 41L14 31L3 27L11 22L6 11L18 15Z" fill="#EFAE7E" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M22 36V16M22 26L14 20M22 26L30 20" stroke="#C4344F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- 花壇 -->
+    <symbol id="s-bed" viewBox="0 0 200 96">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 70V40M52 70V28M82 70V36M116 70V24M148 70V38M176 70V30" stroke="#7FB070" stroke-width="3" fill="none"/>
+        <g fill="#E8667F"><circle cx="24" cy="34" r="10"/><circle cx="82" cy="30" r="10"/><circle cx="148" cy="32" r="10"/></g>
+        <g fill="#FBD3D9"><circle cx="52" cy="22" r="11"/><circle cx="116" cy="18" r="11"/><circle cx="176" cy="24" r="10"/></g>
+        <g fill="#F6D46B" stroke="none"><circle cx="24" cy="34" r="3.4"/><circle cx="52" cy="22" r="3.6"/><circle cx="82" cy="30" r="3.4"/><circle cx="116" cy="18" r="3.6"/><circle cx="148" cy="32" r="3.4"/><circle cx="176" cy="24" r="3.4"/></g>
+        <path d="M24 66q-16-4-16-16q16 2 16 16zM66 66q14-6 14-18q-14 4-14 18zM100 66q-14-4-14-16q14 2 14 16zM132 66q14-6 14-18q-14 4-14 18zM162 66q-14-4-14-16q14 2 14 16z" fill="#CFE5C4" stroke-width="1.8"/>
+        <rect x="8" y="64" width="184" height="28" rx="6" fill="#E8C9A0"/><path d="M8 64h184" stroke="#7C5560" stroke-width="5" opacity=".5" stroke-linecap="butt"/>
+        <path d="M60 66V90M120 66V90M160 66V90" stroke-width="1.6" opacity=".6"/>
+      </g>
+    </symbol>
+    <!-- 音符の鳥 -->
+    <symbol id="s-nbird" viewBox="0 0 72 62">
+      <g stroke="#2E2528" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M36 38Q54 30 68 38Q54 50 38 44Z" fill="#FFFDF9"/><path d="M14 38Q4 28 6 14Q16 20 22 34Z" fill="#FFFDF9"/>
+        <path d="M32 40V10" stroke-width="3.4" fill="none"/><path d="M32 10Q52 12 48 32Q44 22 32 22z" fill="#C4344F"/>
+        <ellipse cx="24" cy="46" rx="11" ry="8" transform="rotate(-20 24 46)" fill="#C4344F"/>
+        <circle cx="21" cy="44" r="1.5" fill="#FFFDF9" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="s-nbird-b" viewBox="0 0 72 62">
+      <g stroke="#2E2528" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M36 38Q54 30 68 38Q54 50 38 44Z" fill="#FFFDF9"/><path d="M14 38Q4 28 6 14Q16 20 22 34Z" fill="#FFFDF9"/>
+        <path d="M20 40V10M20 10Q40 12 36 30" stroke-width="3.4" fill="none"/>
+        <ellipse cx="34" cy="48" rx="11" ry="8" transform="rotate(-20 34 48)" fill="#5B7FC7"/><ellipse cx="14" cy="46" rx="11" ry="8" transform="rotate(-20 14 46)" fill="#5B7FC7"/>
+        <path d="M20 14L44 12" stroke="#5B7FC7" stroke-width="5"/>
+      </g>
+    </symbol>
+    <!-- ギターケース -->
+    <symbol id="s-gcase" viewBox="0 0 84 176">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M42 8Q60 8 60 26Q60 42 68 54Q76 70 72 92Q68 112 56 124Q72 134 72 154Q72 170 42 170Q12 170 12 154Q12 134 28 124Q16 112 12 92Q8 70 16 54Q24 42 24 26Q24 8 42 8z" fill="#5F4A52"/>
+        <path d="M42 8Q60 8 60 26Q60 42 68 54Q76 70 72 92Q68 112 56 124Q72 134 72 154Q72 170 42 170Q12 170 12 154Q12 134 28 124Q16 112 12 92Q8 70 16 54Q24 42 24 26Q24 8 42 8z" fill="none" stroke="#FBD3D9" stroke-width="1.8" stroke-dasharray="4 4" transform="translate(42 90) scale(.88) translate(-42 -90)"/>
+        <rect x="34" y="2" width="16" height="8" rx="4" fill="#C99A68"/>
+        <rect x="30" y="64" width="24" height="9" rx="3" fill="#E8C9A0"/><rect x="30" y="90" width="24" height="9" rx="3" fill="#E8C9A0"/>
+        <circle cx="42" cy="142" r="13" fill="#FDEBEE"/>
+      </g>
+      <use href="#paw" x="32" y="132" width="20" height="20" style="fill:#E8667F"/>
+    </symbol>
+    <!-- 噴水 -->
+    <symbol id="s-fountain" viewBox="0 0 260 214">
+      <ellipse cx="130" cy="196" rx="124" ry="10" fill="#7C5560" opacity=".14"/>
+      <g stroke="#2E2528" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M10 142V166Q10 192 130 192T250 166V142z" fill="#F7E9E1"/><path d="M60 150V178M130 154V188M200 150V178" stroke="#EAD7C8" stroke-width="2" fill="none"/>
+        <ellipse cx="130" cy="142" rx="120" ry="30" fill="#FFFDF9"/><ellipse cx="130" cy="142" rx="104" ry="22" fill="#BFD7F2"/>
+        <rect x="118" y="100" width="24" height="44" rx="4" fill="#F7E9E1"/>
+        <path d="M82 98V106Q82 124 130 124T178 106V98z" fill="#F7E9E1"/><ellipse cx="130" cy="98" rx="50" ry="13" fill="#FFFDF9"/><ellipse cx="130" cy="98" rx="39" ry="8" fill="#BFD7F2"/>
+        <path d="M130 90V40" stroke="#BFD7F2" stroke-width="6"/><path d="M130 40Q106 40 98 72M130 40Q154 40 162 72M130 40Q116 26 110 54M130 40Q144 26 150 54" fill="none" stroke="#9DBBE0" stroke-width="3.4"/>
+        <circle cx="130" cy="36" r="6" fill="#BFD7F2"/>
+      </g>
+      <g fill="#fff"><circle cx="110" cy="22" r="3"/><circle cx="154" cy="18" r="2.6"/><circle cx="126" cy="10" r="2.2"/></g>
+      <path d="M60 138q24 8 48 0M150 146q24 6 44-2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+    </symbol>
+    <!-- 消火栓 -->
+    <symbol id="s-hydrant" viewBox="0 0 80 112">
+      <ellipse cx="40" cy="108" rx="34" ry="4" fill="#7C5560" opacity=".16"/>
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="24" y="48" width="32" height="56" rx="4" fill="#C4344F"/><rect x="18" y="96" width="44" height="10" rx="3" fill="#7C5560"/>
+        <path d="M22 50Q22 22 40 22T58 50z" fill="#C4344F"/><rect x="34" y="10" width="12" height="12" rx="3" fill="#E8667F"/>
+        <rect x="8" y="62" width="18" height="18" rx="4" fill="#E8667F"/><rect x="54" y="62" width="18" height="18" rx="4" fill="#E8667F"/>
+        <circle cx="12" cy="71" r="3" fill="#FFFDF9"/><circle cx="68" cy="71" r="3" fill="#FFFDF9"/>
+        <path d="M24 52H56M24 90H56" stroke-width="2"/>
+        <rect x="28" y="54" width="5" height="34" rx="2" fill="#E8667F" stroke="none"/>
+      </g>
+      <circle cx="40" cy="70" r="8" fill="#FDEBEE" stroke="#2E2528" stroke-width="2"/><use href="#paw" x="34" y="64" width="12" height="12" style="fill:#C4344F"/>
+    </symbol>
+    <symbol id="s-bone" viewBox="0 0 96 36">
+      <g id="bn" stroke="#2E2528" stroke-width="4.4"><rect x="20" y="10" width="56" height="16" rx="6" fill="#FFF8EE"/><circle cx="16" cy="11" r="9" fill="#FFF8EE"/><circle cx="16" cy="25" r="9" fill="#FFF8EE"/><circle cx="80" cy="11" r="9" fill="#FFF8EE"/><circle cx="80" cy="25" r="9" fill="#FFF8EE"/></g>
+      <g fill="#FFF8EE"><rect x="20" y="10" width="56" height="16" rx="6"/><circle cx="16" cy="11" r="9"/><circle cx="16" cy="25" r="9"/><circle cx="80" cy="11" r="9"/><circle cx="80" cy="25" r="9"/></g>
+      <path d="M30 20h36" stroke="#EAD7C8" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <!-- 郵便受け KOTETSU -->
+    <symbol id="s-mail" viewBox="0 0 92 140">
+      <ellipse cx="42" cy="136" rx="26" ry="3.6" fill="#7C5560" opacity=".16"/>
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="37" y="76" width="10" height="58" rx="2" fill="#C99A68"/>
+        <path d="M8 76V42Q8 14 42 14T76 42V76z" fill="#E8667F"/><path d="M8 76H76" stroke-width="3"/>
+        <rect x="18" y="40" width="48" height="19" rx="3" fill="#FFFDF9"/>
+        <text x="42" y="54" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="10" letter-spacing=".6" fill="#C4344F" stroke="none">KOTETSU</text>
+        <path d="M18 28Q42 20 66 28" fill="none" stroke="#FBD3D9" stroke-width="2.4"/>
+        <rect x="76" y="26" width="5" height="32" rx="2" fill="#C4344F"/><path d="M81 26h10v12H81z" fill="#C4344F"/>
+      </g>
+    </symbol>
+    <!-- カメラ（ストラップつき）-->
+    <symbol id="s-camera" viewBox="0 0 160 116">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M30 40Q8 -4 80 6T130 40" fill="none" stroke-width="9"/><path d="M30 40Q8 -4 80 6T130 40" fill="none" stroke="#E8667F" stroke-width="5"/>
+        <rect x="16" y="38" width="128" height="72" rx="12" fill="#E8C9A0"/><path d="M16 56H144V50Q144 38 132 38H28Q16 38 16 50z" fill="#FFF8EE"/>
+        <rect x="26" y="26" width="26" height="12" rx="3" fill="#2E2528"/><rect x="108" y="26" width="26" height="12" rx="3" fill="#FFFDF9"/>
+        <circle cx="80" cy="76" r="27" fill="#2E2528"/><circle cx="80" cy="76" r="18" fill="#5B7FC7"/><circle cx="80" cy="76" r="9" fill="#2E2528" stroke="none"/>
+        <circle cx="72" cy="68" r="5" fill="#fff" stroke="none"/><circle cx="124" cy="48" r="4" fill="#C4344F" stroke="none"/>
+      </g>
+      <use href="#paw" x="24" y="88" width="16" height="16" style="fill:#C4344F"/>
+    </symbol>
+    <symbol id="s-film" viewBox="0 0 64 76">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round">
+        <rect x="24" y="2" width="16" height="10" rx="2" fill="#E8C9A0"/><rect x="8" y="10" width="48" height="8" rx="3" fill="#C4344F"/><rect x="8" y="16" width="48" height="52" rx="6" fill="#E8667F"/>
+        <rect x="8" y="64" width="48" height="8" rx="3" fill="#C4344F"/><rect x="14" y="26" width="36" height="28" rx="3" fill="#FFFDF9"/>
+        <text x="32" y="38" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="9" fill="#C4344F" stroke="none">FILM</text><text x="32" y="49" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="8" fill="#5F4A52" stroke="none">400</text>
+      </g>
+    </symbol>
+    <!-- 雲 -->
+    <symbol id="s-cloud" viewBox="0 0 232 104">
+      <path d="M30 90Q2 90 8 66Q14 48 38 52Q44 24 74 26Q92 6 118 26Q140 8 162 30Q196 26 200 56Q228 58 222 80Q218 92 192 90z" fill="#FFFDF9" stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M52 70q10-8 22 0M130 62q10-8 22 0" stroke="#EAD7C8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <!-- のぼり旗 -->
+    <symbol id="s-nobori" viewBox="0 0 70 232">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="6" y="6" width="5" height="218" rx="2" fill="#C99A68"/><rect x="6" y="6" width="58" height="5" rx="2" fill="#7C5560"/>
+        <path d="M16 11H60V196L38 182L16 196z" fill="#E8667F"/>
+        <path d="M22 17H54V186L38 176L22 186z" fill="none" stroke="#FFFDF9" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <path d="M0 228h30" stroke-width="5"/>
+      </g>
+      <g font-family="'RocknRoll One',sans-serif" font-size="21" fill="#fff" text-anchor="middle"><text x="38" y="42">わ</text><text x="38" y="68">ん</text><text x="38" y="94">こ</text><text x="38" y="120">お</text><text x="38" y="146">や</text><text x="38" y="172">つ</text></g>
+    </symbol>
+    <!-- ガチャガチャ -->
+    <symbol id="s-gacha" viewBox="0 0 120 196">
+      <ellipse cx="60" cy="192" rx="48" ry="4" fill="#7C5560" opacity=".15"/>
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="16" y="104" width="88" height="82" rx="10" fill="#C4344F"/><rect x="26" y="186" width="68" height="4" fill="#7C5560" stroke="none"/>
+        <rect x="46" y="116" width="28" height="30" rx="5" fill="#FFF8EE"/><circle cx="60" cy="131" r="8" fill="#E8C9A0"/><path d="M56 131h8M60 127v8" stroke-width="1.8"/>
+        <rect x="36" y="156" width="48" height="20" rx="7" fill="#5F4A52"/>
+        <rect x="32" y="96" width="56" height="12" rx="3" fill="#7C5560"/>
+        <circle cx="60" cy="58" r="46" fill="#FFFDF9" fill-opacity=".7"/>
+        <g stroke-width="1.8"><circle cx="40" cy="74" r="12" fill="#E8667F"/><circle cx="64" cy="80" r="12" fill="#FBD3D9"/><circle cx="84" cy="68" r="12" fill="#E8C9A0"/><circle cx="52" cy="54" r="12" fill="#9DB7E6"/><circle cx="76" cy="46" r="12" fill="#FDEBEE"/><circle cx="48" cy="34" r="11" fill="#C4344F"/></g>
+        <path d="M28 66Q20 66 20 58M92 78Q100 76 102 68" fill="none" stroke="none"/>
+        <path d="M34 30Q44 14 64 12Q86 12 98 28Q104 38 104 46H16Q16 38 34 30z" fill="#C4344F" stroke="none" opacity="0"/>
+        <path d="M30 24Q38 14 52 10" fill="none" stroke="#fff" stroke-width="4" opacity=".85"/>
+        <path d="M34 18Q60 2 86 18V24H34z" fill="#C4344F"/>
+      </g>
+    </symbol>
+    <!-- カラーコーン / 案内板 / ベル -->
+    <symbol id="s-cone" viewBox="0 0 56 76">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="3" y="62" width="50" height="10" rx="3" fill="#C4344F"/><path d="M28 4L44 62H12z" fill="#E8667F"/><path d="M21 34H35L38 46H18z" fill="#FFFDF9"/>
+      </g>
+    </symbol>
+    <symbol id="s-aframe" viewBox="0 0 104 140">
+      <ellipse cx="52" cy="136" rx="40" ry="3.6" fill="#7C5560" opacity=".15"/>
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 84L14 134M80 84L90 134" stroke-width="5" fill="none"/><path d="M24 84L14 134M80 84L90 134" stroke-width="2" stroke="#C99A68" fill="none"/>
+        <rect x="12" y="8" width="80" height="80" rx="7" fill="#FFFDF9"/><rect x="18" y="14" width="68" height="68" rx="4" fill="none" stroke="#E8667F" stroke-dasharray="4 4"/>
+        <text x="52" y="38" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="15" fill="#C4344F" stroke="none">ご案内</text>
+        <path d="M28 62H72M72 62L63 54M72 62L63 70" fill="none" stroke="#E8667F" stroke-width="4"/>
+      </g>
+    </symbol>
+    <symbol id="s-bell" viewBox="0 0 120 88">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="60" cy="74" rx="48" ry="9" fill="#C99A68"/><path d="M16 72Q18 28 60 28T104 72z" fill="#E8C9A0"/>
+        <path d="M30 62Q32 42 48 36" stroke="#fff" stroke-width="4" fill="none"/>
+        <rect x="53" y="12" width="14" height="16" rx="4" fill="#C4344F"/><circle cx="60" cy="10" r="6" fill="#E8667F"/>
+        <path d="M10 22l-7-6M18 10l-5-8M110 22l7-6M102 10l5-8" fill="none" stroke="#E8667F" stroke-width="3"/>
+      </g>
+    </symbol>
+    <!-- 止まれ（足型）/ 標識の柱 -->
+    <symbol id="s-stop" viewBox="0 0 72 140">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="32" y="64" width="8" height="72" rx="2" fill="#C99A68"/>
+        <path d="M24 4H48L68 24V48L48 68H24L4 48V24Z" fill="#C4344F"/><path d="M26 10H46L62 26V46L46 62H26L10 46V26Z" fill="none" stroke="#FFFDF9" stroke-width="2"/>
+      </g>
+      <use href="#paw" x="22" y="14" width="28" height="28" style="fill:#FFFDF9"/>
+      <text x="36" y="55" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="12" fill="#fff" letter-spacing="1">とまれ</text>
+    </symbol>
+    <symbol id="s-pole" viewBox="0 0 240 360">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="116" y="24" width="10" height="330" rx="3" fill="#C99A68"/><circle cx="121" cy="22" r="9" fill="#C4344F"/><path d="M104 354h34" stroke-width="5"/>
+      </g>
+    </symbol>
+    <!-- 風船 / メダル / 紙吹雪 -->
+    <symbol id="s-balloons" viewBox="0 0 120 200">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M60 120Q44 150 56 196M60 120Q70 150 64 196M60 120Q84 140 94 196" fill="none" stroke-width="1.8"/>
+        <ellipse cx="34" cy="58" rx="26" ry="32" fill="#E8667F"/><ellipse cx="82" cy="44" rx="26" ry="32" fill="#FBD3D9"/><ellipse cx="62" cy="86" rx="26" ry="32" fill="#9DB7E6"/>
+        <path d="M30 88l-5 8h10zM78 74l-5 8h10zM58 116l-5 8h10z" fill="#C4344F"/>
+        <path d="M22 40Q24 30 32 26M70 26Q72 16 80 12M50 68Q52 58 60 54" stroke="#fff" stroke-width="3.4" fill="none" opacity=".9"/>
+      </g>
+    </symbol>
+    <symbol id="s-medal" viewBox="0 0 110 150">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M30 4L56 66L40 70L14 12z" fill="#E8667F"/><path d="M80 4L54 66L70 70L96 12z" fill="#C4344F"/>
+        <circle cx="55" cy="96" r="42" fill="#F6D46B"/><circle cx="55" cy="96" r="32" fill="#FFE9A8"/><circle cx="55" cy="96" r="32" fill="none" stroke-dasharray="4 4" stroke="#C99A68"/>
+      </g>
+      <use href="#paw" x="35" y="76" width="40" height="40" style="fill:#C4344F"/>
+    </symbol>
+    <symbol id="s-confetti" viewBox="0 0 360 180">
+      <g stroke="none"><rect x="20" y="20" width="16" height="7" rx="2" fill="#E8667F" transform="rotate(30 28 24)"/><rect x="70" y="60" width="14" height="6" rx="2" fill="#5B7FC7" transform="rotate(-24 77 63)"/><rect x="118" y="14" width="16" height="7" rx="2" fill="#F6D46B" transform="rotate(60 126 18)"/><rect x="160" y="84" width="16" height="7" rx="2" fill="#C4344F" transform="rotate(-50 168 88)"/><rect x="214" y="30" width="14" height="6" rx="2" fill="#E8667F" transform="rotate(16 221 33)"/><rect x="262" y="70" width="16" height="7" rx="2" fill="#FBD3D9" transform="rotate(-36 270 74)"/><rect x="310" y="22" width="14" height="6" rx="2" fill="#5B7FC7" transform="rotate(44 317 25)"/><rect x="40" y="110" width="14" height="6" rx="2" fill="#F6D46B" transform="rotate(-18 47 113)"/><rect x="96" y="134" width="16" height="7" rx="2" fill="#E8667F" transform="rotate(38 104 138)"/><rect x="196" y="124" width="14" height="6" rx="2" fill="#FBD3D9" transform="rotate(-62 203 127)"/><rect x="286" y="126" width="16" height="7" rx="2" fill="#C4344F" transform="rotate(22 294 130)"/>
+        <circle cx="52" cy="48" r="4" fill="#C4344F"/><circle cx="148" cy="52" r="4.4" fill="#F6D46B"/><circle cx="240" cy="96" r="4" fill="#E8667F"/><circle cx="338" cy="80" r="4" fill="#F6D46B"/><circle cx="130" cy="106" r="3.4" fill="#5B7FC7"/><circle cx="318" cy="150" r="3.6" fill="#FBD3D9"/></g>
+      <g><use href="#paw" x="84" y="86" width="18" height="18" style="fill:#E8667F" transform="rotate(-20 93 95)"/><use href="#paw" x="230" y="140" width="16" height="16" style="fill:#C4344F" transform="rotate(24 238 148)"/><use href="#paw" x="176" y="20" width="16" height="16" style="fill:#F4909F" transform="rotate(10 184 28)"/></g>
+    </symbol>
+    <!-- こてつの気配: 耳 / しっぽ / のぞき顔 / ちびマーカー -->
+    <symbol id="s-tail" viewBox="0 0 96 136">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 134C8 94 22 50 56 30C68 23 88 28 85 48C83 62 70 64 66 80C62 98 54 118 48 134z" fill="#C99A68"/>
+        <path d="M56 30C68 23 88 28 85 48C84 54 80 58 75 60C71 48 63 38 56 30z" fill="#FFF8EE"/>
+        <path d="M30 124C28 100 36 74 52 60" stroke="#E8C9A0" stroke-width="3" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="s-peekhead" viewBox="0 0 200 124">
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M46 40C20 30 4 56 8 98C10 114 24 114 32 100C40 86 42 62 52 54z" fill="#A5764B"/><path d="M154 40C180 30 196 56 192 98C190 114 176 114 168 100C160 86 158 62 148 54z" fill="#A5764B"/>
+        <path d="M40 122C36 54 68 12 100 12S164 54 160 122z" fill="#C4344F"/>
+        <path d="M54 124C54 90 72 70 100 70S146 90 146 124z" fill="#FFE3D8"/>
+        <path d="M60 46C78 32 112 30 134 40" stroke="#E8667F" stroke-width="5" fill="none"/>
+        <path d="M70 70Q100 54 130 70Q116 88 100 76Q84 88 70 70z" fill="#C4344F" stroke="none"/>
+        <circle cx="80" cy="98" r="6" fill="#2E2528" stroke="none"/><circle cx="120" cy="98" r="6" fill="#2E2528" stroke="none"/><circle cx="82" cy="95" r="2" fill="#fff" stroke="none"/><circle cx="122" cy="95" r="2" fill="#fff" stroke="none"/>
+      </g>
+      <path d="M16 90C18 78 22 66 30 56M184 90C182 78 178 66 170 56" stroke="#C99A68" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-chibi" viewBox="0 0 64 74">
+      <ellipse cx="32" cy="68" rx="20" ry="4" fill="#7C5560" opacity=".2"/>
+      <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M13 22C-1 18-3 44 6 54C12 58 16 50 18 40z" fill="#A5764B"/><path d="M51 22C65 18 67 44 58 54C52 58 48 50 46 40z" fill="#A5764B"/>
+        <circle cx="32" cy="38" r="23" fill="#FFE3D8"/>
+        <path d="M9 36C9 14 22 8 32 8S55 14 55 36C48 32 42 26 38 19C30 28 20 32 9 36z" fill="#C4344F"/>
+        <circle cx="23" cy="42" r="2.8" fill="#2E2528" stroke="none"/><circle cx="41" cy="42" r="2.8" fill="#2E2528" stroke="none"/>
+        <ellipse cx="32" cy="48" rx="3" ry="2.2" fill="#2E2528" stroke="none"/><path d="M27 52Q32 56 37 52" fill="none" stroke-width="1.8"/>
+        <ellipse cx="16" cy="48" rx="4" ry="2.6" fill="#F4A9B7" stroke="none" opacity=".8"/><ellipse cx="48" cy="48" rx="4" ry="2.6" fill="#F4A9B7" stroke="none" opacity=".8"/>
+      </g>
+      <use href="#bow" x="19" y="56" width="26" height="17"/>
+    </symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#main">本文へスキップ</a>
 
 <!-- ▼ HEADER -->
@@ -762,13 +1194,20 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 </header>
 
 <div class="page" id="page">
-  <svg class="rail" id="rail" aria-hidden="true"></svg>
-  <div class="walker" id="walker" aria-hidden="true"><svg viewBox="10 0 480 1000"><use href="#dogfig" width="500" height="1000"/></svg></div>
+  <svg class="rail" id="rail" data-decor="fx" aria-hidden="true"></svg>
+  <div class="walker" id="walker" data-decor="fx" aria-hidden="true"><svg viewBox="0 0 64 74"><use href="#s-chibi"/></svg></div>
+  <div class="kun" id="kun" data-decor="fx" aria-hidden="true">くんくん…いいにおい♪</div>
 
 <main id="main">
 
 <!-- ═════════ 01 / KV : リードの持ち手から、お散歩がはじまる ═════════ -->
 <section class="kv" id="top" aria-labelledby="kv-h">
+  <!-- ▼DECOR: kv（地・小物・のぞき）。増減は data-decor の要素ごと削除/複製するだけ -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".8"/><g class="blk"><rect x="-2%" y="58%" width="22%" height="34%" rx="26"/><rect x="82%" y="62%" width="22%" height="30%" rx="26"/></g><g class="msym"><circle cx="95.5%" cy="52%" r="17"/><text x="95.5%" y="52%">〒</text></g></svg></div>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:60px;--l:-8px;--b:8px;--sw:34px;--sl:-6px;--sb:8px"><use href="#s-lamp"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--w:124px;--r:-40px;--b:-6px;--sw:70px;--sr:-26px;--sb:-4px"><use href="#t-b"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 60 36" style="--w:76px;--l:68px;--b:6px"><use href="#bush"/></svg>
+  <svg class="d m" data-decor="peek" aria-hidden="true" viewBox="0 0 200 124" style="--w:132px;--l:63%;--b:-28px;--sw:84px;--sl:26%;--sb:-22px"><use href="#s-peekhead"/></svg>
   <div class="kv-in">
     <div class="map" id="map">
       <div class="map-halo" aria-hidden="true"></div>
@@ -902,6 +1341,14 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 <!-- ═════════ 02 / 休憩ベンチ : Videos ═════════ -->
 <section class="sec bench" id="stream" aria-labelledby="h-bench">
   <div class="blanket" aria-hidden="true"></div>
+  <!-- ▼DECOR: stream（芝生の地／生け垣の境目／街灯・自販機・ハト・しっぽ） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-grass)" opacity=".8"/><rect width="100%" height="100%" fill="url(#pat-contour)"/><g class="blk"><rect x="-3%" y="30%" width="16%" height="26%" rx="24"/><rect x="70%" y="64%" width="36%" height="24%" rx="30"/></g><g class="msym"><circle cx="5%" cy="12%" r="17"/><text x="5%" y="12%">文</text></g></svg></div>
+  <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-40px"><svg height="76"><rect width="100%" height="76" fill="url(#pat-hedge)"/></svg></div>
+  <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:62px;--l:15%;--t:-86px;--sw:44px;--sl:56%;--st:-60px"><use href="#s-tail"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 196" style="--w:170px;--r:-34px;--t:40px"><use href="#s-vend"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:78px;--r:196px;--t:20px;--sw:34px;--sr:8px;--st:16px"><use href="#s-lamp"/></svg>
+  <svg class="d pg m" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--w:74px;--l:214px;--b:10px;--sw:44px;--sl:60px;--sb:8px"><use href="#s-pigeon"/></svg>
+  <svg class="d pg" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--w:68px;--l:312px;--b:8px"><use href="#s-pigeon2"/></svg>
   <span class="note">02 / VIDEOS</span>
   <div class="wrap">
     <div class="sec-head">
@@ -959,7 +1406,15 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 03 / お知らせ掲示板 : News ═════════ -->
 <section class="sec s-cream" id="news" aria-labelledby="h-news">
-  <svg class="peek r" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
+  <!-- ▼DECOR: news（石畳の地／横断歩道の境目／とまれ・桜・雲の影） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-cobble)" opacity=".42"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".7"/><g class="blk"><rect x="-4%" y="52%" width="14%" height="30%" rx="26"/><rect x="88%" y="70%" width="14%" height="22%" rx="26"/></g><g class="msym"><circle cx="93%" cy="46%" r="17"/><text x="93%" y="46%">〒</text></g></svg></div>
+  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-35px"><svg height="70"><rect width="100%" height="70" fill="url(#pat-cross)"/></svg></div>
+  <div class="cshadow" data-decor="fx" aria-hidden="true"></div>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 72 140" style="--w:48px;--l:150px;--t:-104px;--sw:30px;--sl:62px;--st:-60px"><use href="#s-stop"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--w:250px;--r:-80px;--t:-6px"><use href="#t-b"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:34px;--l:46%;--b:34px;--rot:-12deg;--sw:22px;--sl:46%;--sb:20px" data-par=".05"><use href="#s-leaf"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:26px;--l:62%;--b:52px;--rot:24deg" data-par=".08"><use href="#s-leaf"/></svg>
+  <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
   <span class="note">03 / NEWS</span>
   <div class="wrap">
     <div class="sec-head">
@@ -968,6 +1423,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
       <h2 id="h-news">お知らせ掲示板<small>News</small></h2>
     </div>
     <div class="board">
+      <span class="leg" data-decor="prop" aria-hidden="true" style="left:70px"></span><span class="leg" data-decor="prop" aria-hidden="true" style="right:70px"></span>
+      <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:46px;--l:30px;--b:-88px;--sw:32px;--sl:20px;--sb:-62px"><use href="#s-dande"/></svg>
+      <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:36px;--l:92px;--b:-90px"><use href="#s-puff"/></svg>
       <article class="paper feat">
         <span class="ribbon">COMING SOON</span>
         <time>近日</time>
@@ -987,6 +1445,19 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 04 / バンドスタンド : Song ═════════ -->
 <section class="sec" id="song" aria-labelledby="h-song">
+  <!-- ▼DECOR: song（花畑の地／道路標識の境目／音符の鳥・ギターケース・花壇・のぞき顔） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-flower)" opacity=".75"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><g class="blk"><circle cx="24%" cy="44%" r="22%" style="fill:rgba(255,255,255,.45);stroke:#E4D3C5;stroke-width:2;stroke-dasharray:8 7"/></g></svg></div>
+  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-15px"><svg height="30"><rect width="100%" height="30" fill="url(#pat-road)"/></svg></div>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:230px;--r:70px;--t:-96px;--sw:120px;--sr:6px;--st:-50px">
+    <use href="#s-pole"/>
+    <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"><path d="M24 36H190L216 58L190 80H24z" fill="#FFFDF9"/><path d="M216 100H50L26 122L50 144H216z" fill="#FBD3D9"/><path d="M60 160H180L204 178L180 196H60z" fill="#E8C9A0"/></g>
+    <g font-family="'RocknRoll One',sans-serif" fill="#2E2528"><text x="36" y="63" font-size="15" textLength="150" lengthAdjust="spacingAndGlyphs">この先 バンドスタンド 200m</text><text x="62" y="127" font-size="15" fill="#C4344F" textLength="130" lengthAdjust="spacingAndGlyphs">犬小屋 まで あと少し</text><text x="72" y="183" font-size="14" textLength="96" lengthAdjust="spacingAndGlyphs">♪ こてうた →</text></g>
+  </svg>
+  <svg class="d nb" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:74px;--r:150px;--t:44px;--rot:-8deg" data-par=".10"><use href="#s-nbird"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:50px;--r:60px;--t:96px;--rot:6deg;--sw:34px;--sr:44px;--st:30px" data-par=".16"><use href="#s-nbird-b"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:38px;--r:262px;--t:80px;--rot:-4deg" data-par=".22"><use href="#s-nbird"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:30px;--r:330px;--t:30px;--rot:8deg" data-par=".28"><use href="#s-nbird-b"/></svg>
+  <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 200 124" style="--w:120px;--r:17%;--b:-22px;--sw:70px;--sr:18%;--sb:-18px"><use href="#s-peekhead"/></svg>
   <span class="note">04 / SONG</span>
   <div class="wrap">
     <div class="sec-head">
@@ -997,6 +1468,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
     <div class="song-grid">
       <div class="song-art" aria-hidden="true">
         <svg viewBox="0 0 200 180"><use href="#b-band"/></svg>
+        <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 84 176" style="--w:70px;--r:-26px;--b:-6px;--rot:6deg"><use href="#s-gcase"/></svg>
+        <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 200 96" style="--w:190px;--l:-60px;--b:-34px;--sw:110px;--sl:-30px;--sb:-24px"><use href="#s-bed"/></svg>
       </div>
       <div class="song-txt">
         <!-- ▼COPY:song -->
@@ -1018,6 +1491,12 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 05 / ささやきベンチ : Voice ═════════ -->
 <section class="sec s-pink" id="voice" aria-labelledby="h-voice">
+  <!-- ▼DECOR: voice（木陰の地／柵＋花壇の境目／噴水・木・落ち葉） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><ellipse class="shade" cx="86%" cy="18%" rx="16%" ry="12%"/><ellipse class="shade" cx="74%" cy="30%" rx="12%" ry="9%"/><ellipse class="shade" cx="10%" cy="78%" rx="14%" ry="10%"/><g class="blk"><rect x="-4%" y="12%" width="14%" height="22%" rx="24"/></g></svg></div>
+  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-46px"><svg height="80"><rect y="52" width="100%" height="26" fill="#A5764B" stroke="#2E2528" stroke-width="2"/><rect y="0" width="100%" height="64" fill="url(#pat-fence)"/><rect y="28" width="100%" height="52" fill="url(#pat-bloom)"/></svg></div>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 60 80" style="--w:200px;--r:-60px;--t:-6px;opacity:.9"><use href="#t-a"/></svg>
+  <div class="d fountain m" data-decor="prop" aria-hidden="true" style="--w:290px;--r:-50px;--b:-6px;--sw:130px;--sr:-30px;--sb:-4px"><svg viewBox="0 0 260 214"><use href="#s-fountain"/></svg><i></i><i></i></div>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:30px;--l:130px;--b:70px;--rot:18deg" data-par=".07"><use href="#s-leaf"/></svg>
   <span class="note">05 / VOICE</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1048,6 +1527,16 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 06 / 犬小屋 : Profile ═════════ -->
 <section class="sec" id="profile" aria-labelledby="h-prof">
+  <!-- ▼DECOR: profile（砂利の地／石畳＋足跡の境目／消火栓（クリックでくんくん）・郵便受け・骨） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-gravel)" opacity=".9"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".7"/><g class="blk"><rect x="84%" y="4%" width="20%" height="26%" rx="26"/><rect x="-4%" y="70%" width="16%" height="26%" rx="26"/></g><g class="msym"><circle cx="6%" cy="10%" r="17"/><text x="6%" y="10%">〒</text></g></svg></div>
+  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-20px"><svg height="40"><rect width="100%" height="40" fill="url(#pat-cobble)"/><rect width="100%" height="2.2" fill="#2E2528"/><rect y="37.8" width="100%" height="2.2" fill="#2E2528"/><ellipse cx="62%" cy="20" rx="46" ry="9" fill="#BFD7F2" stroke="#2E2528" stroke-width="1.8"/></svg></div>
+  <svg class="d m" data-decor="peek" aria-hidden="true" viewBox="0 0 200 150" style="--w:210px;--l:34%;--t:-62px;--rot:6deg;--sw:120px;--sl:30%;--st:-44px">
+    <g style="fill:#E8667F"><use href="#paw" x="6" y="96" width="30" height="30" transform="rotate(-70 21 111)" opacity=".95"/><use href="#paw" x="52" y="70" width="28" height="28" transform="rotate(-62 66 84)" opacity=".8"/><use href="#paw" x="98" y="50" width="26" height="26" transform="rotate(-70 111 63)" opacity=".62"/><use href="#paw" x="140" y="24" width="24" height="24" transform="rotate(-60 152 36)" opacity=".42"/><use href="#paw" x="176" y="6" width="22" height="22" transform="rotate(-70 187 17)" opacity=".26"/></g>
+  </svg>
+  <svg class="d hyd m" data-decor="prop" data-decor-interactive id="hydrant" aria-hidden="true" viewBox="0 0 80 112" style="--w:84px;--r:26px;--b:20px;--sw:50px;--sr:8px;--sb:10px"><use href="#s-hydrant"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 92 140" style="--w:104px;--r:-22px;--t:30px"><use href="#s-mail"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 96 36" style="--w:84px;--l:150px;--b:22px;--rot:-8deg;--sw:50px;--sl:50px;--sb:6px"><use href="#s-bone"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 96 36" style="--w:52px;--l:260px;--b:44px;--rot:14deg"><use href="#s-bone"/></svg>
   <span class="note">06 / PROFILE</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1083,6 +1572,15 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 07 / お散歩スナップ : Gallery ═════════ -->
 <section class="sec s-cream" id="gallery" aria-labelledby="h-gal">
+  <!-- ▼DECOR: gallery（等高線と羅針盤の地／ガーランドの境目／雲・カメラ・フィルム缶） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)"/><ellipse class="shade" cx="30%" cy="40%" rx="18%" ry="8%" style="fill:#D9E4F2;opacity:.35"/><g class="blk"><rect x="-4%" y="20%" width="12%" height="30%" rx="26"/></g>
+    <g transform="translate(1300 520)" stroke="#D9C3B6" fill="none" stroke-width="2"><circle r="46"/><circle r="36" stroke-dasharray="3 5"/><path d="M0 -62V62M-62 0H62"/><path d="M0 -44L8 0L0 44L-8 0z" fill="#EAD7C8"/><text x="0" y="-70" fill="#D2B8AA" stroke="none" font-family="RocknRoll One,sans-serif" font-size="15" text-anchor="middle">N</text></g></svg></div>
+  <div class="bunt seam" data-decor="seam" aria-hidden="true" style="top:-84px"><svg height="110"></svg></div>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:380px;--r:-110px;--t:-10px;opacity:.95" data-par=".06"><use href="#s-cloud"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:200px;--r:380px;--t:64px;opacity:.9;--sw:110px;--sr:-30px;--st:36px" data-par=".1"><use href="#s-cloud"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 160 116" style="--w:190px;--r:64px;--t:46px;--rot:-6deg;--sw:84px;--sr:14px;--st:72px"><use href="#s-camera"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 64 76" style="--w:62px;--l:150px;--b:30px;--rot:8deg"><use href="#s-film"/></svg>
+  <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:56px;--r:5%;--b:-30px;--fx:-1"><use href="#s-tail"/></svg>
   <span class="note">07 / GALLERY</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1115,7 +1613,13 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 08 / おやつ屋さん : Goods ═════════ -->
 <section class="sec" id="goods" aria-labelledby="h-goods">
-  <svg class="peek r" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
+  <!-- ▼DECOR: goods（商店街の石畳／桃色の生け垣の境目／のぼり・ガチャガチャ） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-cobble)" opacity=".5"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><g class="blk"><rect x="-4%" y="40%" width="14%" height="30%" rx="26"/></g><g class="msym"><circle cx="94%" cy="14%" r="17"/><text x="94%" y="14%">店</text></g></svg></div>
+  <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-40px"><svg height="76"><rect width="100%" height="76" fill="url(#pat-hedge-b)"/></svg></div>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:84px;--l:112px;--t:60px;--rot:-3deg;--sw:44px;--sl:34px;--st:40px"><use href="#s-nobori"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:120px;--r:-30px;--b:60px;--rot:4deg"><use href="#s-nobori"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 120 196" style="--w:150px;--r:80px;--t:20px;--sw:70px;--sr:12px;--st:34px"><use href="#s-gacha"/></svg>
+  <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
   <span class="note">08 / GOODS</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1138,7 +1642,18 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 09 / 受付 : Works ═════════ -->
 <section class="sec s-pink" id="works" aria-labelledby="h-works">
-  <svg class="peek r" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
+  <!-- ▼DECOR: works（受付のタイル床／道路標識の境目／コーン・案内板・ベル） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-tile)"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".5"/><g class="blk"><rect x="-4%" y="62%" width="14%" height="28%" rx="26"/></g></svg></div>
+  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-15px"><svg height="30"><rect width="100%" height="30" fill="url(#pat-road)"/></svg></div>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:220px;--r:150px;--t:-90px;--sw:110px;--sl:60px;--st:-46px">
+    <use href="#s-pole"/>
+    <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"><path d="M24 36H190L216 58L190 80H24z" fill="#FFFDF9"/><path d="M216 100H50L26 122L50 144H216z" fill="#FBD3D9"/></g>
+    <g font-family="'RocknRoll One',sans-serif" fill="#2E2528"><text x="36" y="63" font-size="15" textLength="150" lengthAdjust="spacingAndGlyphs">受付 → まもなく</text><text x="62" y="127" font-size="15" fill="#C4344F" textLength="130" lengthAdjust="spacingAndGlyphs">ゴールまで 300m</text></g>
+  </svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--w:54px;--l:96px;--b:30px"><use href="#s-cone"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--w:46px;--l:150px;--b:24px;--rot:6deg;--sw:30px;--sl:52px;--sb:12px"><use href="#s-cone"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 140" style="--w:120px;--r:-40px;--t:140px;--rot:4deg"><use href="#s-aframe"/></svg>
+  <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
   <span class="note">09 / WORKS</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1164,7 +1679,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
         <div class="kit"><b>メディアキット・プロフィール資料</b><span class="chip">準備中</span><button class="btn ghost is-off" type="button" disabled>ダウンロード（準備中）</button></div>
       </div>
       <div class="counter" id="contact" aria-labelledby="h-ct">
-        <svg class="bell" viewBox="0 0 58 48" aria-hidden="true"><ellipse cx="29" cy="40" rx="24" ry="6" fill="#C99A68"/><path d="M8 40q2-24 21-24t21 24z" fill="#E8C9A0" stroke="#7C5560" stroke-width="2.2"/><rect x="25" y="6" width="8" height="10" rx="3" fill="#C4344F"/></svg>
+        <svg class="bell" data-decor="prop" viewBox="0 0 120 88" aria-hidden="true"><use href="#s-bell"/></svg>
         <h3 id="h-ct">受付カウンター</h3>
         <p class="sub">お仕事のご依頼・お問い合わせはこちら（デモ：送信されません）</p>
         <form onsubmit="return false" novalidate>
@@ -1184,6 +1699,18 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ GOAL ═════════ -->
 <footer class="goal" id="goal">
+  <!-- ▼DECOR: goal（ゴールテープ＋紙吹雪の境目／風船・メダル・しっぽ） -->
+  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".5"/><circle cx="12%" cy="40%" r="16%" fill="#FFFDF9" opacity=".28"/><circle cx="90%" cy="70%" r="14%" fill="#FFFDF9" opacity=".25"/></svg></div>
+  <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-78px"><svg height="130">
+    <g stroke="#2E2528" stroke-width="2.2"><rect x="3.4%" y="14" width="12" height="116" rx="4" fill="#C99A68"/><rect x="96%" y="14" width="12" height="116" rx="4" fill="#C99A68"/></g>
+    <rect x="3.4%" y="46" width="93%" height="26" fill="url(#pat-check)" stroke="#2E2528" stroke-width="2.2" style="width:calc(92.6% + 12px)"/>
+    <svg x="50%" y="6" overflow="visible"><g transform="translate(-86 0)"><rect width="172" height="34" rx="17" fill="#C4344F" stroke="#2E2528" stroke-width="2.2"/><text x="86" y="23" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="17" letter-spacing="3" fill="#fff">GOAL ゴール</text></g></svg>
+  </svg></div>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 360 180" style="--w:340px;--l:6%;--t:-50px;--sw:200px;--sl:-30px;--st:-40px" data-par=".05"><use href="#s-confetti"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 360 180" style="--w:320px;--r:4%;--t:-44px;--fx:-1" data-par=".08"><use href="#s-confetti"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 120 200" style="--w:120px;--l:-20px;--b:20px;--rot:-5deg;--sw:70px;--sl:-14px;--sb:10px" data-par=".1"><use href="#s-balloons"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 110 150" style="--w:96px;--r:30px;--t:150px;--rot:6deg"><use href="#s-medal"/></svg>
+  <svg class="d wag m" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:70px;--r:-14px;--b:150px;--sw:44px;--sr:-10px;--sb:200px"><use href="#s-tail"/></svg>
   <div class="wrap">
     <div class="goal-grid">
       <div>
@@ -1311,6 +1838,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   $('#demo-send').addEventListener('click',function(){$('#demo-note').textContent='デモ表示です。実際の送信は行われません。ご依頼内容の受付は公開時に有効になります。'});
 
   /* leash rail down the page + paw trail + walker */
+  var mo2=matchMedia('(prefers-reduced-motion: no-preference)').matches, clipR, railH=0, mk={x:0,y:0};
   var page=$('#page'), rail=$('#rail'), walker=$('#walker'), railPath, prints=[], railLen=0, startY=0, endY=0;
   function buildRail(){
     rail.innerHTML='';prints=[];
@@ -1325,7 +1853,10 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
     var last=pts[pts.length-1], gl=$('#goal').getBoundingClientRect();
     d+=' C'+(last.x+amp).toFixed(1)+' '+(last.y+160)+' '+(last.x-amp).toFixed(1)+' '+(gl.top-pr.top+30)+' '+(last.x+8).toFixed(1)+' '+(gl.top-pr.top+60);
     var e1=el('path',{d:d,fill:'none',stroke:'#B02A45','stroke-width':8,'stroke-linecap':'round'}), e2=el('path',{d:d,fill:'none',stroke:'#E8667F','stroke-width':5,'stroke-linecap':'round'}), e3=el('path',{d:d,fill:'none',stroke:'#FFF8EE','stroke-width':1.4,'stroke-dasharray':'3 7','stroke-linecap':'round',opacity:.9});
-    rail.appendChild(e1);rail.appendChild(e2);rail.appendChild(e3);
+    var gh=el('g',{opacity:.3});gh.appendChild(e1);gh.appendChild(e2);gh.appendChild(e3);rail.appendChild(gh);
+    /* 描かれていく道：clipPath の高さをスクロールで伸ばす（reduced-motion では全部描いた状態） */
+    var cp=el('clipPath',{id:'rail-clip'});clipR=el('rect',{x:-60,y:0,width:W+120,height:H});cp.appendChild(clipR);rail.appendChild(cp);
+    var gd=el('g',{'clip-path':'url(#rail-clip)'});gd.appendChild(e1.cloneNode());gd.appendChild(e2.cloneNode());gd.appendChild(e3.cloneNode());rail.appendChild(gd);railH=H;
     railPath=e1;railLen=e1.getTotalLength();startY=p0.y;endY=gl.top-pr.top+60;
     var endPt=e1.getPointAtLength(railLen);
     rail.appendChild(el('use',{href:'#bow',x:endPt.x-26,y:endPt.y-6,width:52,height:35,transform:'rotate(-8 '+endPt.x+' '+endPt.y+')'}));
@@ -1337,15 +1868,74 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
     walk();
   }
   function walk(){
-    if(!railPath||!motion)return;
-    var y=scrollY+innerHeight*.55, p=Math.max(0,Math.min(1,(y-startY)/(endY-startY)));
+    if(!railPath)return;
+    var y=scrollY+innerHeight*.55, p=mo2?Math.max(0,Math.min(1,(y-startY)/(endY-startY))):0;
     var pt=railPath.getPointAtLength(p*railLen), pt2=railPath.getPointAtLength(Math.min(railLen,p*railLen+4));
     var flip=pt2.x<pt.x?-1:1;
-    walker.style.transform='translate('+(pt.x-21).toFixed(1)+'px,'+(pt.y-64).toFixed(1)+'px) scaleX('+flip+')';
-    for(var i=0;i<prints.length;i++){prints[i].setAttribute('opacity',prints[i]._y<y?.55:.12)}
+    walker.style.transform='translate('+(pt.x-(walker.offsetWidth||52)/2).toFixed(1)+'px,'+(pt.y-(walker.offsetHeight||61)+8).toFixed(1)+'px) scaleX('+flip+')';
+    mk.x=pt.x;mk.y=pt.y;
+    if(clipR)clipR.setAttribute('height',mo2?(pt.y+6).toFixed(0):railH);
+    if(mo2)for(var i=0;i<prints.length;i++){prints[i].setAttribute('opacity',prints[i]._y<y?.55:.12)}
   }
   var raf=0;
-  addEventListener('scroll',function(){if(motion&&!raf)raf=requestAnimationFrame(function(){raf=0;walk()})},{passive:true});
+  addEventListener('scroll',function(){if(mo2&&!raf)raf=requestAnimationFrame(function(){raf=0;walk();par()})},{passive:true});
+
+  /* ── DECOR 仕掛け ── */
+  /* ① パララックス（data-par 係数・PCのみ・transformのみ） */
+  var pars=$$('[data-par]');
+  function par(){
+    var on=mo2&&innerWidth>900, vh=innerHeight;
+    pars.forEach(function(e){
+      if(!on){e.style.removeProperty('--py');return}
+      var r=e.parentElement.getBoundingClientRect(), c=r.top+r.height/2-vh/2;
+      e.style.setProperty('--py',(c*parseFloat(e.getAttribute('data-par'))).toFixed(1)+'px');
+    });
+  }
+  par();addEventListener('resize',par);
+  /* ② 消火栓をクリック → マーカーの横に「くんくん…」 */
+  var hyd=$('#hydrant'), kun=$('#kun'), kt;
+  if(hyd&&kun){
+    hyd.addEventListener('click',function(){
+      kun.style.left=(mk.x+30)+'px';kun.style.top=(mk.y-34)+'px';
+      kun.classList.add('show');clearTimeout(kt);kt=setTimeout(function(){kun.classList.remove('show')},2600);
+    });
+  }
+  /* ③ ハトはホバーで飛び立つ（しばらくして戻る） */
+  $$('.pg').forEach(function(p){
+    p.addEventListener('mouseenter',function(){
+      if(!mo2||p.classList.contains('fly'))return;
+      p.classList.add('fly');setTimeout(function(){p.classList.remove('fly')},3200);
+    });
+  });
+  /* ④ ガーランド（境目）：幅に合わせて旗を並べる */
+  function buildBunting(){
+    $$('.bunt').forEach(function(b){
+      var s=$('svg',b), W=b.clientWidth||innerWidth, H=110; s.innerHTML='';
+      s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('width',W);s.setAttribute('height',H);
+      var hill='M0 90';
+      for(var x=0;x<W;x+=26){hill+=' q13 -18 26 0'}
+      s.appendChild(el('path',{d:hill+' V'+H+' H0Z',fill:'#CFE5C4'}));
+      s.appendChild(el('path',{d:hill,fill:'none',stroke:'#2E2528','stroke-width':2.2}));
+      var x1=Math.max(26,W*.04), x2=W-x1;
+      [x1,x2].forEach(function(px){
+        s.appendChild(el('line',{x1:px,y1:22,x2:px,y2:92,stroke:'#2E2528','stroke-width':8,'stroke-linecap':'round'}));
+        s.appendChild(el('line',{x1:px,y1:22,x2:px,y2:92,stroke:'#C99A68','stroke-width':4,'stroke-linecap':'round'}));
+        s.appendChild(el('circle',{cx:px,cy:18,r:7,fill:'#C4344F',stroke:'#2E2528','stroke-width':2}));
+      });
+      var cx=W/2, sag=46, d='M'+x1+' 26 Q'+cx+' '+(26+sag*2)+' '+x2+' 26';
+      s.appendChild(el('path',{d:d,fill:'none',stroke:'#2E2528','stroke-width':2}));
+      var n=Math.max(6,Math.round((x2-x1)/60)), cols=['#E8667F','#FFFDF9','#FBD3D9','#C4344F'];
+      for(var i=0;i<n;i++){
+        var t=(i+.5)/n, mt=1-t, X=mt*mt*x1+2*mt*t*cx+t*t*x2, Y=mt*mt*26+2*mt*t*(26+sag*2)+t*t*26;
+        var dx=2*mt*(cx-x1)+2*t*(x2-cx), dy=2*mt*(sag*2)+2*t*(-sag*2), a=Math.atan2(dy,dx)*180/Math.PI;
+        var g=el('g',{transform:'translate('+X.toFixed(1)+' '+Y.toFixed(1)+') rotate('+a.toFixed(1)+')'});
+        g.appendChild(el('path',{d:'M-15 0H15L0 34Z',fill:cols[i%4],stroke:'#2E2528','stroke-width':2,'stroke-linejoin':'round'}));
+        if(i%4===1){var u=el('use',{href:'#paw',x:-7,y:3,width:14,height:14});u.style.fill='#E8667F';g.appendChild(u)}
+        s.appendChild(g);
+      }
+    });
+  }
+  buildBunting();addEventListener('resize',buildBunting);addEventListener('load',buildBunting);
   var rt2;addEventListener('resize',function(){clearTimeout(rt2);rt2=setTimeout(buildRail,150)});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){buildRail();setTimeout(buildRail,400)});
   addEventListener('load',buildRail);

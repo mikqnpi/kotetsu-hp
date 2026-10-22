@@ -24,6 +24,9 @@ DESIGN READ: わんとも（ファン）に配るリソ印刷の会報「わん�
   色・書体：:root の CSS 変数（--rose / --blue / --ink / --paper …）。2インク厳守なので色は増やさない
   文言：各セクションの先頭に COPY:xxx を置いたブロックで管理（日付は XX、数字は XX）
   追加コンテンツ（新衣装・記念ボイス等）：.blank（未刷りページ「準備中」）を複製して差し替え
+  装飾（data-decor）：全て aria-hidden・pointer-events:none。bg=紙の繊維/のど/トンボ（JSが各セクション先頭に自動挿入）/網点の犬、seam=境目（.s-perf ミシン目・.s-torn 破れ紙×2・.s-zig ピンキング・.s-curl ページめくり・.s-ht 網点帯・.s-scal 切手の目打ち・.s-crease 折り目+ホチキス・.s-tape マステ・.s-cbar 色校正バー・.s-orn 飾り罫）、prop=小物、peek=足跡・ドッグイヤー・パラパラ漫画(.flip 1/8〜8/8)。
+                            増減：該当の <svg class="dc …"> / <div class="dc …"> を1要素ずつ消す・複製するだけ（位置はその要素の style / CSSクラス）。SPで隠す小物は class="pc-only"。ゴム印は .rstamp（クリックでポン）。
+                            検査: node tools/check-decor.mjs 05-wantomo-zine
   オープニング：#intro（CSSアニメ駆動）。?intro=0 で無効、?intro=hold で残す（キャプチャ用）
 
 ■ 移植元（MIT、素のCSS/JSに書き直し。外部読み込みなし）
@@ -127,6 +130,9 @@ html.intro-lock{overflow:hidden}
 
 /* ========== COMMON SECTION FRAME ========== */
 .sec{border-bottom:2px solid var(--ink);padding:72px 0 64px;position:relative}
+#news,#song,#voice,#profile,#gallery,#contact{border-bottom:0}
+.cover,.contents{border-bottom:0}
+.works{border-bottom:0}
 .sec.tint{background:var(--paper-2)}
 .shead{margin-bottom:36px}
 .shead .row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:22px;font:500 12px/1.5 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
@@ -499,6 +505,196 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
   .send{flex-direction:column;align-items:stretch}
   .send span{text-align:left}
 }
+
+/* ========== v9 DECOR (print-shop zine) ==========
+   data-decor = bg / seam / prop / peek / fx. All aria-hidden + pointer-events:none (only click gimmicks carry data-decor-interactive). */
+main>section,footer.colo{position:relative;isolation:isolate;overflow-x:clip;--sec-bg:var(--paper)}
+main>section.tint{--sec-bg:var(--paper-2)}
+main>section.song{--sec-bg:var(--rose-d)}
+main>section.works{--sec-bg:var(--ink)}
+main>section>.wrap,footer.colo>.wrap{position:relative;z-index:2}
+.dc{position:absolute;pointer-events:none;z-index:1;display:block}
+svg.dc{overflow:visible}
+.dc[data-decor-interactive]{pointer-events:auto;z-index:3}
+.par{transform:translate3d(0,var(--py,0px),0) rotate(var(--r,0deg))}
+/* L0 ground */
+.fiber{inset:0;z-index:0;opacity:.1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'240'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.8'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%20.2%200%200%200%200%20.14%200%200%200%200%20.15%200%200%200%20.9%200'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E")}
+.marks{inset:0;z-index:0;--mk:var(--ink)}
+.song .marks,.works .marks{--mk:rgba(255,248,238,.7)}
+.marks::before{content:"";position:absolute;top:0;bottom:0;left:0;width:84px;background:linear-gradient(90deg,rgba(46,37,40,.11),rgba(46,37,40,.04) 45%,rgba(46,37,40,0))}
+.marks.g-r::before{left:auto;right:0;background:linear-gradient(270deg,rgba(46,37,40,.11),rgba(46,37,40,.04) 45%,rgba(46,37,40,0))}
+.marks b{position:absolute;width:26px;height:26px}
+.marks .tl{left:8px;top:8px;background:linear-gradient(var(--mk),var(--mk)) 0 18px/14px 1px no-repeat,linear-gradient(var(--mk),var(--mk)) 18px 0/1px 14px no-repeat}
+.marks .tr{right:8px;top:8px;background:linear-gradient(var(--mk),var(--mk)) 12px 18px/14px 1px no-repeat,linear-gradient(var(--mk),var(--mk)) 8px 0/1px 14px no-repeat}
+.marks .bl{left:8px;bottom:8px;background:linear-gradient(var(--mk),var(--mk)) 0 8px/14px 1px no-repeat,linear-gradient(var(--mk),var(--mk)) 18px 12px/1px 14px no-repeat}
+.marks .br{right:8px;bottom:8px;background:linear-gradient(var(--mk),var(--mk)) 12px 8px/14px 1px no-repeat,linear-gradient(var(--mk),var(--mk)) 8px 12px/1px 14px no-repeat}
+.marks .reg{width:24px;height:24px;top:50%;margin-top:-12px;background:radial-gradient(circle,transparent 6.4px,var(--mk) 6.8px,var(--mk) 8px,transparent 8.4px),linear-gradient(var(--mk),var(--mk)) 50% 0/1px 100% no-repeat,linear-gradient(var(--mk),var(--mk)) 0 50%/100% 1px no-repeat}
+.marks .reg.l{left:5px}.marks .reg.r{right:5px}
+.halfdog{width:270px;height:270px;opacity:.42;background:radial-gradient(var(--rose) 2.5px,transparent 3.1px) 0 0/10px 10px;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M54%2092a46%2046%200%201%200%2092%200a46%2046%200%201%200%20-92%200ZM78%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM110%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM92%20122a8%206%200%201%200%2016%200a8%206%200%201%200%20-16%200Z%27%2F%3E%3Cpath%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20transform%3D%27translate(200%200)%20scale(-1%201)%27%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20d%3D%27M36%20200c0-34%2028-50%2064-50s64%2016%2064%2050Z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M54%2092a46%2046%200%201%200%2092%200a46%2046%200%201%200%20-92%200ZM78%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM110%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM92%20122a8%206%200%201%200%2016%200a8%206%200%201%200%20-16%200Z%27%2F%3E%3Cpath%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20transform%3D%27translate(200%200)%20scale(-1%201)%27%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20d%3D%27M36%20200c0-34%2028-50%2064-50s64%2016%2064%2050Z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+/* L1 seams */
+.seam{left:0;right:0;z-index:3}
+.seam svg{display:block;width:100%;height:100%}
+.s-perf{top:-12px;height:24px}
+.s-perf::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;background:radial-gradient(circle,var(--ink) 1.7px,transparent 2.2px) 0 0/10px 4px repeat-x}
+.s-perf svg.sc{position:absolute;left:7%;top:-4px;width:64px;height:32px}
+.s-torn{top:-26px;height:40px}
+.s-zig{top:0;height:16px}
+.s-curl{top:0;left:auto;right:0;width:70px;height:70px}
+.s-curl svg{overflow:visible}
+.s-ht{top:0;height:50px;background:
+  radial-gradient(circle at 4px 4px,var(--rose-d) 4.4px,transparent 4.8px) 0 0/8px 8px repeat-x,
+  radial-gradient(circle at 4px 4px,var(--rose-d) 3.7px,transparent 4.1px) 4px 8px/8px 8px repeat-x,
+  radial-gradient(circle at 4px 4px,var(--rose-d) 3px,transparent 3.4px) 0 16px/8px 8px repeat-x,
+  radial-gradient(circle at 4px 4px,var(--rose-d) 2.3px,transparent 2.7px) 4px 24px/8px 8px repeat-x,
+  radial-gradient(circle at 4px 4px,var(--rose-d) 1.6px,transparent 2px) 0 32px/8px 8px repeat-x,
+  radial-gradient(circle at 4px 4px,var(--rose-d) .9px,transparent 1.3px) 4px 40px/8px 8px repeat-x}
+.s-scal{top:0;height:14px;background:
+  radial-gradient(circle at 12px 0,transparent 0 10.4px,var(--ink) 11px 12.8px,transparent 13.2px) 0 0/24px 14px repeat-x,
+  radial-gradient(circle at 12px 0,var(--paper-2) 0 11.6px,transparent 12px) 0 0/24px 14px repeat-x}
+.s-crease{top:-22px;height:44px;background:linear-gradient(180deg,rgba(46,37,40,0) 0,rgba(46,37,40,.07) 36%,rgba(46,37,40,.2) 49%,rgba(255,255,255,.7) 51%,rgba(255,255,255,0) 78%)}
+.s-crease::after{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:repeating-linear-gradient(90deg,rgba(46,37,40,.35) 0 6px,transparent 6px 10px)}
+.s-crease svg.stp{position:absolute;top:13px;width:40px;height:14px;transform:none}
+.s-tape{top:-22px;left:13%;right:auto;width:36%;height:40px;transform:rotate(-1.8deg);background:rgba(201,154,104,.8);
+  clip-path:polygon(0 0,100% 0,99% 12%,100% 25%,99% 37%,100% 50%,99% 63%,100% 75%,99% 88%,100% 100%,0 100%,1% 88%,0 75%,1% 63%,0 50%,1% 37%,0 25%,1% 12%);
+  display:flex;align-items:center;justify-content:center;font:600 10.5px/1 var(--f-mono);letter-spacing:.24em;color:rgba(46,37,40,.78);white-space:nowrap;overflow:hidden}
+.s-tape::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 3px,transparent 3px 9px)}
+.s-cbar{top:-8px;height:16px;background:repeating-linear-gradient(90deg,#2E2528 0 56px,#5B7FC7 56px 112px,#E8667F 112px 168px,#C99A68 168px 224px,#3FB5E8 224px 280px,#E8467F 280px 336px,#F2D13A 336px 392px,#FFF8EE 392px 448px);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.s-cbar i{position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 6px,var(--ink) 6.4px 8px,var(--paper) 8.4px 11px,transparent 11.4px)}
+.s-orn{top:-12px;height:26px;display:flex;align-items:center;gap:14px;padding:0 var(--gut)}
+.s-orn u{flex:1;height:7px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);text-decoration:none}
+.s-orn svg{width:26px;height:26px;flex:none;fill:var(--rose-d)}
+.s-orn svg.d{width:12px;height:12px;fill:var(--ink)}
+/* L2 props */
+.staple{width:14px;height:40px}
+.c-free{right:10px;top:152px;width:112px;height:112px;transform:rotate(-8deg)}
+.c-free text{font-family:var(--f-cond);fill:#FFF8EE}
+.barcode{right:0;bottom:36px;width:136px}
+.barcode i{display:block;height:40px;background:repeating-linear-gradient(90deg,#2E2528 0 2px,transparent 2px 4px,#2E2528 4px 5px,transparent 5px 8px,#2E2528 8px 11px,transparent 11px 12px,#2E2528 12px 13px,transparent 13px 16px,#2E2528 16px 18px,transparent 18px 21px)}
+.barcode span{display:block;font:500 9px/1.5 var(--f-mono);letter-spacing:.14em;text-align:center;color:var(--ink)}
+.ribbon{right:24px;top:-34px;width:26px;height:124px;filter:drop-shadow(2px 3px 0 rgba(46,37,40,.18))}
+.thumb{right:0;top:170px;width:30px;height:100px;background:var(--ink);border-radius:9px 0 0 9px;box-shadow:-3px 3px 0 var(--blue)}
+.thumb span{display:block;writing-mode:vertical-rl;color:var(--paper);font:600 11px/30px var(--f-mono);letter-spacing:.24em;padding-top:12px}
+.trail{fill:var(--rose);width:46px;height:132px}
+.redpen{left:44%;top:78px;width:250px;height:112px}
+.sticky{width:130px;height:108px;padding:20px 10px 8px;background:#F6E6CA;box-shadow:3px 4px 0 rgba(46,37,40,.2);font:700 12px/1.5 var(--f-serif);color:var(--ink);transform:rotate(3deg)}
+.sticky::before{content:"";position:absolute;left:36px;top:-9px;width:56px;height:17px;background:rgba(232,102,127,.55);transform:rotate(-3deg)}
+.sticky b{display:block;font:600 10px/1.4 var(--f-mono);letter-spacing:.14em;color:var(--rose-d);border-bottom:1px solid rgba(46,37,40,.4);margin-bottom:3px}
+.sticky i{font-style:normal;color:var(--rose-d)}
+.clip{width:24px;height:62px;right:14px;top:-26px}
+.afterword,.pf-note,.spread{position:relative}
+.film{right:-48px;top:114px;width:440px;height:92px;--r:-3deg}
+.ring{left:-58px;bottom:-4px;width:190px;height:190px}
+.arrow{left:8px;top:-64px;width:54px;height:112px}
+.rec{right:-120px;bottom:-150px;width:400px;height:400px;animation:recspin 70s linear infinite}
+@keyframes recspin{to{transform:rotate(360deg)}}
+.notes{right:34px;top:98px;width:134px;height:150px}
+.notes .b{fill:var(--blue);stroke:var(--blue);stroke-width:2.4;transform:translate(7px,6px)}
+.notes .a{fill:var(--paper);stroke:var(--ink);stroke-width:2.2}
+.adapter{left:10px;bottom:8px;width:54px;height:54px}
+.cassette{right:70px;top:96px;width:236px;height:154px;--r:-5deg}
+.scis-big{left:-44px;bottom:-24px;width:140px;height:68px;transform:rotate(-7deg);z-index:3}
+.bubble{right:12px;top:-34px;width:86px;height:68px;z-index:3}
+.bignum{right:-26px;top:10px;font:400 400px/.78 var(--f-cond);color:transparent;-webkit-text-stroke:3px var(--paper-3);letter-spacing:.02em;--r:0deg}
+.rstamp{display:grid;place-items:center;text-align:center;color:var(--rose-d);font:600 10px/1.35 var(--f-mono);letter-spacing:.14em;mix-blend-mode:multiply;opacity:.9;cursor:pointer}
+.rstamp b{display:block;font:400 17px/1.2 var(--f-pop);letter-spacing:.06em}
+.rs-round{width:96px;aspect-ratio:1;border:3px solid var(--rose-d);border-radius:50%;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 7px var(--rose-d);right:-52px;bottom:34px;transform:rotate(2deg)}
+.rs-sq{width:78px;height:78px;border:3px solid var(--rose-d);right:96px;top:112px;transform:rotate(-2deg);color:var(--blue);border-color:var(--blue)}
+.rs-sq b{writing-mode:vertical-rl;font-size:24px;letter-spacing:.1em;line-height:1}
+.rstamp.pon{animation:pon .42s var(--ease-snap)}
+@keyframes pon{0%{transform:scale(1.5) rotate(-6deg);opacity:0}45%{transform:scale(.88) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(2deg)}}
+.rs-sq.pon{animation-name:pon2}
+@keyframes pon2{0%{transform:scale(1.5) rotate(-6deg);opacity:0}45%{transform:scale(.88) rotate(-2deg);opacity:1}100%{transform:scale(1) rotate(-2deg)}}
+.ripple{width:60px;height:60px;border:2px solid var(--rose-d);border-radius:50%;animation:rip .6s ease-out forwards}
+@keyframes rip{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.bust-wrap{position:relative}
+.sheet{right:70px;top:106px;width:272px;height:122px;background:var(--paper);border:2px solid var(--ink);box-shadow:var(--mis) var(--mis) 0 var(--blue);padding:8px 10px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,52px);gap:2px 8px}
+.sheet::before{content:"";position:absolute;inset:6px;border:1.5px dashed var(--ink-s);pointer-events:none}
+.sheet svg,.sheet .pl svg{width:100%;height:52px;display:block;overflow:visible;position:relative;transform:scale(.74)}
+.sheet .die{fill:#fff;stroke:#fff;stroke-width:9;stroke-linejoin:round}
+.sheet .in{stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.sheet .fr-r{fill:var(--rose)}.sheet .fr-b{fill:var(--blue)}.sheet .fr-c{fill:#C99A68}.sheet .fr-d{fill:var(--rose-d)}
+.sheet .pl{position:relative;transition:transform .3s var(--ease-snap);transform-origin:20% 90%}
+.sheet .pl::after{content:"";position:absolute;right:4px;bottom:4px;width:20px;height:20px;background:linear-gradient(135deg,transparent 50%,#E9DCCD 50%);box-shadow:-2px -2px 3px rgba(46,37,40,.25);transition:width .3s,height .3s}
+.sheet.peel .pl{transform:translate(7px,-5px) rotate(9deg)}
+.sheet.peel .pl::after{width:30px;height:30px}
+.fr{position:relative}
+.tape{width:100px;height:28px;background:rgba(201,154,104,.72);top:-12px;box-shadow:0 1px 0 rgba(46,37,40,.18);clip-path:polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%)}
+.tape::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 3px,transparent 3px 8px)}
+.tape.a{left:24%;transform:rotate(-6deg)}.tape.b{right:14%;transform:rotate(5deg)}
+.cbar{right:64px;top:28px;width:340px;height:20px;border:1.5px solid var(--paper);background:linear-gradient(90deg,#3FB5E8 0 12.5%,#E8467F 12.5% 25%,#F2D13A 25% 37.5%,#FFF8EE 37.5% 50%,#E8667F 50% 62.5%,#C99A68 62.5% 75%,#5B7FC7 75% 87.5%,#2E2528 87.5%)}
+.cbar::after{content:"C M Y K + KOTETSU ROSE / CAMEL / BLUE";position:absolute;left:0;top:23px;font:500 9px/1 var(--f-mono);letter-spacing:.14em;color:var(--paper-3);white-space:nowrap}
+.ruler{left:34px;bottom:30px;width:430px;height:46px;background:#F4E0C4;border:2px solid var(--ink);transform:rotate(-1.6deg);
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 40px);background-size:100% 9px,100% 18px;background-repeat:repeat-x;background-position:0 0,0 0;background-color:#F4E0C4}
+.ruler span{position:absolute;top:20px;font:600 10px/1 var(--f-mono);color:var(--ink);letter-spacing:.06em}
+.bcard{right:15%;bottom:24px;width:200px;height:114px;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--blue);transform:rotate(4deg);padding:12px 14px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.bcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--rose)}
+.bcard b{display:block;padding-left:10px;font:400 22px/1 var(--f-cond);letter-spacing:.1em;color:var(--rose-d)}
+.bcard small{display:block;padding-left:10px;font:600 9px/1.5 var(--f-mono);letter-spacing:.1em}
+.envelope{left:-70px;top:300px;width:280px;height:190px;--r:-6deg}
+.pstamps{right:30px;top:118px;width:176px;height:170px}
+.pstamps svg{position:absolute;overflow:visible}
+.isbn{right:64px;bottom:22px;width:196px;background:var(--paper);padding:8px 10px 4px;border:1px solid var(--ink)}
+.isbn i{display:block;height:34px;background:repeating-linear-gradient(90deg,#2E2528 0 1px,transparent 1px 3px,#2E2528 3px 5px,transparent 5px 6px,#2E2528 6px 7px,transparent 7px 10px,#2E2528 10px 13px,transparent 13px 14px,#2E2528 14px 15px,transparent 15px 17px)}
+.isbn span{display:block;font:500 10px/1.6 var(--f-mono);letter-spacing:.14em;text-align:center}
+.inkan{left:64px;bottom:20px;width:70px;height:58px;background:var(--paper);border:1.5px solid var(--ink);display:grid;place-items:center;transform:rotate(-2deg)}
+.inkan::before{content:"";position:absolute;inset:3px;border:1.5px dashed var(--ink-s)}
+.inkan b{font:400 18px/1 var(--f-pop);color:var(--rose-d);border:2px solid var(--rose-d);padding:3px 4px;letter-spacing:.04em;mix-blend-mode:multiply}
+.pubdate{left:0;right:0;bottom:30px;text-align:center;font:500 11px/1.8 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-s)}
+.colo{padding-bottom:112px}
+.works{padding-bottom:132px}
+/* L3 peek */
+.flip{right:18px;bottom:12px;width:76px;height:64px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--blue);z-index:1}
+.flip svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.flip b{position:absolute;left:3px;bottom:2px;font:600 8px/1 var(--f-mono);letter-spacing:.08em;color:var(--ink)}
+.dogear{top:-2px;right:-2px;width:30px;height:30px;z-index:3;transition:width .25s var(--ease-snap),height .25s var(--ease-snap)}
+.dogear::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 50%,var(--sec-bg) 50%)}
+.dogear::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(135deg,transparent calc(50% - 1.3px),var(--ink) calc(50% - 1.3px) calc(50% + 1.3px),transparent calc(50% + 1.3px)),
+  linear-gradient(var(--ink),var(--ink)) 0 0/2px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 0 100%/100% 2px no-repeat,
+  linear-gradient(45deg,var(--paper-3) 50%,transparent 50%);filter:drop-shadow(2px 2px 0 rgba(46,37,40,.2))}
+.spread:hover>.dogear,.card:hover>.dogear,.pf-note:hover>.dogear,.colo-box:hover>.dogear{width:46px;height:46px}
+.pf-note .dogear{top:-2px}
+/* SP */
+@media (max-width:900px){
+  .pc-only{display:none!important}
+  .marks .reg,.marks .bl,.marks .br{display:none}
+  .marks .tl{left:3px;top:3px;transform:scale(.6);transform-origin:0 0}.marks .tr{right:3px;top:3px;transform:scale(.6);transform-origin:100% 0}
+  .marks::before{width:44px}
+  .staple{left:6px!important;transform:scale(.8);transform-origin:0 0}
+  .ribbon{right:8px;width:18px;height:80px;top:-24px}
+  .film{width:280px;height:58px;right:-40px;top:78px;opacity:.9}
+  .ring{width:110px;height:110px;left:-30px}
+  .arrow{width:34px;height:70px;left:2px;top:-40px}
+  .rec{width:220px;height:220px;right:-80px;bottom:-90px}
+  .notes{width:70px;height:80px;right:12px;top:58px}
+  .cassette{width:130px;height:85px;right:8px;top:54px}
+  .scis-big{width:92px;height:44px;left:-24px;bottom:-14px}
+  .bubble{width:60px;height:48px;right:6px;top:-24px}
+  .bignum{font-size:200px;right:-12px;top:30px}
+  .rs-round{width:84px;right:2px;bottom:-24px;font-size:8px}
+  .rs-round b{font-size:15px}
+  .sheet{width:190px;height:140px;right:8px;top:40px;padding:8px;gap:4px}
+  .tape{width:64px;height:20px}
+  .cbar{right:20px;top:20px;width:210px;height:14px}.cbar::after{display:none}
+  .ruler{width:240px;height:34px;left:10px;bottom:34px}
+  .envelope{width:150px;height:102px;left:-24px;top:40px}
+  .isbn{right:20px;width:150px}.isbn i{height:24px}
+  .inkan{left:20px}
+  .halfdog{width:170px;height:170px}
+  .flip{width:58px;height:48px;right:10px;bottom:8px;box-shadow:2px 2px 0 var(--blue)}
+  .trail{width:34px;height:100px}
+  .s-curl{width:46px;height:46px}
+  .s-tape{font-size:8px}
+  .s-orn svg{width:18px;height:18px}
+  .dogear{width:22px;height:22px}
+  .works{padding-bottom:110px}
+}
+@media (max-width:1180px) and (min-width:901px){
+  .c-free{right:-10px}.cassette{right:20px}.film{width:360px}.sheet{width:240px;height:178px}.pstamps{right:6px}.envelope{left:-70px}.bcard{right:6%}
+}
+/* seams draw the edges */
+.cover,.contents,.works,.song,#news,#voice,#profile,#gallery,#contact{border-bottom:0}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}.rstamp.pon,.ripple{animation:none}.sheet .pl,.dogear{transition:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -543,6 +739,32 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
     <symbol id="yt" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></symbol>
     <symbol id="xx" viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></symbol>
+
+
+    <!-- ===== v9 DECOR sprite (print-shop props; kotetsu colours only) ===== -->
+    <symbol id="staple" viewBox="0 0 14 40"><rect x="3" y="2" width="8" height="36" rx="3.5" fill="#D5CFCC" stroke="#2E2528" stroke-width="1.6"/><path d="M5.6 7V33" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="1.8" y="1" width="10.4" height="5.4" rx="2" fill="#8B8280" stroke="#2E2528" stroke-width="1.4"/><rect x="1.8" y="33.6" width="10.4" height="5.4" rx="2" fill="#8B8280" stroke="#2E2528" stroke-width="1.4"/></symbol>
+    <symbol id="scis" viewBox="0 0 130 64"><path d="M52 32L126 15L127 21L56 37Z" fill="#E7E2DF" stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"/><path d="M52 32L126 49L127 43L56 27Z" fill="#CFC7C3" stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 31L30 14M50 33L30 50" stroke="#2E2528" stroke-width="6" stroke-linecap="round"/><ellipse cx="18" cy="11" rx="15" ry="9" transform="rotate(28 18 11)" fill="#E8667F" stroke="#2E2528" stroke-width="2.4"/><ellipse cx="18" cy="53" rx="15" ry="9" transform="rotate(-28 18 53)" fill="#E8667F" stroke="#2E2528" stroke-width="2.4"/><ellipse cx="18" cy="11" rx="8" ry="4.2" transform="rotate(28 18 11)" fill="#FFF8EE" stroke="#2E2528" stroke-width="1.8"/><ellipse cx="18" cy="53" rx="8" ry="4.2" transform="rotate(-28 18 53)" fill="#FFF8EE" stroke="#2E2528" stroke-width="1.8"/><circle cx="52" cy="32" r="4" fill="#FFF8EE" stroke="#2E2528" stroke-width="2"/></symbol>
+    <symbol id="st-bone" viewBox="0 0 48 48"><path d="M13 15C9 12 4 16 7 21C4 25 8 31 13 29C14 31 17 32 19 30L29 30C31 32 34 31 35 29C40 31 44 25 41 21C44 16 39 12 35 15C33 13 30 14 29 17L19 17C18 14 15 13 13 15Z"/></symbol>
+    <symbol id="st-heart" viewBox="0 0 48 48"><path d="M24 41C8 29 6 18 12 13C17 9 22 12 24 17C26 12 31 9 36 13C42 18 40 29 24 41Z"/></symbol>
+    <symbol id="st-bow" viewBox="0 0 48 48"><path d="M24 24C16 13 5 12 5 22C5 33 16 33 24 24C32 33 43 33 43 22C43 12 32 13 24 24Z"/><path d="M24 26L16 41L22 38L24 43L26 38L32 41Z"/></symbol>
+    <symbol id="st-note" viewBox="0 0 48 48"><ellipse cx="14" cy="38" rx="8" ry="6" transform="rotate(-20 14 38)"/><path d="M20 37L20 8L41 15L41 26L22 20L22 37Z"/></symbol>
+    <symbol id="st-star" viewBox="0 0 48 48"><path d="M24 5L29.5 18L43 19L33 28L36 42L24 35L12 42L15 28L5 19L18.5 18Z"/></symbol>
+    <symbol id="cassette" viewBox="0 0 160 104"><rect x="3" y="3" width="154" height="98" rx="8" fill="#FFF8EE" stroke="#2E2528" stroke-width="2.6"/><rect x="14" y="12" width="132" height="54" rx="4" fill="#E8667F" stroke="#2E2528" stroke-width="2.2"/><rect x="22" y="18" width="116" height="20" rx="2" fill="#FFF8EE" stroke="#2E2528" stroke-width="1.8"/><path d="M28 26h52M28 32h32" stroke="#2E2528" stroke-width="1.6"/><use href="#paw" x="112" y="19" width="18" height="18" fill="#C4344F"/><rect x="42" y="43" width="76" height="17" rx="8.5" fill="#2E2528"/><circle cx="62" cy="51.5" r="6.5" fill="#FFF8EE" stroke="#2E2528" stroke-width="1.6"/><circle cx="98" cy="51.5" r="6.5" fill="#FFF8EE" stroke="#2E2528" stroke-width="1.6"/><path d="M62 46.5v10M57 51.5h10M98 46.5v10M93 51.5h10" stroke="#2E2528" stroke-width="1.4"/><path d="M28 101L40 78H120L132 101" fill="#E9DCCD" stroke="#2E2528" stroke-width="2.2"/><circle cx="54" cy="90" r="3" fill="#2E2528"/><circle cx="106" cy="90" r="3" fill="#2E2528"/><rect x="72" y="86" width="16" height="8" rx="2" fill="#FFF8EE" stroke="#2E2528" stroke-width="1.6"/><circle cx="11" cy="11" r="2.4" fill="#8B8280"/><circle cx="149" cy="11" r="2.4" fill="#8B8280"/><circle cx="11" cy="93" r="2.4" fill="#8B8280"/><circle cx="149" cy="93" r="2.4" fill="#8B8280"/></symbol>
+    <symbol id="record" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#2E2528" stroke="#FFF8EE" stroke-width="2"/><g fill="none" stroke="#FFF8EE" stroke-opacity=".18"><circle cx="100" cy="100" r="89"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="71"/><circle cx="100" cy="100" r="62"/></g><circle cx="100" cy="100" r="53" fill="none" stroke="#E8667F" stroke-width="3" stroke-dasharray="0 6" stroke-linecap="round"/><circle cx="100" cy="100" r="46" fill="none" stroke="#E8667F" stroke-width="2" stroke-dasharray="0 5" stroke-linecap="round" opacity=".7"/><circle cx="100" cy="100" r="36" fill="#E8667F" stroke="#FFF8EE" stroke-width="2.5"/><use href="#paw" x="80" y="80" width="40" height="40" fill="#FFF8EE"/><circle cx="100" cy="100" r="4" fill="#C4344F"/><path d="M100 100L162 48A82 82 0 0 1 184 100Z" fill="#fff" opacity=".07"/></symbol>
+    <symbol id="envelope" viewBox="0 0 250 176"><rect x="30" y="1" width="168" height="40" rx="2" fill="#FDEBEE" stroke="#2E2528" stroke-width="2.2"/><path d="M44 14h96M44 24h64" stroke="#2E2528" stroke-opacity=".5" stroke-width="1.6"/><rect x="3" y="14" width="244" height="158" fill="#FFF8EE" stroke="#2E2528" stroke-width="2.6"/><rect x="11" y="22" width="228" height="142" fill="none" stroke="#E8667F" stroke-width="7" stroke-dasharray="22 22"/><rect x="11" y="22" width="228" height="142" fill="none" stroke="#5B7FC7" stroke-width="7" stroke-dasharray="22 22" stroke-dashoffset="22"/><path d="M3 14L125 100L247 14" fill="#FFF8EE" stroke="#2E2528" stroke-width="2.4" stroke-linejoin="round"/><path d="M3 172L92 88M247 172L158 88" fill="none" stroke="#2E2528" stroke-width="2"/><circle cx="125" cy="100" r="9" fill="#C4344F" stroke="#2E2528" stroke-width="2"/><use href="#paw" x="119" y="94" width="12" height="12" fill="#FFF8EE"/></symbol>
+    <symbol id="pstamp" viewBox="0 0 70 84"><rect x="3" y="3" width="64" height="78" fill="#FFF8EE" stroke="#2E2528" stroke-width="1.5"/><rect x="1.5" y="1.5" width="67" height="81" fill="none" stroke="#FDEBEE" stroke-width="5" stroke-dasharray="3.5 4.5"/><rect x="10" y="10" width="50" height="50" fill="#FBD3D9" stroke="#2E2528" stroke-width="1.6"/><use href="#paw" x="19" y="17" width="32" height="32" fill="#E8667F"/><path d="M12 56h46" stroke="#5B7FC7" stroke-width="2"/><text x="35" y="73" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" font-weight="600" fill="#2E2528">WAN 50</text></symbol>
+    <symbol id="postmark" viewBox="0 0 150 64"><g fill="none" stroke="#2E2528" stroke-width="2" opacity=".72"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="20" stroke-width="1.2"/><path d="M66 16q8-7 16 0t16 0t16 0t16 0M66 27q8-7 16 0t16 0t16 0t16 0M66 38q8-7 16 0t16 0t16 0t16 0M66 49q8-7 16 0t16 0t16 0t16 0"/></g><text x="32" y="30" text-anchor="middle" font-size="7.5" font-family="IBM Plex Mono,monospace" font-weight="700" fill="#2E2528" opacity=".72">WANTOMO</text><text x="32" y="41" text-anchor="middle" font-size="7" font-family="IBM Plex Mono,monospace" fill="#2E2528" opacity=".72">10.23</text></symbol>
+    <symbol id="clip" viewBox="-3 0 28 64"><path d="M9 46V12a6 6 0 0 1 12 0v36a10 10 0 0 1-20 0V18" fill="none" stroke="#2E2528" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 46V12a6 6 0 0 1 12 0v36a10 10 0 0 1-20 0V18" fill="none" stroke="#CFC7C3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <pattern id="pzig" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H22L11 14Z" fill="#FDEBEE"/><path d="M-1 0L11 14L23 0" fill="none" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></pattern>
+    <pattern id="pfilm" width="22" height="92" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="11" height="8" rx="1.8" fill="#FFF8EE"/><rect x="5" y="79" width="11" height="8" rx="1.8" fill="#FFF8EE"/></pattern>
+    <symbol id="fb1" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(-24 0)"><path d="M22 34C13 32 8 26 8 20" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L16 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L36 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L40 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L56 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="72" cy="53" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
+<symbol id="fb2" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(-14 0)"><path d="M22 36C14 38 8 34 6 28" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L12 52" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L38 55" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L34 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L62 48" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="72" cy="53" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
+<symbol id="fb3" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(-6 0)"><path d="M22 34C13 32 8 26 8 20" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L40 52" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L22 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L60 50" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L48 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="72" cy="53" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
+<symbol id="fb4" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(0 0)"><path d="M22 36C14 38 8 34 6 28" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L12 52" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L38 55" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L34 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L62 48" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="72" cy="53" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
+<symbol id="fb5" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(6 0)"><path d="M22 34C13 32 8 26 8 20" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L40 52" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L22 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L60 50" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L48 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="72" cy="53" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
+<symbol id="fb6" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(10 -9)"><path d="M22 36C14 38 8 34 6 28" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L10 50" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L18 54" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L64 46" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L70 50" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="70" cy="42" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
+<symbol id="fb7" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(8 -2)"><path d="M22 34C13 32 8 26 8 20" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L22 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L30 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L46 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L52 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="75" cy="31" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
+<symbol id="fb8" viewBox="0 0 80 64"><path d="M2 58H78" stroke="#2E2528" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(2 0)"><path d="M22 34C12 28 10 20 14 12" fill="none" stroke="#2E2528" stroke-width="3" stroke-linecap="round"/><path d="M24 42L22 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M30 42L30 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M44 42L46 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><path d="M50 42L52 56" stroke="#2E2528" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="17" ry="9.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><circle cx="55" cy="27" r="8.5" fill="#E8C9A0" stroke="#2E2528" stroke-width="2"/><ellipse cx="63" cy="30" rx="5" ry="3.6" fill="#F4E0C4" stroke="#2E2528" stroke-width="2"/><circle cx="66" cy="28.6" r="1.6" fill="#2E2528"/><circle cx="57" cy="24" r="1.3" fill="#2E2528"/><path d="M52 21C45 21 44 33 49 38C53 36 54 29 54 22Z" fill="#8A5A2F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/></g><circle cx="72" cy="31" r="5" fill="#E8667F" stroke="#2E2528" stroke-width="2"/></symbol>
 
     <!-- AVATAR (500x1000 viewBox, fills the frame): hair top y30 / chin y190 / feet y980. Flat faceless silhouette.
          Wine-red bob, brown floppy dog ears, camel tail, black hoodie-blouson (red lining, grey trim, paw patch),
@@ -630,9 +852,13 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 <main>
 <!-- ========== 01 COVER ========== -->
 <section class="cover" id="cover" aria-label="表紙">
+  <svg class="dc staple" data-decor="prop" aria-hidden="true" viewBox="0 0 14 40" style="left:18px;top:24%"><use href="#staple"/></svg>
+  <svg class="dc staple" data-decor="prop" aria-hidden="true" viewBox="0 0 14 40" style="left:18px;top:66%"><use href="#staple"/></svg>
   <div class="wrap">
     <div class="cover-grid">
       <div class="cover-l">
+        <svg class="dc c-free pc-only" data-decor="prop" aria-hidden="true" viewBox="0 0 120 120"><polygon points="60.0,2.0 70.5,14.2 85.2,7.7 89.3,23.3 105.3,23.8 102.3,39.6 116.5,47.1 107.0,60.0 116.5,72.9 102.3,80.4 105.3,96.2 89.3,96.7 85.2,112.3 70.5,105.8 60.0,118.0 49.5,105.8 34.8,112.3 30.7,96.7 14.7,96.2 17.7,80.4 3.5,72.9 13.0,60.0 3.5,47.1 17.7,39.6 14.7,23.8 30.7,23.3 34.8,7.7 49.5,14.2" fill="#C4344F" stroke="#2E2528" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="38" fill="none" stroke="#FFF8EE" stroke-width="1.5" stroke-dasharray="3 3"/><text x="60" y="58" text-anchor="middle" font-size="30" letter-spacing="1">FREE</text><text x="60" y="84" text-anchor="middle" font-size="22">¥0</text><text x="60" y="38" text-anchor="middle" font-size="9" font-weight="700" style="font-family:var(--f-serif)">創刊記念</text></svg>
+        <div class="dc barcode pc-only" data-decor="prop" aria-hidden="true"><i></i><span>VOL.01 / 0123456789</span></div>
         <div class="cover-top"><span class="mono">01 / COVER</span><span class="mono">VOL.01 — 創刊号 / 2026 AUTUMN</span></div>
         <!-- COPY:cover -->
         <p class="catch tx" id="catchTx" aria-label="元気でちょっぴり甘えん坊！">元気でちょっぴり甘えん坊！</p>
@@ -658,6 +884,10 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== CONTENTS (5 entrances) ========== -->
 <section class="contents" id="contents" aria-label="目次">
+  <div class="dc seam s-perf" data-decor="seam" aria-hidden="true"><svg class="sc" viewBox="0 0 130 64"><use href="#scis"/></svg></div>
+  <svg class="dc ribbon" data-decor="prop" aria-hidden="true" viewBox="0 0 26 124"><path d="M1 0H25V122L13 104L1 122Z" fill="#C4344F" stroke="#2E2528" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 6V92" stroke="#FFF8EE" stroke-width="1.6" stroke-dasharray="4 4" opacity=".8"/></svg>
+  <div class="dc thumb pc-only" data-decor="prop" aria-hidden="true"><span>01 — 05</span></div>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="left:8px;top:36%"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
   <div class="wrap">
     <div class="ct-head"><h2>目次<span>CONTENTS</span></h2><span class="mono">好きなページから読んでね</span></div>
     <!-- COPY:contents -->
@@ -673,27 +903,37 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== 02 NEWS ========== -->
 <section class="sec tint" id="news">
+  <div class="dc seam s-torn" data-decor="seam" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 9.3L13 9.9L27 16L42 13L60 11.1L77 20L88 12.1L105 16.5L117 13.3L127 11.8L145 9.5L165 18.4L186 13.5L196 18.6L217 13L236 21.6L257 19.7L270 26.7L289 13.9L299 18L315 18.1L335 14.9L356 14.8L372 2.9L391 10.7L407 14.2L418 14.2L434 16.5L445 22L464 16.6L484 17.7L497 16.2L518 16.7L529 11.4L547 13L561 20.7L577 18.5L597 12.7L611 20.5L621 10.8L634 19.8L651 22.2L670 11.5L685 12.5L700 17.4L713 15.7L724 17.5L739 16.6L758 15.7L772 11.9L793 14.4L813 20.1L825 13L838 21.2L854 14.8L869 24.9L888 9.5L903 24.5L924 21L936 14.1L957 19.1L969 16.7L990 12.7L1011 21.8L1029 20.5L1043 11.7L1060 11.1L1074 17.6L1084 16.6L1103 19.3L1115 19L1126 18.6L1140 13.8L1152 10.4L1171 22.1L1192 20.8L1212 15.4L1230 20.2L1250 9.5L1271 18.3L1290 9.5L1300 15.9L1316 15.6L1328 10.1L1348 14.6L1362 13.8L1375 15.5L1388 21.8L1399 16.4L1416 10.6L1427 10.7L1440 10.7" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke" transform="translate(0 -2.4)"/><path d="M0 9.3L13 9.9L27 16L42 13L60 11.1L77 20L88 12.1L105 16.5L117 13.3L127 11.8L145 9.5L165 18.4L186 13.5L196 18.6L217 13L236 21.6L257 19.7L270 26.7L289 13.9L299 18L315 18.1L335 14.9L356 14.8L372 2.9L391 10.7L407 14.2L418 14.2L434 16.5L445 22L464 16.6L484 17.7L497 16.2L518 16.7L529 11.4L547 13L561 20.7L577 18.5L597 12.7L611 20.5L621 10.8L634 19.8L651 22.2L670 11.5L685 12.5L700 17.4L713 15.7L724 17.5L739 16.6L758 15.7L772 11.9L793 14.4L813 20.1L825 13L838 21.2L854 14.8L869 24.9L888 9.5L903 24.5L924 21L936 14.1L957 19.1L969 16.7L990 12.7L1011 21.8L1029 20.5L1043 11.7L1060 11.1L1074 17.6L1084 16.6L1103 19.3L1115 19L1126 18.6L1140 13.8L1152 10.4L1171 22.1L1192 20.8L1212 15.4L1230 20.2L1250 9.5L1271 18.3L1290 9.5L1300 15.9L1316 15.6L1328 10.1L1348 14.6L1362 13.8L1375 15.5L1388 21.8L1399 16.4L1416 10.6L1427 10.7L1440 10.7" fill="none" stroke="#2E2528" stroke-opacity=".3" stroke-width="1" vector-effect="non-scaling-stroke" transform="translate(0 -5)"/><path d="M0 40L0 10.5L0 10.5L13 11.1L27 17.2L42 14.2L60 12.3L77 21.2L88 13.3L105 17.7L117 14.5L127 13L145 10.7L165 19.6L186 14.7L196 19.8L217 14.2L236 22.8L257 20.9L270 27.9L289 15.1L299 19.2L315 19.3L335 16.1L356 16L372 4.1L391 11.9L407 15.4L418 15.4L434 17.7L445 23.2L464 17.8L484 18.9L497 17.4L518 17.9L529 12.6L547 14.2L561 21.9L577 19.7L597 13.9L611 21.7L621 12L634 21L651 23.4L670 12.7L685 13.7L700 18.6L713 16.9L724 18.7L739 17.8L758 16.9L772 13.1L793 15.6L813 21.3L825 14.2L838 22.4L854 16L869 26.1L888 10.7L903 25.7L924 22.2L936 15.3L957 20.3L969 17.9L990 13.9L1011 23L1029 21.7L1043 12.9L1060 12.3L1074 18.8L1084 17.8L1103 20.5L1115 20.2L1126 19.8L1140 15L1152 11.6L1171 23.3L1192 22L1212 16.6L1230 21.4L1250 10.7L1271 19.5L1290 10.7L1300 17.1L1316 16.8L1328 11.3L1348 15.8L1362 15L1375 16.7L1388 23L1399 17.6L1416 11.8L1427 11.9L1440 11.9L1440 40Z" fill="#FDEBEE"/></svg></div>
+  <div class="dc halfdog pc-only" data-decor="bg" aria-hidden="true" style="right:-56px;top:36px"></div>
+  <svg class="dc redpen pc-only" data-decor="prop" aria-hidden="true" viewBox="0 0 250 112"><g fill="none" stroke="#C4344F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 74C60 90 120 88 170 70"/><path d="M158 60L172 70L156 82"/><path d="M24 80C70 98 130 96 176 80" opacity=".5" stroke-width="2"/></g><text x="12" y="50" font-size="40" fill="#C4344F" transform="rotate(-6 12 50)" style="font-family:var(--f-hand)">Check this!</text><text x="188" y="92" font-size="14" font-weight="700" fill="#C4344F" style="font-family:var(--f-serif)" transform="rotate(-5 188 92)">ここ注目！</text></svg>
+  <div class="dc sticky" data-decor="prop" aria-hidden="true" style="left:66%;top:-36px"><b>編集部メモ</b>ここは仮の誌面です。<i>♡</i></div>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb1"/></svg><b>1/8</b></div>
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>02 / NEWS</b><span>p.03</span></div><h2 class="h2">編集後記・おしらせ<small>Editor's notes &amp; news</small></h2></div>
+    <div class="shead rv"><div class="row"><b>02 / NEWS</b><span>p.03</span></div><h2 class="h2 mis m-on">編集後記・おしらせ<small>Editor's notes &amp; news</small></h2></div>
     <!-- COPY:news -->
     <div class="news-grid">
-      <div class="vtitle rv" aria-hidden="true">おしらせ</div>
+      <div class="vtitle rv" aria-hidden="true" style="position:relative">おしらせ<svg class="dc" data-decor="prop" viewBox="0 0 120 340" preserveAspectRatio="none" style="left:-18px;top:-16px;width:calc(100% + 34px);height:calc(100% + 32px);overflow:visible;z-index:3"><path d="M60 6C108 4 116 60 114 170C112 290 100 336 58 334C14 332 4 280 6 170C8 60 18 8 70 12C100 16 110 30 108 52" fill="none" stroke="#C4344F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
       <ul class="news-list rv">
         <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Info</span><span class="t">新衣装のお知らせ（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
         <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Video</span><span class="t">新しい動画を公開しました（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
         <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Voice</span><span class="t">新作ボイス情報は準備中です（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
       </ul>
-      <aside class="afterword rv"><h3>編集後記</h3><p>創刊号をひらいてくれて、ありがとう。ここは、わんとものみんなに配る会報のつもりのホームページです。ゆっくり読んでいってね。</p></aside>
+      <aside class="afterword rv"><svg class="dc clip" data-decor="prop" aria-hidden="true" viewBox="-3 0 28 64"><use href="#clip"/></svg><h3>編集後記</h3><p>創刊号をひらいてくれて、ありがとう。ここは、わんとものみんなに配る会報のつもりのホームページです。ゆっくり読んでいってね。</p></aside>
     </div>
   </div>
 </section>
 
 <!-- ========== 03 FEATURE: VIDEOS ========== -->
 <section class="sec" id="videos">
+  <div class="dc seam s-zig" data-decor="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pzig)"/></svg></div>
+  <svg class="dc film par" data-decor="prop" aria-hidden="true" viewBox="0 0 440 92" data-par="0.05"><rect x="0" y="0" width="440" height="92" fill="#2E2528"/><rect width="440" height="92" fill="url(#pfilm)"/><rect x="14" y="20" width="124" height="52" fill="#FDEBEE"/><use href="#paw" x="52" y="26" width="40" height="40" fill="#E8667F"/><rect x="158" y="20" width="124" height="52" fill="#FBD3D9"/><circle cx="220" cy="46" r="17" fill="#C4344F"/><path d="M215 37L231 46L215 55Z" fill="#FFF8EE"/><rect x="302" y="20" width="124" height="52" fill="#FFF8EE"/><path d="M302 20L426 72M426 20L302 72" stroke="#5B7FC7" stroke-width="2" opacity=".5"/><use href="#st-star" x="344" y="26" width="40" height="40" fill="#C99A68" stroke="#2E2528" stroke-width="2"/></svg>
+  <svg class="dc ring pc-only" data-decor="prop" aria-hidden="true" viewBox="0 0 190 190"><g fill="none" stroke="#9A6B3F" stroke-linecap="round"><circle cx="95" cy="95" r="72" stroke-width="8" opacity=".26" stroke-dasharray="400 52"/><circle cx="93" cy="97" r="66" stroke-width="2" opacity=".35" stroke-dasharray="300 30"/></g><g fill="#9A6B3F" opacity=".25"><circle cx="168" cy="40" r="4"/><circle cx="176" cy="54" r="2.2"/><circle cx="20" cy="150" r="3"/></g></svg>
+  <svg class="dc arrow" data-decor="prop" aria-hidden="true" viewBox="0 0 54 112"><g fill="none" stroke="#C4344F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4C0 36 12 72 38 98"/><path d="M26 92L40 102L44 84"/></g></svg>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb2"/></svg><b>2/8</b></div>
   <div class="wrap">
     <div class="shead rv"><div class="row"><b>03 / FEATURE: VIDEOS</b><span>p.04–05</span></div><h2 class="h2 mis m-on">特集・こてつの動画<small>Stream archive / Song / Shorts</small></h2></div>
     <!-- COPY:videos -->
-    <div class="spread rv">
+    <div class="spread rv"><i class="dc dogear" data-decor="peek" aria-hidden="true"></i>
       <div class="pg-l">
         <div class="ph player" id="player" data-slot="thumb-16x9">
           <span class="corner">NOW READING</span>
@@ -735,6 +975,12 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== 04 SONG ========== -->
 <section class="sec song" id="song">
+  <div class="dc seam s-curl" data-decor="seam" aria-hidden="true"><svg viewBox="0 0 70 70"><path d="M3 3L3 76L76 76Z" fill="#000" opacity=".28"/><path d="M0 0H70V70Z" fill="#FFF8EE"/><path d="M0 0L0 70L70 70Z" fill="#FBD3D9" stroke="#2E2528" stroke-width="2.4" stroke-linejoin="round"/><use href="#paw" x="9" y="30" width="24" height="24" fill="#E8667F" transform="rotate(-10 21 42)" opacity=".8"/></svg></div>
+  <svg class="dc rec par" data-decor="prop" aria-hidden="true" viewBox="0 0 200 200" data-par="0.04"><use href="#record"/></svg>
+  <svg class="dc notes pc-only" data-decor="prop" aria-hidden="true" viewBox="0 0 48 48"><use class="b" href="#st-note"/><use class="a" href="#st-note"/></svg>
+  <svg class="dc adapter" data-decor="prop" aria-hidden="true" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="#FFF8EE" stroke="#2E2528" stroke-width="2.4"/><circle cx="27" cy="27" r="9" fill="#C4344F" stroke="#2E2528" stroke-width="2"/><path d="M27 2V12M27 42V52M2 27H12M42 27H52" stroke="#2E2528" stroke-width="2"/><text x="27" y="31" text-anchor="middle" font-size="9" fill="#FFF8EE" style="font-family:var(--f-cond)">45</text></svg>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="right:8%;top:-96px;transform:rotate(16deg);fill:#E8667F"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb3"/></svg><b>3/8</b></div>
   <div class="wrap">
     <div class="shead rv"><div class="row"><b>04 / SONG</b><span>p.08</span></div></div>
     <!-- COPY:song -->
@@ -755,8 +1001,12 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== 05 VOICE ========== -->
 <section class="sec tint" id="voice">
+  <div class="dc seam s-ht" data-decor="seam" aria-hidden="true"></div>
+  <svg class="dc cassette par pc-only" data-decor="prop" aria-hidden="true" viewBox="0 0 160 104" data-par="0.06"><use href="#cassette"/></svg>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="left:8px;bottom:70px"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb4"/></svg><b>4/8</b></div>
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>05 / VOICE</b><span>p.12 — 付録</span></div><h2 class="h2">ボイス<small>Supplement: situation voice coupons</small></h2></div>
+    <div class="shead rv"><div class="row"><b>05 / VOICE</b><span>p.12 — 付録</span></div><h2 class="h2 mis m-on">ボイス<small>Supplement: situation voice coupons</small></h2></div>
     <!-- COPY:voice -->
     <div class="voice-grid">
       <div class="coupons">
@@ -766,12 +1016,12 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
           <div><div class="deck"><span class="pb" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#play"/></svg></span><svg class="wv" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><g fill="#E8667F"><rect x="0" y="12" width="4" height="10"/><rect x="8" y="6" width="4" height="22"/><rect x="16" y="10" width="4" height="14"/><rect x="24" y="2" width="4" height="30"/><rect x="32" y="9" width="4" height="16"/><rect x="40" y="5" width="4" height="24"/><rect x="48" y="11" width="4" height="12"/><rect x="56" y="7" width="4" height="20"/><rect x="64" y="3" width="4" height="28"/><rect x="72" y="10" width="4" height="14"/><rect x="80" y="6" width="4" height="22"/><rect x="88" y="12" width="4" height="10"/></g><g fill="#2E2528" opacity=".35"><rect x="96" y="8" width="4" height="18"/><rect x="104" y="4" width="4" height="26"/><rect x="112" y="11" width="4" height="12"/><rect x="120" y="7" width="4" height="20"/><rect x="128" y="13" width="4" height="8"/><rect x="136" y="5" width="4" height="24"/><rect x="144" y="9" width="4" height="16"/><rect x="152" y="12" width="4" height="10"/><rect x="160" y="6" width="4" height="22"/><rect x="168" y="10" width="4" height="14"/><rect x="176" y="14" width="4" height="6"/><rect x="184" y="8" width="4" height="18"/><rect x="192" y="12" width="4" height="10"/></g></svg></div><p class="deck-note">0:XX — デモ：再生しません</p></div>
         </article>
         <article class="coupon rv">
-          <svg class="scis" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L21 17M8.6 16.4L21 7"/></svg>
+          <svg class="dc scis-big" data-decor="prop" aria-hidden="true" viewBox="0 0 130 64"><use href="#scis"/></svg><svg class="scis" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L21 17M8.6 16.4L21 7"/></svg>
           <div><p class="no">COUPON No.02 — 試聴</p><h3>おやすみ、また明日</h3><p class="s">寝る前に聴きたい、やさしいボイス（SAMPLE）。</p></div>
           <div><div class="deck"><span class="pb" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#play"/></svg></span><svg class="wv" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><g fill="#E8667F"><rect x="0" y="14" width="4" height="6"/><rect x="8" y="10" width="4" height="14"/><rect x="16" y="5" width="4" height="24"/><rect x="24" y="12" width="4" height="10"/><rect x="32" y="8" width="4" height="18"/><rect x="40" y="3" width="4" height="28"/><rect x="48" y="9" width="4" height="16"/><rect x="56" y="13" width="4" height="8"/><rect x="64" y="6" width="4" height="22"/><rect x="72" y="11" width="4" height="12"/><rect x="80" y="4" width="4" height="26"/><rect x="88" y="10" width="4" height="14"/></g><g fill="#2E2528" opacity=".35"><rect x="96" y="12" width="4" height="10"/><rect x="104" y="7" width="4" height="20"/><rect x="112" y="3" width="4" height="28"/><rect x="120" y="9" width="4" height="16"/><rect x="128" y="13" width="4" height="8"/><rect x="136" y="6" width="4" height="22"/><rect x="144" y="11" width="4" height="12"/><rect x="152" y="5" width="4" height="24"/><rect x="160" y="10" width="4" height="14"/><rect x="168" y="14" width="4" height="6"/><rect x="176" y="8" width="4" height="18"/><rect x="184" y="12" width="4" height="10"/><rect x="192" y="15" width="4" height="4"/></g></svg></div><p class="deck-note">0:XX — デモ：再生しません</p></div>
         </article>
       </div>
-      <div class="blank rv">
+      <div class="blank rv"><svg class="dc bubble" data-decor="prop" aria-hidden="true" viewBox="0 0 86 68"><path d="M10 8H76Q82 8 82 14V44Q82 50 76 50H46L30 64V50H10Q4 50 4 44V14Q4 8 10 8Z" fill="#FFF8EE" stroke="#2E2528" stroke-width="2.4" stroke-linejoin="round"/><text x="43" y="38" text-anchor="middle" font-size="24" fill="#C4344F" style="font-family:var(--f-pop)">…♡</text></svg>
         <span class="mono">NOT PRINTED YET / 未刷り</span>
         <div><span class="big">準備中</span><br><p>新衣装＆記念ボイス、次号にご期待ください。</p></div>
         <span class="mono pgn">— 13 —</span>
@@ -782,12 +1032,17 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== 07 PROFILE ========== -->
 <section class="sec" id="profile">
+  <div class="dc seam s-scal" data-decor="seam" aria-hidden="true"></div>
+  <div class="dc bignum par pc-only" data-decor="prop" aria-hidden="true" data-par="0.05">06</div>
+  <div class="dc rstamp rs-sq pc-only" data-decor="prop" data-decor-interactive data-decor-overlap="ok" aria-hidden="true"><b>検印</b></div>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="right:10px;bottom:90px;transform:rotate(-20deg)"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb5"/></svg><b>5/8</b></div>
   <div class="wrap">
     <div class="shead rv"><div class="row"><b>06 / PROFILE</b><span>p.02</span></div></div>
     <!-- COPY:profile -->
     <h2 class="pf-head mis m-on rv">こてつ名鑑<br><span>登録者 1万人 → 100万人</span><small>Goal: 10,000 → 1,000,000 subscribers</small></h2>
     <div class="pf-grid">
-      <div class="bust-wrap rv">
+      <div class="bust-wrap rv"><div class="dc rstamp rs-round" data-decor="prop" data-decor-interactive data-decor-overlap="ok" aria-hidden="true"><span><b>わんとも</b>認定<br>KOTETSU</span></div>
         <figure class="bust kv-slot" data-slot="profile-bust" data-rec="同上（kvを流用）" data-crop="bust"><span class="photo-lbl" aria-hidden="true">PHOTO</span>
           <!-- 本番: <img src="assets/kv.png" alt="こてつ"> に置き換えるだけ（kv と同じ素材を cover で切り出し） -->
           <svg viewBox="0 0 500 1000" role="img" aria-label="こてつ（仮シルエット・胸像）"><use href="#av-all"/></svg>
@@ -806,7 +1061,7 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
           <div><dt>Hashtag</dt><dd>#こてつ朝活 / #こてうた</dd></div>
           <div><dt>Fan art</dt><dd>#こてらーと</dd></div>
         </dl>
-        <div class="pf-note"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#paw"/></svg><p><b>FA・切り抜き 大歓迎！</b><br>#こてらーと ／ #みてきいてこてつ でわんともの作品を教えてね。<br><span class="mono">ファンマークは準備中（SAMPLE）</span></p></div>
+        <div class="pf-note"><svg class="dc clip" data-decor="prop" aria-hidden="true" viewBox="-3 0 28 64" style="right:90px;left:auto"><use href="#clip"/></svg><i class="dc dogear" data-decor="peek" aria-hidden="true"></i><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#paw"/></svg><p><b>FA・切り抜き 大歓迎！</b><br>#こてらーと ／ #みてきいてこてつ でわんともの作品を教えてね。<br><span class="mono">ファンマークは準備中（SAMPLE）</span></p></div>
       </div>
     </div>
   </div>
@@ -814,15 +1069,19 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== 08 GALLERY & GOODS ========== -->
 <section class="sec tint" id="gallery">
+  <div class="seam dc s-crease" data-decor="seam" aria-hidden="true"><svg class="stp" viewBox="0 0 14 40" style="left:15%;transform:rotate(90deg)"><use href="#staple"/></svg><svg class="stp" viewBox="0 0 14 40" style="left:83%;transform:rotate(90deg)"><use href="#staple"/></svg></div>
+  <div class="dc sheet par pc-only peelable" data-decor="prop" aria-hidden="true" data-par="0.03"><svg viewBox="0 0 48 48"><use class="die" href="#paw"/><use class="in fr-r" href="#paw"/></svg><svg viewBox="0 0 48 48"><use class="die" href="#st-bow"/><use class="in fr-b" href="#st-bow"/></svg><svg viewBox="0 0 48 48"><use class="die" href="#st-bone"/><use class="in fr-c" href="#st-bone"/></svg><div class="pl"><svg viewBox="0 0 48 48"><use class="die" href="#st-heart"/><use class="in fr-d" href="#st-heart"/></svg></div><svg viewBox="0 0 48 48"><use class="die" href="#st-star"/><use class="in fr-c" href="#st-star"/></svg><svg viewBox="0 0 48 48"><use class="die" href="#st-note"/><use class="in fr-r" href="#st-note"/></svg></div>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="left:8px;top:150px"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb6"/></svg><b>6/8</b></div>
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>07 / GALLERY &amp; GOODS</b><span>p.18</span></div><h2 class="h2">#こてらーと 投稿コーナー<small>Reader's page — fan art welcome</small></h2></div>
+    <div class="shead rv"><div class="row"><b>07 / GALLERY &amp; GOODS</b><span>p.18</span></div><h2 class="h2 mis m-on">#こてらーと 投稿コーナー<small>Reader's page — fan art welcome</small></h2></div>
     <!-- COPY:gallery -->
     <div class="news-paper">
-      <div class="np-row np-1"><figure class="fr fa rv"><div class="ph r45" data-slot="gallery-4x5"><span class="lbl">4:5</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.01</span></figcaption></figure>
+      <div class="np-row np-1"><figure class="fr fa rv"><i class="dc tape a" data-decor="prop" data-decor-overlap="ok" aria-hidden="true"></i><div class="ph r45" data-slot="gallery-4x5"><span class="lbl">4:5</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.01</span></figcaption></figure>
       <figure class="fr fb rv"><div class="ph r11" data-slot="gallery-1x1"><span class="lbl">1:1</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.02</span></figcaption></figure>
       <figure class="fr fc rv"><div class="ph r32" data-slot="gallery-3x2"><span class="lbl">3:2</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.03</span></figcaption></figure></div>
       <div class="np-row np-2"><figure class="fr fd rv"><div class="ph r11" data-slot="gallery-1x1"><span class="lbl">1:1</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.04</span></figcaption></figure>
-      <figure class="fr fe rv"><div class="ph r32" data-slot="gallery-3x2"><span class="lbl">3:2</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.05</span></figcaption></figure>
+      <figure class="fr fe rv"><i class="dc tape b" data-decor="prop" data-decor-overlap="ok" aria-hidden="true"></i><div class="ph r32" data-slot="gallery-3x2"><span class="lbl">3:2</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.05</span></figcaption></figure>
       <figure class="fr ff rv"><div class="ph r45" data-slot="gallery-4x5"><span class="lbl">4:5</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.06</span></figcaption></figure></div>
     </div>
     <div class="sub-h rv"><h3>わんとも通販ページ</h3><span>Mail order — GOODS</span></div>
@@ -838,6 +1097,13 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== 09 WORKS ========== -->
 <section class="sec works" id="works">
+  <div class="dc seam s-torn" data-decor="seam" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 11.8L20 15.4L34 16.2L52 13.1L62 13.9L76 17.4L87 31.1L97 23.6L110 19.8L120 15.8L131 19.1L145 18L166 20.7L177 17.7L197 19L214 22.7L226 22.1L247 16.8L258 12.2L277 14.6L298 14.8L311 20.4L326 13.5L337 12.2L351 17.4L366 12.8L376 19.4L397 14L411 12.2L430 21L442 22.4L458 23.2L477 12.4L493 15.7L508 18.7L529 17.8L547 26.6L558 16.8L570 20.5L587 14L606 18.8L627 14.8L645 22.7L664 14.1L679 15.6L690 20.3L703 18L714 16.4L726 17.3L743 21.3L755 19.9L765 15.3L784 15.3L803 13.6L814 17.5L833 20L851 12.5L865 22.8L877 12.7L887 22.6L905 16.1L926 19.8L940 20.3L954 18.9L972 22.8L986 19.3L1004 16.5L1025 28.1L1040 20.9L1052 20.8L1067 17.9L1085 14.5L1105 20.1L1119 21.2L1135 13.1L1154 15.9L1167 23L1188 18.6L1204 16.5L1215 23.5L1228 13.2L1243 12.9L1254 21.3L1275 14.9L1285 20.7L1296 14.9L1308 16L1325 17.5L1344 12.7L1360 20.6L1372 19.3L1388 23.2L1409 18.4L1420 12.1L1437 17.3L1440 17.3" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke" transform="translate(0 -2.4)"/><path d="M0 11.8L20 15.4L34 16.2L52 13.1L62 13.9L76 17.4L87 31.1L97 23.6L110 19.8L120 15.8L131 19.1L145 18L166 20.7L177 17.7L197 19L214 22.7L226 22.1L247 16.8L258 12.2L277 14.6L298 14.8L311 20.4L326 13.5L337 12.2L351 17.4L366 12.8L376 19.4L397 14L411 12.2L430 21L442 22.4L458 23.2L477 12.4L493 15.7L508 18.7L529 17.8L547 26.6L558 16.8L570 20.5L587 14L606 18.8L627 14.8L645 22.7L664 14.1L679 15.6L690 20.3L703 18L714 16.4L726 17.3L743 21.3L755 19.9L765 15.3L784 15.3L803 13.6L814 17.5L833 20L851 12.5L865 22.8L877 12.7L887 22.6L905 16.1L926 19.8L940 20.3L954 18.9L972 22.8L986 19.3L1004 16.5L1025 28.1L1040 20.9L1052 20.8L1067 17.9L1085 14.5L1105 20.1L1119 21.2L1135 13.1L1154 15.9L1167 23L1188 18.6L1204 16.5L1215 23.5L1228 13.2L1243 12.9L1254 21.3L1275 14.9L1285 20.7L1296 14.9L1308 16L1325 17.5L1344 12.7L1360 20.6L1372 19.3L1388 23.2L1409 18.4L1420 12.1L1437 17.3L1440 17.3" fill="none" stroke="#2E2528" stroke-opacity=".3" stroke-width="1" vector-effect="non-scaling-stroke" transform="translate(0 -5)"/><path d="M0 40L0 13L0 13L20 16.6L34 17.4L52 14.3L62 15.1L76 18.6L87 32.3L97 24.8L110 21L120 17L131 20.3L145 19.2L166 21.9L177 18.9L197 20.2L214 23.9L226 23.3L247 18L258 13.4L277 15.8L298 16L311 21.6L326 14.7L337 13.4L351 18.6L366 14L376 20.6L397 15.2L411 13.4L430 22.2L442 23.6L458 24.4L477 13.6L493 16.9L508 19.9L529 19L547 27.8L558 18L570 21.7L587 15.2L606 20L627 16L645 23.9L664 15.3L679 16.8L690 21.5L703 19.2L714 17.6L726 18.5L743 22.5L755 21.1L765 16.5L784 16.5L803 14.8L814 18.7L833 21.2L851 13.7L865 24L877 13.9L887 23.8L905 17.3L926 21L940 21.5L954 20.1L972 24L986 20.5L1004 17.7L1025 29.3L1040 22.1L1052 22L1067 19.1L1085 15.7L1105 21.3L1119 22.4L1135 14.3L1154 17.1L1167 24.2L1188 19.8L1204 17.7L1215 24.7L1228 14.4L1243 14.1L1254 22.5L1275 16.1L1285 21.9L1296 16.1L1308 17.2L1325 18.7L1344 13.9L1360 21.8L1372 20.5L1388 24.4L1409 19.6L1420 13.3L1437 18.5L1440 18.5L1440 40Z" fill="#2E2528"/></svg></div>
+  <div class="dc seam s-tape" data-decor="seam" aria-hidden="true">WANTOMO TSUSHIN ✂ VOL.01 ✂ WANTOMO TSUSHIN</div>
+  <div class="dc cbar pc-only" data-decor="prop" aria-hidden="true"></div>
+  <div class="dc ruler" data-decor="prop" aria-hidden="true"><span style="left:20px">0</span><span style="left:100px">5</span><span style="left:180px">10</span><span style="left:260px">15</span><span style="left:340px">20</span></div>
+  <div class="dc bcard pc-only" data-decor="prop" aria-hidden="true"><b>KOTETSU</b><small>こてつ / わんとも通信 編集部<br>MAIL: hello@example.com</small></div>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="right:56px;top:80px;transform:rotate(200deg);fill:#E8667F"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb7"/></svg><b>7/8</b></div>
   <div class="wrap">
     <div class="shead rv"><div class="row"><b>08 / WORKS</b><span>p.16 — AD</span></div></div>
     <!-- COPY:works -->
@@ -863,10 +1129,16 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== 10 CONTACT ========== -->
 <section class="sec tint" id="contact">
+  <div class="dc seam s-cbar" data-decor="seam" aria-hidden="true"><i style="left:50%"></i></div>
+  <svg class="dc envelope par pc-only" data-decor="prop" aria-hidden="true" viewBox="0 0 250 176" data-par="0.05"><use href="#envelope"/></svg>
+  <div class="dc pstamps" data-decor="prop" aria-hidden="true"><svg viewBox="0 0 70 84" style="left:12px;top:0;width:70px;height:84px;transform:rotate(-5deg)"><use href="#pstamp"/></svg><svg viewBox="0 0 70 84" style="left:92px;top:34px;width:70px;height:84px;transform:rotate(4deg)"><use href="#pstamp"/></svg><svg viewBox="0 0 150 64" style="left:6px;top:76px;width:150px;height:64px;transform:rotate(-8deg)"><use href="#postmark"/></svg></div>
+  <div class="dc halfdog pc-only" data-decor="bg" aria-hidden="true" style="left:-60px;bottom:-30px"></div>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="right:14px;bottom:80px;transform:rotate(-10deg)"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
+  <div class="dc flip" data-decor="peek" aria-hidden="true"><svg viewBox="0 0 80 64"><use href="#fb8"/></svg><b>8/8</b></div>
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>09 / CONTACT</b><span>p.20</span></div><h2 class="h2">おたより<small>Postcard — demo only, nothing is sent</small></h2></div>
+    <div class="shead rv"><div class="row"><b>09 / CONTACT</b><span>p.20</span></div><h2 class="h2 mis m-on">おたより<small>Postcard — demo only, nothing is sent</small></h2></div>
     <!-- COPY:contact -->
-    <form class="card rv" onsubmit="return false" aria-label="おたよりフォーム（デモ）">
+    <form class="card rv" onsubmit="return false" aria-label="おたよりフォーム（デモ）"><i class="dc dogear" data-decor="peek" aria-hidden="true"></i>
       <div>
         <div class="card-top"><div class="pc">おたより / MESSAGE<small>通信欄</small></div></div>
         <label class="field"><span>Message / ご用件</span><textarea placeholder="ここにメッセージを書いてね（送信されません）"></textarea></label>
@@ -886,8 +1158,13 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 
 <!-- ========== COLOPHON ========== -->
 <footer class="colo" id="colophon">
+  <div class="dc seam s-orn" data-decor="seam" aria-hidden="true"><u></u><svg class="d" viewBox="0 0 12 12"><path d="M6 0L12 6L6 12L0 6Z"/></svg><svg viewBox="0 0 48 48"><use href="#paw"/></svg><svg class="d" viewBox="0 0 12 12"><path d="M6 0L12 6L6 12L0 6Z"/></svg><u></u></div>
+  <div class="dc isbn" data-decor="prop" aria-hidden="true"><i></i><span>ISBN 978-WAN-TOMO</span></div>
+  <div class="dc inkan" data-decor="prop" data-decor-interactive aria-hidden="true"><b>検印</b></div>
+  <div class="dc pubdate pc-only" data-decor="prop" aria-hidden="true">2026.10.XX 創刊号 第1刷発行 / PRINTED IN 2 INKS</div>
+  <svg class="dc trail pc-only" data-decor="peek" aria-hidden="true" viewBox="0 0 60 170" style="left:30%;bottom:6px;transform:rotate(80deg);width:40px;height:100px"><use href="#paw" width="26" height="26" transform="translate(6 4) rotate(-14 13 13)" opacity=".95"/><use href="#paw" width="24" height="24" transform="translate(26 46) rotate(12 12 12)" opacity=".7"/><use href="#paw" width="22" height="22" transform="translate(6 88) rotate(-12 11 11)" opacity=".45"/><use href="#paw" width="20" height="20" transform="translate(24 128) rotate(14 10 10)" opacity=".24"/></svg>
   <div class="wrap">
-    <div class="colo-box">
+    <div class="colo-box"><i class="dc dogear" data-decor="peek" aria-hidden="true"></i>
       <div class="colo-l">
         <span class="mono">奥付 / COLOPHON</span>
         <!-- COPY:colophon -->
@@ -947,6 +1224,36 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
       var t=tabs[(i+n+tabs.length)%tabs.length];t.focus();pick(t);e.preventDefault();
     });
   });
+
+
+  /* ===== v9 decor: ground layers (paper fibre + gutter + crop/registration marks) injected per page ===== */
+  [].forEach.call(d.querySelectorAll('main>section,footer.colo'),function(s,i){
+    var f=d.createElement('i');f.className='dc fiber';f.setAttribute('data-decor','bg');f.setAttribute('aria-hidden','true');
+    var m=d.createElement('i');m.className='dc marks'+(i%2?' g-r':'');m.setAttribute('data-decor','bg');m.setAttribute('aria-hidden','true');
+    m.innerHTML='<b class="tl"></b><b class="tr"></b><b class="bl"></b><b class="br"></b><b class="reg l"></b><b class="reg r"></b>';
+    s.insertBefore(m,s.firstChild);s.insertBefore(f,s.firstChild);
+  });
+  /* rubber stamps: click = "pon" (no sound) + ink ripple */
+  [].forEach.call(d.querySelectorAll('.rstamp,.inkan'),function(el){
+    el.addEventListener('click',function(){
+      el.classList.remove('pon');void el.offsetWidth;el.classList.add('pon');
+      var r=d.createElement('i');r.className='dc ripple';r.setAttribute('data-decor','fx');r.setAttribute('aria-hidden','true');
+      r.style.left='calc(50% - 30px)';r.style.top='calc(50% - 30px)';el.appendChild(r);
+      setTimeout(function(){if(r.parentNode)r.parentNode.removeChild(r)},650);
+    });
+  });
+  /* sticker sheet peels when the pointer is near (sheet itself ignores pointer events) */
+  var peel=d.querySelector('.peelable');
+  if(peel&&window.matchMedia&&matchMedia('(pointer:fine)').matches){
+    d.addEventListener('pointermove',function(e){var r=peel.getBoundingClientRect();
+      peel.classList.toggle('peel',e.clientX>r.left-10&&e.clientX<r.right+10&&e.clientY>r.top-10&&e.clientY<r.bottom+10)});
+  }
+  /* parallax (rAF, transform only; PC only, off with reduced motion) */
+  if(!reduce&&innerWidth>900){
+    var par=[].slice.call(d.querySelectorAll('.par[data-par]')),tick=false;
+    var upd=function(){tick=false;par.forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;el.style.setProperty('--py',((r.top+r.height/2-innerHeight/2)*-parseFloat(el.getAttribute('data-par'))).toFixed(1)+'px')})};
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+  }
 
   if(reduce||!('IntersectionObserver' in window))return;
 

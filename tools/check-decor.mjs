@@ -80,7 +80,16 @@ function audit({ minProps }) {
     }
   }
   const overflowX = document.documentElement.scrollWidth - innerWidth;
-  return { rows, totalSeams, issues: [...new Set(issues)].slice(0, 20), overlaps: overlaps.slice(0, 30), overflowX, decorCount: decor.length };
+  // density: every window of height gapH must contain at least one visible prop/peek/seam
+  const gapH = innerWidth > 700 ? 900 : 1100;
+  const docH = document.documentElement.scrollHeight;
+  const dr = decor.filter((d) => /^(prop|peek|seam)$/.test(d.dataset.decor) && vis(d) && opacity(d) > 0.25)
+    .map((d) => abs(d.getBoundingClientRect())).filter((r) => r.r > 0 && r.l < innerWidth);
+  const gaps = [];
+  for (let y = 0; y + gapH <= docH; y += gapH / 3) {
+    if (!dr.some((r) => r.b > y && r.t < y + gapH)) gaps.push(Math.round(y));
+  }
+  return { rows, totalSeams, gaps, issues: [...new Set(issues)].slice(0, 20), overlaps: overlaps.slice(0, 30), overflowX, decorCount: decor.length };
 }
 
 let fail = 0;
@@ -98,16 +107,17 @@ try {
         await page.evaluate((yy) => window.scrollTo(0, yy), y);
         await page.waitForTimeout(60);
         const r = await page.evaluate(audit, { minProps: dev.minProps });
-        merged.rows = r.rows; merged.totalSeams = r.totalSeams; merged.issues = r.issues; merged.decorCount = r.decorCount;
+        merged.gaps = r.gaps; merged.rows = r.rows; merged.totalSeams = r.totalSeams; merged.issues = r.issues; merged.decorCount = r.decorCount;
         merged.overflowX = Math.max(merged.overflowX, r.overflowX);
         for (const o of r.overlaps) if (!o.unverified && !merged.overlaps.some((m) => m.decor === o.decor && m.text === o.text)) merged.overlaps.push(o);
       }
       const minSeams = Math.max(3, Math.floor(merged.rows.length * 0.6));
       const badRows = merged.rows.filter((r) => !r.ok);
-      const ok = !badRows.length && merged.totalSeams >= minSeams && !merged.issues.length && !merged.overlaps.length && merged.overflowX <= 1;
+      const ok = !badRows.length && merged.totalSeams >= minSeams && !merged.issues.length && !merged.overlaps.length && merged.overflowX <= 1 && !merged.gaps.length;
       if (!ok) fail++;
       console.log(`${ok ? 'PASS' : 'FAIL'} ${name} ${dev.key}  decor=${merged.decorCount} seams=${merged.totalSeams}/${minSeams} overflowX=${merged.overflowX}`);
       console.log('   ' + merged.rows.map((r) => `${r.ok ? '' : '!'}${r.sid}:${r.props}p/${r.seams}s`).join('  '));
+      if (merged.gaps.length) console.log(`   bare stretches (no prop/peek/seam within ${dev.key === 'pc' ? 900 : 1100}px from y=): ${merged.gaps.join(', ')}`);
       for (const i of merged.issues) console.log('   issue: ' + i);
       for (const o of merged.overlaps) console.log(`   overlap: decor "${o.decor}" covers "${o.text}" (${o.frac})`);
       await page.close();

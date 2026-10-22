@@ -37,6 +37,7 @@
 2. セクション外に置く場合は `data-decor-for="<section id>"`。
 3. **本文に被せない**: 文字（見出し・本文・リンク・ボタン・フォーム）を12%以上覆う `prop/peek` は禁止。写真枠の角に貼るテープ等の意図的な重なりは `data-decor-overlap="ok"`。薄い地（`bg`）は対象外だが、本文のコントラスト 4.5:1 は維持。
 4. 数: PC は各セクション（`section[id]` と `footer`）に `prop`/`peek` が2個以上、SP は1個以上。境目 `seam` はページ全体で max(3, セクション数×0.6) 以上。
+4b. **密度（v9.1 追加）**: 縦に PC 900px／SP 1100px の範囲のどこを切っても、`prop/peek/seam` が1つ以上見えていること（背の高いセクションの途中が“はげ”にならない）。`check-decor` が `bare stretches` として報告する。
 5. 横スクロール禁止（はみ出す小物はセクションに `overflow:clip`／`overflow-x:clip`、または `body{overflow-x:clip}`）。
 6. **Paper Shaders を使う場合**: `<canvas>` を地レイヤーに置き、`import('https://esm.sh/@paper-design/shaders@0.0.82')` を `try/catch`。失敗・`prefers-reduced-motion: reduce`・SP では**静止**またはCSSグラデーションのフォールバック（見た目が大きく変わらないこと）。file:// で開いても壊れないこと。
 7. 動き: `prefers-reduced-motion: reduce` で全停止（スクリーンショットはこの設定で撮る）。無限ループのアニメは「ゆっくり・小さい」もの（尻尾ふり、ON AIRランプ、星の瞬き）を1案3つまで。スクロール連動は `requestAnimationFrame` で transform のみ。SP はパララックスを切る。
