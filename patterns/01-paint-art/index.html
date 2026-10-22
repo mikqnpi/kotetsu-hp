@@ -35,7 +35,7 @@ DESIGN READ: 一枚のキャンバスに、こてつさん自身の絵の言葉�
   ・増やす: 既存の <svg class="d" data-decor="prop" …> を複製して style の位置だけ変える。減らす: その要素を削除（コンテンツには影響しない）。全部消すなら [data-decor]{display:none}。
   ・本文に被せない（check-decor が12%以上の重なりを検出）。写真枠の角に貼るテープだけ data-decor-overlap="ok"。
   ・動き: 垂れはin-viewで伸びる／data-par はPCのみ微パララックス／空き地クリックで肉球スタンプ（#stamps・最大20）／PCカーソルのペンキ軌跡（#ptrail）。prefers-reduced-motion では全停止。
-  ・Paper Shaders は未使用（地は CSS の織り目 --checker）。
+  ・Paper Shaders: #paperbg（data-decor="bg"）に paperTexture を任意で重ねる（esm.sh から動的import、失敗・SP・reduced-motion では何もせず CSS の織り目 --checker のまま／静止描画）。不要なら #paperbg と末尾のスクリプト「paper shader」節を削除。
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -462,6 +462,10 @@ html.show-slots .slot-band::after{content:"頭部ゾーン（UIで隠さない�
   .peek{bottom:6px}
 }
 /* ===== v9 decor : 描きかけのアトリエのキャンバス（data-decor 層 bg/seam/prop/peek/fx） ===== */
+#paperbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s;mix-blend-mode:multiply}
+#paperbg.on{opacity:.22}
+#paperbg canvas{width:100%!important;height:100%!important;display:block}
+@media (max-width:820px),(prefers-reduced-motion:reduce){#paperbg{display:none}}
 [data-decor]{pointer-events:none}
 .d{position:absolute;z-index:2;width:calc(var(--w,100)*1px);height:auto;pointer-events:none;overflow:visible;transform:translate3d(0,var(--py,0px),0) rotate(var(--r,0deg))}
 .d.back{z-index:0}
@@ -677,7 +681,7 @@ html.show-slots .slot-band::after{content:"頭部ゾーン（UIで隠さない�
     <symbol id="d-spray" viewBox="0 0 360 120"><g fill="#E8667F"><circle cx="238" cy="66" r="4" opacity=".95"/><circle cx="256" cy="60" r="6" opacity=".85"/><circle cx="276" cy="68" r="8" opacity=".7"/><circle cx="298" cy="58" r="10" opacity=".55"/><circle cx="322" cy="70" r="12" opacity=".4"/><circle cx="346" cy="60" r="13" opacity=".26"/><circle cx="262" cy="84" r="2.4" opacity=".7"/><circle cx="300" cy="86" r="3" opacity=".5"/><circle cx="334" cy="92" r="3.4" opacity=".4"/><circle cx="288" cy="38" r="2.6" opacity=".55"/><circle cx="326" cy="38" r="3" opacity=".4"/></g><g stroke="#2E2528" stroke-width="2.5" stroke-linejoin="round"><rect x="22" y="36" width="132" height="60" rx="9" fill="#E8667F"/><rect x="22" y="36" width="16" height="60" rx="7" fill="#C4344F"/><rect x="56" y="46" width="72" height="40" rx="4" fill="#FFFDF9"/><path d="M154 42Q182 42 190 58V74Q182 90 154 90Z" fill="#D8D2CF"/><rect x="190" y="58" width="16" height="16" fill="#D8D2CF"/><rect x="204" y="52" width="22" height="28" rx="4" fill="#2E2528"/></g><rect x="222" y="62" width="6" height="8" fill="#FFFDF9"/><use href="#pawm" x="70" y="50" width="30" height="30" fill="#E8667F"/><path d="M104 58h18M104 68h14M104 77h18" stroke="#2E2528" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M46 44H146" stroke="#fff" stroke-width="4" opacity=".45" stroke-linecap="round"/></symbol>
     <symbol id="d-drytag" viewBox="0 0 150 205"><g stroke="#2E2528" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M75 8V56" fill="none" stroke-width="2.2"/><circle cx="75" cy="8" r="6" fill="#C4344F"/><rect x="27" y="86" width="108" height="104" rx="6" fill="#2E2528" opacity=".12" stroke="none"/><rect x="22" y="80" width="108" height="104" rx="6" fill="#FFFDF9"/><path d="M23 168C44 160 62 174 84 166C104 160 118 170 129 164V178Q129 183 124 183H28Q23 183 23 178Z" fill="#E8667F" stroke="none"/><path d="M96 176V192a5 5 0 0 0 10 0V176Z" fill="#E8667F" stroke-width="2"/><rect x="64" y="48" width="22" height="52" rx="5" fill="#C99A68"/><path d="M64 78H86" fill="none"/><circle cx="75" cy="64" r="3" fill="#8A5A3A" stroke="none"/></g><text x="34" y="132" font-family="'Dela Gothic One','Hiragino Sans',sans-serif" font-size="30" textLength="84" lengthAdjust="spacingAndGlyphs" fill="#C4344F">乾燥中</text><text x="76" y="152" text-anchor="middle" font-family="'DM Mono',ui-monospace,monospace" font-size="10.5" letter-spacing="2" fill="#2E2528">DRYING...</text></symbol>
     <symbol id="d-pawink" viewBox="0 0 180 230"><g transform="rotate(-16 34 178)"><use href="#pawm" x="10" y="154" width="56" height="56" fill="#C4344F" opacity=".35"/><use href="#pawm" x="6" y="150" width="56" height="56" fill="#E8667F"/></g><g transform="rotate(-8 90 113)"><use href="#pawm" x="68" y="90" width="54" height="54" fill="#2E2528" opacity=".18"/><use href="#pawm" x="64" y="86" width="54" height="54" fill="#5B7FC7" opacity=".92"/></g><g transform="rotate(10 133 47)"><use href="#pawm" x="112" y="26" width="50" height="50" fill="#8A5A3A" opacity=".2"/><use href="#pawm" x="108" y="22" width="50" height="50" fill="#C99A68" opacity=".8"/></g><g fill="#fff" opacity=".6"><ellipse cx="30" cy="190" rx="6" ry="2.6" transform="rotate(-30 30 190)"/><ellipse cx="84" cy="126" rx="6" ry="2.6" transform="rotate(-24 84 126)"/></g><g fill="#E8667F"><circle cx="76" cy="196" r="4"/><circle cx="92" cy="206" r="2.4"/><circle cx="12" cy="136" r="3"/></g><g fill="#5B7FC7"><circle cx="30" cy="96" r="3.4"/><circle cx="140" cy="108" r="2.6"/><circle cx="48" cy="72" r="2"/></g></symbol>
-    <symbol id="d-swipe" viewBox="0 0 640 190"><path d="M8 66Q36 24 110 34T252 30T404 40T560 28Q626 24 634 58L616 64L636 78L612 88L630 106Q560 120 480 106T300 114T124 106Q36 118 14 94L28 80L8 74Z" fill="#F6B3BF"/><g stroke="#FDEBEE" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".85"><path d="M44 58H196M232 52H388M424 50H586M60 74H150M190 72H330M370 70H560M70 90H240M280 88H450M490 86H600"/></g><g fill="#F6B3BF"><path d="M150 108V150a8 8 0 0 0 16 0V108Z"/><path d="M330 112V136a6 6 0 0 0 12 0V112Z"/><path d="M470 108V166a9 9 0 0 0 18 0V108Z"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M155 118V146M475 120V160"/></g></symbol>
+    <symbol id="d-swipe" viewBox="0 0 640 190"><path d="M8 66Q36 24 110 34T252 30T404 40T560 28Q626 24 634 58L616 64L636 78L612 88L630 106Q560 120 480 106T300 114T124 106Q36 118 14 94L28 80L8 74Z" fill="#F2A0B0"/><g stroke="#FDEBEE" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".85"><path d="M44 58H196M232 52H388M424 50H586M60 74H150M190 72H330M370 70H560M70 90H240M280 88H450M490 86H600"/></g><g fill="#E0526D"><path d="M150 108V150a8 8 0 0 0 16 0V108Z"/><path d="M330 112V136a6 6 0 0 0 12 0V112Z"/><path d="M470 108V166a9 9 0 0 0 18 0V108Z"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M155 118V146M475 120V160"/></g></symbol>
   </defs>
 </svg>
 
@@ -1017,6 +1021,8 @@ html.show-slots .slot-band::after{content:"頭部ゾーン（UIで隠さない�
     </form>
   </div>
   <div class="peek" data-decor="peek" aria-hidden="true"><svg viewBox="110 20 280 210" preserveAspectRatio="xMidYMin slice"><use href="#kote" width="400" height="760"/></svg></div>
+<svg class="d spo" data-decor="peek" aria-hidden="true" viewBox="0 0 150 200" style="--w:90;--r:-10deg;color:#E8667F;opacity:0.4;left:18px;top:356px;"><use href="#d-steps"/></svg>
+<svg class="d spo" data-decor="prop" aria-hidden="true" viewBox="0 0 220 112" style="--w:200;--r:-9deg;right:-12px;top:336px;"><use href="#d-tube"/></svg>
 <svg class="d big planeV" data-decor="prop" aria-hidden="true" viewBox="0 0 430 360" style="--w:330;--r:0deg;left:30px;top:480px;" data-par="-0.16"><use href="#d-plane"/></svg>
 <svg class="d pc" data-decor="prop" aria-hidden="true" viewBox="0 0 280 170" style="--w:124;--r:-6deg;left:416px;top:556px;"><use href="#d-hereRed"/></svg>
 </section>
@@ -1036,6 +1042,7 @@ html.show-slots .slot-band::after{content:"頭部ゾーン（UIで隠さない�
 <svg class="d pc" data-decor="peek" aria-hidden="true" viewBox="0 0 150 200" style="--w:80;--r:-10deg;color:#FFF8EE;opacity:0.3;left:12%;top:14px;"><use href="#d-steps"/></svg>
 </footer>
 
+<div id="paperbg" data-decor="bg" aria-hidden="true"></div>
 <div id="stamps" data-decor="fx" aria-hidden="true"></div>
 <canvas id="ptrail" data-decor="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite">デモ表示のため、再生・送信・外部リンクは動作しません</div>
@@ -1119,6 +1126,30 @@ html.show-slots .slot-band::after{content:"頭部ゾーン（UIで隠さない�
     px=e.clientX;py=e.clientY;if(!run2){run2=true;requestAnimationFrame(loop)}});
 })();
 </script>
-</body>
+<script>
+/* paper shader: キャンバス地に paperTexture を静止で薄く重ねる（任意・失敗しても何も起きない） */
+(function(){
+  var host=document.getElementById('paperbg');
+  if(!host||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:820px)').matches)return;
+  var go=function(){
+    try{
+      import('https://esm.sh/@paper-design/shaders@0.0.82').then(function(m){
+        var nz=m.getShaderNoiseTexture();
+        return new Promise(function(ok,ng){if(nz.complete&&nz.naturalWidth)ok(m);else{nz.onload=function(){ok(m)};nz.onerror=ng}});
+      }).then(function(m){
+        try{
+          var c=m.getShaderColorFromString,u={u_colorBack:c('#FFF8EE'),u_colorPaper:c('#E8C9A0'),u_colorShadow:c('#C99A68'),u_noiseTexture:m.getShaderNoiseTexture(),
+            u_isImage:false,u_imageAspectRatio:1,u_blending:0,u_distortion:.25,u_clip:false,u_angle:0,u_seed:7,u_roughness:.45,u_roughnessSize:.5,u_roughnessRows:.5,u_fiber:.4,u_fiberSize:.18,
+            u_folds:0,u_foldSizeX:.5,u_foldSizeY:.5,u_foldOffsetX:0,u_foldOffsetY:0,u_wrinkles:.3,u_wrinkleSize:.4,u_crumples:.25,u_crumpleCount:12,u_drops:0,
+            u_fit:2,u_scale:1,u_rotation:0,u_offsetX:0,u_offsetY:0,u_originX:.5,u_originY:.5,u_worldWidth:0,u_worldHeight:0};
+          var sm=new m.ShaderMount(host,m.paperTextureFragmentShader,u,undefined,0);
+          requestAnimationFrame(function(){host.classList.add('on')});
+        }catch(e){host.remove()}
+      }).catch(function(){host.remove()});
+    }catch(e){host.remove()}
+  };
+  if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,800);
+})();
+</script></body>
 </html>
 

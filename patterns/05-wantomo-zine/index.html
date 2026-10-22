@@ -123,7 +123,7 @@ html.intro-lock{overflow:hidden}
 .js-rv .rv{opacity:0;transform:translateY(6px);transition:opacity var(--dur-base) var(--ease-snap),transform var(--dur-base) var(--ease-snap)}
 .js-rv .rv.in{opacity:1;transform:none}
 .js-rv .mis.m-on{text-shadow:calc(var(--mis)*2) calc(var(--mis)*2) 0 var(--blue);transition:text-shadow var(--dur-slow) var(--ease-snap)}
-.js-rv .mis.m-on.in{text-shadow:var(--mis) var(--mis) 0 var(--blue)}
+.js-rv .mis.m-on.in{text-shadow:1px 1px 0 var(--blue)}
 .tx .ch{display:inline-block;white-space:pre}
 .js-rv .tx .ch{opacity:0;transform:translateY(.35em);transition:opacity var(--dur-base) var(--ease-snap) calc(var(--i)*28ms),transform var(--dur-base) var(--ease-snap) calc(var(--i)*28ms)}
 .js-rv .tx.in .ch{opacity:1;transform:none}
@@ -530,7 +530,7 @@ svg.dc{overflow:visible}
 .marks .br{right:8px;bottom:8px;background:linear-gradient(var(--mk),var(--mk)) 12px 8px/14px 1px no-repeat,linear-gradient(var(--mk),var(--mk)) 8px 12px/1px 14px no-repeat}
 .marks .reg{width:24px;height:24px;top:50%;margin-top:-12px;background:radial-gradient(circle,transparent 6.4px,var(--mk) 6.8px,var(--mk) 8px,transparent 8.4px),linear-gradient(var(--mk),var(--mk)) 50% 0/1px 100% no-repeat,linear-gradient(var(--mk),var(--mk)) 0 50%/100% 1px no-repeat}
 .marks .reg.l{left:5px}.marks .reg.r{right:5px}
-.halfdog{width:270px;height:270px;opacity:.42;background:radial-gradient(var(--rose) 2.5px,transparent 3.1px) 0 0/10px 10px;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M54%2092a46%2046%200%201%200%2092%200a46%2046%200%201%200%20-92%200ZM78%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM110%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM92%20122a8%206%200%201%200%2016%200a8%206%200%201%200%20-16%200Z%27%2F%3E%3Cpath%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20transform%3D%27translate(200%200)%20scale(-1%201)%27%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20d%3D%27M36%20200c0-34%2028-50%2064-50s64%2016%2064%2050Z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M54%2092a46%2046%200%201%200%2092%200a46%2046%200%201%200%20-92%200ZM78%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM110%2084a6%206%200%201%200%2012%200a6%206%200%201%200%20-12%200ZM92%20122a8%206%200%201%200%2016%200a8%206%200%201%200%20-16%200Z%27%2F%3E%3Cpath%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20transform%3D%27translate(200%200)%20scale(-1%201)%27%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20d%3D%27M36%20200c0-34%2028-50%2064-50s64%2016%2064%2050Z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.halfdog{width:270px;height:270px;opacity:.42;background:radial-gradient(var(--rose) 2.3px,transparent 2.9px) 0 0/8px 8px;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M54%2092a46%2046%200%201%200%2092%200a46%2046%200%201%200%20-92%200ZM69%2086a9%209%200%201%200%2018%200a9%209%200%201%200%20-18%200ZM113%2086a9%209%200%201%200%2018%200a9%209%200%201%200%20-18%200ZM89%20122a11%208%200%201%200%2022%200a11%208%200%201%200%20-22%200Z%27%2F%3E%3Cpath%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20transform%3D%27translate(200%200)%20scale(-1%201)%27%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20d%3D%27M36%20200c0-34%2028-50%2064-50s64%2016%2064%2050Z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M54%2092a46%2046%200%201%200%2092%200a46%2046%200%201%200%20-92%200ZM69%2086a9%209%200%201%200%2018%200a9%209%200%201%200%20-18%200ZM113%2086a9%209%200%201%200%2018%200a9%209%200%201%200%20-18%200ZM89%20122a11%208%200%201%200%2022%200a11%208%200%201%200%20-22%200Z%27%2F%3E%3Cpath%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20transform%3D%27translate(200%200)%20scale(-1%201)%27%20d%3D%27M48%2066c-20%202-34%2024-32%2054c1%2020%2010%2028%2020%2024c10-4%2014-22%2016-42c1-14%202-30-4-36Z%27%2F%3E%3Cpath%20d%3D%27M36%20200c0-34%2028-50%2064-50s64%2016%2064%2050Z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 /* L1 seams */
 .seam{left:0;right:0;z-index:3}
 .seam svg{display:block;width:100%;height:100%}
@@ -581,6 +581,8 @@ svg.dc{overflow:visible}
 .sticky b{display:block;font:600 10px/1.4 var(--f-mono);letter-spacing:.14em;color:var(--rose-d);border-bottom:1px solid rgba(46,37,40,.4);margin-bottom:3px}
 .sticky i{font-style:normal;color:var(--rose-d)}
 .clip{width:24px;height:62px;right:14px;top:-26px}
+.aw-pen{right:4px;bottom:-30px;width:78px;height:26px;transform:rotate(-6deg)}
+.aw-paw{right:96px;bottom:-30px;width:30px;height:30px;transform:rotate(12deg);fill:var(--rose);opacity:.8}
 .afterword,.pf-note,.spread{position:relative}
 .film{right:-48px;top:114px;width:440px;height:92px;--r:-3deg}
 .ring{left:-58px;bottom:-4px;width:190px;height:190px}
@@ -660,7 +662,7 @@ svg.dc{overflow:visible}
 .ltag{left:-4px;top:830px;width:60px;height:140px;transform:rotate(-4deg);overflow:visible}
 .news-dog{right:14px!important;top:56px!important;width:210px!important;height:210px!important}
 /* L3 peek */
-.flip{right:18px;bottom:12px;width:76px;height:64px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--blue);z-index:1}
+.flip{right:18px;bottom:12px;width:96px;height:77px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--blue);z-index:1}
 .flip svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .flip b{position:absolute;left:3px;bottom:2px;font:600 8px/1 var(--f-mono);letter-spacing:.08em;color:var(--ink)}
 .dogear{top:-2px;right:-2px;width:30px;height:30px;z-index:3;transition:width .25s var(--ease-snap),height .25s var(--ease-snap)}
@@ -698,7 +700,8 @@ svg.dc{overflow:visible}
   .isbn{right:20px;width:150px}.isbn i{height:24px}
   .inkan{left:20px}
   .halfdog{width:170px;height:170px}
-  .flip{width:58px;height:48px;right:10px;bottom:8px;box-shadow:2px 2px 0 var(--blue)}
+  .aw-pen{right:auto;left:4px}.aw-paw{right:auto;left:92px}
+  .flip{width:72px;height:58px;right:10px;bottom:8px;box-shadow:2px 2px 0 var(--blue)}
   .trail{width:34px;height:100px}
   .s-curl{width:46px;height:46px}
   .s-tape{font-size:8px}
@@ -946,7 +949,7 @@ svg.dc{overflow:visible}
         <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Video</span><span class="t">新しい動画を公開しました（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
         <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Voice</span><span class="t">新作ボイス情報は準備中です（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
       </ul>
-      <aside class="afterword rv"><svg class="dc clip" data-decor="prop" aria-hidden="true" viewBox="-3 0 28 64"><use href="#clip"/></svg><h3>編集後記</h3><p>創刊号をひらいてくれて、ありがとう。ここは、わんとものみんなに配る会報のつもりのホームページです。ゆっくり読んでいってね。</p></aside>
+      <aside class="afterword rv"><svg class="dc clip" data-decor="prop" aria-hidden="true" viewBox="-3 0 28 64"><use href="#clip"/></svg><h3>編集後記</h3><p>創刊号をひらいてくれて、ありがとう。ここは、わんとものみんなに配る会報のつもりのホームページです。ゆっくり読んでいってね。</p><svg class="dc aw-pen" data-decor="prop" aria-hidden="true" viewBox="0 0 78 26"><path d="M2 13L14 6H62V20H14Z" fill="#C4344F" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/><path d="M62 6H74V20H62Z" fill="#E8C9A0" stroke="#2E2528" stroke-width="2" stroke-linejoin="round"/><path d="M2 13L7 10.5V15.5Z" fill="#2E2528"/><path d="M24 10H56" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></svg><svg class="dc aw-paw" data-decor="prop" aria-hidden="true" viewBox="0 0 48 48"><use href="#paw"/></svg></aside>
     </div>
   </div>
 </section>

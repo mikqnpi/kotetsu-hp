@@ -439,6 +439,9 @@ body{overflow-x:clip}
 .pg{transition:transform .9s cubic-bezier(.3,.7,.3,1),opacity .9s}
 .pg.fly{transform:translate3d(170px,-230px,0) rotate(-14deg) scaleX(var(--fx,1));opacity:0}
 .hyd{cursor:pointer}
+.stp{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.stp.on{animation:stpop .55s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes stpop{0%{opacity:0;transform:scale(2)}55%{opacity:.95;transform:scale(.88)}100%{opacity:var(--ink-o,.8);transform:scale(1)}}
 .wag{transform-origin:50% 100%;animation:wag 3.4s ease-in-out infinite}
 @keyframes wag{0%,100%{transform:translate3d(0,var(--py,0px),0) rotate(-6deg)}50%{transform:translate3d(0,var(--py,0px),0) rotate(7deg)}}
 .fountain i{position:absolute;left:50%;top:66.5%;width:62%;height:15%;margin:-7.5% 0 0 -31%;border:2.5px solid rgba(255,255,255,.95);border-radius:50%;opacity:0;animation:rip 4.4s ease-out infinite}
@@ -462,7 +465,7 @@ body{overflow-x:clip}
   .counter .bell{width:64px;height:52px;top:-32px}
   .board .leg{bottom:-60px;height:60px}
 }
-@media (prefers-reduced-motion:reduce){.wag,.fountain i,.cshadow{animation:none!important}.cshadow{left:38%}.pg{transition:none}.fountain i{opacity:.6;transform:scale(.7)}.fountain i+i{display:none}}
+@media (prefers-reduced-motion:reduce){.wag,.fountain i,.cshadow{animation:none!important}.cshadow{left:38%}.pg{transition:none}.stp,.stp.on{animation:none!important;opacity:var(--ink-o,.8);transform:none}.fountain i{opacity:.6;transform:scale(.7)}.fountain i+i{display:none}}
 
 /* ───────── ?slots=1 確認モード（通常表示には影響しない）───────── */
 html.show-slots [data-slot]{outline:2px dashed #2F7BFF;outline-offset:-2px}
@@ -1211,7 +1214,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <svg class="d m" data-decor="peek" aria-hidden="true" viewBox="0 0 200 124" style="--w:132px;--l:63%;--b:-28px;--sw:84px;--sl:26%;--sb:-22px"><use href="#s-peekhead"/></svg>
   <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--sw:30px;--sl:6px;--st:330px"><use href="#s-lamp"/></svg>
   <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--sw:58px;--sr:-10px;--st:292px;--w:58px"><use href="#t-a"/></svg>
-  <svg class="d so pg" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--sw:46px;--sl:14px;--sb:20px;--w:46px"><use href="#s-pigeon"/></svg>
+  <svg class="d so pg" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--sw:46px;--sl:6px;--st:300px;--w:46px"><use href="#s-pigeon"/></svg>
   <div class="kv-in">
     <div class="map" id="map">
       <div class="map-halo" aria-hidden="true"></div>
@@ -1629,6 +1632,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:84px;--l:112px;--t:60px;--rot:-3deg;--sw:44px;--sl:34px;--st:40px"><use href="#s-nobori"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:120px;--r:-30px;--b:60px;--rot:4deg"><use href="#s-nobori"/></svg>
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 120 196" style="--w:150px;--r:104px;--t:20px;--sw:70px;--sr:12px;--st:66px"><use href="#s-gacha"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--sw:40px;--sr:-8px;--st:440px;--rot:4deg"><use href="#s-nobori"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--sw:28px;--sr:-6px;--st:760px"><use href="#s-dande"/></svg>
   <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
   <span class="note">08 / GOODS</span>
   <div class="wrap">
@@ -1664,6 +1669,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--w:46px;--l:150px;--b:24px;--rot:6deg;--sw:30px;--sl:52px;--sb:12px"><use href="#s-cone"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 140" style="--w:120px;--r:-40px;--t:140px;--rot:4deg"><use href="#s-aframe"/></svg>
   <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-10px;--st:560px"><use href="#s-dande"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--sw:30px;--sr:-6px;--st:330px"><use href="#s-cone"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 104 140" style="--sw:56px;--sr:-14px;--st:1500px;--rot:4deg"><use href="#s-aframe"/></svg>
   <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:1100px"><use href="#s-lamp"/></svg>
   <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
   <span class="note">09 / WORKS</span>
@@ -1851,7 +1858,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
   /* leash rail down the page + paw trail + walker */
   var mo2=matchMedia('(prefers-reduced-motion: no-preference)').matches, clipR, railH=0, mk={x:0,y:0};
-  var page=$('#page'), rail=$('#rail'), walker=$('#walker'), railPath, prints=[], railLen=0, startY=0, endY=0;
+  var stamps=[], page=$('#page'), rail=$('#rail'), walker=$('#walker'), railPath, prints=[], railLen=0, startY=0, endY=0;
   function buildRail(){
     rail.innerHTML='';prints=[];
     var pr=page.getBoundingClientRect(), W=page.clientWidth, H=page.scrollHeight;
@@ -1877,6 +1884,18 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
       var px=p.x+Math.cos(an+Math.PI/2)*off,py=p.y+Math.sin(an+Math.PI/2)*off;
       var u=el('use',{href:'#paw',x:-8,y:-8,width:16,height:16,transform:'translate('+px.toFixed(1)+' '+py.toFixed(1)+') rotate('+(an*180/Math.PI+90).toFixed(0)+')',fill:'#E8667F',opacity:.4});
       u._y=py;rail.appendChild(u);prints.push(u)}
+    /* 各セクション到達で道脇に肉球スタンプ（マーカーが通過した所から順に押される。reduced-motion では全部押印済み） */
+    stamps=[];
+    var targets=pins.map(function(p){return p.y}).concat([gl.top-pr.top+30]), sz=W<700?15:30, offs=W<700?-18:-36;
+    targets.forEach(function(ty,i){
+      var bs=0,bd=1e9;for(var s2=0;s2<=railLen;s2+=6){var q2=e1.getPointAtLength(s2),dd=Math.abs(q2.y-ty);if(dd<bd){bd=dd;bs=s2}}
+      var sp=Math.min(railLen-10,bs+(W<700?44:66)), c=e1.getPointAtLength(sp);
+      var og=el('g',{transform:'translate('+(c.x+offs).toFixed(1)+' '+c.y.toFixed(1)+') rotate('+((i%2?14:-16)+i*3)+')'}), ig=el('g',{'class':'stp'});
+      ig.style.setProperty('--ink-o',(.86-i*.045).toFixed(2));
+      ig.appendChild(el('circle',{r:sz*.78,fill:'#FDEBEE',stroke:'#C4344F','stroke-width':1.6,'stroke-dasharray':'4 3'}));
+      ig.appendChild(el('use',{href:'#paw',x:-sz/2,y:-sz/2,width:sz,height:sz,fill:'#C4344F'}));
+      og.appendChild(ig);rail.appendChild(og);ig._s=sp;stamps.push(ig);
+    });
     walk();
   }
   function walk(){
@@ -1886,6 +1905,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
     var flip=pt2.x<pt.x?-1:1;
     walker.style.transform='translate('+(pt.x-(walker.offsetWidth||52)/2).toFixed(1)+'px,'+(pt.y-(walker.offsetHeight||61)+8).toFixed(1)+'px) scaleX('+flip+')';
     mk.x=pt.x;mk.y=pt.y;
+    for(var k=0;k<stamps.length;k++){if(!mo2||p*railLen>=stamps[k]._s)stamps[k].classList.add('on')}
     if(clipR)clipR.setAttribute('height',mo2?(pt.y+6).toFixed(0):railH);
     if(mo2)for(var i=0;i<prints.length;i++){prints[i].setAttribute('opacity',prints[i]._y<y?.55:.12)}
   }
