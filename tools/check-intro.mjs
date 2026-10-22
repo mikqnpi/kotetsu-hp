@@ -1,8 +1,11 @@
-﻿import { chromium } from 'playwright';
+import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import fs from 'node:fs';
+const argv=process.argv.slice(2);
+const names=argv.length?argv:fs.readdirSync('patterns').filter(d=>fs.existsSync(path.join('patterns',d,'index.html'))).sort();
 const b=await chromium.launch({channel:'chrome'});
-for(const n of ['01-paint-art','02-kennel-room','03-walk-stamp']){
+for(const n of names){
   const ctx=await b.newContext({viewport:{width:1440,height:900}}); const p=await ctx.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const url=pathToFileURL(path.resolve('patterns',n,'index.html')).href;
