@@ -22,7 +22,7 @@ DESIGN READ: わんとも（ファン）に配るリソ印刷の会報「わん�
   data-slot="goods-1x1"     グッズ 800×800
   data-slot="logo"          ロゴ（ヘッダー .mast-logo の肉球＋文字を画像に置換可）
   色・書体：:root の CSS 変数（--rose / --blue / --ink / --paper …）。2インク厳守なので色は増やさない
-  文言：各セクションの先頭に COPY:xxx を置いたブロックで管理（日付は XX、数字は XX、予定は SAMPLE）
+  文言：各セクションの先頭に COPY:xxx を置いたブロックで管理（日付は XX、数字は XX）
   追加コンテンツ（新衣装・記念ボイス等）：.blank（未刷りページ「準備中」）を複製して差し替え
   オープニング：#intro（CSSアニメ駆動）。?intro=0 で無効、?intro=hold で残す（キャプチャ用）
 
@@ -282,23 +282,6 @@ html.intro-lock{overflow:hidden}
 .blank p{background:var(--paper);display:inline-block;align-self:flex-start;padding:0 6px;font-size:15px;line-height:1.9;margin-top:6px}
 .blank .pgn{align-self:center;background:var(--paper);padding:0 8px}
 
-/* ========== 06 SCHEDULE ========== */
-.tt-wrap{border:2px solid var(--ink);background:var(--paper)}
-table.tt{width:100%;border-collapse:collapse;table-layout:fixed}
-.tt th,.tt td{border-bottom:1px solid var(--ink);border-right:1px solid var(--ink);padding:14px 16px;text-align:left;vertical-align:top}
-.tt th:last-child,.tt td:last-child{border-right:0}
-.tt tbody tr:last-child th,.tt tbody tr:last-child td{border-bottom:0}
-.tt thead th{border-bottom:2px solid var(--ink);font:600 12px/1.5 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:var(--paper-2)}
-.tt thead th small{display:block;font:700 12px/1.5 var(--f-serif);text-transform:none;letter-spacing:.04em;color:var(--ink-s)}
-.tt thead th:first-child{width:140px}
-.tt tbody th{font:400 30px/1 var(--f-cond);letter-spacing:.06em;color:var(--rose-d)}
-.tt tbody th small{display:block;font:600 11px/1.5 var(--f-mono);letter-spacing:.1em;color:var(--ink)}
-.tt td{font:500 15px/1.6 var(--f-serif)}
-.tt td .m{display:block;font:500 11px/1.5 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-s)}
-.tt td.off{color:var(--ink-s)}
-.tt td.hit{background:var(--paper-2)}
-.tt-note{margin-top:14px;font:500 12px/1.7 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-s)}
-
 /* ========== 07 PROFILE ========== */
 .pf-head{font:400 clamp(30px,4.6vw,66px)/1.2 var(--f-pop);margin-bottom:34px;letter-spacing:.01em}
 .pf-head span{color:var(--rose-d)}
@@ -478,19 +461,6 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
   .voice-grid{grid-template-columns:1fr;gap:28px}
   .coupon{grid-template-columns:1fr;padding:22px 18px 18px 40px}
   .blank{min-height:260px}
-  /* timetable -> one card per day (no 3-line wraps) */
-  .tt,.tt tbody{display:block}
-  .tt thead{display:none}
-  .tt tbody tr{display:grid;grid-template-columns:76px 1fr;border-bottom:2px solid var(--ink)}
-  .tt tbody tr:last-child{border-bottom:0}
-  .tt tbody th{grid-row:1/4;display:grid;align-content:center;width:auto;font-size:26px;border-bottom:0;border-right:2px solid var(--ink);padding:10px 8px;background:var(--paper-2)}
-  .tt td{display:flex;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--ink);padding:7px 12px;font-size:14.5px;white-space:nowrap}
-  .tt td:nth-of-type(3){border-bottom:0}
-  .tt td::before{flex:none;width:66px;font:600 10.5px/1.5 var(--f-mono);letter-spacing:.08em;color:var(--ink-s)}
-  .tt td:nth-of-type(1)::before{content:"朝 07:00〜"}
-  .tt td:nth-of-type(2)::before{content:"昼 12:00〜"}
-  .tt td:nth-of-type(3)::before{content:"夜 20:00〜"}
-  .tt td .m{display:inline;margin-left:auto}
   .pf-grid{grid-template-columns:1fr;gap:26px}
   .bust-wrap{max-width:360px}
   .data{grid-template-columns:1fr}
@@ -521,7 +491,6 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
   .zip i{width:30px;height:38px}
   .h2{font-size:27px}
   .field textarea{height:190px}
-  .tt td{font-size:13.5px}
   .idx li{grid-template-columns:30px 1fr;}
   .idx .sm{grid-column:2;justify-self:start}
   .colo-r .stamp{display:none}
@@ -645,7 +614,6 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
       <a href="#videos"><span>Videos</span><i>動画</i></a>
       <a href="#song"><span>Song</span><i>歌</i></a>
       <a href="#voice"><span>Voice</span><i>ボイス</i></a>
-      <a href="#schedule"><span>Schedule</span><i>配信予定</i></a>
       <a href="#profile"><span>Profile</span><i>名鑑</i></a>
       <a href="#gallery"><span>Gallery</span><i>投稿</i></a>
       <a href="#works"><span>Works</span><i>お仕事</i></a>
@@ -712,7 +680,7 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
       <div class="vtitle rv" aria-hidden="true">おしらせ</div>
       <ul class="news-list rv">
         <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Info</span><span class="t">新衣装のお知らせ（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
-        <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Stream</span><span class="t">今週の配信スケジュールを更新しました（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
+        <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Video</span><span class="t">新しい動画を公開しました（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
         <li><a href="#"><time>20XX.XX.XX</time><span class="tag">Voice</span><span class="t">新作ボイス情報は準備中です（SAMPLE）</span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></li>
       </ul>
       <aside class="afterword rv"><h3>編集後記</h3><p>創刊号をひらいてくれて、ありがとう。ここは、わんとものみんなに配る会報のつもりのホームページです。ゆっくり読んでいってね。</p></aside>
@@ -812,33 +780,10 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
   </div>
 </section>
 
-<!-- ========== 06 SCHEDULE ========== -->
-<section class="sec" id="schedule">
-  <div class="wrap">
-    <div class="shead rv"><div class="row"><b>06 / SCHEDULE</b><span>p.14</span></div><h2 class="h2">今週の配信 時刻表<small>Weekly timetable — all SAMPLE</small></h2></div>
-    <!-- COPY:schedule -->
-    <div class="tt-wrap rv">
-      <table class="tt">
-        <thead><tr><th scope="col">DAY</th><th scope="col">朝<small>07:00〜</small></th><th scope="col">昼<small>12:00〜</small></th><th scope="col">夜<small>20:00〜</small></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">MON<small>月</small></th><td>朝活<span class="m">SAMPLE</span></td><td class="off">—</td><td>ゲーム実況<span class="m">SAMPLE</span></td></tr>
-          <tr><th scope="row">TUE<small>火</small></th><td>朝活<span class="m">SAMPLE</span></td><td class="off">—</td><td class="off">お休み</td></tr>
-          <tr><th scope="row">WED<small>水</small></th><td class="off">—</td><td>歌枠<span class="m">SAMPLE</span></td><td>雑談<span class="m">SAMPLE</span></td></tr>
-          <tr><th scope="row">THU<small>木</small></th><td>朝活<span class="m">SAMPLE</span></td><td class="off">—</td><td>ゲーム実況<span class="m">SAMPLE</span></td></tr>
-          <tr><th scope="row">FRI<small>金</small></th><td>朝活<span class="m">SAMPLE</span></td><td class="off">—</td><td class="hit">企画配信<span class="m">SAMPLE</span></td></tr>
-          <tr><th scope="row">SAT<small>土</small></th><td class="off">—</td><td>セリフ枠<span class="m">SAMPLE</span></td><td>歌枠<span class="m">SAMPLE</span></td></tr>
-          <tr><th scope="row">SUN<small>日</small></th><td class="off">—</td><td class="off">—</td><td>雑談<span class="m">SAMPLE</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tt-note">※ 予定はすべて仮（SAMPLE）。変更はXでお知らせ。</p>
-  </div>
-</section>
-
 <!-- ========== 07 PROFILE ========== -->
-<section class="sec tint" id="profile">
+<section class="sec" id="profile">
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>07 / PROFILE</b><span>p.02</span></div></div>
+    <div class="shead rv"><div class="row"><b>06 / PROFILE</b><span>p.02</span></div></div>
     <!-- COPY:profile -->
     <h2 class="pf-head mis m-on rv">こてつ名鑑<br><span>登録者 1万人 → 100万人</span><small>Goal: 10,000 → 1,000,000 subscribers</small></h2>
     <div class="pf-grid">
@@ -868,9 +813,9 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 </section>
 
 <!-- ========== 08 GALLERY & GOODS ========== -->
-<section class="sec" id="gallery">
+<section class="sec tint" id="gallery">
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>08 / GALLERY &amp; GOODS</b><span>p.18</span></div><h2 class="h2">#こてらーと 投稿コーナー<small>Reader's page — fan art welcome</small></h2></div>
+    <div class="shead rv"><div class="row"><b>07 / GALLERY &amp; GOODS</b><span>p.18</span></div><h2 class="h2">#こてらーと 投稿コーナー<small>Reader's page — fan art welcome</small></h2></div>
     <!-- COPY:gallery -->
     <div class="news-paper">
       <div class="np-row np-1"><figure class="fr fa rv"><div class="ph r45" data-slot="gallery-4x5"><span class="lbl">4:5</span></div><figcaption><b>PEN NAME: SAMPLE</b><span>No.01</span></figcaption></figure>
@@ -894,7 +839,7 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 <!-- ========== 09 WORKS ========== -->
 <section class="sec works" id="works">
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>09 / WORKS</b><span>p.16 — AD</span></div></div>
+    <div class="shead rv"><div class="row"><b>08 / WORKS</b><span>p.16 — AD</span></div></div>
     <!-- COPY:works -->
     <div class="ad-grid">
       <div class="rv">
@@ -919,7 +864,7 @@ html.show-slots [data-slot="kv"]::before{content:"HEAD ZONE 29%";position:absolu
 <!-- ========== 10 CONTACT ========== -->
 <section class="sec tint" id="contact">
   <div class="wrap">
-    <div class="shead rv"><div class="row"><b>10 / CONTACT</b><span>p.20</span></div><h2 class="h2">おたより<small>Postcard — demo only, nothing is sent</small></h2></div>
+    <div class="shead rv"><div class="row"><b>09 / CONTACT</b><span>p.20</span></div><h2 class="h2">おたより<small>Postcard — demo only, nothing is sent</small></h2></div>
     <!-- COPY:contact -->
     <form class="card rv" onsubmit="return false" aria-label="おたよりフォーム（デモ）">
       <div>

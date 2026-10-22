@@ -332,25 +332,6 @@ html.intro-lock{overflow:hidden}
 .soon .chk{margin-top:14px}
 .vnote2{margin-top:6px;font-size:13px;color:var(--ink-s)}
 
-/* Schedule */
-.sec-sched{background:var(--cream)}
-.cal{position:relative;background:var(--milk);border-radius:22px;padding:56px 30px 32px;box-shadow:0 0 0 4px var(--ink),10px 12px 0 4px var(--pink)}
-.cal::before{content:"";position:absolute;left:50px;right:50px;top:-18px;height:36px;background:radial-gradient(circle at 50% 50%,var(--ink) 0 5px,transparent 6px) 0 0/62px 36px repeat-x}
-.cal-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.cal-top b{font:800 22px var(--f-body)}
-.cal-top span{font:400 13px var(--f-pix);letter-spacing:.14em;color:var(--rose-d)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
-.day{border:3px solid var(--ink);border-radius:14px;padding:12px 12px 14px;background:var(--cream);min-height:168px;position:relative}
-.day h4{font:400 15px/1 var(--f-pix);letter-spacing:.14em;color:var(--rose-d);margin:0 0 12px}
-.day h4 i{font:400 12px var(--f-pix);font-style:normal;color:var(--ink-s);margin-left:5px}
-.day .t{display:inline-block;font:400 14px/1 var(--f-pix);background:var(--ink);color:#FFE9A8;padding:6px 8px 4px;margin-bottom:8px;letter-spacing:.06em}
-.day p{font-weight:800;font-size:14.5px;line-height:1.45}
-.day small{display:block;font-size:12px;font-weight:500;color:var(--ink-s);margin-top:4px;line-height:1.5}
-.day.hot{background:var(--pink)}
-.day.off{background:repeating-linear-gradient(135deg,#FFF8EE 0 8px,#F7ECE0 8px 16px);border-style:dashed;text-align:center}
-.day.off svg{width:34px;fill:var(--camel);margin:6px auto 4px;display:block}
-.cal-note{margin-top:20px;font-size:13px;color:var(--ink-s)}
-
 /* Gallery / Goods */
 .sec-gal{background:radial-gradient(circle,rgba(246,170,185,.38) 1.6px,transparent 2.3px) 0 0/26px 26px,linear-gradient(180deg,#FFEFE0,#FFE3DA)}
 .wallfr{position:relative;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:78px;gap:18px;margin-bottom:54px}
@@ -489,7 +470,6 @@ html.intro-lock{overflow:hidden}
   .prof-grid{grid-template-columns:1fr;gap:50px}
   .portrait{max-width:380px;margin:0 auto}
   .voice-grid{grid-template-columns:1fr}
-  .days{grid-template-columns:repeat(4,1fr)}
   .thumbs{grid-template-columns:repeat(2,1fr)}
   .thumbs.shorts{grid-template-columns:repeat(3,1fr)}
   .wallfr{grid-auto-rows:60px}
@@ -572,9 +552,6 @@ html.intro-lock{overflow:hidden}
   .tape{grid-template-columns:56px 1fr;padding:16px}
   .reel{width:56px;height:56px}
   .tape .play{grid-column:1/-1;justify-self:end;margin-top:-2px}
-  .days{grid-template-columns:repeat(2,1fr)}
-  .day{min-height:0}
-  .cal{padding:48px 16px 24px}
   .wallfr{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:30px 18px;margin-top:34px}
   .frame2:nth-child(n){grid-column:auto;grid-row:auto;transform:none}
   .frame2:nth-child(1){grid-column:1/-1}
@@ -721,7 +698,6 @@ html.intro-lock{overflow:hidden}
       <a href="#profile"><span>Profile</span><i>プロフィール</i></a>
       <a href="#videos"><span>Videos</span><i>動画</i></a>
       <a href="#voice"><span>Voice</span><i>ボイス</i></a>
-      <a href="#schedule"><span>Schedule</span><i>配信予定</i></a>
       <a href="#gallery"><span>Gallery</span><i>ギャラリー</i></a>
       <a href="#works"><span>Business</span><i>お仕事</i></a>
       <a href="#contact"><span>Contact</span><i>連絡</i></a>
@@ -940,7 +916,7 @@ html.intro-lock{overflow:hidden}
     <div class="notes">
       <a class="note" href="#"><time>2026.XX.XX</time><span class="chip">お知らせ</span><b>公式サイトの叩き台を公開しました（SAMPLE）</b><span class="go"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span></a>
       <a class="note" href="#"><time>2026.XX.XX</time><span class="chip">準備中</span><b>新衣装＆記念ボイスを準備中です。続報をお待ちください（SAMPLE）</b><span class="go"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span></a>
-      <a class="note" href="#"><time>2026.XX.XX</time><span class="chip">配信</span><b>今週のお部屋スケジュールを更新しました（SAMPLE）</b><span class="go"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span></a>
+      <a class="note" href="#"><time>2026.XX.XX</time><span class="chip">配信</span><b>新しい動画を公開しました（SAMPLE）</b><span class="go"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -1084,32 +1060,10 @@ html.intro-lock{overflow:hidden}
   </div>
 </section>
 
-<!-- ========== 06 / SCHEDULE ========== -->
-<!-- COPY:schedule -->
-<section class="sec sec-sched" id="schedule">
-  <span class="seclab">06 / SCHEDULE</span>
-  <div class="wrap">
-    <div class="hd"><h2><em>CALENDAR ▶</em>配信予定</h2><p>お部屋のカレンダー。朝活からおやすみまで、1週間の見本です。</p></div>
-    <div class="cal">
-      <div class="cal-top"><b>This Week in the Room</b><span>SAMPLE ・ 予定はすべて仮</span></div>
-      <div class="days">
-        <div class="day hot"><h4>MON<i>月</i></h4><span class="t">07:00</span><p>朝活</p><small>#こてつ朝活</small></div>
-        <div class="day"><h4>TUE<i>火</i></h4><span class="t">21:00</span><p>ゲーム実況</p><small>タイトル確認中</small></div>
-        <div class="day"><h4>WED<i>水</i></h4><span class="t">21:00</span><p>雑談</p><small>おしゃべり</small></div>
-        <div class="day hot"><h4>THU<i>木</i></h4><span class="t">07:00</span><p>朝活</p><small>#こてつ朝活</small></div>
-        <div class="day"><h4>FRI<i>金</i></h4><span class="t">21:00</span><p>歌枠</p><small>#こてうた</small></div>
-        <div class="day"><h4>SAT<i>土</i></h4><span class="t">20:00</span><p>企画配信</p><small>セリフ枠・企画</small></div>
-        <div class="day off"><h4>SUN<i>日</i></h4><svg viewBox="0 0 48 48"><use href="#paw"/></svg><p>おやすみ</p><small>犬小屋でねんね</small></div>
-      </div>
-      <p class="cal-note">※予定は変更になる場合があります。最新情報はXでお知らせします（仮）。</p>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 07 / GALLERY & GOODS ========== -->
+<!-- ========== 06 / GALLERY & GOODS ========== -->
 <!-- COPY:gallery -->
 <section class="sec sec-gal" id="gallery">
-  <span class="seclab">07 / GALLERY &amp; GOODS</span>
+  <span class="seclab">06 / GALLERY &amp; GOODS</span>
   <div class="wrap">
     <div class="hd"><h2><em>WALL FRAMES ▶</em>ギャラリー</h2><p>お部屋の壁に、みんなのファンアート #こてらーと を飾ります。</p></div>
     <div class="wallfr">
@@ -1136,10 +1090,10 @@ html.intro-lock{overflow:hidden}
   </div>
 </section>
 
-<!-- ========== 08 / BUSINESS ========== -->
+<!-- ========== 07 / BUSINESS ========== -->
 <!-- COPY:works -->
 <section class="sec sec-works" id="works">
-  <span class="seclab">08 / BUSINESS</span>
+  <span class="seclab">07 / BUSINESS</span>
   <div class="wrap">
     <div class="hd"><h2><em>FOR WORK ▶</em>お仕事</h2><p>案件・コラボのご相談はこちら。対応内容は現在確認中の「案」です。</p></div>
     <div class="works-grid">
@@ -1166,10 +1120,10 @@ html.intro-lock{overflow:hidden}
   </div>
 </section>
 
-<!-- ========== 09 / CONTACT ========== -->
+<!-- ========== 08 / CONTACT ========== -->
 <!-- COPY:contact -->
 <section class="sec sec-contact" id="contact">
-  <span class="seclab">09 / CONTACT</span>
+  <span class="seclab">08 / CONTACT</span>
   <div class="wrap">
     <div class="hd" style="justify-content:center;text-align:center"><h2 style="text-align:center"><em>LETTER ▶</em>お問い合わせ</h2></div>
     <form class="letter" id="form" onsubmit="return false">

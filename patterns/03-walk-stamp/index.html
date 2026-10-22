@@ -254,22 +254,6 @@ ul,ol{padding:0;list-style:none}
 .vfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:34px;font-size:14px;color:var(--ink-2)}
 .vfoot a{color:var(--rose-d);font-weight:700}
 
-/* ───────── SCHEDULE (お散歩ダイヤ) ───────── */
-.dia{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:0;border:3px solid var(--rose-d);border-radius:24px;background:var(--milk);overflow:hidden;box-shadow:6px 6px 0 var(--pink)}
-.dia::before{content:"";position:absolute;left:0;right:0;top:56px;border-top:3px dotted var(--rose);z-index:0}
-.day{position:relative;z-index:1;padding:14px 12px 18px;text-align:center;border-right:2px dashed var(--pink)}
-.day:last-child{border-right:0}
-.day dt{font:400 18px/1 var(--f-disp);padding-bottom:30px}
-.day dt small{display:block;font:700 10.5px/1.4 var(--f-body);letter-spacing:.05em;color:var(--ink-2);margin-top:3px}
-.day dd .time{display:inline-block;font:400 18px/1 var(--f-disp);background:var(--rose-d);color:#fff;border-radius:99px;padding:6px 10px 5px;margin-top:18px}
-.day dd b{display:block;margin-top:10px;font:700 14px/1.5 var(--f-body)}
-.day dd .chip{margin-top:8px}
-.day.today{background:var(--pink-l)}
-.day.today dt::after{content:"今日";display:block;position:absolute;left:50%;top:-1px;transform:translateX(-50%);font:700 10px/1 var(--f-body);background:var(--rose-d);color:#fff;padding:4px 9px 5px;border-radius:0 0 10px 10px}
-.day.off dd .time{background:var(--camel)}
-.day::before{content:"";position:absolute;left:50%;top:50px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--milk);border:3px solid var(--rose)}
-.sched-note{margin-top:18px;font-size:14px;color:var(--ink-2)}
-
 /* ───────── NEWS (掲示板) ───────── */
 .board{position:relative;border:10px solid var(--camel);border-radius:26px;background:var(--cream);padding:30px;display:grid;grid-template-columns:1.05fr 1.4fr;gap:26px;box-shadow:0 10px 0 var(--camel-l),0 28px 40px -26px rgba(124,85,96,.5)}
 .paper{position:relative;background:var(--milk);border-radius:6px;padding:18px 18px 16px;box-shadow:0 3px 8px rgba(124,85,96,.2)}
@@ -475,8 +459,6 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   .rail-pin svg{width:18px;height:18px}
   .vgrid,.song-grid,.voice-grid,.pf-grid,.rcpt,.goal-grid{grid-template-columns:1fr;gap:28px}
   .board{grid-template-columns:1fr;padding:22px 16px}
-  .dia{grid-template-columns:1fr;border-radius:20px}
-  .dia::before{display:none}
   .day{display:grid;grid-template-columns:78px 1fr;gap:0 12px;text-align:left;border-right:0;border-bottom:2px dashed var(--pink);padding:12px 14px}
   .day:last-child{border-bottom:0}
   .day::before{display:none}
@@ -871,7 +853,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
         <a class="stop" href="#stream" data-stop="stream" style="--x:40.5%;--y:72.4%">
           <svg class="sicon" viewBox="0 0 200 180" aria-hidden="true"><use href="#b-studio"/></svg>
           <span class="pin"><span>01</span><svg><use href="#paw"/></svg></span>
-          <span class="sign"><span class="got-mark"><svg><use href="#paw"/></svg></span><b>配信</b><i>STREAM</i><em>朝活・ゲーム・雑談を毎日お届け</em></span>
+          <span class="sign"><span class="got-mark"><svg><use href="#paw"/></svg></span><b>配信</b><i>STREAM</i><em>朝活・ゲーム・雑談・歌枠</em></span>
         </a>
         <a class="stop" href="#song" data-stop="song" style="--x:54.2%;--y:53.9%">
           <svg class="sicon" viewBox="0 0 200 180" aria-hidden="true"><use href="#b-band"/></svg>
@@ -975,33 +957,10 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </div>
 </section>
 
-<!-- ═════════ 03 / お散歩ダイヤ : Schedule ═════════ -->
-<section class="sec s-pink" id="schedule" aria-labelledby="h-dia">
-  <span class="note">03 / SCHEDULE</span>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="rail-pin dot" data-pin aria-hidden="true"></span>
-      <span class="stopno"><svg><use href="#paw"/></svg>TIMETABLE</span>
-      <h2 id="h-dia">お散歩ダイヤ<small>Weekly Schedule</small></h2>
-      <p class="hand">今週のお散歩の予定です（見本）。朝活でおはよう、夜はゲームと歌と雑談。</p>
-    </div>
-    <dl class="dia">
-      <div class="day"><dt>月<small>MON</small></dt><dd><span class="time">08:00</span><b>朝活</b><span class="chip">#こてつ朝活</span></dd></div>
-      <div class="day"><dt>火<small>TUE</small></dt><dd><span class="time">21:00</span><b>ゲーム実況</b><span class="chip">ゲーム</span></dd></div>
-      <div class="day"><dt>水<small>WED</small></dt><dd><span class="time">08:00</span><b>朝活</b><span class="chip">#こてつ朝活</span></dd></div>
-      <div class="day today"><dt>木<small>THU</small></dt><dd><span class="time">21:00</span><b>歌枠</b><span class="chip">#こてうた</span></dd></div>
-      <div class="day"><dt>金<small>FRI</small></dt><dd><span class="time">21:00</span><b>雑談</b><span class="chip">雑談</span></dd></div>
-      <div class="day"><dt>土<small>SAT</small></dt><dd><span class="time">20:00</span><b>企画配信</b><span class="chip">企画</span></dd></div>
-      <div class="day off"><dt>日<small>SUN</small></dt><dd><span class="time">OFF</span><b>お散歩の日</b><span class="chip">お休み</span></dd></div>
-    </dl>
-    <p class="sched-note">※ 予定はすべて仮です。変更は公式Xでお知らせします。</p>
-  </div>
-</section>
-
-<!-- ═════════ 04 / お知らせ掲示板 : News ═════════ -->
+<!-- ═════════ 03 / お知らせ掲示板 : News ═════════ -->
 <section class="sec s-cream" id="news" aria-labelledby="h-news">
   <svg class="peek r" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
-  <span class="note">04 / NEWS</span>
+  <span class="note">03 / NEWS</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin dot" data-pin aria-hidden="true"></span>
@@ -1026,9 +985,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </div>
 </section>
 
-<!-- ═════════ 05 / バンドスタンド : Song ═════════ -->
+<!-- ═════════ 04 / バンドスタンド : Song ═════════ -->
 <section class="sec" id="song" aria-labelledby="h-song">
-  <span class="note">05 / SONG</span>
+  <span class="note">04 / SONG</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="song" aria-hidden="true"><span>02</span><svg><use href="#paw"/></svg></span>
@@ -1057,9 +1016,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </div>
 </section>
 
-<!-- ═════════ 06 / ささやきベンチ : Voice ═════════ -->
+<!-- ═════════ 05 / ささやきベンチ : Voice ═════════ -->
 <section class="sec s-pink" id="voice" aria-labelledby="h-voice">
-  <span class="note">06 / VOICE</span>
+  <span class="note">05 / VOICE</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="voice" aria-hidden="true"><span>03</span><svg><use href="#paw"/></svg></span>
@@ -1087,9 +1046,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </div>
 </section>
 
-<!-- ═════════ 07 / 犬小屋 : Profile ═════════ -->
+<!-- ═════════ 06 / 犬小屋 : Profile ═════════ -->
 <section class="sec" id="profile" aria-labelledby="h-prof">
-  <span class="note">07 / PROFILE</span>
+  <span class="note">06 / PROFILE</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="profile" aria-hidden="true"><span>04</span><svg><use href="#paw"/></svg></span>
@@ -1122,9 +1081,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </div>
 </section>
 
-<!-- ═════════ 08 / お散歩スナップ : Gallery ═════════ -->
+<!-- ═════════ 07 / お散歩スナップ : Gallery ═════════ -->
 <section class="sec s-cream" id="gallery" aria-labelledby="h-gal">
-  <span class="note">08 / GALLERY</span>
+  <span class="note">07 / GALLERY</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin dot" data-pin aria-hidden="true"></span>
@@ -1154,10 +1113,10 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </div>
 </section>
 
-<!-- ═════════ 09 / おやつ屋さん : Goods ═════════ -->
+<!-- ═════════ 08 / おやつ屋さん : Goods ═════════ -->
 <section class="sec" id="goods" aria-labelledby="h-goods">
   <svg class="peek r" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
-  <span class="note">09 / GOODS</span>
+  <span class="note">08 / GOODS</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin dot" data-pin aria-hidden="true"></span>
@@ -1177,10 +1136,10 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </div>
 </section>
 
-<!-- ═════════ 10 / 受付 : Works ═════════ -->
+<!-- ═════════ 09 / 受付 : Works ═════════ -->
 <section class="sec s-pink" id="works" aria-labelledby="h-works">
   <svg class="peek r" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
-  <span class="note">10 / WORKS</span>
+  <span class="note">09 / WORKS</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="works" aria-hidden="true"><span>05</span><svg><use href="#paw"/></svg></span>
