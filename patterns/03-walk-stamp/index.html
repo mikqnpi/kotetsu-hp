@@ -62,7 +62,7 @@ ul,ol{padding:0;list-style:none}
 .skip:focus{top:8px}
 .ico{width:1em;height:1em;fill:currentColor}
 .lab{font:700 11px/1.3 var(--f-disp);letter-spacing:.14em;text-transform:uppercase;color:var(--rose-d)}
-.note{position:absolute;right:20px;top:14px;font:700 11px/1 var(--f-disp);letter-spacing:.14em;color:var(--ol);opacity:.75;z-index:3}
+.note{position:absolute;right:20px;top:46px;font:700 11px/1 var(--f-disp);letter-spacing:.14em;color:var(--ol);opacity:.75;z-index:3}
 
 /* ───────── OPENING (#intro) ───────── */
 #intro{position:fixed;inset:0;z-index:99999;background:#171113;overflow:hidden;animation:inEnd .5s ease 1.75s forwards}
@@ -426,6 +426,7 @@ body{overflow-x:clip}
 .d{position:absolute;display:block;left:var(--l,auto);right:var(--r,auto);top:var(--t,auto);bottom:var(--b,auto);width:var(--w,120px);height:auto;z-index:2;
   transform:translate3d(0,var(--py,0px),0) rotate(var(--rot,0deg)) scaleX(var(--fx,1))}
 .d svg{display:block;width:100%;height:auto}
+.d.so{display:none}
 .bgd{position:absolute;inset:0;z-index:0;overflow:hidden}
 .bgd>svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .bgd .blk rect{fill:rgba(255,255,255,.5);stroke:#E4D3C5;stroke-width:2;stroke-dasharray:8 7}
@@ -455,7 +456,7 @@ body{overflow-x:clip}
 .song-art svg.d{width:var(--w,120px);filter:none}
 @media (max-width:900px){
   .d{display:none;left:var(--sl,auto);right:var(--sr,auto);top:var(--st,auto);bottom:var(--sb,auto);width:var(--sw,calc(var(--w)*.55))}
-  .d.m{display:block}
+  .d.m,.d.so{display:block}
   .song-art svg.d{width:var(--sw,calc(var(--w)*.55))}
   .walker{width:40px;height:47px}
   .counter .bell{width:64px;height:52px;top:-32px}
@@ -1016,7 +1017,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
         <rect x="37" y="76" width="10" height="58" rx="2" fill="#C99A68"/>
         <path d="M8 76V42Q8 14 42 14T76 42V76z" fill="#E8667F"/><path d="M8 76H76" stroke-width="3"/>
         <rect x="18" y="40" width="48" height="19" rx="3" fill="#FFFDF9"/>
-        <text x="42" y="54" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="10" letter-spacing=".6" fill="#C4344F" stroke="none">KOTETSU</text>
+        <text x="42" y="54" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="9.5" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#C4344F" stroke="none">KOTETSU</text>
         <path d="M18 28Q42 20 66 28" fill="none" stroke="#FBD3D9" stroke-width="2.4"/>
         <rect x="76" y="26" width="5" height="32" rx="2" fill="#C4344F"/><path d="M81 26h10v12H81z" fill="#C4344F"/>
       </g>
@@ -1208,6 +1209,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--w:124px;--r:-40px;--b:-6px;--sw:70px;--sr:-26px;--sb:-4px"><use href="#t-b"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 60 36" style="--w:76px;--l:68px;--b:6px"><use href="#bush"/></svg>
   <svg class="d m" data-decor="peek" aria-hidden="true" viewBox="0 0 200 124" style="--w:132px;--l:63%;--b:-28px;--sw:84px;--sl:26%;--sb:-22px"><use href="#s-peekhead"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--sw:30px;--sl:6px;--st:330px"><use href="#s-lamp"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--sw:58px;--sr:-10px;--st:292px;--w:58px"><use href="#t-a"/></svg>
+  <svg class="d so pg" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--sw:46px;--sl:14px;--sb:20px;--w:46px"><use href="#s-pigeon"/></svg>
   <div class="kv-in">
     <div class="map" id="map">
       <div class="map-halo" aria-hidden="true"></div>
@@ -1345,10 +1349,11 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-grass)" opacity=".8"/><rect width="100%" height="100%" fill="url(#pat-contour)"/><g class="blk"><rect x="-3%" y="30%" width="16%" height="26%" rx="24"/><rect x="70%" y="64%" width="36%" height="24%" rx="30"/></g><g class="msym"><circle cx="5%" cy="12%" r="17"/><text x="5%" y="12%">文</text></g></svg></div>
   <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-40px"><svg height="76"><rect width="100%" height="76" fill="url(#pat-hedge)"/></svg></div>
   <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:62px;--l:15%;--t:-86px;--sw:44px;--sl:56%;--st:-60px"><use href="#s-tail"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 196" style="--w:170px;--r:-34px;--t:40px"><use href="#s-vend"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 196" style="--w:170px;--r:-34px;--t:70px"><use href="#s-vend"/></svg>
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:78px;--r:196px;--t:20px;--sw:34px;--sr:8px;--st:16px"><use href="#s-lamp"/></svg>
   <svg class="d pg m" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--w:74px;--l:214px;--b:10px;--sw:44px;--sl:60px;--sb:8px"><use href="#s-pigeon"/></svg>
   <svg class="d pg" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--w:68px;--l:312px;--b:8px"><use href="#s-pigeon2"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-8px;--st:640px"><use href="#s-dande"/></svg>
   <span class="note">02 / VIDEOS</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1411,7 +1416,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <div class="seam" data-decor="seam" aria-hidden="true" style="top:-35px"><svg height="70"><rect width="100%" height="70" fill="url(#pat-cross)"/></svg></div>
   <div class="cshadow" data-decor="fx" aria-hidden="true"></div>
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 72 140" style="--w:48px;--l:150px;--t:-104px;--sw:30px;--sl:62px;--st:-60px"><use href="#s-stop"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--w:250px;--r:-80px;--t:-6px"><use href="#t-b"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--w:250px;--r:-80px;--t:72px"><use href="#t-b"/></svg>
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:34px;--l:46%;--b:34px;--rot:-12deg;--sw:22px;--sl:46%;--sb:20px" data-par=".05"><use href="#s-leaf"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:26px;--l:62%;--b:52px;--rot:24deg" data-par=".08"><use href="#s-leaf"/></svg>
   <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
@@ -1448,15 +1453,15 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <!-- ▼DECOR: song（花畑の地／道路標識の境目／音符の鳥・ギターケース・花壇・のぞき顔） -->
   <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-flower)" opacity=".75"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><g class="blk"><circle cx="24%" cy="44%" r="22%" style="fill:rgba(255,255,255,.45);stroke:#E4D3C5;stroke-width:2;stroke-dasharray:8 7"/></g></svg></div>
   <div class="seam" data-decor="seam" aria-hidden="true" style="top:-15px"><svg height="30"><rect width="100%" height="30" fill="url(#pat-road)"/></svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:230px;--r:70px;--t:-96px;--sw:120px;--sr:6px;--st:-50px">
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:230px;--r:70px;--t:-96px;--sw:120px;--sr:100px;--st:-78px">
     <use href="#s-pole"/>
     <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"><path d="M24 36H190L216 58L190 80H24z" fill="#FFFDF9"/><path d="M216 100H50L26 122L50 144H216z" fill="#FBD3D9"/><path d="M60 160H180L204 178L180 196H60z" fill="#E8C9A0"/></g>
     <g font-family="'RocknRoll One',sans-serif" fill="#2E2528"><text x="36" y="63" font-size="15" textLength="150" lengthAdjust="spacingAndGlyphs">この先 バンドスタンド 200m</text><text x="62" y="127" font-size="15" fill="#C4344F" textLength="130" lengthAdjust="spacingAndGlyphs">犬小屋 まで あと少し</text><text x="72" y="183" font-size="14" textLength="96" lengthAdjust="spacingAndGlyphs">♪ こてうた →</text></g>
   </svg>
-  <svg class="d nb" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:74px;--r:150px;--t:44px;--rot:-8deg" data-par=".10"><use href="#s-nbird"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:50px;--r:60px;--t:96px;--rot:6deg;--sw:34px;--sr:44px;--st:30px" data-par=".16"><use href="#s-nbird-b"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:38px;--r:262px;--t:80px;--rot:-4deg" data-par=".22"><use href="#s-nbird"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:30px;--r:330px;--t:30px;--rot:8deg" data-par=".28"><use href="#s-nbird-b"/></svg>
+  <svg class="d nb" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:74px;--r:300px;--t:64px;--rot:-8deg" data-par=".10"><use href="#s-nbird"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:50px;--r:372px;--t:34px;--rot:6deg;--sw:34px;--sr:300px;--st:34px" data-par=".16"><use href="#s-nbird-b"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:38px;--r:440px;--t:92px;--rot:-4deg" data-par=".22"><use href="#s-nbird"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:30px;--r:500px;--t:48px;--rot:8deg" data-par=".28"><use href="#s-nbird-b"/></svg>
   <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 200 124" style="--w:120px;--r:17%;--b:-22px;--sw:70px;--sr:18%;--sb:-18px"><use href="#s-peekhead"/></svg>
   <span class="note">04 / SONG</span>
   <div class="wrap">
@@ -1494,9 +1499,11 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <!-- ▼DECOR: voice（木陰の地／柵＋花壇の境目／噴水・木・落ち葉） -->
   <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><ellipse class="shade" cx="86%" cy="18%" rx="16%" ry="12%"/><ellipse class="shade" cx="74%" cy="30%" rx="12%" ry="9%"/><ellipse class="shade" cx="10%" cy="78%" rx="14%" ry="10%"/><g class="blk"><rect x="-4%" y="12%" width="14%" height="22%" rx="24"/></g></svg></div>
   <div class="seam" data-decor="seam" aria-hidden="true" style="top:-46px"><svg height="80"><rect y="52" width="100%" height="26" fill="#A5764B" stroke="#2E2528" stroke-width="2"/><rect y="0" width="100%" height="64" fill="url(#pat-fence)"/><rect y="28" width="100%" height="52" fill="url(#pat-bloom)"/></svg></div>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 60 80" style="--w:200px;--r:-60px;--t:-6px;opacity:.9"><use href="#t-a"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 60 80" style="--w:200px;--r:-60px;--t:60px;--sw:64px;--sr:-14px;--st:84px;opacity:.9"><use href="#t-a"/></svg>
   <div class="d fountain m" data-decor="prop" aria-hidden="true" style="--w:290px;--r:-50px;--b:-6px;--sw:130px;--sr:-30px;--sb:-4px"><svg viewBox="0 0 260 214"><use href="#s-fountain"/></svg><i></i><i></i></div>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:30px;--l:130px;--b:70px;--rot:18deg" data-par=".07"><use href="#s-leaf"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:700px"><use href="#s-lamp"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-10px;--st:1180px"><use href="#s-dande"/></svg>
   <span class="note">05 / VOICE</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1534,9 +1541,11 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
     <g style="fill:#E8667F"><use href="#paw" x="6" y="96" width="30" height="30" transform="rotate(-70 21 111)" opacity=".95"/><use href="#paw" x="52" y="70" width="28" height="28" transform="rotate(-62 66 84)" opacity=".8"/><use href="#paw" x="98" y="50" width="26" height="26" transform="rotate(-70 111 63)" opacity=".62"/><use href="#paw" x="140" y="24" width="24" height="24" transform="rotate(-60 152 36)" opacity=".42"/><use href="#paw" x="176" y="6" width="22" height="22" transform="rotate(-70 187 17)" opacity=".26"/></g>
   </svg>
   <svg class="d hyd m" data-decor="prop" data-decor-interactive id="hydrant" aria-hidden="true" viewBox="0 0 80 112" style="--w:84px;--r:26px;--b:20px;--sw:50px;--sr:8px;--sb:10px"><use href="#s-hydrant"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 92 140" style="--w:104px;--r:-22px;--t:30px"><use href="#s-mail"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 92 140" style="--w:104px;--r:-22px;--t:74px;--sw:54px;--sr:-6px;--st:128px"><use href="#s-mail"/></svg>
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 96 36" style="--w:84px;--l:150px;--b:22px;--rot:-8deg;--sw:50px;--sl:50px;--sb:6px"><use href="#s-bone"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 96 36" style="--w:52px;--l:260px;--b:44px;--rot:14deg"><use href="#s-bone"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-10px;--st:640px"><use href="#s-dande"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:1080px"><use href="#s-lamp"/></svg>
   <span class="note">06 / PROFILE</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1576,11 +1585,12 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)"/><ellipse class="shade" cx="30%" cy="40%" rx="18%" ry="8%" style="fill:#D9E4F2;opacity:.35"/><g class="blk"><rect x="-4%" y="20%" width="12%" height="30%" rx="26"/></g>
     <g transform="translate(1300 520)" stroke="#D9C3B6" fill="none" stroke-width="2"><circle r="46"/><circle r="36" stroke-dasharray="3 5"/><path d="M0 -62V62M-62 0H62"/><path d="M0 -44L8 0L0 44L-8 0z" fill="#EAD7C8"/><text x="0" y="-70" fill="#D2B8AA" stroke="none" font-family="RocknRoll One,sans-serif" font-size="15" text-anchor="middle">N</text></g></svg></div>
   <div class="bunt seam" data-decor="seam" aria-hidden="true" style="top:-84px"><svg height="110"></svg></div>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:380px;--r:-110px;--t:-10px;opacity:.95" data-par=".06"><use href="#s-cloud"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:200px;--r:380px;--t:64px;opacity:.9;--sw:110px;--sr:-30px;--st:36px" data-par=".1"><use href="#s-cloud"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 160 116" style="--w:190px;--r:64px;--t:46px;--rot:-6deg;--sw:84px;--sr:14px;--st:72px"><use href="#s-camera"/></svg>
+  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:380px;--r:-110px;--t:64px;opacity:.95" data-par=".06"><use href="#s-cloud"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:200px;--r:380px;--t:64px;opacity:.9;--sw:110px;--sr:-30px;--st:54px" data-par=".1"><use href="#s-cloud"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 160 116" style="--w:190px;--r:64px;--t:70px;--rot:-6deg;--sw:84px;--sr:14px;--st:84px"><use href="#s-camera"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 64 76" style="--w:62px;--l:150px;--b:30px;--rot:8deg"><use href="#s-film"/></svg>
   <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:56px;--r:5%;--b:-30px;--fx:-1"><use href="#s-tail"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:820px"><use href="#s-lamp"/></svg>
   <span class="note">07 / GALLERY</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1618,7 +1628,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-40px"><svg height="76"><rect width="100%" height="76" fill="url(#pat-hedge-b)"/></svg></div>
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:84px;--l:112px;--t:60px;--rot:-3deg;--sw:44px;--sl:34px;--st:40px"><use href="#s-nobori"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:120px;--r:-30px;--b:60px;--rot:4deg"><use href="#s-nobori"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 120 196" style="--w:150px;--r:80px;--t:20px;--sw:70px;--sr:12px;--st:34px"><use href="#s-gacha"/></svg>
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 120 196" style="--w:150px;--r:104px;--t:20px;--sw:70px;--sr:12px;--st:66px"><use href="#s-gacha"/></svg>
   <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
   <span class="note">08 / GOODS</span>
   <div class="wrap">
@@ -1645,7 +1655,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <!-- ▼DECOR: works（受付のタイル床／道路標識の境目／コーン・案内板・ベル） -->
   <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-tile)"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".5"/><g class="blk"><rect x="-4%" y="62%" width="14%" height="28%" rx="26"/></g></svg></div>
   <div class="seam" data-decor="seam" aria-hidden="true" style="top:-15px"><svg height="30"><rect width="100%" height="30" fill="url(#pat-road)"/></svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:220px;--r:150px;--t:-90px;--sw:110px;--sl:60px;--st:-46px">
+  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:220px;--r:330px;--t:-90px;--sw:110px;--sl:60px;--st:-46px">
     <use href="#s-pole"/>
     <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"><path d="M24 36H190L216 58L190 80H24z" fill="#FFFDF9"/><path d="M216 100H50L26 122L50 144H216z" fill="#FBD3D9"/></g>
     <g font-family="'RocknRoll One',sans-serif" fill="#2E2528"><text x="36" y="63" font-size="15" textLength="150" lengthAdjust="spacingAndGlyphs">受付 → まもなく</text><text x="62" y="127" font-size="15" fill="#C4344F" textLength="130" lengthAdjust="spacingAndGlyphs">ゴールまで 300m</text></g>
@@ -1653,6 +1663,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--w:54px;--l:96px;--b:30px"><use href="#s-cone"/></svg>
   <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--w:46px;--l:150px;--b:24px;--rot:6deg;--sw:30px;--sl:52px;--sb:12px"><use href="#s-cone"/></svg>
   <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 140" style="--w:120px;--r:-40px;--t:140px;--rot:4deg"><use href="#s-aframe"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-10px;--st:560px"><use href="#s-dande"/></svg>
+  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:1100px"><use href="#s-lamp"/></svg>
   <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
   <span class="note">09 / WORKS</span>
   <div class="wrap">

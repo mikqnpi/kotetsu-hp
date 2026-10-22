@@ -31,5 +31,6 @@ node tools/render-intro.mjs <案>    # オープニングのコマ送り
 node tools/overview.mjs             # 比較画像
 node tools/export-pages.mjs         # 全ページ画像（連番スライス）と閲覧ページ
 node tools/check-intro.mjs          # オープニングの自動終了・契約の確認
+node tools/check-decor.mjs          # v9 装飾の契約（各セクションの小物数・境目・本文への被り・密度）
 ```
 Google Fonts はオンライン時に読み込み。オフラインでは代替書体になります。

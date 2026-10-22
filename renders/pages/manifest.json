@@ -42,11 +42,11 @@
   "05-wantomo-zine": {
     "pc": {
       "slices": 10,
-      "height": 9354
+      "height": 9394
     },
     "sp": {
       "slices": 10,
-      "height": 13844
+      "height": 13900
     }
   }
 }
