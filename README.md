@@ -1,4 +1,23 @@
-# こてつ 公式サイト デザイン叩き台 v5（実キャラ準拠・テーマ性重視の3案）
+# こてつ 公式サイト — 5つのデザイン（v10）
+
+5案を、キャンバス／ドールハウス／折り地図／一日の空／二色刷りの冊子という、それぞれ異なるページ構造へ更新しました。設計は Opus 5.5。変更方針・参照技術は [v10の設計記録](docs/redesign-v10.md) を参照してください。
+
+公開用の比較一覧は `side-by-side.html`、各案は `patterns/`。`npm run build:site` で `site/` に公開用ファイルを生成します（デプロイは別操作）。
+
+```sh
+node tools/render-roughs.mjs
+node tools/check-interactions.mjs
+node tools/check-design.mjs
+node tools/check-intro.mjs
+node tools/check-kv.mjs
+node tools/check-decor.mjs
+node tools/build-overview.mjs
+npm run build:site
+```
+
+---
+
+## 以前の仕様記録（v5）
 
 こてつさんの実際のデザイン（赤いボブ、垂れ耳、黒いブルゾンの肉球ワッペン、首輪の肉球チャーム）と、本人の発信から決めた**3つの世界**。どの案も**オープニング演出つき**で、TOPから配信・歌・ボイス・プロフィール・お仕事へ行ける入口を、その世界の形で設計した色付きワイヤーフレームです。画像生成AI・公開済みイラストは使っていません。立ち絵は顔なしの仮シルエット、動画・日付・実績はすべて仮です。
 

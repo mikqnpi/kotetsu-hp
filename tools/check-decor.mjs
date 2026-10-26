@@ -1,7 +1,7 @@
 // Decor contract check for docs/brief-v9-decor.md §2.
 // Usage: node tools/check-decor.mjs [pattern-folder ...]   (default: all in patterns/)
 // For each pattern x device (PC 1440 / SP 390), with ?intro=0:
-//   - every content section (<section id>, <footer>) has >= MIN props/peeks and the page has seams between sections
+//   - report decor counts, without quotas: DESIGN-10 uses structural materials, not prop density
 //   - decor is aria-hidden and pointer-events:none (unless data-decor-interactive)
 //   - visible decor does not cover text (p,h1-h4,li,a,button,label,input,textarea,dt,dd,td,th) by > 12% of the text box
 //     (exempt with data-decor-overlap="ok", e.g. tape on a photo corner)
@@ -17,8 +17,8 @@ const all = fs.readdirSync('patterns', { withFileTypes: true })
   .map((d) => d.name).sort();
 const selected = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const devices = [
-  { key: 'pc', width: 1440, height: 900, minProps: 2 },
-  { key: 'sp', width: 390, height: 844, minProps: 1 },
+  { key: 'pc', width: 1440, height: 900, minProps: 0 },
+  { key: 'sp', width: 390, height: 844, minProps: 0 },
 ];
 
 function audit({ minProps }) {
@@ -80,15 +80,8 @@ function audit({ minProps }) {
     }
   }
   const overflowX = document.documentElement.scrollWidth - innerWidth;
-  // density: every window of height gapH must contain at least one visible prop/peek/seam
-  const gapH = innerWidth > 700 ? 900 : 1100;
-  const docH = document.documentElement.scrollHeight;
-  const dr = decor.filter((d) => /^(prop|peek|seam)$/.test(d.dataset.decor) && vis(d) && opacity(d) > 0.25)
-    .map((d) => abs(d.getBoundingClientRect())).filter((r) => r.r > 0 && r.l < innerWidth);
+  // A quiet canvas/sky/page need not contain a decorative object in every viewport.
   const gaps = [];
-  for (let y = 0; y + gapH <= docH; y += gapH / 3) {
-    if (!dr.some((r) => r.b > y && r.t < y + gapH)) gaps.push(Math.round(y));
-  }
   return { rows, totalSeams, gaps, issues: [...new Set(issues)].slice(0, 20), overlaps: overlaps.slice(0, 30), overflowX, decorCount: decor.length };
 }
 
@@ -111,7 +104,7 @@ try {
         merged.overflowX = Math.max(merged.overflowX, r.overflowX);
         for (const o of r.overlaps) if (!o.unverified && !merged.overlaps.some((m) => m.decor === o.decor && m.text === o.text)) merged.overlaps.push(o);
       }
-      const minSeams = Math.max(3, Math.floor(merged.rows.length * 0.6));
+      const minSeams = 0; // Structural materials need not use decorative seams.
       const badRows = merged.rows.filter((r) => !r.ok);
       const ok = !badRows.length && merged.totalSeams >= minSeams && !merged.issues.length && !merged.overlaps.length && merged.overflowX <= 1 && !merged.gaps.length;
       if (!ok) fail++;

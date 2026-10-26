@@ -9,27 +9,26 @@
 
  ┌─ 素材差し替えガイド（仮画像 → 正式素材）──────────────────────────────┐
   │ すべての画像枠は data-slot 属性つき（推奨サイズは data-rec）。URL に ?slots=1 を付けると、全スロットの         │
-  │ 青い点線枠と「名前 / 表示サイズ / 推奨サイズ」を重ねて確認できます（立ち絵は頭部ゾーン＝上22%も帯で表示）。    │
+  │ 青い点線枠と「名前 / 表示サイズ / 推奨サイズ」を重ねて確認できます（胸像は頭部ゾーン＝上60%も帯で表示）。    │
   │  data-slot="kv"            立ち絵（全身・透過PNG/WebP・縦長 1:2 / 推奨 1200x2400px、最低 900x1800）            │
   │                            → <figure class="kv-slot"> 内の <svg> を <img src="assets/kv.png" alt="こてつ"> に置換するだけ。│
   │                            素材内の位置の想定: 髪の頂点＝上から3% / 顔の中心＝11% / あご＝19% / 足先＝98%、左右8%余白。     │
-  │                            【フレーミング v8】KV = data-crop="full"（PC・SP とも全身 1:2）。理由：散歩は「歩く姿と足元」。  │
-  │                            首輪→リード→足元の地面ラインまで全身で見せる。足先は地面の点線＋影に接地（切れ端なし）。      │
+  │                            KV = data-crop="bust"（PC・SP とも切符の胸像 4:5）。顔が読めるサイズで地図の相棒を紹介。       │
+  │                            元素材は全身のまま共用。幅172%・上-3.2%で胸像へ切り出し、首から下は切符の内側で裁ち落とす。    │
   │                            プリセット: full 1:2 幅100% / knee 2:3 / waist 1:1 幅110% / bust 4:5 幅172%（object-fit は使わない）│
   │                            微調整は CSS 変数のみ: --kv-x --kv-y --kv-scale（位置・拡大）/ --kv-w --kv-top（上級）            │
   │  data-slot="profile-bust"  プロフィールの胸像 data-crop="bust"（枠 4:5）。kv と同じ素材を切り出し、下端は額縁で裁ち落とし │
   │  data-slot="kv-mini"       認定カードの顔写真 data-crop="bust"（証明写真・枠 4:5）。同素材の流用。顔にスタンプは被せない     │
-  │  data-slot="map-art"       TOPの散歩マップ（842x530。SVG #mapart。イラスト化も可。リードは別レイヤー .leash-pc）       │
+  │  data-slot="map-art"       TOPの散歩マップ（842x530。SVG #mapart。元の地図SVGを共用。折り目はCSSの別レイヤー）       │
   │  data-slot="video-16x9" data-rec="1280x720" / "thumb-16x9" / "shorts-9x16" / "snap-4x3" / "goods-1x1" / "voice-cover-1x1" / "logo-3x2"      │
   │                            各比率の枠（YouTube埋め込み時は iframe を同サイズで置換）                                   │
   │ 色・書体は :root の CSS 変数、文言は「▼COPY:xxx 〜 ▲COPY:xxx」コメントで囲った各ブロックを書き換えるだけ。            │
   │ 追加コンテンツ（新衣装・記念ボイス等）は class="soon" の「準備中」枠をコピーして追加。                                │
   │ 通常ナビ（#gn）と5入口（.stop）は data-stop キーで連動。スタンプ状態は localStorage 'kotetsu-walk-stamps'。            │
-  │ 【装飾 v9】町並みの装飾はすべて data-decor 付き（bg=地 / seam=境目 / prop=小物 / peek=こてつの気配 / fx=仕掛け）。       │
-   │   各セクション冒頭の「▼DECOR」コメントの下に並ぶ。増減は該当の要素を削除/複製するだけ（本文には影響なし）。              │
-   │   位置は style の --l --r --t --b と幅 --w（SPは --sl --sr --st --sb --sw。class="m" の付いた小物だけSPに出る）。         │
-   │   小物の絵は <symbol id="s-…">（DECOR DEFS）。境目は pat-hedge / pat-cross / pat-fence / pat-cobble 等のパターン。       │
-   │   クリックできる仕掛け＝ data-decor-interactive（消火栓 #hydrant・ハト .pg）。散歩道の描画は JS の buildRail()。         │
+  │ DESIGN-10: 全体は街路グリッドと折り目を持つ一枚の紙地図。色帯・スカラップ・散らし小物は使わない。                 │
+   │   ヒーローは胸像の切符と大きな地図。本文は折り返し付き紙面、見出しはルートのスタンプ地点に立つ道しるべ。             │
+   │   buildRail() は共通の寄り道スタンプ状態に連動。スクロール用の別スタンプ状態やカーソル軌跡は作らない。               │
+   │   reduced-motion ではルート更新も押印もアニメーションせず、収集状態だけを表示する。                               │
    │ URL: ?intro=0 でオープニング即スキップ / ?intro=hold で撮影用に残す / ?slots=1 でスロット確認モード。                  │
   └──────────────────────────────────────────────────────────────┘
 -->
@@ -120,11 +119,8 @@ ul,ol{padding:0;list-style:none}
 .walker{position:absolute;left:0;top:0;z-index:2;width:52px;height:61px;display:block;pointer-events:none;will-change:transform}
 .walker svg{width:100%;height:100%}
 .wrap{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 40px 0 calc(40px + var(--gut))}
-.sec{position:relative;padding:110px 0 100px;--band:var(--milk);background:var(--band)}
-.sec::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 12px 14px,var(--band) 11.5px,transparent 12px) 0 0/24px 14px repeat-x}
-.sec.s-cream{--band:var(--cream)}
-.sec.s-pink{--band:var(--pink-l)}
-.sec.s-cream{background-image:radial-gradient(var(--sand) 1.3px,transparent 1.6px);background-size:24px 24px}
+.sec{position:relative;padding:110px 0 100px;background:transparent}
+
 .sec-head{position:relative;margin-bottom:46px}
 .rail-pin{position:absolute;left:calc(-1 * var(--gut) - 4px);top:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   background:var(--rose-d);color:#fff;font:400 16px/1 var(--f-disp);border:3px solid #fff;box-shadow:0 0 0 2px var(--rose-d),0 4px 0 rgba(124,85,96,.25)}
@@ -380,7 +376,7 @@ ul,ol{padding:0;list-style:none}
 
 /* ───────── GOAL / FOOTER ───────── */
 .goal{position:relative;margin-top:30px;padding:100px 0 40px;background:var(--pink);background-image:radial-gradient(#F6BCC6 1.5px,transparent 1.8px);background-size:22px 22px}
-.goal::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 12px 14px,var(--pink) 11.5px,transparent 12px) 0 0/24px 14px repeat-x}
+
 .goal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center}
 .goal h2{margin-top:14px;font:400 clamp(40px,5vw,66px)/1.1 var(--f-disp)}
 .goal h2 small{display:block;font:400 clamp(26px,3vw,40px)/1.2 var(--f-sig);color:var(--rose-d);margin-bottom:6px}
@@ -412,66 +408,15 @@ ul,ol{padding:0;list-style:none}
 #cert-modal h2{font:400 26px/1.4 var(--f-disp);color:#fff;margin-bottom:18px}
 #cert-modal .close{margin-top:22px}
 
-/* ───────── DECOR v9 : 散歩道の町並み（data-decor で全部拾える）─────────
-   L0 bg=地 / L1 seam=境目 / L2 prop=散らし / L3 peek=こてつの気配 / L4 fx=仕掛け。すべて aria-hidden・pointer-events:none。
-   位置は --l --r --t --b（PC）と --sl --sr --st --sb --sw（SP）。SPは .m が付いた小物だけ表示。 */
-body{overflow-x:clip}
-.page{overflow-x:clip}
-.kv,.sec,.goal{overflow-x:clip}
-.sec::before,.goal::before{display:none}
-.bench .blanket{display:none}
+/* A single paper ground; route and collection stamps are the decor. */
+body,.page,.kv,.sec,.goal{overflow-x:clip}
 [data-decor]{pointer-events:none}
-[data-decor-interactive]{pointer-events:auto}
-.sec-head h2{width:fit-content;max-width:100%}
-.d{position:absolute;display:block;left:var(--l,auto);right:var(--r,auto);top:var(--t,auto);bottom:var(--b,auto);width:var(--w,120px);height:auto;z-index:2;
-  transform:translate3d(0,var(--py,0px),0) rotate(var(--rot,0deg)) scaleX(var(--fx,1))}
-.d svg{display:block;width:100%;height:auto}
-.d.so{display:none}
-.bgd{position:absolute;inset:0;z-index:0;overflow:hidden}
-.bgd>svg{position:absolute;left:0;top:0;width:100%;height:100%}
-.bgd .blk rect{fill:rgba(255,255,255,.5);stroke:#E4D3C5;stroke-width:2;stroke-dasharray:8 7}
-.bgd .msym circle{fill:none;stroke:#D9C3B6;stroke-width:2}
-.bgd .msym text{font:700 17px var(--f-disp);fill:#D2B8AA;text-anchor:middle;dominant-baseline:central}
-.bgd .shade{fill:#E7B9C3;opacity:.28}
-.seam{position:absolute;left:0;right:0;z-index:1;overflow:visible}
-.seam>svg{display:block;width:100%;overflow:visible}
-.seam.hz{z-index:4}
-.pg{transition:transform .9s cubic-bezier(.3,.7,.3,1),opacity .9s}
-.pg.fly{transform:translate3d(170px,-230px,0) rotate(-14deg) scaleX(var(--fx,1));opacity:0}
-.hyd{cursor:pointer}
-.stp{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
-.stp.on{animation:stpop .55s cubic-bezier(.3,1.5,.5,1) forwards}
-@keyframes stpop{0%{opacity:0;transform:scale(2)}55%{opacity:.95;transform:scale(.88)}100%{opacity:var(--ink-o,.8);transform:scale(1)}}
-.wag{transform-origin:50% 100%;animation:wag 3.4s ease-in-out infinite}
-@keyframes wag{0%,100%{transform:translate3d(0,var(--py,0px),0) rotate(-6deg)}50%{transform:translate3d(0,var(--py,0px),0) rotate(7deg)}}
-.fountain i{position:absolute;left:50%;top:66.5%;width:62%;height:15%;margin:-7.5% 0 0 -31%;border:2.5px solid rgba(255,255,255,.95);border-radius:50%;opacity:0;animation:rip 4.4s ease-out infinite}
-.fountain i+i{animation-delay:2.2s}
-@keyframes rip{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.04)}}
-.cshadow{position:absolute;left:-14%;top:-120px;width:560px;height:230px;border-radius:50%;z-index:1;background:radial-gradient(closest-side,rgba(124,85,96,.11),rgba(124,85,96,0));animation:cdrift 80s linear infinite}
-@keyframes cdrift{from{transform:translateX(0)}to{transform:translateX(1900px)}}
-.kun{position:absolute;left:0;top:0;z-index:6;background:#FFFDF9;border:2px solid var(--ink);border-radius:18px;padding:7px 13px 6px;font:400 15px/1.3 var(--f-hand);color:var(--ink);white-space:nowrap;opacity:0;transform:translate(0,8px) scale(.9);transition:opacity .25s,transform .25s}
-.kun::after{content:"";position:absolute;left:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:9px solid var(--ink);border-left:0}
-.kun.show{opacity:1;transform:none}
-.bunt{height:110px}
-.counter .bell{width:84px;height:69px;top:-44px;right:16px}
-.board .leg{position:absolute;bottom:-86px;width:20px;height:86px;border:2px solid var(--ink);border-top:0;background:var(--camel);z-index:-1;border-radius:0 0 4px 4px}
 .song-art{position:relative}
-.song-art svg.d{width:var(--w,120px);filter:none}
-@media (max-width:900px){
-  .d{display:none;left:var(--sl,auto);right:var(--sr,auto);top:var(--st,auto);bottom:var(--sb,auto);width:var(--sw,calc(var(--w)*.55))}
-  .d.m,.d.so{display:block}
-  .song-art svg.d{width:var(--sw,calc(var(--w)*.55))}
-  .walker{width:40px;height:47px}
-  .counter .bell{width:64px;height:52px;top:-32px}
-  .board .leg{bottom:-60px;height:60px}
-}
-@media (prefers-reduced-motion:reduce){.wag,.fountain i,.cshadow{animation:none!important}.cshadow{left:38%}.pg{transition:none}.stp,.stp.on{animation:none!important;opacity:var(--ink-o,.8);transform:none}.fountain i{opacity:.6;transform:scale(.7)}.fountain i+i{display:none}}
-
 /* ───────── ?slots=1 確認モード（通常表示には影響しない）───────── */
 html.show-slots [data-slot]{outline:2px dashed #2F7BFF;outline-offset:-2px}
 html.show-slots [data-slot]>.slot-tag{position:absolute;left:4px;top:4px;z-index:50;max-width:calc(100% - 8px);font:700 11px/1.4 Consolas,'Courier New',monospace;letter-spacing:0;text-transform:none;color:#fff;background:rgba(47,123,255,.94);padding:3px 6px;border-radius:4px;pointer-events:none;white-space:normal;text-align:left}
 html.show-slots [data-slot="kv"]>.slot-tag,html.show-slots [data-slot="profile-bust"]>.slot-tag{top:auto;bottom:6px}
-html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）";position:absolute;left:0;right:0;top:0;height:22%;z-index:40;background:rgba(47,123,255,.14);border-bottom:2px dashed #2F7BFF;color:#2F7BFF;font:700 11px/1 Consolas,monospace;padding:4px 6px;pointer-events:none}
+html.show-slots [data-slot="kv"]::before{content:"BUST / head zone";position:absolute;left:0;right:0;top:0;height:60%;z-index:40;background:rgba(47,123,255,.14);border-bottom:2px dashed #2F7BFF;color:#2F7BFF;font:700 11px/1 Consolas,monospace;padding:4px 6px;pointer-events:none}
 
 /* ───────── RESPONSIVE ───────── */
 @media (max-width:1280px){
@@ -569,6 +514,78 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   .logos{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.peek{transition:none}}
+/* ───────── DESIGN-10: 折り目のついた、一枚のお散歩マップ ───────── */
+body{background:#D8C6AD}
+.hd{background:#FFF8EEF5;border-bottom:1px solid #BDA88C;backdrop-filter:none}
+.page{max-width:1440px;margin-inline:auto;background-color:#FBF3E2;background-image:linear-gradient(90deg,transparent 98.7%,#A68D6B33 99%,#FFFDF9 99.5%,transparent 100%),linear-gradient(0deg,transparent 98.8%,#A68D6B33 99%,#FFFDF9 99.5%,transparent 100%),linear-gradient(#9DABAA1A 1px,transparent 1px),linear-gradient(90deg,#9DABAA1A 1px,transparent 1px);background-size:33.333% 100%,100% 860px,64px 64px,64px 64px;box-shadow:0 0 40px #785F3E30}
+.sec,.goal,.bench{background:transparent;padding-block:92px}
+.sec::before,.goal::before,.blanket,.note,.stopno,.sign i,.map-halo,.leash-pc,.leash-sp,.walker,.kun,.cshadow{display:none}
+.kv{padding:42px 0 54px}.kv-in{padding-inline:44px}.map{aspect-ratio:1272/820}
+.cart{left:40%;top:0;width:58%}.cart .lab{border:0;background:none;padding:0;border-radius:0;font-family:var(--f-hand);font-size:14px;letter-spacing:.12em}
+.cart .sig{font-size:66px}.cart h1{font-size:40px}.cart p{background:none;padding:0;border-radius:0;font-size:14px}
+.hero-fig{left:1%;top:5%;height:auto;width:37%;aspect-ratio:4/5;transform:rotate(-3deg);border:12px solid #FFFDF9;border-bottom-width:52px;background:#FBD3D9;box-shadow:8px 12px 0 #8D77542B}
+.hero-fig .kv-slot{position:relative;left:auto;top:auto;width:100%;height:100%;aspect-ratio:4/5;overflow:hidden;transform:none;background:radial-gradient(ellipse at 50% 30%,#FFFDF9,#FBD3D9)}
+.hero-fig .kv-slot>svg{filter:none}
+.hero-fig::before{content:"";position:absolute;right:-12px;top:-12px;width:32px;height:32px;background:linear-gradient(45deg,#D7CBB5 50%,#FBF3E2 50%);z-index:3}
+.hero-fig::after{content:"こてつと、よりみち。";position:absolute;left:0;right:0;bottom:-40px;height:auto;background:none;text-align:center;font:400 clamp(13px,1.5vw,20px)/1.5 var(--f-hand);color:var(--rose-d)}
+.hero-fig .ground{display:none}
+.map-clip{left:40%;top:27%;width:60%;height:70%;border-radius:0;border:1px solid #BFA98C;background:#F6ECD8;box-shadow:5px 7px 0 #8D775426}
+.map-clip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#8B725333 50%,#FFFDF9AA 50.4%,transparent 51%),linear-gradient(0deg,transparent 49.5%,#8B725333 50%,#FFFDF9AA 50.4%,transparent 51%);pointer-events:none}
+.stampcard{left:0;right:auto;top:auto;bottom:0;width:29%;border-radius:0;padding:14px;background:#FFFDF9;border:1px solid #BDA88C;box-shadow:4px 6px 0 #8D775426;transform:rotate(1deg)}
+.stampcard header{flex-wrap:wrap}.stampcard header b{font-size:12px}.stampcard .fold{border-radius:0;font-size:10px;padding:6px}
+.slots .ring{width:36px;height:36px}.slots li{font-size:9px}.sc-foot{font-size:10px;align-items:flex-start}.sc-foot button{font-size:10px}
+.stop{width:164px}.sign{border-radius:0;border:2px solid #A76B67;background:#FFFDF9;padding:22px 10px 12px;box-shadow:3px 4px 0 #A9885C30}
+.sign b{font-size:18px}.sign em{font-size:11px}.pin{border-radius:50%;width:34px;height:34px}.pin>span{font-size:0}.pin>span::after{content:"・";font-size:18px}
+.kv-cue{font-size:15px;line-height:1.8;margin-top:28px}
+.sec-head{margin-bottom:38px;padding-top:0}
+.sec-head::before{content:"";position:absolute;left:calc(-1 * var(--gut) + 32px);top:28px;width:calc(var(--gut) - 22px);height:3px;background:var(--rose-d)}
+.sec-head h2{position:relative;display:inline-block;margin:0;padding:14px 34px 16px 20px;font-size:clamp(27px,3vw,39px);line-height:1.2;color:#FFFDF9;background:var(--rose-d);clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%);border-left:5px solid #8F2039;letter-spacing:.01em}
+.sec-head h2 small{display:none}.sec-head .hand{font-size:16px;margin-top:18px;max-width:42em}
+.rail-pin{top:10px;border-radius:50%;width:42px;height:42px;background:#FBF3E2;border:2px dashed var(--rose-d);color:var(--rose-d);box-shadow:none}
+.rail-pin>span{font-size:0}.rail-pin>span::after{content:"・";font-size:22px}.rail-pin.is-got{background:#FBF3E2;border:2px solid var(--rose-d);transform:rotate(-9deg)}.rail-pin.is-got svg{fill:var(--rose-d)}
+.rail-pin.dot{background:#FBF3E2;border:2px solid var(--rose-d);box-shadow:none}
+.btn,.btn.ghost,.chip,.tab{border-radius:2px}.tab{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-right:25px;background:#E9DDC5;border-color:#BBA88C}
+.board,.paper,.vmain .frame,.vitem,.vc,.soon,.pf-card,.pf-art .kv-slot,.fa,.shop-in,.counter,.cert,.song-art{border-radius:0;border:1px solid #BDA88C;background-color:#FFFDF9;box-shadow:5px 7px 0 #8D775426}
+.board{padding:28px;background:#EDE4D2;gap:28px;transform:rotate(-.4deg)}
+.paper{padding:24px 20px}.paper::before{left:auto;right:0;top:0;width:24px;height:24px;margin:0;background:linear-gradient(45deg,#DCCAB0 50%,#EDE4D2 50%);border-radius:0;box-shadow:none}
+.paper.feat{background:#F4DFD8;border:1px solid #C5A297}.paper.feat .ribbon{right:0;top:30px}.paper .soonbox{border-radius:0;background:#FFF8EE}
+.vmain .frame{padding:12px;background:#FFFDF9;transform:rotate(-.6deg)}.player,.thumb,.short,.vc .cover,.soon .cover,.good .slot,.logos .slot{border-radius:0}
+.vitem{padding:12px;background:#FFFDF9}.vitem:nth-child(even){transform:rotate(.7deg)}
+.vmain .frame::after,.vc::after,.pf-card::after,.counter::after,.shop-in::after{content:"";position:absolute;right:0;top:0;width:25px;height:25px;background:linear-gradient(45deg,#DBCBB3 50%,#FBF3E2 50%);pointer-events:none}
+.song-art{padding:22px;background:#FFFDF9;transform:rotate(-2deg)}.song-art svg{filter:none}.song-txt{padding:20px}.song-txt p{font-size:16px}
+.staff{background:#FFFDF9B3;padding:30px 12px 20px;border-block:1px solid #BDA88C}.note-it b{font-size:17px}
+.vc{position:relative;padding:22px 18px;background:#FFFDF9}.vc:nth-child(2){transform:rotate(-.6deg)}.vc h3{font-size:18px}.soon{background:#F2E4CE;padding-top:32px}.soon .tagc{border-radius:0}.soon .cover{border:1px solid #BDA88C}
+.pf-art .kv-slot{width:min(100%,400px);border:12px solid #FFFDF9;border-bottom-width:36px;transform:rotate(-2deg);background:#F4DFD8}.pf-card{padding:30px;transform:rotate(.6deg)}.goal-tx{border-radius:0;background:#F3E7D0}
+.snaps{gap:30px}.snap{border-radius:0;padding:12px 12px 38px;border:1px solid #BDA88C;box-shadow:4px 6px 0 #8D775426}.snap::before,.snap::after{display:none}
+.fa{padding:26px;border-style:dashed}.shop{padding-top:0}.awn{display:none}.shop-in{position:relative;padding:28px;background:#FFFDF9}.good{padding:10px;border:1px dashed #BDA88C}
+.menu-list li{border-radius:0;background:#FFFDF9;border:1px solid #BDA88C}.menu-list .n{border-radius:0;background:#EDE4D2}.kit{border-radius:0;background:#F3E7D0;border:1px dashed #BDA88C}
+.counter{padding:32px 26px}.counter .bell{display:none}.fld input,.fld textarea,.radios label{border-radius:2px;border-color:#BDA88C}.cert{transform:rotate(-2deg);background:#FFFDF9;background-image:none}.cert-photo{border-radius:0}
+.sl,.thumb .t{display:none}.show-slots .sl,.show-slots .thumb .t{display:block}
+.goal{margin-top:0;padding-bottom:36px}.goal h2{font-size:46px}.foot{border-top-color:#BDA88C}
+@media(prefers-reduced-motion:no-preference){.rail-progress{transition:stroke-dashoffset .65s ease}.rail-pin.is-got svg{animation:map-stamp .35s ease-out}@keyframes map-stamp{from{opacity:.2;transform:scale(1.5)}to{opacity:1;transform:scale(1)}}}
+@media(max-width:1180px){
+ .kv-in{padding-inline:30px}.map{display:grid;grid-template-columns:1fr 1fr;gap:28px;aspect-ratio:auto}
+ .cart{position:relative;left:auto;top:auto;width:auto;order:0;grid-column:1/-1}.cart .sig{font-size:54px}.cart h1{font-size:34px}
+ .hero-fig{position:relative;left:auto;top:auto;width:240px;max-width:100%;height:auto;order:1;justify-self:center;aspect-ratio:4/5}.hero-fig .kv-slot{position:relative;width:100%;height:100%;max-width:none;left:auto;top:auto;transform:none;aspect-ratio:4/5}
+ .stampcard{position:relative;left:auto;top:auto;bottom:auto;width:100%;order:2;align-self:center;transform:rotate(1deg)}
+ .map-clip{position:relative;display:block;left:auto;top:auto;width:100%;height:auto;aspect-ratio:842/530;order:3;grid-column:1/-1}
+ .stops{position:relative;order:4;grid-column:1/-1;padding-left:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stops::before{display:none}
+ .stop{display:block;position:relative;left:auto;top:auto;transform:none;width:auto;border-radius:0;padding:12px 12px 12px 42px;border:1px solid #BDA88C;background:#FFFDF9;box-shadow:3px 4px 0 #8D775426}
+ .stop .sicon{display:none}.stop .pin{left:4px;top:16px;margin:0;width:28px;height:28px}.stop .sign{padding:0;border:0;box-shadow:none;background:none}.sign b{font-size:18px}.sign em{font-size:11px}
+ .stop:last-child{grid-column:1/-1}.got-mark{width:28px;height:28px;right:-4px;top:-10px}
+}
+@media(max-width:900px){
+ .sec,.goal{padding-block:70px}.wrap{padding-right:22px}.sec-head h2{font-size:27px;padding:15px 27px 15px 16px}.sec-head .hand{font-size:14px}.sec-head::before{left:calc(-1 * var(--gut) + 24px);width:calc(var(--gut) - 14px);top:26px}
+ .rail-pin{width:32px;height:32px;top:11px}.rail-pin.dot{top:16px}.rail-pin svg{width:18px}
+ .kv-in{padding-inline:22px}.map{gap:24px 16px;grid-template-columns:1fr}.cart{grid-column:1}.cart h1{font-size:30px}.cart p{font-size:13px;border-radius:0}
+ .hero-fig{width:300px;border-width:9px;border-bottom-width:40px}.hero-fig::before{right:-9px;top:-9px}.hero-fig::after{bottom:-31px;font-size:15px}
+ .stampcard{order:5;grid-column:1;max-width:380px;justify-self:center}.stampcard header b{font-size:13px}.slots .ring{width:40px;height:40px}.slots li{font-size:10px}.sc-foot{font-size:11px}
+ .map-clip{order:2;grid-column:1}.stops{order:3;grid-column:1;gap:12px}.sign b{font-size:16px}.sign em{font-size:10px}.stop{padding:14px 8px 12px 36px}.stop .pin{width:26px;height:26px;left:3px}
+ .board{padding:20px 14px;gap:22px}.paper{padding:22px 16px}.vgrid{gap:26px}.vitem{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px}.vitem h4{font-size:13px}
+ .song-art{padding:14px}.song-txt{padding:10px 0}.vc{padding:20px 14px}.vc h3{font-size:17px}.pf-card{padding:25px 18px}.pf-card dl{grid-template-columns:80px minmax(0,1fr)}
+ .snaps{gap:24px 14px}.snap{padding:8px 8px 30px}.snap figcaption{font-size:11px}.shop-in{padding:20px 12px;gap:18px 12px}.good{padding:6px}.good b{font-size:12px}
+ .counter{padding:28px 18px}.goal h2{font-size:36px}.goal p.lead{font-size:15px}.cert-top{flex-wrap:wrap}.cert-body{grid-template-columns:84px minmax(0,1fr)}.cert-body dd{font-size:13px}.cert-stamps{padding-inline:10px;gap:2px}.cert-stamps .ring{width:33px;height:33px}
+}
 </style>
 </head>
 <body>
@@ -789,7 +806,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   </defs>
 </svg>
 
-<!-- ▼ DECOR DEFS（v9 装飾：パターン＝地・境目 / シンボル＝町の小物）。すべてインラインSVG。輪郭は #2E2528 2px。 -->
+<!-- Route node -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <!-- 境目: 生け垣（A: 緑に花ぽつぽつ） -->
@@ -1206,15 +1223,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 01 / KV : リードの持ち手から、お散歩がはじまる ═════════ -->
 <section class="kv" id="top" aria-labelledby="kv-h">
-  <!-- ▼DECOR: kv（地・小物・のぞき）。増減は data-decor の要素ごと削除/複製するだけ -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".8"/><g class="blk"><rect x="-2%" y="58%" width="22%" height="34%" rx="26"/><rect x="82%" y="62%" width="22%" height="30%" rx="26"/></g><g class="msym"><circle cx="95.5%" cy="52%" r="17"/><text x="95.5%" y="52%">〒</text></g></svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:60px;--l:-8px;--b:8px;--sw:34px;--sl:-6px;--sb:8px"><use href="#s-lamp"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--w:124px;--r:-40px;--b:-6px;--sw:70px;--sr:-26px;--sb:-4px"><use href="#t-b"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 60 36" style="--w:76px;--l:68px;--b:6px"><use href="#bush"/></svg>
-  <svg class="d m" data-decor="peek" aria-hidden="true" viewBox="0 0 200 124" style="--w:132px;--l:63%;--b:-28px;--sw:84px;--sl:26%;--sb:-22px"><use href="#s-peekhead"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--sw:30px;--sl:6px;--st:330px"><use href="#s-lamp"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--sw:58px;--sr:-10px;--st:292px;--w:58px"><use href="#t-a"/></svg>
-  <svg class="d so pg" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--sw:46px;--sl:6px;--st:300px;--w:46px"><use href="#s-pigeon"/></svg>
+  <!-- Route node -->
+
   <div class="kv-in">
     <div class="map" id="map">
       <div class="map-halo" aria-hidden="true"></div>
@@ -1264,7 +1274,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
       </div>
 
       <div class="cart">
-        <span class="lab">01 / KV ・ #こてとお散歩</span>
+        <span class="lab">今日の、よりみち</span>
         <!-- ▼COPY:hero -->
         <span class="sig">Kotetsu</span>
         <h1 id="kv-h"><i>#</i>こてとお散歩</h1>
@@ -1272,9 +1282,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
         <!-- ▲COPY:hero -->
       </div>
 
-      <!-- 立ち絵：1:2 の器。本番は <svg> を <img src="assets/kv.png" alt="こてつ"> に置換 -->
+      <!-- 立ち絵：4:5 の胸像切符。本番は <svg> を <img src="assets/kv.png" alt="こてつ"> に置換 -->
       <div class="hero-fig">
-        <figure class="kv-slot" data-slot="kv" data-crop="full" data-rec="1200x2400">
+        <figure class="kv-slot" data-slot="kv" data-crop="bust" data-rec="1200x2400">
           <svg viewBox="0 0 500 1000" role="img" aria-label="こてつの立ち絵（仮シルエット）"><use href="#dogfig" width="500" height="1000"/></svg>
         </figure>
         <span class="ground" aria-hidden="true"></span>
@@ -1348,22 +1358,15 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 <!-- ═════════ 02 / 休憩ベンチ : Videos ═════════ -->
 <section class="sec bench" id="stream" aria-labelledby="h-bench">
   <div class="blanket" aria-hidden="true"></div>
-  <!-- ▼DECOR: stream（芝生の地／生け垣の境目／街灯・自販機・ハト・しっぽ） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-grass)" opacity=".8"/><rect width="100%" height="100%" fill="url(#pat-contour)"/><g class="blk"><rect x="-3%" y="30%" width="16%" height="26%" rx="24"/><rect x="70%" y="64%" width="36%" height="24%" rx="30"/></g><g class="msym"><circle cx="5%" cy="12%" r="17"/><text x="5%" y="12%">文</text></g></svg></div>
-  <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-40px"><svg height="76"><rect width="100%" height="76" fill="url(#pat-hedge)"/></svg></div>
-  <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:62px;--l:15%;--t:-86px;--sw:44px;--sl:56%;--st:-60px"><use href="#s-tail"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 196" style="--w:170px;--r:-34px;--t:70px"><use href="#s-vend"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:78px;--r:196px;--t:20px;--sw:34px;--sr:8px;--st:16px"><use href="#s-lamp"/></svg>
-  <svg class="d pg m" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--w:74px;--l:214px;--b:10px;--sw:44px;--sl:60px;--sb:8px"><use href="#s-pigeon"/></svg>
-  <svg class="d pg" data-decor="prop" data-decor-interactive aria-hidden="true" viewBox="0 0 92 80" style="--w:68px;--l:312px;--b:8px"><use href="#s-pigeon2"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-8px;--st:640px"><use href="#s-dande"/></svg>
+  <!-- Route node -->
+
   <span class="note">02 / VIDEOS</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="stream" aria-hidden="true"><span>01</span><svg><use href="#paw"/></svg></span>
       <span class="stopno"><svg><use href="#paw"/></svg>STOP 01 ・ 配信 STREAM</span>
       <!-- ▼COPY:bench -->
-      <h2 id="h-bench">休憩ベンチ<small>Stream &amp; Videos</small></h2>
+      <h2 id="h-bench">休憩ベンチ</h2>
       <p class="hand">ちょっとひと休み。いまの配信、見ていってね。朝活・ゲーム・雑談・歌まで、気になるタブを選んでね。</p>
       <!-- ▲COPY:bench -->
     </div>
@@ -1413,27 +1416,20 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 </section>
 
 <!-- ═════════ 03 / お知らせ掲示板 : News ═════════ -->
-<section class="sec s-cream" id="news" aria-labelledby="h-news">
-  <!-- ▼DECOR: news（石畳の地／横断歩道の境目／とまれ・桜・雲の影） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-cobble)" opacity=".42"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".7"/><g class="blk"><rect x="-4%" y="52%" width="14%" height="30%" rx="26"/><rect x="88%" y="70%" width="14%" height="22%" rx="26"/></g><g class="msym"><circle cx="93%" cy="46%" r="17"/><text x="93%" y="46%">〒</text></g></svg></div>
-  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-35px"><svg height="70"><rect width="100%" height="70" fill="url(#pat-cross)"/></svg></div>
+<section class="sec" id="news" aria-labelledby="h-news">
+  <!-- Route node -->
+
   <div class="cshadow" data-decor="fx" aria-hidden="true"></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 72 140" style="--w:48px;--l:150px;--t:-104px;--sw:30px;--sl:62px;--st:-60px"><use href="#s-stop"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 84" style="--w:250px;--r:-80px;--t:72px"><use href="#t-b"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:34px;--l:46%;--b:34px;--rot:-12deg;--sw:22px;--sl:46%;--sb:20px" data-par=".05"><use href="#s-leaf"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:26px;--l:62%;--b:52px;--rot:24deg" data-par=".08"><use href="#s-leaf"/></svg>
-  <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
+
   <span class="note">03 / NEWS</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin dot" data-pin aria-hidden="true"></span>
       <span class="stopno"><svg><use href="#paw"/></svg>NOTICE BOARD</span>
-      <h2 id="h-news">お知らせ掲示板<small>News</small></h2>
+      <h2 id="h-news">お知らせ掲示板</h2>
     </div>
     <div class="board">
-      <span class="leg" data-decor="prop" aria-hidden="true" style="left:70px"></span><span class="leg" data-decor="prop" aria-hidden="true" style="right:70px"></span>
-      <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:46px;--l:30px;--b:-88px;--sw:32px;--sl:20px;--sb:-62px"><use href="#s-dande"/></svg>
-      <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:36px;--l:92px;--b:-90px"><use href="#s-puff"/></svg>
+
       <article class="paper feat">
         <span class="ribbon">COMING SOON</span>
         <time>近日</time>
@@ -1453,19 +1449,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 04 / バンドスタンド : Song ═════════ -->
 <section class="sec" id="song" aria-labelledby="h-song">
-  <!-- ▼DECOR: song（花畑の地／道路標識の境目／音符の鳥・ギターケース・花壇・のぞき顔） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-flower)" opacity=".75"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><g class="blk"><circle cx="24%" cy="44%" r="22%" style="fill:rgba(255,255,255,.45);stroke:#E4D3C5;stroke-width:2;stroke-dasharray:8 7"/></g></svg></div>
-  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-15px"><svg height="30"><rect width="100%" height="30" fill="url(#pat-road)"/></svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:230px;--r:70px;--t:-96px;--sw:120px;--sr:100px;--st:-78px">
-    <use href="#s-pole"/>
-    <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"><path d="M24 36H190L216 58L190 80H24z" fill="#FFFDF9"/><path d="M216 100H50L26 122L50 144H216z" fill="#FBD3D9"/><path d="M60 160H180L204 178L180 196H60z" fill="#E8C9A0"/></g>
-    <g font-family="'RocknRoll One',sans-serif" fill="#2E2528"><text x="36" y="63" font-size="15" textLength="150" lengthAdjust="spacingAndGlyphs">この先 バンドスタンド 200m</text><text x="62" y="127" font-size="15" fill="#C4344F" textLength="130" lengthAdjust="spacingAndGlyphs">犬小屋 まで あと少し</text><text x="72" y="183" font-size="14" textLength="96" lengthAdjust="spacingAndGlyphs">♪ こてうた →</text></g>
-  </svg>
-  <svg class="d nb" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:74px;--r:300px;--t:64px;--rot:-8deg" data-par=".10"><use href="#s-nbird"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:50px;--r:372px;--t:34px;--rot:6deg;--sw:34px;--sr:300px;--st:34px" data-par=".16"><use href="#s-nbird-b"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:38px;--r:440px;--t:92px;--rot:-4deg" data-par=".22"><use href="#s-nbird"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 72 62" style="--w:30px;--r:500px;--t:48px;--rot:8deg" data-par=".28"><use href="#s-nbird-b"/></svg>
-  <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 200 124" style="--w:120px;--r:17%;--b:-22px;--sw:70px;--sr:18%;--sb:-18px"><use href="#s-peekhead"/></svg>
+  <!-- Route node -->
+
   <span class="note">04 / SONG</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1476,8 +1461,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
     <div class="song-grid">
       <div class="song-art" aria-hidden="true">
         <svg viewBox="0 0 200 180"><use href="#b-band"/></svg>
-        <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 84 176" style="--w:70px;--r:-26px;--b:-6px;--rot:6deg"><use href="#s-gcase"/></svg>
-        <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 200 96" style="--w:190px;--l:-60px;--b:-34px;--sw:110px;--sl:-30px;--sb:-24px"><use href="#s-bed"/></svg>
+
       </div>
       <div class="song-txt">
         <!-- ▼COPY:song -->
@@ -1498,21 +1482,15 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 </section>
 
 <!-- ═════════ 05 / ささやきベンチ : Voice ═════════ -->
-<section class="sec s-pink" id="voice" aria-labelledby="h-voice">
-  <!-- ▼DECOR: voice（木陰の地／柵＋花壇の境目／噴水・木・落ち葉） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><ellipse class="shade" cx="86%" cy="18%" rx="16%" ry="12%"/><ellipse class="shade" cx="74%" cy="30%" rx="12%" ry="9%"/><ellipse class="shade" cx="10%" cy="78%" rx="14%" ry="10%"/><g class="blk"><rect x="-4%" y="12%" width="14%" height="22%" rx="24"/></g></svg></div>
-  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-46px"><svg height="80"><rect y="52" width="100%" height="26" fill="#A5764B" stroke="#2E2528" stroke-width="2"/><rect y="0" width="100%" height="64" fill="url(#pat-fence)"/><rect y="28" width="100%" height="52" fill="url(#pat-bloom)"/></svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 60 80" style="--w:200px;--r:-60px;--t:60px;--sw:64px;--sr:-14px;--st:84px;opacity:.9"><use href="#t-a"/></svg>
-  <div class="d fountain m" data-decor="prop" aria-hidden="true" style="--w:290px;--r:-50px;--b:-6px;--sw:130px;--sr:-30px;--sb:-4px"><svg viewBox="0 0 260 214"><use href="#s-fountain"/></svg><i></i><i></i></div>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 44 44" style="--w:30px;--l:130px;--b:70px;--rot:18deg" data-par=".07"><use href="#s-leaf"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:700px"><use href="#s-lamp"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-10px;--st:1180px"><use href="#s-dande"/></svg>
+<section class="sec" id="voice" aria-labelledby="h-voice">
+  <!-- Route node -->
+
   <span class="note">05 / VOICE</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="voice" aria-hidden="true"><span>03</span><svg><use href="#paw"/></svg></span>
       <span class="stopno"><svg><use href="#paw"/></svg>STOP 03 ・ ボイス VOICE</span>
-      <h2 id="h-voice">ささやきベンチ<small>Situation Voice</small></h2>
+      <h2 id="h-voice">ささやきベンチ</h2>
       <!-- ▼COPY:voice -->
       <p class="hand">「こてつ」名義のシチュエーションボイス。甘々・可愛い・日常系。おはようからおやすみまで、そばにいるみたいに。</p>
       <!-- ▲COPY:voice -->
@@ -1537,24 +1515,16 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 06 / 犬小屋 : Profile ═════════ -->
 <section class="sec" id="profile" aria-labelledby="h-prof">
-  <!-- ▼DECOR: profile（砂利の地／石畳＋足跡の境目／消火栓（クリックでくんくん）・郵便受け・骨） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-gravel)" opacity=".9"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".7"/><g class="blk"><rect x="84%" y="4%" width="20%" height="26%" rx="26"/><rect x="-4%" y="70%" width="16%" height="26%" rx="26"/></g><g class="msym"><circle cx="6%" cy="10%" r="17"/><text x="6%" y="10%">〒</text></g></svg></div>
-  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-20px"><svg height="40"><rect width="100%" height="40" fill="url(#pat-cobble)"/><rect width="100%" height="2.2" fill="#2E2528"/><rect y="37.8" width="100%" height="2.2" fill="#2E2528"/><ellipse cx="62%" cy="20" rx="46" ry="9" fill="#BFD7F2" stroke="#2E2528" stroke-width="1.8"/></svg></div>
-  <svg class="d m" data-decor="peek" aria-hidden="true" viewBox="0 0 200 150" style="--w:210px;--l:34%;--t:-62px;--rot:6deg;--sw:120px;--sl:30%;--st:-44px">
-    <g style="fill:#E8667F"><use href="#paw" x="6" y="96" width="30" height="30" transform="rotate(-70 21 111)" opacity=".95"/><use href="#paw" x="52" y="70" width="28" height="28" transform="rotate(-62 66 84)" opacity=".8"/><use href="#paw" x="98" y="50" width="26" height="26" transform="rotate(-70 111 63)" opacity=".62"/><use href="#paw" x="140" y="24" width="24" height="24" transform="rotate(-60 152 36)" opacity=".42"/><use href="#paw" x="176" y="6" width="22" height="22" transform="rotate(-70 187 17)" opacity=".26"/></g>
-  </svg>
-  <svg class="d hyd m" data-decor="prop" data-decor-interactive id="hydrant" aria-hidden="true" viewBox="0 0 80 112" style="--w:84px;--r:26px;--b:20px;--sw:50px;--sr:8px;--sb:10px"><use href="#s-hydrant"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 92 140" style="--w:104px;--r:-22px;--t:74px;--sw:54px;--sr:-6px;--st:128px"><use href="#s-mail"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 96 36" style="--w:84px;--l:150px;--b:22px;--rot:-8deg;--sw:50px;--sl:50px;--sb:6px"><use href="#s-bone"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 96 36" style="--w:52px;--l:260px;--b:44px;--rot:14deg"><use href="#s-bone"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-10px;--st:640px"><use href="#s-dande"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:1080px"><use href="#s-lamp"/></svg>
+  <!-- Route node -->
+
+  <span id="hydrant" hidden aria-hidden="true"></span>
+
   <span class="note">06 / PROFILE</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="profile" aria-hidden="true"><span>04</span><svg><use href="#paw"/></svg></span>
       <span class="stopno"><svg><use href="#paw"/></svg>STOP 04 ・ プロフィール PROFILE</span>
-      <h2 id="h-prof">犬小屋<small>Profile</small></h2>
+      <h2 id="h-prof">犬小屋</h2>
     </div>
     <div class="pf-grid">
       <div class="pf-art" aria-hidden="true">
@@ -1583,17 +1553,9 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 </section>
 
 <!-- ═════════ 07 / お散歩スナップ : Gallery ═════════ -->
-<section class="sec s-cream" id="gallery" aria-labelledby="h-gal">
-  <!-- ▼DECOR: gallery（等高線と羅針盤の地／ガーランドの境目／雲・カメラ・フィルム缶） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)"/><ellipse class="shade" cx="30%" cy="40%" rx="18%" ry="8%" style="fill:#D9E4F2;opacity:.35"/><g class="blk"><rect x="-4%" y="20%" width="12%" height="30%" rx="26"/></g>
-    <g transform="translate(1300 520)" stroke="#D9C3B6" fill="none" stroke-width="2"><circle r="46"/><circle r="36" stroke-dasharray="3 5"/><path d="M0 -62V62M-62 0H62"/><path d="M0 -44L8 0L0 44L-8 0z" fill="#EAD7C8"/><text x="0" y="-70" fill="#D2B8AA" stroke="none" font-family="RocknRoll One,sans-serif" font-size="15" text-anchor="middle">N</text></g></svg></div>
-  <div class="bunt seam" data-decor="seam" aria-hidden="true" style="top:-84px"><svg height="110"></svg></div>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:380px;--r:-110px;--t:64px;opacity:.95" data-par=".06"><use href="#s-cloud"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 232 104" style="--w:200px;--r:380px;--t:64px;opacity:.9;--sw:110px;--sr:-30px;--st:54px" data-par=".1"><use href="#s-cloud"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 160 116" style="--w:190px;--r:64px;--t:70px;--rot:-6deg;--sw:84px;--sr:14px;--st:84px"><use href="#s-camera"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 64 76" style="--w:62px;--l:150px;--b:30px;--rot:8deg"><use href="#s-film"/></svg>
-  <svg class="d wag" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:56px;--r:5%;--b:-30px;--fx:-1"><use href="#s-tail"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:820px"><use href="#s-lamp"/></svg>
+<section class="sec" id="gallery" aria-labelledby="h-gal">
+  <!-- Route node -->
+
   <span class="note">07 / GALLERY</span>
   <div class="wrap">
     <div class="sec-head">
@@ -1626,21 +1588,14 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ 08 / おやつ屋さん : Goods ═════════ -->
 <section class="sec" id="goods" aria-labelledby="h-goods">
-  <!-- ▼DECOR: goods（商店街の石畳／桃色の生け垣の境目／のぼり・ガチャガチャ） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-cobble)" opacity=".5"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".6"/><g class="blk"><rect x="-4%" y="40%" width="14%" height="30%" rx="26"/></g><g class="msym"><circle cx="94%" cy="14%" r="17"/><text x="94%" y="14%">店</text></g></svg></div>
-  <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-40px"><svg height="76"><rect width="100%" height="76" fill="url(#pat-hedge-b)"/></svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:84px;--l:112px;--t:60px;--rot:-3deg;--sw:44px;--sl:34px;--st:40px"><use href="#s-nobori"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--w:120px;--r:-30px;--b:60px;--rot:4deg"><use href="#s-nobori"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 120 196" style="--w:150px;--r:104px;--t:20px;--sw:70px;--sr:12px;--st:66px"><use href="#s-gacha"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 70 232" style="--sw:40px;--sr:-8px;--st:440px;--rot:4deg"><use href="#s-nobori"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--sw:28px;--sr:-6px;--st:760px"><use href="#s-dande"/></svg>
-  <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
+  <!-- Route node -->
+
   <span class="note">08 / GOODS</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin dot" data-pin aria-hidden="true"></span>
       <span class="stopno"><svg><use href="#paw"/></svg>SHOP</span>
-      <h2 id="h-goods">おやつ屋さん<small>Goods</small></h2>
+      <h2 id="h-goods">おやつ屋さん</h2>
       <p class="hand">グッズは準備中です。できあがったら、ここに並びます。</p>
     </div>
     <div class="shop">
@@ -1656,29 +1611,15 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 </section>
 
 <!-- ═════════ 09 / 受付 : Works ═════════ -->
-<section class="sec s-pink" id="works" aria-labelledby="h-works">
-  <!-- ▼DECOR: works（受付のタイル床／道路標識の境目／コーン・案内板・ベル） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-tile)"/><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".5"/><g class="blk"><rect x="-4%" y="62%" width="14%" height="28%" rx="26"/></g></svg></div>
-  <div class="seam" data-decor="seam" aria-hidden="true" style="top:-15px"><svg height="30"><rect width="100%" height="30" fill="url(#pat-road)"/></svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 240 360" style="--w:220px;--r:330px;--t:-90px;--sw:110px;--sl:60px;--st:-46px">
-    <use href="#s-pole"/>
-    <g stroke="#2E2528" stroke-width="2.2" stroke-linejoin="round"><path d="M24 36H190L216 58L190 80H24z" fill="#FFFDF9"/><path d="M216 100H50L26 122L50 144H216z" fill="#FBD3D9"/></g>
-    <g font-family="'RocknRoll One',sans-serif" fill="#2E2528"><text x="36" y="63" font-size="15" textLength="150" lengthAdjust="spacingAndGlyphs">受付 → まもなく</text><text x="62" y="127" font-size="15" fill="#C4344F" textLength="130" lengthAdjust="spacingAndGlyphs">ゴールまで 300m</text></g>
-  </svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--w:54px;--l:96px;--b:30px"><use href="#s-cone"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--w:46px;--l:150px;--b:24px;--rot:6deg;--sw:30px;--sl:52px;--sb:12px"><use href="#s-cone"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 104 140" style="--w:120px;--r:-40px;--t:140px;--rot:4deg"><use href="#s-aframe"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 96" style="--w:30px;--sw:30px;--sr:-10px;--st:560px"><use href="#s-dande"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 56 76" style="--sw:30px;--sr:-6px;--st:330px"><use href="#s-cone"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 104 140" style="--sw:56px;--sr:-14px;--st:1500px;--rot:4deg"><use href="#s-aframe"/></svg>
-  <svg class="d so" data-decor="prop" aria-hidden="true" viewBox="0 0 80 210" style="--w:30px;--sw:30px;--sr:-12px;--st:1100px"><use href="#s-lamp"/></svg>
-  <svg class="peek r" data-decor="peek" viewBox="90 20 320 334" aria-hidden="true"><use href="#dogfig" width="500" height="1000"/></svg>
+<section class="sec" id="works" aria-labelledby="h-works">
+  <!-- Route node -->
+
   <span class="note">09 / WORKS</span>
   <div class="wrap">
     <div class="sec-head">
       <span class="rail-pin" data-pin data-k="works" aria-hidden="true"><span>05</span><svg><use href="#paw"/></svg></span>
       <span class="stopno"><svg><use href="#paw"/></svg>STOP 05 ・ お仕事 WORKS</span>
-      <h2 id="h-works">受付<small>For Business</small></h2>
+      <h2 id="h-works">受付</h2>
       <!-- ▼COPY:works -->
       <p class="hand">お仕事のご相談はこちらから。対応できる内容は現在確認中で、下の一覧は案です。</p>
       <!-- ▲COPY:works -->
@@ -1698,7 +1639,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
         <div class="kit"><b>メディアキット・プロフィール資料</b><span class="chip">準備中</span><button class="btn ghost is-off" type="button" disabled>ダウンロード（準備中）</button></div>
       </div>
       <div class="counter" id="contact" aria-labelledby="h-ct">
-        <svg class="bell" data-decor="prop" viewBox="0 0 120 88" aria-hidden="true"><use href="#s-bell"/></svg>
+
         <h3 id="h-ct">受付カウンター</h3>
         <p class="sub">お仕事のご依頼・お問い合わせはこちら（デモ：送信されません）</p>
         <form onsubmit="return false" novalidate>
@@ -1718,18 +1659,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
 
 <!-- ═════════ GOAL ═════════ -->
 <footer class="goal" id="goal">
-  <!-- ▼DECOR: goal（ゴールテープ＋紙吹雪の境目／風船・メダル・しっぽ） -->
-  <div class="bgd" data-decor="bg" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#pat-contour)" opacity=".5"/><circle cx="12%" cy="40%" r="16%" fill="#FFFDF9" opacity=".28"/><circle cx="90%" cy="70%" r="14%" fill="#FFFDF9" opacity=".25"/></svg></div>
-  <div class="seam hz" data-decor="seam" aria-hidden="true" style="top:-78px"><svg height="130">
-    <g stroke="#2E2528" stroke-width="2.2"><rect x="3.4%" y="14" width="12" height="116" rx="4" fill="#C99A68"/><rect x="96%" y="14" width="12" height="116" rx="4" fill="#C99A68"/></g>
-    <rect x="3.4%" y="46" width="93%" height="26" fill="url(#pat-check)" stroke="#2E2528" stroke-width="2.2" style="width:calc(92.6% + 12px)"/>
-    <svg x="50%" y="6" overflow="visible"><g transform="translate(-86 0)"><rect width="172" height="34" rx="17" fill="#C4344F" stroke="#2E2528" stroke-width="2.2"/><text x="86" y="23" text-anchor="middle" font-family="'RocknRoll One',sans-serif" font-size="17" letter-spacing="3" fill="#fff">GOAL ゴール</text></g></svg>
-  </svg></div>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 360 180" style="--w:340px;--l:6%;--t:-50px;--sw:200px;--sl:-30px;--st:-40px" data-par=".05"><use href="#s-confetti"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 360 180" style="--w:320px;--r:4%;--t:-44px;--fx:-1" data-par=".08"><use href="#s-confetti"/></svg>
-  <svg class="d m" data-decor="prop" aria-hidden="true" viewBox="0 0 120 200" style="--w:120px;--l:-20px;--b:20px;--rot:-5deg;--sw:70px;--sl:-14px;--sb:10px" data-par=".1"><use href="#s-balloons"/></svg>
-  <svg class="d" data-decor="prop" aria-hidden="true" viewBox="0 0 110 150" style="--w:96px;--r:30px;--t:150px;--rot:6deg"><use href="#s-medal"/></svg>
-  <svg class="d wag m" data-decor="peek" aria-hidden="true" viewBox="0 0 96 136" style="--w:70px;--r:-14px;--b:150px;--sw:44px;--sr:-10px;--sb:200px"><use href="#s-tail"/></svg>
+  <!-- Route node -->
+
   <div class="wrap">
     <div class="goal-grid">
       <div>
@@ -1818,6 +1749,7 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   function save(){try{localStorage.setItem(LS,JSON.stringify(got))}catch(e){}}
   function render(){
     KEYS.forEach(function(k){var on=got.indexOf(k)>-1;$$('[data-k="'+k+'"],.stop[data-stop="'+k+'"]').forEach(function(n){n.classList.toggle('is-got',on)})});
+    updateRoute();
     $('#sc-n').textContent=got.length;$('#pill-n').textContent=got.length;
     $('#sc-note').textContent=sample?'見本表示中（寄り道で本当に押されます）':(got.length===5?'ぜんぶ回ったよ！ おつかれさま':'寄り道するとスタンプが押されます');
   }
@@ -1840,10 +1772,8 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   addEventListener('scroll',function(){if(!active&&innerHeight===ih&&scrollY>60&&performance.now()>1200)active=true},{passive:true});
   if('IntersectionObserver' in window){
     var dwell={}, so=new IntersectionObserver(function(es){es.forEach(function(e){var k=e.target.getAttribute('data-sec');clearTimeout(dwell[k]);if(e.isIntersecting&&active){dwell[k]=setTimeout(function(){stamp(k)},800)}})},{threshold:.35});
-    KEYS.forEach(function(k){var s=$('#'+k);if(s){s.setAttribute('data-sec',k);so.observe(s)}});
-    var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1});
-    $$('.peek').forEach(function(p){po.observe(p)});
-  }else{$$('.peek').forEach(function(p){p.classList.add('in')})}
+    KEYS.forEach(function(k){var s=$('#'+k+' .sec-head');if(s){s.setAttribute('data-sec',k);so.observe(s)}});
+  }
 
   /* certificate */
   var modal=$('#cert-modal');
@@ -1856,120 +1786,44 @@ html.show-slots [data-slot="kv"]::before{content:"頭部ゾーン 22%（full）"
   /* demo form */
   $('#demo-send').addEventListener('click',function(){$('#demo-note').textContent='デモ表示です。実際の送信は行われません。ご依頼内容の受付は公開時に有効になります。'});
 
-  /* leash rail down the page + paw trail + walker */
-  var mo2=matchMedia('(prefers-reduced-motion: no-preference)').matches, clipR, railH=0, mk={x:0,y:0};
-  var stamps=[], page=$('#page'), rail=$('#rail'), walker=$('#walker'), railPath, prints=[], railLen=0, startY=0, endY=0;
-  function buildRail(){
-    rail.innerHTML='';prints=[];
-    var pr=page.getBoundingClientRect(), W=page.clientWidth, H=page.scrollHeight;
-    rail.setAttribute('viewBox','0 0 '+W+' '+H);rail.setAttribute('width',W);rail.setAttribute('height',H);
-    var pins=$$('[data-pin]').map(function(e){var r=e.getBoundingClientRect();return{x:r.left+r.width/2-pr.left,y:r.top+r.height/2-pr.top}});
-    if(!pins.length||W<360)return;
-    var kv=$('#top').getBoundingClientRect(), p0={x:pins[0].x,y:kv.bottom-pr.top-52};
-    var pts=[p0].concat(pins), amp=Math.min(30,(pins[0].x)*.45), d='M'+p0.x.toFixed(1)+' '+p0.y.toFixed(1), sg=1;
-    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],h=b.y-a.y;
-      d+=' C'+(a.x+amp*sg).toFixed(1)+' '+(a.y+h*.4).toFixed(1)+' '+(b.x-amp*sg).toFixed(1)+' '+(b.y-h*.4).toFixed(1)+' '+b.x.toFixed(1)+' '+b.y.toFixed(1);sg=-sg}
-    var last=pts[pts.length-1], gl=$('#goal').getBoundingClientRect();
-    d+=' C'+(last.x+amp).toFixed(1)+' '+(last.y+160)+' '+(last.x-amp).toFixed(1)+' '+(gl.top-pr.top+30)+' '+(last.x+8).toFixed(1)+' '+(gl.top-pr.top+60);
-    var e1=el('path',{d:d,fill:'none',stroke:'#B02A45','stroke-width':8,'stroke-linecap':'round'}), e2=el('path',{d:d,fill:'none',stroke:'#E8667F','stroke-width':5,'stroke-linecap':'round'}), e3=el('path',{d:d,fill:'none',stroke:'#FFF8EE','stroke-width':1.4,'stroke-dasharray':'3 7','stroke-linecap':'round',opacity:.9});
-    var gh=el('g',{opacity:.3});gh.appendChild(e1);gh.appendChild(e2);gh.appendChild(e3);rail.appendChild(gh);
-    /* 描かれていく道：clipPath の高さをスクロールで伸ばす（reduced-motion では全部描いた状態） */
-    var cp=el('clipPath',{id:'rail-clip'});clipR=el('rect',{x:-60,y:0,width:W+120,height:H});cp.appendChild(clipR);rail.appendChild(cp);
-    var gd=el('g',{'clip-path':'url(#rail-clip)'});gd.appendChild(e1.cloneNode());gd.appendChild(e2.cloneNode());gd.appendChild(e3.cloneNode());rail.appendChild(gd);railH=H;
-    railPath=e1;railLen=e1.getTotalLength();startY=p0.y;endY=gl.top-pr.top+60;
-    var endPt=e1.getPointAtLength(railLen);
-    rail.appendChild(el('use',{href:'#bow',x:endPt.x-26,y:endPt.y-6,width:52,height:35,transform:'rotate(-8 '+endPt.x+' '+endPt.y+')'}));
-    var side=1;
-    for(var s=40;s<railLen-20;s+=58){var p=e1.getPointAtLength(s),q=e1.getPointAtLength(s+2),an=Math.atan2(q.y-p.y,q.x-p.x),off=side*16;side=-side;
-      var px=p.x+Math.cos(an+Math.PI/2)*off,py=p.y+Math.sin(an+Math.PI/2)*off;
-      var u=el('use',{href:'#paw',x:-8,y:-8,width:16,height:16,transform:'translate('+px.toFixed(1)+' '+py.toFixed(1)+') rotate('+(an*180/Math.PI+90).toFixed(0)+')',fill:'#E8667F',opacity:.4});
-      u._y=py;rail.appendChild(u);prints.push(u)}
-    /* 各セクション到達で道脇に肉球スタンプ（マーカーが通過した所から順に押される。reduced-motion では全部押印済み） */
-    stamps=[];
-    var targets=pins.map(function(p){return p.y}).concat([gl.top-pr.top+30]), sz=W<700?15:30, offs=W<700?-18:-36;
-    targets.forEach(function(ty,i){
-      var bs=0,bd=1e9;for(var s2=0;s2<=railLen;s2+=6){var q2=e1.getPointAtLength(s2),dd=Math.abs(q2.y-ty);if(dd<bd){bd=dd;bs=s2}}
-      var sp=Math.min(railLen-10,bs+(W<700?44:66)), c=e1.getPointAtLength(sp);
-      var og=el('g',{transform:'translate('+(c.x+offs).toFixed(1)+' '+c.y.toFixed(1)+') rotate('+((i%2?14:-16)+i*3)+')'}), ig=el('g',{'class':'stp'});
-      ig.style.setProperty('--ink-o',(.86-i*.045).toFixed(2));
-      ig.appendChild(el('circle',{r:sz*.78,fill:'#FDEBEE',stroke:'#C4344F','stroke-width':1.6,'stroke-dasharray':'4 3'}));
-      ig.appendChild(el('use',{href:'#paw',x:-sz/2,y:-sz/2,width:sz,height:sz,fill:'#C4344F'}));
-      og.appendChild(ig);rail.appendChild(og);ig._s=sp;stamps.push(ig);
-    });
-    walk();
-  }
-  function walk(){
+  /* One drawn route. Its progress comes only from the existing collection. */
+  var page=$('#page'), rail=$('#rail'), railPath, routeLength=0, routeStops={};
+  function updateRoute(){
     if(!railPath)return;
-    var y=scrollY+innerHeight*.55, p=mo2?Math.max(0,Math.min(1,(y-startY)/(endY-startY))):0;
-    var pt=railPath.getPointAtLength(p*railLen), pt2=railPath.getPointAtLength(Math.min(railLen,p*railLen+4));
-    var flip=pt2.x<pt.x?-1:1;
-    walker.style.transform='translate('+(pt.x-(walker.offsetWidth||52)/2).toFixed(1)+'px,'+(pt.y-(walker.offsetHeight||61)+8).toFixed(1)+'px) scaleX('+flip+')';
-    mk.x=pt.x;mk.y=pt.y;
-    for(var k=0;k<stamps.length;k++){if(!mo2||p*railLen>=stamps[k]._s)stamps[k].classList.add('on')}
-    if(clipR)clipR.setAttribute('height',mo2?(pt.y+6).toFixed(0):railH);
-    if(mo2)for(var i=0;i<prints.length;i++){prints[i].setAttribute('opacity',prints[i]._y<y?.55:.12)}
+    var distance=0;
+    got.forEach(function(key){distance=Math.max(distance,routeStops[key]||0)});
+    if(KEYS.every(function(key){return got.indexOf(key)>-1}))distance=routeLength;
+    railPath.style.strokeDashoffset=(routeLength-distance).toFixed(1);
   }
-  var raf=0;
-  addEventListener('scroll',function(){if(mo2&&!raf)raf=requestAnimationFrame(function(){raf=0;walk();par()})},{passive:true});
-
-  /* ── DECOR 仕掛け ── */
-  /* ① パララックス（data-par 係数・PCのみ・transformのみ） */
-  var pars=$$('[data-par]');
-  function par(){
-    var on=mo2&&innerWidth>900, vh=innerHeight;
-    pars.forEach(function(e){
-      if(!on){e.style.removeProperty('--py');return}
-      var r=e.parentElement.getBoundingClientRect(), c=r.top+r.height/2-vh/2;
-      e.style.setProperty('--py',(c*parseFloat(e.getAttribute('data-par'))).toFixed(1)+'px');
+  function buildRail(){
+    rail.innerHTML='';routeStops={};
+    var rect=page.getBoundingClientRect(),width=page.clientWidth,height=page.scrollHeight;
+    rail.setAttribute('viewBox','0 0 '+width+' '+height);
+    rail.setAttribute('width',width);rail.setAttribute('height',height);
+    var pins=$$('[data-pin]').map(function(pin){var r=pin.getBoundingClientRect();return{x:r.left+r.width/2-rect.left,y:r.top+r.height/2-rect.top,key:pin.getAttribute('data-k')}});
+    if(!pins.length)return;
+    var first={x:pins[0].x,y:$('#top').getBoundingClientRect().bottom-rect.top-30};
+    var points=[first].concat(pins),path='M'+first.x+' '+first.y;
+    points.push({x:pins[0].x,y:$('#goal').getBoundingClientRect().top-rect.top+30});
+    for(var i=1;i<points.length;i++){
+      var a=points[i-1],b=points[i],gap=(b.y-a.y)*.45,bend=i%2?12:-12;
+      path+=' C'+(a.x+bend)+' '+(a.y+gap)+' '+(b.x-bend)+' '+(b.y-gap)+' '+b.x+' '+b.y;
+    }
+    rail.appendChild(el('path',{d:path,fill:'none',stroke:'#B5A48B','stroke-width':3,'stroke-dasharray':'5 7'}));
+    railPath=el('path',{d:path,fill:'none',stroke:'#C4344F','stroke-width':4,'stroke-linecap':'round','class':'rail-progress'});
+    rail.appendChild(railPath);routeLength=railPath.getTotalLength();
+    pins.forEach(function(pin){
+      if(!pin.key)return;
+      var low=0,high=routeLength;
+      for(var j=0;j<18;j++){var mid=(low+high)/2;if(railPath.getPointAtLength(mid).y<pin.y)low=mid;else high=mid}
+      routeStops[pin.key]=(low+high)/2;
     });
+    railPath.style.strokeDasharray=routeLength.toFixed(1);
+    updateRoute();
   }
-  par();addEventListener('resize',par);
-  /* ② 消火栓をクリック → マーカーの横に「くんくん…」 */
-  var hyd=$('#hydrant'), kun=$('#kun'), kt;
-  if(hyd&&kun){
-    hyd.addEventListener('click',function(){
-      kun.style.left=(mk.x+30)+'px';kun.style.top=(mk.y-34)+'px';
-      kun.classList.add('show');clearTimeout(kt);kt=setTimeout(function(){kun.classList.remove('show')},2600);
-    });
-  }
-  /* ③ ハトはホバーで飛び立つ（しばらくして戻る） */
-  $$('.pg').forEach(function(p){
-    p.addEventListener('mouseenter',function(){
-      if(!mo2||p.classList.contains('fly'))return;
-      p.classList.add('fly');setTimeout(function(){p.classList.remove('fly')},3200);
-    });
-  });
-  /* ④ ガーランド（境目）：幅に合わせて旗を並べる */
-  function buildBunting(){
-    $$('.bunt').forEach(function(b){
-      var s=$('svg',b), W=b.clientWidth||innerWidth, H=110; s.innerHTML='';
-      s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('width',W);s.setAttribute('height',H);
-      var hill='M0 90';
-      for(var x=0;x<W;x+=26){hill+=' q13 -18 26 0'}
-      s.appendChild(el('path',{d:hill+' V'+H+' H0Z',fill:'#CFE5C4'}));
-      s.appendChild(el('path',{d:hill,fill:'none',stroke:'#2E2528','stroke-width':2.2}));
-      var x1=Math.max(26,W*.04), x2=W-x1;
-      [x1,x2].forEach(function(px){
-        s.appendChild(el('line',{x1:px,y1:22,x2:px,y2:92,stroke:'#2E2528','stroke-width':8,'stroke-linecap':'round'}));
-        s.appendChild(el('line',{x1:px,y1:22,x2:px,y2:92,stroke:'#C99A68','stroke-width':4,'stroke-linecap':'round'}));
-        s.appendChild(el('circle',{cx:px,cy:18,r:7,fill:'#C4344F',stroke:'#2E2528','stroke-width':2}));
-      });
-      var cx=W/2, sag=46, d='M'+x1+' 26 Q'+cx+' '+(26+sag*2)+' '+x2+' 26';
-      s.appendChild(el('path',{d:d,fill:'none',stroke:'#2E2528','stroke-width':2}));
-      var n=Math.max(6,Math.round((x2-x1)/60)), cols=['#E8667F','#FFFDF9','#FBD3D9','#C4344F'];
-      for(var i=0;i<n;i++){
-        var t=(i+.5)/n, mt=1-t, X=mt*mt*x1+2*mt*t*cx+t*t*x2, Y=mt*mt*26+2*mt*t*(26+sag*2)+t*t*26;
-        var dx=2*mt*(cx-x1)+2*t*(x2-cx), dy=2*mt*(sag*2)+2*t*(-sag*2), a=Math.atan2(dy,dx)*180/Math.PI;
-        var g=el('g',{transform:'translate('+X.toFixed(1)+' '+Y.toFixed(1)+') rotate('+a.toFixed(1)+')'});
-        g.appendChild(el('path',{d:'M-15 0H15L0 34Z',fill:cols[i%4],stroke:'#2E2528','stroke-width':2,'stroke-linejoin':'round'}));
-        if(i%4===1){var u=el('use',{href:'#paw',x:-7,y:3,width:14,height:14});u.style.fill='#E8667F';g.appendChild(u)}
-        s.appendChild(g);
-      }
-    });
-  }
-  buildBunting();addEventListener('resize',buildBunting);addEventListener('load',buildBunting);
-  var rt2;addEventListener('resize',function(){clearTimeout(rt2);rt2=setTimeout(buildRail,150)});
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){buildRail();setTimeout(buildRail,400)});
+  var resizeTimer;
+  addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(buildRail,150)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(buildRail);
   addEventListener('load',buildRail);
 })();
 </script>

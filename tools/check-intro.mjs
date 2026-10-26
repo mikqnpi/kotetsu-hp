@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
 const argv=process.argv.slice(2);
 const names=argv.length?argv:fs.readdirSync('patterns').filter(d=>fs.existsSync(path.join('patterns',d,'index.html'))).sort();
 const b=await chromium.launch({channel:'chrome'});
@@ -16,6 +17,10 @@ for(const n of names){
   await p.goto(url+'?intro=0',{waitUntil:'domcontentloaded'}); const skip=await p.evaluate(()=>!document.getElementById('intro'));
   await p.goto(url+'?intro=hold',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(3500); const hold=await p.evaluate(()=>!!document.getElementById('intro'));
   console.log(n,`| intro present=${had} auto-closed=${gone} (${dt}ms) | ?intro=0 removed=${skip} | ?intro=hold kept=${hold} | jsErrors=${errs.length}`);
+  assert.ok(gone,n+': intro automatically closes');
+  assert.ok(skip,n+': intro=0 bypasses opening');
+  assert.ok(hold,n+': intro=hold retains opening');
+  assert.deepEqual(errs,[],n+': no intro JS errors');
   await ctx.close();
 }
 await b.close();

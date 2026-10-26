@@ -18,12 +18,11 @@ const cards = P.map((p) => {
   const links = [['HTML', `patterns/${p.f}/index.html`], ['PC', `renders/long/${p.f}-pc.jpg`], ['SP', `renders/long/${p.f}-sp.jpg`], ['OPENING', `renders/${p.f}-intro.jpg`]]
     .filter(([, h]) => has(h)).map(([l, h]) => `<a href="${h}"${l === 'HTML' ? ` data-page="${p.f}"` : ''}>${l}</a>`).join('');
   return `  <article class="card">
-    <div class="shot"><img src="${b64(`renders/${p.f}-hero.png`)}" alt="${p.no} ${p.en} first view"></div>
+    <a class="shot" href="patterns/${p.f}/index.html" data-page="${p.f}" aria-label="${p.ja}を開く"><img src="${b64(`renders/${p.f}-hero.png`)}" alt="${p.ja}"></a>
     <div class="body">
       <div class="no">${p.no}</div>
       <h2><span>${p.en}</span>${p.ja}</h2>
-      <p>${p.d}</p>
-      <div class="tags">${p.t}</div>
+
       <div class="links">${links}</div>
     </div>
   </article>`;
@@ -45,7 +44,7 @@ const html = `<!doctype html>
   h1 { font-family:Yellowtail,cursive; font-weight:400; font-size:clamp(44px,5.5vw,84px); line-height:1; color:var(--deep); }
   h1 small { display:block; font-family:"Zen Maru Gothic",sans-serif; font-size:16px; color:var(--mute); margin-top:12px; letter-spacing:.08em; }
   .meta { font-family:"DM Mono",monospace; font-size:12px; letter-spacing:.12em; color:var(--mute); text-transform:uppercase; text-align:right; line-height:1.9; }
-  .grid { display:grid; grid-template-columns:repeat(${P.length},1fr); gap:20px; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
   .card { border:1px solid var(--line); background:var(--card); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
   .shot { aspect-ratio:1440/900; overflow:hidden; border-bottom:1px solid var(--line); background:#fff; }
   .shot img { width:100%; display:block; }
@@ -66,7 +65,7 @@ const html = `<!doctype html>
 <body>
 <header>
   <h1>Five Directions<small>VTuber「こてつ」公式サイト — デザイン方向性 叩き台 ${P.length}案</small></h1>
-  <div class="meta">Palette : pink / white / cream<br>Motif : paw · ribbon · dog ears<br>Audience : fans + business</div>
+
 </header>
 <main class="grid">
 ${cards}
@@ -91,6 +90,7 @@ document.querySelectorAll('a[data-page]').forEach(function (a) {
 </html>
 `;
 fs.writeFileSync('side-by-side.html', html);
+fs.writeFileSync('index.html', html); // Local Vite root and deployed overview must show the same five designs.
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
