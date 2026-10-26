@@ -8,6 +8,7 @@
 node tools/render-roughs.mjs
 node tools/check-interactions.mjs
 node tools/check-design.mjs
+node tools/check-typography.mjs
 node tools/check-intro.mjs
 node tools/check-kv.mjs
 node tools/check-decor.mjs
