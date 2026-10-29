@@ -1,52 +1,52 @@
 {
   "01-paint-art": {
     "pc": {
-      "slices": 10,
-      "height": 9503
+      "slices": 9,
+      "height": 8748
     },
     "sp": {
-      "slices": 10,
-      "height": 13888
+      "slices": 8,
+      "height": 10014
     }
   },
   "02-kennel-room": {
     "pc": {
       "slices": 9,
-      "height": 8103
+      "height": 8863
     },
     "sp": {
-      "slices": 9,
-      "height": 12098
+      "slices": 8,
+      "height": 10250
     }
   },
   "03-walk-stamp": {
     "pc": {
-      "slices": 11,
-      "height": 10213
+      "slices": 9,
+      "height": 8541
     },
     "sp": {
-      "slices": 10,
-      "height": 13921
+      "slices": 8,
+      "height": 9914
     }
   },
   "04-ohayo-oyasumi": {
     "pc": {
-      "slices": 9,
-      "height": 8353
+      "slices": 10,
+      "height": 9514
     },
     "sp": {
       "slices": 9,
-      "height": 11608
+      "height": 11459
     }
   },
   "05-wantomo-zine": {
     "pc": {
-      "slices": 10,
-      "height": 9394
+      "slices": 11,
+      "height": 10377
     },
     "sp": {
-      "slices": 10,
-      "height": 13900
+      "slices": 9,
+      "height": 11309
     }
   }
 }

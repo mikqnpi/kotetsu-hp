@@ -1,75 +1,20 @@
-// Regression: heading text must not collide at desktop/tablet/mobile sizes or during font fallback.
-import { chromium } from 'playwright';
-import { pathToFileURL } from 'node:url';
-import path from 'node:path';
-import fs from 'node:fs';
-const all=fs.readdirSync('patterns').filter(n=>fs.existsSync(path.join('patterns',n,'index.html'))).sort();
-const names=process.argv.slice(2).length?process.argv.slice(2):all;
-const browser=await chromium.launch({channel:'chrome'});
-let failed=false;
-fs.mkdirSync('renders/review',{recursive:true});
-try{
- for(const fallback of [false,true]){
-  const context=await browser.newContext({reducedMotion:'reduce'});
-  if(fallback){
-   await context.route('https://fonts.googleapis.com/**',r=>r.abort());
-   await context.route('https://fonts.gstatic.com/**',r=>r.abort());
-  }
-  for(const name of names){
-   const page=await context.newPage();
-   for(const width of [390,701,768,900,1024,1440]){
-    await page.setViewportSize({width,height:900});
-    await page.goto(pathToFileURL(path.resolve('patterns',name,'index.html')).href+'?intro=0',{waitUntil:'networkidle'});
-    await page.evaluate(()=>document.fonts.ready);
-    const issues=await page.evaluate(()=>{
-     const problems=[];
-     const visible=el=>{
-      for(let p=el;p;p=p.parentElement){const s=getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden')return false;}
-      return !!el.getClientRects().length;
-     };
-     for(const group of document.querySelectorAll('.sh,.sec-head,.shead,.sec .hd,.song-top')){
-      if(!visible(group))continue;
-      const nodes=[], walker=document.createTreeWalker(group,NodeFilter.SHOW_TEXT);
-      while(walker.nextNode()){
-       const node=walker.currentNode, el=node.parentElement;
-       if(!node.textContent.trim()||el.closest('svg')||!visible(el))continue;
-       const range=document.createRange();range.selectNodeContents(node);
-       // The rotated script heading's Range includes large empty font ascender/descender space.
-       // Its flow box is the relevant boundary (the painted glyphs are also checked in screenshots).
-       const rects=el.matches('.sh > .sign')?[el.getBoundingClientRect()]:[...range.getClientRects()];
-       nodes.push({node,rects:rects.filter(r=>r.width>0&&r.height>0)});
-      }
-      for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
-       const a=nodes[i],b=nodes[j];
-       if(a.rects.some(x=>b.rects.some(y=>Math.min(x.right,y.right)-Math.max(x.left,y.left)>1&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1))){
-        problems.push(`${group.closest('section')?.id}: text collision ${a.node.textContent.trim().slice(0,35)} / ${b.node.textContent.trim().slice(0,35)}`);
-       }
-      }
-      const time=group.querySelector(':scope > .time'),txt=group.querySelector(':scope > .txt');
-      if(time&&txt){
-       const t=time.getBoundingClientRect(),r=txt.getBoundingClientRect();
-       const sameRow=Math.min(t.bottom,r.bottom)>Math.max(t.top,r.top);
-       if(sameRow){
-        const range=document.createRange();range.selectNodeContents(time);
-        if(range.getBoundingClientRect().right+parseFloat(getComputedStyle(group).columnGap)>r.left+1)problems.push(`${group.closest('section')?.id}: time exceeds its column/gap`);
-       }else if(t.bottom>r.top+1)problems.push(`${group.closest('section')?.id}: stacked time overlaps title`);
-      }
-     }
-     return [...new Set(problems)];
-    });
-    if(issues.length){failed=true;console.log(`FAIL ${name} ${width} ${fallback?'fallback':'webfont'} :: ${issues.join(' | ')}`);}
-    else console.log(`PASS ${name} ${width} ${fallback?'fallback':'webfont'} heading text`);
-    if(name==='01-paint-art'&&width===1440){
-     await page.locator('#news .sh').screenshot({path:`renders/review/typography-paint-${fallback?'fallback':'webfont'}.png`});
-    }
-    if(name==='04-ohayo-oyasumi'&&[768,1440].includes(width)){
-     const heading=page.locator('#song .sh');
-     await heading.screenshot({path:`renders/review/typography-${width}-${fallback?'fallback':'webfont'}.png`});
-    }
-   }
-   await page.close();
-  }
-  await context.close();
- }
-}finally{await browser.close();}
-process.exitCode=failed?1:0;
+// Semantic text ink. Common rotations must not turn disjoint lines into intersecting AABBs.
+import{chromium}from'playwright';import{pathToFileURL}from'node:url';import path from'node:path';import fs from'node:fs';
+const names=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync('patterns').filter(n=>fs.existsSync(path.join('patterns',n,'index.html'))).sort();const b=await chromium.launch({channel:'chrome'});let failed=false;
+try{for(const fallback of[false,true]){const c=await b.newContext({reducedMotion:'reduce'});if(fallback){await c.route('https://fonts.googleapis.com/**',r=>r.abort());await c.route('https://fonts.gstatic.com/**',r=>r.abort())}for(const name of names){const p=await c.newPage();for(const width of[320,390,701,768,1024,1280,1440]){await p.setViewportSize({width,height:900});await p.goto(pathToFileURL(path.resolve(name.endsWith('.html')?name:path.join('patterns',name,'index.html'))).href+'?intro=0',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);const issues=await p.evaluate(()=>{
+const out=[],groups=[...document.querySelectorAll('[data-head]')],ctx=document.createElement('canvas').getContext('2d');
+const visible=e=>{for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden')return false}return !!e.getClientRects().length};
+if(groups.length<9)out.push('fewer than nine semantic heading groups');
+for(const e of document.querySelectorAll('[data-entry-label],[data-entry] b,[role=tab],[role=tab] small'))if(visible(e)&&parseFloat(getComputedStyle(e).fontSize)<14.9)out.push('undersized control text: '+e.textContent.trim().slice(0,30));
+const measure=({node,el,text})=>{const s=getComputedStyle(el);ctx.font=`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;const m=ctx.measureText(text),height=m.fontBoundingBoxAscent+m.fontBoundingBoxDescent,r=document.createRange();r.selectNodeContents(node);return[...r.getClientRects()].filter(r=>r.width>1&&r.height>1).map(r=>{const scale=height?r.height/height:1;return{left:r.left,right:r.right,top:r.top+Math.max(0,m.fontBoundingBoxAscent-m.actualBoundingBoxAscent)*scale,bottom:r.bottom-Math.max(0,m.fontBoundingBoxDescent-m.actualBoundingBoxDescent)*scale}})};
+for(const g of groups){if(!visible(g))continue;const nodes=[],w=document.createTreeWalker(g,NodeFilter.SHOW_TEXT);while(w.nextNode()){const node=w.currentNode,el=node.parentElement,text=node.textContent.trim();if(text&&visible(el)&&!el.closest('svg,[aria-hidden=true]'))nodes.push({node,el,text})}
+for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+// Compare in the pair's shared local space. A common affine transform cannot
+// create an ink collision, but getClientRects returns rotated enclosing boxes.
+// Keep each child's relative transforms intact; only strip their common chain.
+let common=nodes[i].el;while(common&&!common.contains(nodes[j].el))common=common.parentElement;const saved=[];
+try{for(let e=common;e;e=e.parentElement){saved.push([e,e.getAttribute('style')]);for(const key of['transform','translate','rotate','scale'])e.style.setProperty(key,'none','important')}
+const a=measure(nodes[i]),bb=measure(nodes[j]);if(a.some(a=>bb.some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)))out.push(`${g.closest('section')?.id||'hero'}: heading ink collision ${nodes[i].text.slice(0,24)} / ${nodes[j].text.slice(0,24)}`);
+}finally{for(const[e,style]of saved)style===null?e.removeAttribute('style'):e.setAttribute('style',style)}
+}}
+return[...new Set(out)];});console.log(`${issues.length?'FAIL':'PASS'} ${name} ${width} ${fallback?'fallback':'webfont'}${issues.length?' :: '+issues.join(' | '):' semantic heading ink (shared local coordinates)'}`);if(issues.length)failed=true}await p.close()}await c.close()}}finally{await b.close()}process.exitCode=failed?1:0;

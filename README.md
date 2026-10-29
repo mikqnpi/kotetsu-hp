@@ -1,20 +1,112 @@
-# こてつ 公式サイト — 5つのデザイン（v10）
+# こてつ 公式サイト — デザイン見本
 
-5案を、キャンバス／ドールハウス／折り地図／一日の空／二色刷りの冊子という、それぞれ異なるページ構造へ更新しました。設計は Opus 5.5。変更方針・参照技術は [v10の設計記録](docs/redesign-v10.md) を参照してください。
+## 最新：v22 わんこカフェ × 作品ショーケース（3パターン）
+こてつさんから「⑤わんこカフェが好み。トップはカフェで、各ページでは歌やボイスの作品を大きく、作品の世界観に合わせて見せたい」という要望があり、3パターン作りました（[設計](<docs/v22-cafe-showcase.md>)）。
 
-公開用の比較一覧は `side-by-side.html`、各案は `patterns/`。`npm run build:site` で `site/` に公開用ファイルを生成します（デプロイは別操作）。
+| パターン | 作品ページの見せ方 |
+|---|---|
+| A 店内ギャラリー | 店の壁に大きな額。作品の雰囲気で壁紙と額が変わる（可愛い＝ギンガム、カッコいい＝紺と真鍮、シリアス＝ダマスクとろうそく） |
+| B 夜のカフェバー | 同じ店の夜。全幅の大きな画面で、雰囲気ごとに照明と窓の外が変わる（夜の部、夜更けの雨） |
+| C 季節の特別メニュー | 作品ごとのメニューカード。紙と箔の色で雰囲気を出す |
+
+- トップは⑤のカフェのままです。黒板の「歌」「ボイス」「朗読・ボイスドラマ」から、各作品ページへ移ります。
+- 作品は、YouTube の本物の題名とリンクです（`artifacts/v22/shared/works.mjs`）。
+- 絵は今は仮の絵です。`works.mjs` の各作品に `art: 'art/<id>.webp'` を指定し、画像を `artifacts/v22/<パターン>/art/` に置けば、本物のイラストや MV の静止画に差し替わります。
+
+```sh
+node artifacts/v22/<パターン>/build.mjs                  # トップ＋歌・ボイス・朗読ドラマ
+node artifacts/v22/shared/check.mjs <パターン> [song|voice|drama]
+npm run deploy                                           # 一覧（v22＋v21）を作り直して公開
+```
+
+---
+
+## v21 犬とこてつの居場所の6案
+こてつさんの YouTube と X を実際に見て（[研究](<docs/v21-kotetsu-study.md>)）、犬と本人の居場所からテーマを作り直しました。設計は Opus 5.5（[設計指示](<docs/v21-art-direction.md>)）、実装は Sonnet 5.5 と Haiku 5.5、目視レビューは Opus です（[レビュー](<docs/v21-review-round1.md>)）。
+
+| 案 | 見本 |
+|---|---|
+| ロマンティック（v20 のまま） | [artifacts/v21/romantic](<artifacts/v21/romantic/index.html>) |
+| プリクラとデコ | [artifacts/v21/y2k](<artifacts/v21/y2k/index.html>) |
+| こてつの犬小屋 | [artifacts/v21/doghouse](<artifacts/v21/doghouse/index.html>) |
+| 犬小屋ゲーム部屋 | [artifacts/v21/gameroom](<artifacts/v21/gameroom/index.html>) |
+| わんこカフェ こてつ | [artifacts/v21/cafe](<artifacts/v21/cafe/index.html>) |
+| こてとお散歩 | [artifacts/v21/walk](<artifacts/v21/walk/index.html>) |
+
+**公開中**：https://kotetsu-hp.pages.dev/ （2026-10-28 更新）
+
+- トップは、以前と同じカード形式の一覧「Six Directions」です。各カードに HTML／PC／SP／OPENING／全ページ のボタンがあります。
+  - 生成は [build-overview-v21.mjs](<tools/build-overview-v21.mjs>)。
+  - リポジトリ直下の `index.html`・`side-by-side.html`・`roughs.html` も同じものです。
+- 各案には、オープニングアニメーション（OP）があります（[設計](<docs/v21-opening.md>)）。
+  - 同じタブでは初回だけ流れます。`?intro=1` で何度でも再生できます。
+  - スキップのボタン、Esc、画面のクリックで飛ばせます。動きを減らす設定では流れません。
+- 更新の手順：`npm run deploy`（一覧を作り直し → `site/` を組み立て → Cloudflare Pages へ上げる）。
+  - 前回の5案は、そのときのデプロイの固有URL（https://22aa87ac.kotetsu-hp.pages.dev ）で見られます。
+
+```sh
+node tools/check-intro-v21.mjs   # OPの約束（長さ、スキップ、出さない条件、動きの低減）の検査
+node tools/export-intro-v21.mjs  # OPのコマ送り画像 → artifacts/v21/<案>/renders/intro.jpg
+npm run deploy                   # 公開サイトを更新
+```
+
+文言は [v21-copy.md](<docs/v21-copy.md>) のきまりに従います。
+- 説明文、見本の注記、補助ラベルは置きません。器の形とレイアウトで伝えます。
+- `check.mjs` が、説明の言い回しを検出すると失敗にします。
+- `node tools/copy-inventory.mjs <案>` で、ページの全文字を一覧にできます。
+
+比較ページは [artifacts/v21/index.html](<artifacts/v21/index.html>) です。6案のトップを内蔵しています。
+
+- DSH の GUI のプレビュー（インタラクティブ表示）では、ほかのファイルへのリンクを開けません。そのため、比較ページの中のビューアで表示します。
+- ブラウザで直接開いた場合は、普通のリンクとして移動します。
+
+各案は**1ページで完結するLP**です（[設計](<docs/v21-onepage.md>)）。配信・歌・ボイス・こてつについて・お仕事の中身は、すべてトップの各セクションにあります。
+- 補足の情報は折りたたんでいます。
+- 文言はすべて [content.mjs](<artifacts/v21/shared/content.mjs>) にまとめた、本人の YouTube と X で確かめた事実だけです。
+- 以前の下層ページ（[v21-inner-pages.md](<docs/v21-inner-pages.md>)）は削除しました。
+
+```sh
+node artifacts/v21/<案>/build.mjs          # 生成
+node artifacts/v21/shared/check.mjs <案>   # 検査（装飾の数、装飾が文字を覆わないこと、1ページの中身がそろっていることも見る）
+node tools/check-linebreaks.mjs            # 守る語（いらっしゃいませ、仔犬系VTuber など）が行の途中で割れていないか
+node tools/review-images.mjs               # 目視用の縮小JPEG
+node artifacts/v21/build-index.mjs         # 比較ページ
+```
+
+作業が止まる問題（画像の容量、応答の無通信タイムアウト）の対策は [docs/image-review-budget.md](<docs/image-review-budget.md>) にあります。
+
+---
+
+## v13 の5つのデザイン
+
+ユーザー指定の [neko-hp / 02 Y2K Chrome OS](https://neko-hp.pages.dev/patterns/02-y2k-chrome-os/) を基準に、Opus 5.5 / high が公開ページの実画像と旧比較を見て5案を再設計しました。全案に精密なクローム・ベベル・格子・硬い影を通し、色替えではなく構図と器を変えています。旧v12の大きな平面装飾と白縁シールは使いません。[調査](<docs/v13-reference-study.md>)・[設計指示](<docs/v13-art-direction.md>)・[最初の品質ゲート](<docs/v13-first-gate.md>)・[検証記録](<docs/v13-verification.md>)を残しています。参考の猫・画像・動画・マスコットは転用していません。
+
+| 案 | 世界と入口 |
+| --- | --- |
+| [パール・デスクトップ](<patterns/01-paint-art/index.html>) | 明るい真珠のクローム文字、細線の人物、2つのメッセージ窓と5フォルダ |
+| [ワイン・ナイトプレイヤー](<patterns/02-kennel-room/index.html>) | 暗いワインとローズゴールド、大型プレイヤーと5トラック |
+| [キャンディ・シェル](<patterns/03-walk-stamp/index.html>) | いちご色の半透明端末、ディザの画面、5つのアプリ |
+| [ホロ・ディスク](<patterns/04-ohayo-oyasumi/index.html>) | ホログラムのディスク、銀のレリーフ人物、ジュエルケースの5トラック |
+| [クローム・ビルボード](<patterns/05-wantomo-zine/index.html>) | 巨大な和文メタリック文字と人物、押し込む5分割タスクバー |
+
+[比較一覧](<side-by-side.html>) と各案は単体HTMLで開けます。フォルダURLは互換維持。正式イラスト・動画等は差し替え前の仮素材です。`npm run build:site` は公開用ファイルを生成するだけで、コミット・プッシュ・デプロイは行いません。
 
 ```sh
 node tools/render-roughs.mjs
 node tools/check-interactions.mjs
 node tools/check-design.mjs
 node tools/check-typography.mjs
+node tools/check-content-layout.mjs
 node tools/check-intro.mjs
 node tools/check-kv.mjs
-node tools/check-decor.mjs
 node tools/build-overview.mjs
 npm run build:site
 ```
+
+---
+
+## 撮影画像の目視確認（v20以降）
+原寸の `renders/*.png` は開かず、`node tools/review-images.mjs` が作る縮小 JPEG（`artifacts/v20/<案>/review/`、比較シートは `artifacts/v20/_review/`）で確認します。理由と手順は [画像レビューの容量ルール](<docs/image-review-budget.md>) にあります。
 
 ---
 

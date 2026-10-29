@@ -9,8 +9,9 @@
     "render:roughs": "node tools/render-roughs.mjs",
     "render:overview": "node tools/overview.mjs",
     "test:smoke": "node tools/render-roughs.mjs",
-    "build:site": "node tools/build-site.mjs",
-    "deploy": "node tools/build-site.mjs && npx wrangler pages deploy site --project-name kotetsu-hp --branch main --commit-dirty=true"
+    "build:overview": "node tools/build-overview-v22.mjs",
+    "build:site": "node tools/build-overview-v22.mjs && node tools/build-site.mjs",
+    "deploy": "node tools/build-overview-v22.mjs && node tools/build-site.mjs && npx wrangler pages deploy site --project-name kotetsu-hp --branch main --commit-dirty=true"
   },
   "devDependencies": {
     "vite": "^6.1.0",

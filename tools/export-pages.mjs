@@ -15,21 +15,29 @@ const manifest = fs.existsSync('renders/pages/manifest.json') ? JSON.parse(fs.re
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   for (const name of selected) {
-    const dir = `renders/pages/${name}`;
+    if (!all.includes(name)) throw Error(`Unknown pattern: ${name}`);
+    const parent = path.resolve('renders/pages'), dir = path.resolve(parent, name);
+    if (path.dirname(dir) !== parent) throw Error(`Unexpected generated-page target: ${dir}`);
+    console.log('REFRESH generated slices only:', dir);
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     manifest[name] = {};
     for (const [fmt, width] of [['pc', 1440], ['sp', 390]]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+      const page = await browser.newPage({ viewport: { width, height: SLICE[fmt] }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
       await page.goto(pathToFileURL(path.resolve('patterns', name, 'index.html')).href + '?intro=0', { waitUntil: 'networkidle', timeout: 60000 });
       await page.evaluate(() => document.fonts.ready);
-      await page.addStyleTag({ content: '*,*::before,*::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}' });
+      await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}' });
       await page.waitForTimeout(300);
       const h = await page.evaluate(() => document.documentElement.scrollHeight);
       let n = 0;
       for (let y = 0; y < h; y += SLICE[fmt]) {
         n++;
-        await page.screenshot({ path: `${dir}/${fmt}-${String(n).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 84, fullPage: true, clip: { x: 0, y, width, height: Math.min(SLICE[fmt], h - y) } });
+        // Capture real scrolled viewports, so fixed side art and sky state remain visible.
+        const sliceHeight=Math.min(SLICE[fmt],h-y);
+        await page.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        const actualY=await page.evaluate(()=>scrollY);
+        await page.screenshot({path:`${dir}/${fmt}-${String(n).padStart(2,'0')}.jpg`,type:'jpeg',quality:84,clip:{x:0,y:Math.max(0,y-actualY),width,height:sliceHeight}});
       }
       manifest[name][fmt] = { slices: n, height: h };
       console.log(`PASS ${name}/${fmt}: ${n} slices (${width}x${h})`);
@@ -43,9 +51,11 @@ fs.writeFileSync('renders/pages/manifest.json', JSON.stringify(manifest, null, 2
 
 // ---- viewer ----
 const titles = {
-  '01-paint-art': ['01 Paint Art', 'ペンキアート'],
-  '02-kennel-room': ['02 Kennel Game Room', '犬小屋ゲーム部屋'],
-  '03-walk-stamp': ['03 Walk & Stamp', 'こてとお散歩'],
+  '01-paint-art': ['01 パール・デスクトップ', ''],
+  '02-kennel-room': ['02 ワイン・ナイトプレイヤー', ''],
+  '03-walk-stamp': ['03 キャンディ・シェル', ''],
+  '04-ohayo-oyasumi': ['04 ホロ・ディスク', ''],
+  '05-wantomo-zine': ['05 クローム・ビルボード', ''],
 };
 const names = Object.keys(manifest).sort();
 const nav = names.map((n) => `<a href="#${n}">${(titles[n] || [n])[0]}</a>`).join('');
@@ -69,5 +79,5 @@ h3{margin:36px 0 12px;font-size:15px;color:#ffd4dc}
 .tabs{display:flex;gap:10px;flex-wrap:wrap}.tabs a{color:#fff;background:#4a3d41;border-radius:999px;padding:5px 14px;text-decoration:none}
 .pc{max-width:1440px;margin:0 auto}.pc img{display:block;width:100%;height:auto}
 .sp{display:flex;gap:14px;align-items:flex-start;overflow-x:auto;padding-bottom:14px}.sp img{display:block;width:390px;flex:none}
-</style></head><body><header><b>こてつ 全ページ画像（v5）</b>${nav}<a href="../../roughs.html">← 比較一覧</a></header>${sec}</body></html>`);
+</style></head><body><header><b>こてつ 全ページ画像（v13）</b>${nav}<a href="../../side-by-side.html">← 比較一覧</a></header>${sec}</body></html>`);
 console.log('PASS renders/pages/index.html');

@@ -9,7 +9,7 @@ const b=await chromium.launch({channel:'chrome'});
 for(const n of names){
   const ctx=await b.newContext({viewport:{width:1440,height:900}}); const p=await ctx.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  const url=pathToFileURL(path.resolve('patterns',n,'index.html')).href;
+  const url=pathToFileURL(path.resolve(n.endsWith('.html')?n:path.join('patterns',n,'index.html'))).href;
   await p.goto(url,{waitUntil:'domcontentloaded'});
   const t0=Date.now(); const had=await p.evaluate(()=>!!document.getElementById('intro'));
   await p.waitForFunction(()=>!document.getElementById('intro'),null,{timeout:6000}).catch(()=>{});
@@ -17,10 +17,16 @@ for(const n of names){
   await p.goto(url+'?intro=0',{waitUntil:'domcontentloaded'}); const skip=await p.evaluate(()=>!document.getElementById('intro'));
   await p.goto(url+'?intro=hold',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(3500); const hold=await p.evaluate(()=>!!document.getElementById('intro'));
   console.log(n,`| intro present=${had} auto-closed=${gone} (${dt}ms) | ?intro=0 removed=${skip} | ?intro=hold kept=${hold} | jsErrors=${errs.length}`);
+  assert.ok(had,n+': first visit has an opening');
   assert.ok(gone,n+': intro automatically closes');
   assert.ok(skip,n+': intro=0 bypasses opening');
   assert.ok(hold,n+': intro=hold retains opening');
-  assert.deepEqual(errs,[],n+': no intro JS errors');
+  await p.locator('.intro-skip').click();assert.equal(await p.locator('#intro').count(),0,n+': SKIP closes intro');
+  await p.goto(url+'?intro=hold',{waitUntil:'domcontentloaded'});await p.keyboard.press('Escape');assert.equal(await p.locator('#intro').count(),0,n+': Escape closes intro');
+  await p.goto(url,{waitUntil:'domcontentloaded'});assert.equal(await p.locator('#intro').count(),0,n+': same-session reload skips opening');
+  const hashPage=await ctx.newPage();await hashPage.goto(url+'#profile',{waitUntil:'domcontentloaded'});assert.equal(await hashPage.locator('#intro').count(),0,n+': direct section bypasses intro');await hashPage.close();
+  const reduced=await b.newContext({reducedMotion:'reduce'}),rp=await reduced.newPage();await rp.goto(url,{waitUntil:'domcontentloaded'});assert.equal(await rp.locator('#intro').count(),0,n+': reduced motion bypasses opening');await reduced.close();
+  assert.deepEqual(errs,[],n+': no intro JS errors');console.log('PASS',n,'SKIP, Escape, session, hash, reduced motion');
   await ctx.close();
 }
 await b.close();

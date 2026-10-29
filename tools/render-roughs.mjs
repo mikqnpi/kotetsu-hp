@@ -1,4 +1,4 @@
-﻿// Render each pattern to full-page PC (1440) / SP (390) PNGs, a 1440x900 hero,
+// Render each pattern to full-page PC (1440) / SP (390) PNGs, a 1440x900 hero,
 // and small JPEG review slices (renders/review/) that image viewers can open.
 // Usage: node tools/render-roughs.mjs [pattern-folder ...]   (default: all in patterns/)
 import { chromium } from 'playwright';
@@ -42,7 +42,11 @@ try {
       if (suffix === 'pc') await page.screenshot({ path: `renders/${name}-hero.png` });
 
       // Review slices (JPEG, <=1800px each side) so image viewers can open them.
-      for (const f of fs.readdirSync('renders/review').filter((f) => f.startsWith(`${name}-${suffix}-`))) fs.unlinkSync(path.join('renders/review', f));
+      for (const f of fs.readdirSync('renders/review').filter((f) => f.startsWith(`${name}-${suffix}-`))) {
+        const parent=path.resolve('renders/review'),target=path.resolve(parent,f);
+        if(path.dirname(target)!==parent)throw Error(`Unexpected review target: ${target}`);
+        fs.unlinkSync(target);
+      }
       const sliceH = suffix === 'pc' ? 1200 : 1600;
       if (suffix === 'pc') {
         for (let y = 0, i = 1; y < m.height; y += sliceH, i++) {
