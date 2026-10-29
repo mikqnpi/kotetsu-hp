@@ -12,7 +12,9 @@ import path from 'node:path';
 
 const out = 'site';
 const PUBLISH = ['index.html'];
-for (const f of ['site-overview.html', 'site-pages.html']) if (!fs.existsSync(f)) { console.error('run node tools/build-overview-v22.mjs first'); process.exit(1); }
+// Inputs (site-*.html, artifacts/v21, artifacts/v22, renders/art) are tracked in git and kept in sync when the overview is regenerated; if any is missing, fail loudly instead of publishing a partial site.
+const missingInputs = ['site-overview.html', 'site-pages.html', 'artifacts/v21', 'artifacts/v22'].filter(f => !fs.existsSync(f));
+if (missingInputs.length) { console.error('FAIL: missing build input(s): ' + missingInputs.join(', ') + '\n(see README "公開サイトのビルド入力")'); process.exit(1); }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
 fs.copyFileSync('site-overview.html', path.join(out, 'index.html'));
@@ -42,6 +44,19 @@ for (const ver of ['v22', 'v21']) {
       for (const id of ['song', 'voice', 'drama']) if (!html.includes(`<section id="${id}"`)) problems.push(`${base}/${d}/index.html: section #${id} missing`);
       if (/href="(?:\.\/)?(song|voice|drama)\.html/.test(html)) problems.push(`${base}/${d}/index.html: links to an old separate page`);
     }
+  }
+}
+// Guard: every local href/src in the two overview pages must exist in the output (a missing render/design must not ship as "success").
+for (const page of ['index.html', 'pages.html']) {
+  const html = fs.readFileSync(path.join(out, page), 'utf8');
+  for (const m of html.matchAll(/(?<![\w-])(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    const ref = (m[1] ?? m[2]).trim();
+    if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref)) continue; // external, data:, mailto:, pure fragment
+    let rel = ref.split(/[?#]/)[0];
+    try { rel = decodeURIComponent(rel); } catch {}
+    const target = rel.startsWith('/') ? path.join(out, rel) : path.join(out, path.dirname(page), rel);
+    const file = rel === '' ? path.join(out, page) : rel.endsWith('/') ? path.join(target, 'index.html') : target;
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) problems.push(`${out}/${page}: broken link "${ref}" -> ${file.replaceAll('\\', '/')} not in output`);
   }
 }
 if (problems.length) { console.error('FAIL:\n' + problems.join('\n')); process.exit(1); }

@@ -1,14 +1,15 @@
 name: Deploy to Cloudflare Pages
 
-# main への push で site/ をビルドして Cloudflare Pages (project: kotetsu-hp) にデプロイする。
+# 手動実行（Actions > Run workflow）で site/ をビルドして Cloudflare Pages (project: kotetsu-hp) にデプロイする。
+# 自動の push トリガーは無効化している: Cloudflare Pages の Git 連携が main への push で既にビルド・公開するため、
+# 両方が動くと二重デプロイになる。Git 連携を止めて Actions に一本化するときだけ push を戻す。
+# 注意: このビルドの入力（site-*.html, artifacts/v21, artifacts/v22, renders）は Git に含める前提。一覧HTML等は更新時に tools/build-overview-v22.mjs で作り直して同期してからコミットすること。
 # 必要な Secrets（GitHub: Settings > Secrets and variables > Actions）:
 #   CLOUDFLARE_API_TOKEN  … 権限 "Cloudflare Pages: Edit" のAPIトークン
 #   CLOUDFLARE_ACCOUNT_ID … 2b0ce7dac0fdca8df0480d9cc29a49ef
 # どちらかが未設定の間は、デプロイ手順をスキップして成功扱いにする。
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

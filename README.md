@@ -20,6 +20,14 @@ node artifacts/v22/shared/check.mjs <パターン>           # ページ全体�
 npm run deploy                                           # 一覧（v22＋v21）を作り直して公開
 ```
 
+### 公開サイトのビルド入力と自動デプロイの注意
+`node tools/build-site.mjs` は次の入力が**すべてあること**を前提にします。これらは**Git に含めます**（clean checkout でも揃う）。足りなければ失敗し、`site/index.html`・`site/pages.html` のローカル `href`/`src` が出力に無いときも失敗します（壊れたサイトを成功にしない）。25 MiB 超のファイルも失敗です。
+- `site-overview.html`・`site-pages.html`（`node tools/build-overview-v22.mjs` が生成。Git に含める。一覧に載る案や作品を更新したら、このコマンドで作り直して**同期**してから一緒にコミットする）
+- `artifacts/v21/<案>/`・`artifacts/v22/<パターン>/` の `index.html`＋`build.mjs`、`renders/{1440-full,390-full,intro}.jpg`（これらも Git に含める。案や renders を更新したら一覧 HTML と合わせて同期する）
+
+公開は **Cloudflare Pages の Git 連携**が、main への push でビルドして自動で行います。
+`.github/workflows/deploy.yml` は Git 連携との二重デプロイを避けるため、push トリガーを外して**手動実行（workflow_dispatch）のみ**にしています。
+
 ---
 
 ## v21 犬とこてつの居場所の6案
