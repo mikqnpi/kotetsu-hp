@@ -10,13 +10,13 @@
 | C 季節の特別メニュー | 作品ごとのメニューカード。紙と箔の色で雰囲気を出す |
 
 - 各パターンは **index.html 1 枚**です。トップ（⑤のカフェ）の下に、作品の節 `#song`（歌）・`#voice`（ボイス）・`#drama`（朗読・ボイスドラマ）が縦に並びます。黒板・メニューの「歌」「ボイス」「朗読・ボイスドラマ」は、同じページの節へのアンカーです。別ページ（song.html など）は公開しません。
-- 作品の切り替えは節の中で完結します。直リンクは `index.html#song-work-<動画ID>` の形です（同じ動画が voice と drama の両方にあるため、id の前に節の名前が付きます）。
+- 各節は**代表の 1 本だけ**をページの中で再生できます（歌＝おじゃま虫、ボイス＝雨の日、泣いてた犬耳少女を拾ったら…、朗読・ボイスドラマ＝にっこにこで…）。絵は YouTube の実サムネイル（`i.ytimg.com`。代表 3 本とリンク行 5 本の計 8 枚。切り取らず、文字を重ねない。読めないときは下地と作品名）で、押したときだけ `youtube-nocookie.com` の動画を読み込み、同時に再生するのは 1 本です。JS がなければ、絵は YouTube へのリンクになります。そのほかは、各節 最大 2 本の YouTube へのリンク行（行全体がリンク）と、節の最後の「もっと見る」（YouTube チャンネル）だけです。出さない作品のデータは `works.mjs` に残しています。同じ動画が voice と drama にあるものは、朗読・ボイスドラマに集約しています（`artifacts/v22/shared/showcase.mjs`）。
 - 作品は、YouTube の本物の題名とリンクです（`artifacts/v22/shared/works.mjs`）。
 - 絵は今は仮の絵です。`works.mjs` の各作品に `art: 'art/<id>.webp'` を指定し、画像を `artifacts/v22/<パターン>/art/` に置けば、本物のイラストや MV の静止画に差し替わります。
 
 ```sh
 node artifacts/v22/<パターン>/build.mjs                  # index.html（トップ＋#song #voice #drama）
-node artifacts/v22/shared/check.mjs <パターン>           # ページ全体と 3 つの節（作品の欠け・切替・直リンク・キーボード・JSなし）を検査
+node artifacts/v22/shared/check.mjs <パターン>           # ページ全体と 3 つの節（作品の過不足・YouTube リンク・再生枠（押す前は iframe も通信もなし／押した後は 1 本だけ）・キーボード・JSなし）を検査
 npm run deploy                                           # 一覧（v22＋v21）を作り直して公開
 ```
 

@@ -47,7 +47,7 @@
   - sweet：duotone のピンク。
   - cool：mono と青の光。
   - dark：screen（網点）とワインの影、ゆらぎ。
-- YouTube のサムネイルを画像として使わない（許可がないため）。リンク先が YouTube であることは、ボタンの形とラベル（YouTubeで見る、YouTubeで聴く）で示す。
+- **実サムネイルを使う（2026-10-29 の要望で変更）**：代表 3 本と、表示するリンク行 5 本は、YouTube の実画像（https://i.ytimg.com/vi/<ID>/…jpg）を出す。代表の横長 = maxresdefault.jpg（1280×720）、縦のショート = oar2.jpg（1080×1920）、リンク行 = mqdefault.jpg（320×180、SP 96px / PC 128px）。**切り取らない**（枠の比率 = 画像の比率）、**代表の画像に文字や飾りを重ねない**（重ねてよいのは控えめな再生ボタンだけ）。作品名・外部リンクは画像の外に別に置く。読み込めないときは、代替の下地と作品名（行は下地だけ）を見せる。リンク先が YouTube であることは、ボタンの形とラベル（YouTubeで見る、YouTubeで聴く）で示す。
 - 比率：
   - 歌ってみた（ショート）は 9:16 の縦長。
   - 歌枠とボイスは 16:9。
@@ -104,7 +104,7 @@
   - キーボードで切り替えられること。
 - トップは v21 の cafe の検査を引き継ぐ（OP、`decorMin`、`maxHeight` を含む）。下層ページは、高さの上限なしで検査する。
 - 下層ページにも OP は付けない。表示した瞬間から作品が見えることを優先する。
-- 外部の画像は使わない。YouTube の埋め込みもしない（読み込みが重く、同意も必要なため）。行動はリンクで行う。
+- 外部の画像は、上の YouTube の実サムネイル 8 枚（i.ytimg.com）だけ。YouTube の埋め込み（iframe）は、押す前にはつくらない（読み込みが重く、同意も必要なため）。行動はリンクで行う。
 
 ## 6. 検査
 - `node artifacts/v22/shared/check.mjs <パターン>`：トップを検査する。
@@ -141,4 +141,18 @@
   - C：仮の絵の `img[data-kv-fallback]{content:url(…)}` を `.sx` の中だけに。`:target` で見開きを出す規則は JS なしのときだけ（JS ありで直リンク → 別の作品を選ぶと、前の作品が残る不具合を直した）。
   - 切り替えの JS は3案とも節ごとに独立（`#<節>-work-<id>` の直リンク、`hashchange`、←→↑↓、Enter）。
   - `kvScript` は、いま見えている canvas だけ描く。隠れている作品の絵は、切り替えたとき `window.kvTreat()` で描く（ページ全体の canvas が約10倍になったため）。
-- **検査**：`node artifacts/v22/shared/check.mjs <パターン>` はページ全体に加え、各節について、作品が `works.mjs` と過不足なく同じこと、YouTube リンク、切り替え、直リンク（その作品だけが出て、節が画面に入る）、`hashchange`、キーボード、描画済みの絵、JS なしの `:target` を見る。古い song / voice / drama.html へのリンクがあれば失敗にする。
+- **検査**：`node artifacts/v22/shared/check.mjs <パターン>` はページ全体に加え、各節について、作品が `works.mjs` と過不足なく同じこと、YouTube リンク、切り替え、直リンク（その作品だけが出て、節が画面に入る）、`hashchange`、キーボード、描画済みの絵、JS なしの `:target` を見る。古い song / voice / drama.html へのリンクがあれば失敗にする。（§9 で、切り替え・直リンク・`:target` の検査は再生枠の検査に替わった）
+
+## 9. 代表 1 本だけ再生し、残りは YouTube へ（2026-10-29）
+参考 [猫吸ちう.OS](https://neko-hp.pages.dev/patterns/02-y2k-chrome-os/) のように冗長さをなくす。歌・ボイス・朗読は、各節の**代表 1 本だけ**をサイトの中で再生し、残りは YouTube へ送る。§8 の「YouTube の埋め込みはしない」「作品の切り替え」は、この節で置き換わる。
+- **代表（`artifacts/v22/shared/showcase.mjs` の `featured`、`works.mjs` の既存データ）**：`#song` = `15UT1wTy__Q`（おじゃま虫、9:16）／`#voice` = `q3-bh1oWbyo`（雨の日、泣いてた犬耳少女を拾ったら…）／`#drama` = `EkOoxb5VEbg`（にっこにこで、あなたの絶望ぶっ壊しにきました♡）。
+- **再生枠**（`shared/player.mjs`）：代表の絵（YouTube の実サムネイル。`thumbArt()`）がそのまま枠。
+  - JS あり：絵を押したときだけ、同じ枠に `https://www.youtube-nocookie.com/embed/<ID>?autoplay=1&rel=0&playsinline=1` の iframe を作る（`title`、`allow`、`allowfullscreen`、`referrerpolicy` つき）。押す前は iframe も youtube-nocookie への通信もない（通信はサムネイルの i.ytimg.com だけ）。再生は同時に 1 本。別の枠を押すと、前の iframe を外して絵に戻す。
+  - JS なし：枠全体が YouTube へのリンク。
+  - 直接のリンク：代表の行動ボタン（`data-hero-cta`、YouTubeで聴く）は、再生中も常に見える。
+  - 大きさ（画像は切り取らない）：9:16 の代表は A 360×640／B 384×683／C 384×683（390 では 260×462 の 3 案とも）。16:9 は A 912×513／B 690×388（1400 以上は右に文字。未満は全幅で文字が下）／C 588×331（390 では 350×197）。YouTube の下限 200×200 は、再生中だけ `.yt.is-playing{min-height:200px}` で守る。
+- **残りの作品（2026-10-29 に絞った）**：リンク行は各節 **最大 2 本**（`showcase.mjs` の `MORE`：歌 = `_ehBbdIn1Do`・`4WzLOrAnNIY`／ボイス = `CQho_A5NoDc`・`MeOgcqHAfFM`／朗読・ボイスドラマ = `88C3k9yqYLU` の 1 本）。行は `<a>` 全体が YouTube へのリンクで、「YouTubeで聴く」のボタンは繰り返さず、右端に丸い ↗ だけ。見出しのない 1 まとまりなので空の見出しは出ない。A = 真鍮の銘板の行／B = バーのメニューの行（グラス・点線・クレジット）／C = 紙の短冊の行（mood の紙・箔の罫）。節の最後に「もっと見る｜チャンネル名（YouTube）」を 1 つ（歌 = こてつちゃんねる、ボイス・朗読 = こてつぼいす）。ここに出さない作品のデータは `works.mjs` に残す（削除しない）。390 の歌の節は 2257px → A 1471／B 1253／C 1284px。`check.mjs` はこの「もっと見る」だけを文言規則の例外にしている。
+- **重複**：voice と drama の両方にある動画（`EkOoxb5VEbg`、`88C3k9yqYLU`）は、朗読・ボイスドラマにだけ置く。データ上は、ボイスは 9 本、朗読・ボイスドラマは 2 本。
+- **消したもの**：作品の切り替え（一覧の額・グラス・扇形のカード、`aria-current`、直リンク `#<節>-work-<id>` の表示切り替え、`:target`）、トップの `#activity` にあった歌・ボイスの小さな案内（`song-info` / `voice-info`）、ボイスのシリーズ一覧。
+- **mood**：節ごとに固定（歌 = cool、ボイス = sweet、朗読・ボイスドラマ = dark）。A は壁紙と額、B は照明と書体、C は紙と箔。
+- **検査**：`check.mjs` は、代表と残りの過不足、YouTube リンク、押す前に iframe と（サムネイル以外の）通信がないこと、サムネイル 8 枚が指定の URL・実寸で、切り取られず、代表の画像に文字・飾りが重ならず、行は 96 / 128px であること、読み込み失敗時に下地と作品名が出ること（CHECK_LIVE_IMG=1 で本物の画像を取得）、押した後に youtube-nocookie の iframe が 1 本だけ（title、200×200 以上）で、別の枠を押すと入れ替わること、キーボード（Enter）、JS なしでリンクとして動くことを見る。`node artifacts/v22/shared/check-thumbs.mjs` は 8 枚を HTTP で実際に取得して、ステータス・形式・画素数と、3 案の HTML の URL を照らす。`tools/design-lint.mjs <パターン> <song|voice|drama>` は節ごとに、1 画面目（題・絵・ボタン）、文字の段階、グリッド、空白を見る。
