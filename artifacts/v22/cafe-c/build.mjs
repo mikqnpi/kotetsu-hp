@@ -6,7 +6,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { facts } from '../shared/kit.mjs';
-import { keyVisualCSS } from '../shared/keyvisual.mjs';
 import { scopeFragment, worksSection, worksCSS, assertIntegrated } from '../shared/integrate.mjs';
 import { shell } from './parts/shell.mjs';
 import { hero } from './parts/hero.mjs';
@@ -14,16 +13,16 @@ import { activity, profile, works } from './parts/sections.mjs';
 import { protect } from './parts/nw.mjs';
 import { applyIntro } from './parts/intro.mjs';
 import { showPages } from './parts/show-pages.mjs';
-import { sxCSS, sxFontQuery, titleFitCSS, lean } from './parts/sx-page.mjs';
+import { sxCSS, sxFontQuery } from './parts/sx-page.mjs';
 import { playerJS } from '../shared/player.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const write = (file, html) => { fs.writeFileSync(path.join(here, file), html); console.log('WROTE', file, Buffer.byteLength(html), 'bytes'); };
 
 // ---- 作品の節（OP なし）：代表の 1 本（見開きの左ページ。押すと youtube-nocookie の動画）+ 残りの YouTube リンク行を #<key> に入れる。作品名の大きさの規則は全節の本文から 1 回で作る
-const mains = showPages.map((pg) => scopeFragment(lean(pg.main()), pg.key));
+const mains = showPages.map((pg) => scopeFragment(pg.main(), pg.key));
 const sections = showPages.map((pg, i) => worksSection(pg.key, pg.label, mains[i]));
-const css = [keyVisualCSS, sxCSS, titleFitCSS(mains.join('\n')), ...showPages.map((pg) => pg.css || ''), worksCSS].join('\n');
+const css = [sxCSS, worksCSS].join('\n');
 
 // ---- TOP（OP つき）。OP（オープニング）は index.html にだけ差し込む。protect() の後（OP の文字は aria-hidden の装飾）
 const main = `${hero()}

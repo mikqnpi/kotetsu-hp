@@ -1,79 +1,54 @@
-// sx-hero-css: 開いたメニューブック（1〜12列）。左 1〜6列（588）＝キービジュアル、右 7〜12列（588）＝文字。
-//   高さは絵に従う：16:9（588×331）は 331 + 上下 40 = 411、9:16（360×640、左ページの中央）は 640 + 上下 40 = 720（右ページの中身が多いときだけ伸びる）。
-//   綴じ目の影は 6列目と7列目の間。ページ名 h1 は栞のリボンとして右ページの上端（7列目の左端）から下がる。
-//   右ページは上から ページ名 → 24 → 作品名 → 24 → 箔の罫 → 24 → チップ → 40 → ボタン。
-//   紙の外側 --bleed は box-shadow で足す（本文の列は動かさない）。
+// C「罫線の紙面」：クリームの紙に赤い罫。枠も箱も使わず、罫（線）だけで区切る。
+//   上から：太い赤の罫 + 節の名前（ラベル）→ 細い罫 → 作品名（明朝）→ 罫 → サムネイルとクレジット → 罫の表（残りのリンク行）→ 戻る。
+//   色：紙はクリーム（トップと同じ）、罫と文字はココア。赤はサムネイルの色（toneVars の --tone-a）だけ：ラベルの罫・再生ボタン・リンク・矢印。
+//   ≥1024（12 列）：
+//     16:9        作品名 1–12 列／サムネイル 1–7 列（690×388）｜クレジット・リンクは 9–12 列（縦の細い罫つき）／リンク行は全幅の表
+//     9:16（歌）  作品名 1–12 列／サムネイル 1–4 列（360×640）｜クレジット・リンクは 6–12 列の上、リンク行は同じ列の下（絵の下端に揃える）
+//   ≤1023：1 列。ラベル → 作品名 → クレジット + リンク → サムネイル（縦長は中央 260〜320）→ 再生ボタン（絵の外）→ リンク行 → 戻る。サムネイルには細い縁以外、何も重ねない。
 export const sxHeroCSS = String.raw`
-.hero{padding-top:calc(var(--bleed) + var(--s3))}
-.bk{position:relative;--pg:40px;--c8:calc(6 * ((100% - 11 * var(--gutter)) / 12 + var(--gutter)))}
-.bk-w{display:grid;position:relative;background:var(--paper);color:var(--ink);scroll-margin-top:96px;
-  grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);align-items:stretch;--yt-ring:var(--rule);--yt-bg:var(--paper);--yt-fg:var(--ink);--yt-fb-bg:var(--paper);--yt-fb-fg:var(--ink);--yt-fb-line:var(--rule);
-  box-shadow:0 0 0 var(--bleed) var(--paper),0 0 0 calc(var(--bleed) + 3px) var(--rule),0 14px 0 calc(var(--bleed) + 3px) rgba(90,58,44,.16)}
-.bk-w::after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:calc(var(--c8) - var(--gutter));width:var(--gutter);pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.16) 55%,rgba(255,255,255,.14))}
+.sx{position:relative;isolation:isolate;background:#fffaf0;color:var(--cocoa);font:500 17px/1.7 var(--f-body);padding-block:var(--s3) var(--s6);border-block:1px solid rgba(90,58,44,.35);overflow-x:clip;
+  --rule:rgba(90,58,44,.35)}
+@media (max-width:1023px){.sx{padding-bottom:var(--s5)}}
+/* 罫線の紙：うっすらした赤い横罫（文字の下） */
+.sx::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 39px,rgba(216,68,91,.09) 39px 40px)}
 
-/* ページ名 = 栞のリボン */
-.bk-page{position:absolute;z-index:3;top:0;left:var(--c8);margin:0;padding:var(--s1) var(--s4) var(--s1) var(--s2);background:#d8445b;color:#fff;
-  font:500 var(--pg)/1.2 var(--f-head);letter-spacing:.08em;white-space:nowrap;text-align:left;
-  clip-path:polygon(0 0,100% 0,calc(100% - 20px) 50%,100% 100%,0 100%)}
+.sx-label{display:block;padding:var(--s1) 0;margin-bottom:var(--s3);border-top:4px solid var(--tone-a);border-bottom:1px solid var(--rule);
+  font:700 var(--t-label)/1.3 var(--f-mincho);letter-spacing:.2em;color:var(--tone-a)}
 
-/* 左のページ：絵 + 上下 40。余白に置くのは箔の角だけ */
-.bk-l{position:relative;grid-column:1/7;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gutter);align-content:center;padding-block:var(--s4);box-sizing:border-box}
-.bk-l .yt{grid-column:1/-1;grid-row:1}
-/* 実サムネイルは紙に貼った写真：クリームの縁 + 箔の細い罫。切り取らず、文字も重ねない（縁は外側に出すので画像の大きさは変わらない） */
-.bk-l .yt-art{box-shadow:0 0 0 6px #fffaf0,0 0 0 8px var(--rule),0 10px 0 8px rgba(90,58,44,.14)}
-.bk-w[data-ratio="tall"] .bk-l .yt{grid-column:2/6} /* 4列 = 384×683：左のページ（6列）の真ん中で、左端も2列目の線に乗る */
-.bk-l::before{content:"";position:absolute;z-index:1;top:3px;left:3px;width:28px;height:28px;border:solid transparent;border-width:4px 0 0 4px;border-image:var(--foil) 1;pointer-events:none}
+.sx-item{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--s3);
+  --yt-bg:var(--tone-a);--yt-fg:#fff;--yt-ring:var(--tone-a);--yt-radius:4px;--yt-shadow:0 3px 0 rgba(90,58,44,.28);--yt-gap:var(--s3);
+  --yt-fb-bg:#f3e3d2;--yt-fb-fg:var(--cocoa);--yt-fb-line:var(--rule);--yl-th-bg:#f3e3d2;--yl-th-fg:var(--cocoa)}
+.sx-title{grid-column:1/-1;padding-bottom:var(--s2);border-bottom:1px solid var(--rule);font:700 var(--t-title)/1.5 var(--f-mincho);color:var(--cocoa)}
+.sx-meta{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}
+.sx-by{font:500 var(--t-credit)/1.6 var(--f-body)}
+/* 外部リンクは文字のリンク（塗りの操作は再生ボタンの 1 つだけ） */
+.sx-link,.sx .yl-chan{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--tone-a);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sx-link:hover,.sx .yl-chan:hover,.sx-back:hover{text-decoration-thickness:4px}
+.sx-link:focus-visible,.sx .yl-chan:focus-visible,.sx-back:focus-visible{outline:3px solid var(--tone-a);outline-offset:4px;border-radius:2px}
+.sx-media{min-width:0}
+/* 実サムネイルは紙に貼った写真：白い縁 + 細い罫（外側に出すので画像の大きさは変わらない） */
+.sx-media .yt-art{box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(90,58,44,.45)}
+.sx-rows{min-width:0}
+.sx-end{margin-top:var(--s4)}
+.sx-back{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--cocoa);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sx-back::before{content:"←";display:inline-block}
 
-/* 右のページ：ページ名の下から 24 / 24 / 24 / 40 で積む（ボタンまでの間を引き伸ばさない） */
-.bk-r{grid-column:7/-1;min-width:0;box-sizing:border-box;container:bkr/inline-size;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--s3);
-  padding:calc(var(--pg) * 1.2 + var(--s1) * 2 + var(--s3)) 0 var(--s4)}
-.bk-t{max-width:100%;font-family:var(--hf);font-weight:var(--hw);letter-spacing:var(--hls);color:var(--ink)}
-.bk-r .kv-tstep-1{--cap:40px}.bk-r .kv-tstep-2{--cap:32px}.bk-r .kv-tstep-3{--cap:28px}
-@media (min-width:768px){.bk-r .kv-tstep-1{--cap:64px}.bk-r .kv-tstep-2{--cap:48px}.bk-r .kv-tstep-3{--cap:40px}}
-@media (min-width:1280px){.bk-r .kv-tstep-1{--cap:72px}}
-/* ブックの高さ（絵 + 80）に収める：3行は 40 まで、チップがある 2行は 56 まで */
-@media (min-width:1024px){.bk-w[data-ratio="wide"] .bk-r:has(.bk-chips) .kv-tstep-1[data-lines="2"]{--cap:48px}}
-@media (min-width:601px){.bk-r [data-em]{font-size:min(24px,var(--cap))}} /* 600 以下は kv-tsp-N / kv-tsq-N（titleStepCSS） */
-.bk-r .bk-t{line-height:1.45} /* 明朝・丸ゴの字の箱は 1.45em。全幅で箱のとおり（48px の3行でも行の箱が重ならない） */
-.bk-r .sx-foil{width:100%}
-.bk-chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
-@media (min-width:1024px){.bk-chips{max-height:36px;overflow:hidden}} /* 見開きの高さが絵に従うので、チップは1行（折り返した分は出さない） */
-.bk-chips li{padding:4px var(--s2);border:1.5px solid var(--rule);border-radius:999px;color:var(--tag);font:500 var(--t-credit)/1.5 var(--f-body);overflow-wrap:anywhere}
-.bk-chips .is-credit{font-weight:700;color:var(--ink)}
-.bk-cta{margin-top:var(--s2);display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:999px;background:var(--go);color:var(--go-ink);
-  font:700 var(--t-cta)/1 var(--f-body);letter-spacing:.04em;text-decoration:none;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rule);transition:transform 160ms var(--ease)}
-.bk-cta:hover{transform:translateY(-2px)}
-.bk-cta:active{transform:scale(.97)}
-.bk-play{width:16px;height:16px;flex:none}
-
-/* 9:16 の作品：右のページの積み（作品名〜ボタン）を絵の縦の中央に置く。栞の分だけ上下を同じ高さ空ける */
 @media (min-width:1024px){
-  .bk-w[data-ratio="tall"] .bk-r{justify-content:center;padding-block:calc(var(--pg) * 1.2 + var(--s1) * 2 + var(--s3))}
+  .sx-item[data-ratio="16x9"] .sx-media{grid-column:1/8;grid-row:2}
+  .sx-item[data-ratio="16x9"] .sx-meta{grid-column:9/13;grid-row:2;align-self:start;padding-left:var(--s3);border-left:1px solid var(--rule)}
+  .sx-item[data-ratio="16x9"] .sx-rows{grid-column:1/-1;grid-row:3;margin-top:var(--s3)}
+  .sx-item[data-ratio="9x16"]{grid-template-rows:auto auto 1fr}
+  .sx-item[data-ratio="9x16"] .sx-media{grid-column:1/5;grid-row:2/4}
+  .sx-item[data-ratio="9x16"] .sx-media .yt{width:min(360px,100%)}
+  .sx-item[data-ratio="9x16"] .sx-meta{grid-column:6/13;grid-row:2}
+  .sx-item[data-ratio="9x16"] .sx-rows{grid-column:6/13;grid-row:3;align-self:end}
 }
-
-/* 1023 以下：ページを縦に重ねる */
 @media (max-width:1023px){
-  .bk-w{display:flex;flex-direction:column;height:auto;align-items:stretch}
-  .bk-w::after{display:none}
-  .bk-page{position:relative;left:auto;width:max-content;margin:0 0 var(--s2) auto} /* 絵の上に重ねない：本の上に置く */
-  .bk-l,.bk-w[data-ratio="tall"] .bk-l{display:block;padding:0}
-  .bk-l::before{display:none}
-  .bk-w[data-ratio="tall"] .bk-l .yt{width:min(320px,100%);margin-inline:auto}
-  .bk-r{padding:var(--s3) 0}
+  .sx-item{display:flex;flex-direction:column;gap:var(--s3)}
+  .sx-item[data-ratio="9x16"] .sx-media .yt{width:min(320px,100%);margin-inline:auto}
 }
-@media (max-width:640px){
-  .bk-w[data-ratio="tall"] .bk-l .yt{width:min(260px,100%)} /* 縦の画像：カードを重ねず、下に続ける */
-  .bk-r{padding-top:var(--s2);gap:var(--s2)}
-  .bk-chips{max-height:36px;overflow:hidden}
-  .bk-w[data-ratio="tall"] .bk-cta{margin-top:var(--s1)}
-  .bk-cta{min-height:52px}
-  .hero{padding-top:var(--bleed)}
-  .bk-page{padding:var(--s1) var(--s3) var(--s1) var(--s2)}
+@media (max-width:767px){
+  .sx-item{gap:var(--s2)}
+  .sx-item[data-ratio="9x16"] .sx-media .yt{width:min(260px,100%)}
 }
-/* 検査外の幅（1024〜1279、360 未満）で長いページ名の栞がはみ出さない */
-@media (min-width:1024px) and (max-width:1279px){.bk{--pg:28px}}
-@media (max-width:640px){.bk{--pg:28px}}
-@media (max-width:389px){.bk-r .bk-t{letter-spacing:0}} /* kv-tsq-N は字間なしの幅で 280 に収めた段 */
-@media (max-width:359px){.bk{--pg:24px}.bk-page{letter-spacing:.04em}}
 `;

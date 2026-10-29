@@ -3,7 +3,7 @@
 // Measures layout facts a reviewer would otherwise eyeball. Exit 1 on any failure.
 //  1 type scale        every visible text size in the section is a token of the scale (1440 and 390)
 //  2 hero above fold   [data-hero-title], the hero [data-art] and [data-hero-cta] fully inside the first viewport
-//  3 hero title size   [data-hero-title] >= 56px at 1440, >= 32px at 390
+//  3 hero title size   [data-hero-title] 28–48px at 1440, 24–40px at 390 (no oversized lettering) and larger than every link-row title
 //  4 titles            every [data-work-title]: word-break auto-phrase, text-wrap balance, <= 2 lines, not clipped
 //  5 grid              at 1440 the left edge of h1/h2, [data-hero-title], [data-art], [data-more] sits on a 12-col grid line
 //  6 empty bands       no vertical band inside the section taller than 200px (1440) / 160px (390) without content
@@ -51,8 +51,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     inFold(ht, '[data-hero-title]'); inFold(hc, '[data-hero-cta]');
     if (art) { const b = art.getBoundingClientRect(); const visH = Math.min(b.bottom, h) - Math.max(b.top, headerBottom); if (visH < Math.min(b.height, h - headerBottom) * 0.85) F(`hero: main artwork mostly below the fold (visible ${Math.round(visH)} of ${Math.round(b.height)}px)`); out.note.push(`hero art ${Math.round(b.width)}×${Math.round(b.height)}`); }
     else F('hero: no [data-art]');
-    // minimum depends on the title-length step from keyvisual.titleHTML (docs/v22-design-quality.md 1-4/1-5)
-    if (ht) { const fs = parseFloat(getComputedStyle(ht).fontSize); const step = ht.matches('.kv-tstep-3') || ht.querySelector('.kv-tstep-3') ? 3 : ht.matches('.kv-tstep-2') || ht.querySelector('.kv-tstep-2') ? 2 : 1; const min = w >= 1024 ? [56, 48, 40][step - 1] : [32, 28, 28][step - 1]; if (fs < min) F(`hero title ${fs}px < ${min}px (title step ${step})`); }
+    // hero title: a readable size, not oversized lettering (the 2026-10-29 redesign dropped the cover-lettering steps of keyvisual.titleHTML); still larger than the link-row titles
+    if (ht) { const fs = parseFloat(getComputedStyle(ht).fontSize); const [lo, hi] = w >= 1024 ? [28, 48] : [24, 40]; if (fs < lo || fs > hi) F(`hero title ${fs}px outside ${lo}-${hi}px`); const rowMax = Math.max(0, ...[...main.querySelectorAll('[data-more] [data-work-title]')].filter(vis).map(t => parseFloat(getComputedStyle(t).fontSize))); if (fs <= rowMax) F(`hero title ${fs}px is not larger than the link-row titles (${rowMax}px)`); }
     // 4 titles
     for (const t of main.querySelectorAll('[data-work-title]')) {
       if (!vis(t)) continue; const s = getComputedStyle(t); const name = t.textContent.trim().slice(0, 18);

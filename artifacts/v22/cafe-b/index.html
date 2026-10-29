@@ -785,248 +785,120 @@ details:not([open])>:not(summary){display:none}
 /* night (the work sections #song #voice #drama): the same shop after dark, inside the day page. The header and footer stay the day ones. */
 .night{background:#120c10;color:#fbeee6}
 
-.kv-slot{position:relative;margin:0;overflow:hidden}.kv-slot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.kv{--kv-bg1:#ffd9e2;--kv-bg2:#ffeef2;--kv-accent:#ff5c8a;--kv-edge:#d63a6a;--kv-ink:#7a2740;--kv-glow:rgba(255,255,255,.95);--kv-cx:72%;--kv-hr:0deg;
-  position:relative;display:block;margin:0;width:100%;overflow:hidden;container-type:size;isolation:isolate;background:var(--kv-bg1)}
-/* mood palettes; .kv--g0/1/2 = per-work ground hue variant (hash of work.id) */
-.kv--sweet{--kv-bg1:#ffd9e2;--kv-bg2:#ffeef2;--kv-accent:#ff5c8a;--kv-edge:#d63a6a;--kv-dot:rgba(255,120,160,.30);--kv-glow:rgba(255,255,255,.95);--kv-scrim:color-mix(in srgb,var(--kv-edge) 52%,transparent)}
-.kv--sweet.kv--g1{--kv-bg1:#ffe2cf;--kv-bg2:#fff2e8;--kv-accent:#ff8340;--kv-edge:#cf5418;--kv-dot:rgba(255,150,90,.34)}
-.kv--sweet.kv--g2{--kv-bg1:#eadcff;--kv-bg2:#f6efff;--kv-accent:#8f68ee;--kv-edge:#6a42c8;--kv-dot:rgba(150,110,240,.30)}
-.kv--cool{--kv-bg1:#13284d;--kv-bg2:#2f5fa8;--kv-accent:#6fa8ff;--kv-hr:185deg;--kv-glow:rgba(111,168,255,.6);--kv-scrim:color-mix(in srgb,var(--kv-bg1) 88%,transparent)}
-.kv--cool.kv--g1{--kv-bg1:#0f3a46;--kv-bg2:#2a8a96;--kv-accent:#62d6d0;--kv-hr:142deg}
-.kv--cool.kv--g2{--kv-bg1:#1d1f4f;--kv-bg2:#4b4fb8;--kv-accent:#9a9cff;--kv-hr:212deg}
-.kv--dark{--kv-bg1:#0d0709;--kv-bg2:#4a0f1f;--kv-accent:#e0203c;--kv-hr:-28deg;--kv-glow:rgba(224,32,60,.6);--kv-scrim:color-mix(in srgb,var(--kv-bg1) 90%,transparent)}
-.kv--dark.kv--g1{--kv-bg1:#120405;--kv-bg2:#5c0b14;--kv-accent:#ff3b2f;--kv-hr:-36deg}
-.kv--dark.kv--g2{--kv-bg1:#0c060b;--kv-bg2:#3a0f33;--kv-accent:#d8389d;--kv-hr:-78deg}
-.kv--16x9{aspect-ratio:16/9;--kv-top:25cqh;--kv-hs:80cqh;--kv-right:7cqw}
-.kv--9x16{aspect-ratio:9/16;--kv-top:25cqh;--kv-hs:80cqh;--kv-right:-14cqw}
-.kv--4x5{aspect-ratio:4/5;--kv-top:25cqh;--kv-hs:78cqh;--kv-right:-3cqw}
-.kv--thumb{--kv-cx:50%}.kv--16x9.kv--thumb{--kv-cx:68%}
-/* thumbs: head-to-waist crop fills ~95% of the height; 16:9 anchored right of centre (slot centre at 68% width), 9:16 / 4:5 centred */
-.kv--thumb{--kv-top:2.5cqh;--kv-hs:95cqh;--kv-right:calc((100cqw - var(--kv-hs)*9/14)/2)}
-.kv--sweet.kv--thumb{--kv-top:0cqh;--kv-hs:101cqh} /* sticker border + padding eat ~6% of the slot */
-.kv--16x9.kv--thumb{--kv-right:calc(32cqw - var(--kv-hs)*9/28)}
-.kv>*{position:absolute;inset:0}
-.kv-photo{width:100%;height:100%;object-fit:cover;display:block}
-/* 1 ground */
-.kv-ground{z-index:0}
-.kv-ground::before,.kv-ground::after{content:"";position:absolute;inset:0;pointer-events:none}
-.kv--sweet .kv-ground{background:
-  radial-gradient(circle at var(--kv-cx) 62%,rgba(255,255,255,.72) 0 30cqh,transparent 30.4cqh),
-  linear-gradient(135deg,var(--kv-bg1),var(--kv-bg2))}
-/* sweet motif m0 dots / m1 tiny hearts / m2 stars: tinted layer + a white layer offset by half a tile */
-.kv--sweet{--kv-tile:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%222.6%22%2F%3E%3C%2Fsvg%3E");--kv-ts:7cqmin}
-.kv--sweet.kv--m1{--kv-tile:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M10%2015.5C3%2011%203.6%205%207%205c1.6%200%202.6%201%203%202.2C10.4%206%2011.4%205%2013%205c3.4%200%204%206-3%2010.5z%22%2F%3E%3C%2Fsvg%3E");--kv-ts:8.5cqmin}
-.kv--sweet.kv--m2{--kv-tile:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpolygon%20points%3D%2210.00%2C4.00%2011.53%2C7.90%2015.71%2C8.15%2012.47%2C10.80%2013.53%2C14.85%2010.00%2C12.60%206.47%2C14.85%207.53%2C10.80%204.29%2C8.15%208.47%2C7.90%22%2F%3E%3C%2Fsvg%3E");--kv-ts:8.5cqmin}
-.kv--sweet .kv-ground::before,.kv--sweet .kv-ground::after{-webkit-mask:var(--kv-tile) 0 0/var(--kv-ts) var(--kv-ts);mask:var(--kv-tile) 0 0/var(--kv-ts) var(--kv-ts)}
-.kv--sweet .kv-ground::before{background:var(--kv-dot)}
-.kv--sweet .kv-ground::after{background:rgba(255,255,255,.75);-webkit-mask-position:calc(var(--kv-ts)/2) calc(var(--kv-ts)/2);mask-position:calc(var(--kv-ts)/2) calc(var(--kv-ts)/2)}
-.kv--cool .kv-ground{background:
-  radial-gradient(circle at var(--kv-cx) 55%,color-mix(in srgb,var(--kv-accent) 28%,transparent) 0 34cqh,transparent 34.5cqh),
-  linear-gradient(160deg,var(--kv-bg1),var(--kv-bg2))}
-/* cool motif m0 diagonal lines / m1 grid / m2 concentric circles */
-.kv--cool.kv--m0 .kv-ground::before{background:repeating-linear-gradient(115deg,rgba(255,255,255,.08) 0 1px,transparent 1px 1.7cqmin)}
-.kv--cool.kv--m1 .kv-ground::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 6cqmin),repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 6cqmin)}
-.kv--cool.kv--m2 .kv-ground::before{background:repeating-radial-gradient(circle at var(--kv-cx) 55%,transparent 0 5.5cqmin,rgba(255,255,255,.12) 5.5cqmin calc(5.5cqmin + 1.5px))}
-.kv--dark .kv-ground{background:
-  radial-gradient(circle at var(--kv-cx) 50%,transparent 0 33cqh,color-mix(in srgb,var(--kv-accent) 50%,transparent) 33.2cqh 33.8cqh,transparent 34cqh),
-  radial-gradient(circle at var(--kv-cx) 50%,color-mix(in srgb,color-mix(in srgb,var(--kv-accent) 62%,#000) 55%,transparent) 0 32cqh,transparent 32.4cqh),
-  linear-gradient(165deg,var(--kv-bg1),var(--kv-bg2))}
-/* dark motif m0 halftone / m1 rain streaks / m2 rings */
-.kv--dark.kv--m0 .kv-ground::before{background:radial-gradient(circle,rgba(0,0,0,.55) 0 .4cqmin,transparent .5cqmin) 0 0/1.9cqmin 1.9cqmin}
-.kv--dark.kv--m1 .kv-ground::before{background:repeating-linear-gradient(104deg,rgba(255,255,255,.16) 0 1px,transparent 1px 2.6cqmin);
-  -webkit-mask:repeating-linear-gradient(0deg,#000 0 5.5cqmin,transparent 5.5cqmin 9cqmin);mask:repeating-linear-gradient(0deg,#000 0 5.5cqmin,transparent 5.5cqmin 9cqmin)}
-.kv--dark.kv--m2 .kv-ground::before{background:repeating-radial-gradient(circle at var(--kv-cx) 50%,transparent 0 4.5cqmin,color-mix(in srgb,var(--kv-accent) 40%,transparent) 4.5cqmin calc(4.5cqmin + 1.5px))}
-/* 2 light */
-.kv-light{z-index:1;pointer-events:none}
-.kv--sweet .kv-light{background:radial-gradient(ellipse 70% 90% at 0% 0%,var(--kv-glow),transparent 62%)}
-.kv--cool .kv-light{background:linear-gradient(270deg,color-mix(in srgb,var(--kv-accent) 55%,transparent),transparent 28%),radial-gradient(ellipse 60% 50% at 80% 0%,rgba(190,220,255,.3),transparent 70%),linear-gradient(180deg,transparent 60%,rgba(7,15,36,.55))}
-.kv--dark .kv-light{background:radial-gradient(ellipse 38% 55% at var(--kv-cx) 34%,color-mix(in srgb,var(--kv-accent) 50%,transparent),transparent 70%),linear-gradient(0deg,rgba(0,0,0,.85),transparent 45%)}
-/* 3 figure: wrapper is clipped to the art; the slot is taller than the visible part so the waist crop bleeds off the bottom */
-.kv .kv-fig{z-index:2;inset:var(--kv-top) 0 0 0;overflow:hidden;pointer-events:none}
-.kv .kv-fig .kv-fig-slot{position:absolute;top:0;right:var(--kv-right);height:var(--kv-hs);width:calc(var(--kv-hs)*9/14);overflow:visible}
-.kv--cool .kv-fig,.kv--dark .kv-fig{overflow:hidden}
-.kv--cool .kv-fig-slot,.kv--dark .kv-fig-slot{overflow:hidden;
-  -webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%221000%22%20viewBox%3D%220%200%20500%201000%22%3E%3Cstyle%3E%3Aroot%7B--k-tail%3A%23b98558%3B--k-tail2%3A%23e2bd91%3B--k-hair%3A%23b52a43%3B--k-hair2%3A%23d4586c%3B--k-ear%3A%238a5a3a%3B--k-ear2%3A%23b98558%3B--k-ink%3A%232b1c21%3B--k-grey%3A%23d8d2cf%3B--k-skin%3A%23f8d9c8%3B--k-lining%3A%2396283b%3B--k-white%3A%23fffdf9%3B--k-paw%3A%23e7a9b8%3B--k-denim%3A%235d7ea2%3B%7D%3C%2Fstyle%3E%3Cdefs%3E%3Csymbol%20id%3D%22pawm%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2216.2%22%20rx%3D%226.2%22%20ry%3D%225.2%22%2F%3E%3Cellipse%20cx%3D%225.2%22%20cy%3D%2210.6%22%20rx%3D%222.3%22%20ry%3D%223.1%22%20transform%3D%22rotate(-18%205.2%2010.6)%22%2F%3E%3Cellipse%20cx%3D%229.6%22%20cy%3D%226.4%22%20rx%3D%222.5%22%20ry%3D%223.3%22%20transform%3D%22rotate(-6%209.6%206.4)%22%2F%3E%3Cellipse%20cx%3D%2214.4%22%20cy%3D%226.4%22%20rx%3D%222.5%22%20ry%3D%223.3%22%20transform%3D%22rotate(6%2014.4%206.4)%22%2F%3E%3Cellipse%20cx%3D%2218.8%22%20cy%3D%2210.6%22%20rx%3D%222.3%22%20ry%3D%223.1%22%20transform%3D%22rotate(18%2018.8%2010.6)%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22kote%22%20viewBox%3D%220%200%20500%201000%22%3E%0D%0A%20%20%20%20%20%20%3C!--%20500x1000%20%E3%81%84%E3%81%A3%E3%81%B1%E3%81%84%E3%81%AB%E6%8F%8F%E7%94%BB%3A%20%E9%AB%AA%E3%81%AE%E9%A0%82%E7%82%B9%20y%E2%89%8830%20%2F%20%E3%81%82%E3%81%94%20y%E2%89%88190%20%2F%20%E8%B6%B3%E5%85%88%20y%E2%89%88980%E3%80%82%E9%A0%AD%20%3D%20H%E5%A4%89%E6%8F%9B%E3%80%81%E4%BD%93%20%3D%20B%E5%A4%89%E6%8F%9B%20--%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20190)%20scale(1.35%201.5)%20translate(-200%20-224)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M258%20468C302%20476%20348%20452%20362%20404C374%20366%20360%20328%20336%20320C338%20352%20326%20384%20300%20400C286%20410%20268%20414%20252%20414Z%22%20fill%3D%22var(--k-tail)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M336%20320C354%20326%20368%20352%20362%20384C350%20362%20342%20340%20336%20320Z%22%20fill%3D%22var(--k-tail2)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20-11.4)%20scale(.9)%20translate(-200%200)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M112%20152C110%2076%20156%2046%20200%2046C244%2046%20290%2076%20288%20152C290%20192%20284%20226%20270%20248L130%20248C116%20226%20110%20192%20112%20152Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20190)%20scale(1.35%201.5)%20translate(-200%20-224)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20254C150%20228%20250%20228%20254%20254L274%20276L126%20276Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20-11.4)%20scale(.9)%20translate(-200%200)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22kear%22%3E%3Cpath%20d%3D%22M134%2092C98%2082%2076%20124%2082%20178C86%20208%20108%20220%20126%20206C140%20194%20142%20142%20148%20108Z%22%20fill%3D%22var(--k-ear)%22%2F%3E%3Cpath%20d%3D%22M122%20114C102%20122%2096%20160%20104%20192C112%20200%20122%20192%20124%20178Z%22%20fill%3D%22var(--k-ear2)%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%20%20%3Cuse%20href%3D%22%23kear%22%20transform%3D%22translate(400%200)%20scale(-1%201)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20190)%20scale(1.35%201.5)%20translate(-200%20-224)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M150%20264C172%20252%20228%20252%20250%20264L264%20332L268%20424L132%20424L136%20332Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M244%20270L292%20340L304%20284%22%20fill%3D%22none%22%20stroke%3D%22var(--k-ink)%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M303%20292L304%20272%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22butt%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22305%22%20cy%3D%22252%22%20rx%3D%2217%22%20ry%3D%2218%22%20fill%3D%22var(--k-skin)%22%2F%3E%3Cellipse%20cx%3D%22297%22%20cy%3D%22236%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22var(--k-skin)%22%20transform%3D%22rotate(-12%20297%20236)%22%2F%3E%3Cellipse%20cx%3D%22311%22%20cy%3D%22238%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22var(--k-skin)%22%20transform%3D%22rotate(10%20311%20238)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M156%20270C146%20312%20134%20352%20128%20408%22%20fill%3D%22none%22%20stroke%3D%22var(--k-ink)%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M129%20394L127%20416%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22butt%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22126%22%20cy%3D%22436%22%20rx%3D%2215%22%20ry%3D%2217%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M178%20262L222%20262L214%20418L186%20418Z%22%20fill%3D%22var(--k-lining)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M184%20268L216%20268L211%20418L189%20418Z%22%20fill%3D%22var(--k-white)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M180%20262Q187%20278%20194%20264Q200%20280%20206%20264Q213%20278%20220%20262L220%20254L180%20254Z%22%20fill%3D%22var(--k-white)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22134%22%20y%3D%22410%22%20width%3D%22132%22%20height%3D%2215%22%20rx%3D%226%22%20fill%3D%22var(--k-grey)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cuse%20href%3D%22%23pawm%22%20x%3D%22146%22%20y%3D%22304%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22var(--k-paw)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M138%20424L262%20424L266%20482L206%20482L202%20460L198%20482L134%20482Z%22%20fill%3D%22var(--k-denim)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20438H182M218%20438H254%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20482L196%20482L192%20614L150%20614Z%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M204%20482L254%20482L250%20614L208%20614Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22204%22%20y%3D%22508%22%20width%3D%2250%22%20height%3D%2210%22%20rx%3D%224%22%20fill%3D%22var(--k-lining)%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22513%22%20r%3D%225%22%20fill%3D%22none%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%222.5%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20602H194L196%20726C196%20742%20168%20746%20136%20742C132%20730%20140%20718%20148%20706Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M254%20602H206L204%20726C204%20742%20232%20746%20264%20742C268%20730%20260%20718%20252%20706Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M154%20614H190M210%20614H246%22%20stroke%3D%22var(--k-grey)%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22184%22%20y%3D%22224%22%20width%3D%2232%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M178%20244C190%20256%20210%20256%20222%20244L224%20258C210%20270%20190%20270%20176%20258Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M200%20268V276%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%222.5%22%2F%3E%3Cuse%20href%3D%22%23pawm%22%20x%3D%22190%22%20y%3D%22272%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22var(--k-paw)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20-11.4)%20scale(.9)%20translate(-200%200)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20152C146%20118%20172%2096%20200%2096C228%2096%20254%20118%20254%20152C254%20190%20232%20220%20200%20224C168%20220%20146%20190%20146%20152Z%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M136%20128C130%20168%20132%20208%20144%20238L160%20238C154%20204%20154%20164%20158%20128Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M264%20128C270%20168%20268%20208%20256%20238L240%20238C246%20204%20246%20164%20242%20128Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M141%20152C139%20100%20166%2076%20200%2076C236%2076%20261%20100%20259%20152L251%20138L241%20166L227%20136L213%20170L199%20136L185%20168L171%20138L158%20164L148%20142Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M168%2098C190%2084%20216%2086%20234%20100C214%2094%20192%2094%20168%2098Z%22%20fill%3D%22var(--k-hair2)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%3C%2Fsymbol%3E%3Csymbol%20id%3D%22arrow%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%2012h17m-6-6%206%206-6%206%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22play%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m7%204%2014%208-14%208Z%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22yt%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M21%206c-2-2-16-2-18%200-1%202-1%2010%200%2012%202%202%2016%202%2018%200%201-2%201-10%200-12ZM10%208l6%204-6%204Z%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22x%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%203h4l12%2018h-4Zm14%200h3L6%2021H3Z%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22bow%22%20viewBox%3D%220%200%2080%2050%22%3E%3Cpath%20d%3D%22M40%2022C4-9-6%202%203%2024c8%2018%2029%206%2037-2C75-9%2087%201%2077%2025c-7%2018-28%205-37-3Z%22%2F%3E%3Cpath%20d%3D%22m33%2024-17%2026%2013-6%209%206%205-25%209%2025%208-9%2014%203-27-25Z%22%2F%3E%3C%2Fsymbol%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23kote%22%20width%3D%22500%22%20height%3D%221000%22%2F%3E%3C%2Fsvg%3E") 64.2857% 0/138.889% 178.571% no-repeat;mask:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%221000%22%20viewBox%3D%220%200%20500%201000%22%3E%3Cstyle%3E%3Aroot%7B--k-tail%3A%23b98558%3B--k-tail2%3A%23e2bd91%3B--k-hair%3A%23b52a43%3B--k-hair2%3A%23d4586c%3B--k-ear%3A%238a5a3a%3B--k-ear2%3A%23b98558%3B--k-ink%3A%232b1c21%3B--k-grey%3A%23d8d2cf%3B--k-skin%3A%23f8d9c8%3B--k-lining%3A%2396283b%3B--k-white%3A%23fffdf9%3B--k-paw%3A%23e7a9b8%3B--k-denim%3A%235d7ea2%3B%7D%3C%2Fstyle%3E%3Cdefs%3E%3Csymbol%20id%3D%22pawm%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2216.2%22%20rx%3D%226.2%22%20ry%3D%225.2%22%2F%3E%3Cellipse%20cx%3D%225.2%22%20cy%3D%2210.6%22%20rx%3D%222.3%22%20ry%3D%223.1%22%20transform%3D%22rotate(-18%205.2%2010.6)%22%2F%3E%3Cellipse%20cx%3D%229.6%22%20cy%3D%226.4%22%20rx%3D%222.5%22%20ry%3D%223.3%22%20transform%3D%22rotate(-6%209.6%206.4)%22%2F%3E%3Cellipse%20cx%3D%2214.4%22%20cy%3D%226.4%22%20rx%3D%222.5%22%20ry%3D%223.3%22%20transform%3D%22rotate(6%2014.4%206.4)%22%2F%3E%3Cellipse%20cx%3D%2218.8%22%20cy%3D%2210.6%22%20rx%3D%222.3%22%20ry%3D%223.1%22%20transform%3D%22rotate(18%2018.8%2010.6)%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22kote%22%20viewBox%3D%220%200%20500%201000%22%3E%0D%0A%20%20%20%20%20%20%3C!--%20500x1000%20%E3%81%84%E3%81%A3%E3%81%B1%E3%81%84%E3%81%AB%E6%8F%8F%E7%94%BB%3A%20%E9%AB%AA%E3%81%AE%E9%A0%82%E7%82%B9%20y%E2%89%8830%20%2F%20%E3%81%82%E3%81%94%20y%E2%89%88190%20%2F%20%E8%B6%B3%E5%85%88%20y%E2%89%88980%E3%80%82%E9%A0%AD%20%3D%20H%E5%A4%89%E6%8F%9B%E3%80%81%E4%BD%93%20%3D%20B%E5%A4%89%E6%8F%9B%20--%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20190)%20scale(1.35%201.5)%20translate(-200%20-224)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M258%20468C302%20476%20348%20452%20362%20404C374%20366%20360%20328%20336%20320C338%20352%20326%20384%20300%20400C286%20410%20268%20414%20252%20414Z%22%20fill%3D%22var(--k-tail)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M336%20320C354%20326%20368%20352%20362%20384C350%20362%20342%20340%20336%20320Z%22%20fill%3D%22var(--k-tail2)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20-11.4)%20scale(.9)%20translate(-200%200)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M112%20152C110%2076%20156%2046%20200%2046C244%2046%20290%2076%20288%20152C290%20192%20284%20226%20270%20248L130%20248C116%20226%20110%20192%20112%20152Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20190)%20scale(1.35%201.5)%20translate(-200%20-224)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20254C150%20228%20250%20228%20254%20254L274%20276L126%20276Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20-11.4)%20scale(.9)%20translate(-200%200)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22kear%22%3E%3Cpath%20d%3D%22M134%2092C98%2082%2076%20124%2082%20178C86%20208%20108%20220%20126%20206C140%20194%20142%20142%20148%20108Z%22%20fill%3D%22var(--k-ear)%22%2F%3E%3Cpath%20d%3D%22M122%20114C102%20122%2096%20160%20104%20192C112%20200%20122%20192%20124%20178Z%22%20fill%3D%22var(--k-ear2)%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%20%20%3Cuse%20href%3D%22%23kear%22%20transform%3D%22translate(400%200)%20scale(-1%201)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20190)%20scale(1.35%201.5)%20translate(-200%20-224)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M150%20264C172%20252%20228%20252%20250%20264L264%20332L268%20424L132%20424L136%20332Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M244%20270L292%20340L304%20284%22%20fill%3D%22none%22%20stroke%3D%22var(--k-ink)%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M303%20292L304%20272%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22butt%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22305%22%20cy%3D%22252%22%20rx%3D%2217%22%20ry%3D%2218%22%20fill%3D%22var(--k-skin)%22%2F%3E%3Cellipse%20cx%3D%22297%22%20cy%3D%22236%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22var(--k-skin)%22%20transform%3D%22rotate(-12%20297%20236)%22%2F%3E%3Cellipse%20cx%3D%22311%22%20cy%3D%22238%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22var(--k-skin)%22%20transform%3D%22rotate(10%20311%20238)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M156%20270C146%20312%20134%20352%20128%20408%22%20fill%3D%22none%22%20stroke%3D%22var(--k-ink)%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M129%20394L127%20416%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%2237%22%20stroke-linecap%3D%22butt%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22126%22%20cy%3D%22436%22%20rx%3D%2215%22%20ry%3D%2217%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M178%20262L222%20262L214%20418L186%20418Z%22%20fill%3D%22var(--k-lining)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M184%20268L216%20268L211%20418L189%20418Z%22%20fill%3D%22var(--k-white)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M180%20262Q187%20278%20194%20264Q200%20280%20206%20264Q213%20278%20220%20262L220%20254L180%20254Z%22%20fill%3D%22var(--k-white)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22134%22%20y%3D%22410%22%20width%3D%22132%22%20height%3D%2215%22%20rx%3D%226%22%20fill%3D%22var(--k-grey)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cuse%20href%3D%22%23pawm%22%20x%3D%22146%22%20y%3D%22304%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22var(--k-paw)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M138%20424L262%20424L266%20482L206%20482L202%20460L198%20482L134%20482Z%22%20fill%3D%22var(--k-denim)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20438H182M218%20438H254%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20482L196%20482L192%20614L150%20614Z%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M204%20482L254%20482L250%20614L208%20614Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22204%22%20y%3D%22508%22%20width%3D%2250%22%20height%3D%2210%22%20rx%3D%224%22%20fill%3D%22var(--k-lining)%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22513%22%20r%3D%225%22%20fill%3D%22none%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%222.5%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20602H194L196%20726C196%20742%20168%20746%20136%20742C132%20730%20140%20718%20148%20706Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M254%20602H206L204%20726C204%20742%20232%20746%20264%20742C268%20730%20260%20718%20252%20706Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M154%20614H190M210%20614H246%22%20stroke%3D%22var(--k-grey)%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22184%22%20y%3D%22224%22%20width%3D%2232%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M178%20244C190%20256%20210%20256%20222%20244L224%20258C210%20270%20190%20270%20176%20258Z%22%20fill%3D%22var(--k-ink)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M200%20268V276%22%20stroke%3D%22var(--k-grey)%22%20stroke-width%3D%222.5%22%2F%3E%3Cuse%20href%3D%22%23pawm%22%20x%3D%22190%22%20y%3D%22272%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22var(--k-paw)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate(250%20-11.4)%20scale(.9)%20translate(-200%200)%22%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M146%20152C146%20118%20172%2096%20200%2096C228%2096%20254%20118%20254%20152C254%20190%20232%20220%20200%20224C168%20220%20146%20190%20146%20152Z%22%20fill%3D%22var(--k-skin)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M136%20128C130%20168%20132%20208%20144%20238L160%20238C154%20204%20154%20164%20158%20128Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M264%20128C270%20168%20268%20208%20256%20238L240%20238C246%20204%20246%20164%20242%20128Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M141%20152C139%20100%20166%2076%20200%2076C236%2076%20261%20100%20259%20152L251%20138L241%20166L227%20136L213%20170L199%20136L185%20168L171%20138L158%20164L148%20142Z%22%20fill%3D%22var(--k-hair)%22%2F%3E%0D%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M168%2098C190%2084%20216%2086%20234%20100C214%2094%20192%2094%20168%2098Z%22%20fill%3D%22var(--k-hair2)%22%2F%3E%0D%0A%20%20%20%20%20%20%3C%2Fg%3E%0D%0A%20%20%20%20%3C%2Fsymbol%3E%3Csymbol%20id%3D%22arrow%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%2012h17m-6-6%206%206-6%206%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22play%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m7%204%2014%208-14%208Z%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22yt%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M21%206c-2-2-16-2-18%200-1%202-1%2010%200%2012%202%202%2016%202%2018%200%201-2%201-10%200-12ZM10%208l6%204-6%204Z%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22x%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%203h4l12%2018h-4Zm14%200h3L6%2021H3Z%22%2F%3E%3C%2Fsymbol%3E%3Csymbol%20id%3D%22bow%22%20viewBox%3D%220%200%2080%2050%22%3E%3Cpath%20d%3D%22M40%2022C4-9-6%202%203%2024c8%2018%2029%206%2037-2C75-9%2087%201%2077%2025c-7%2018-28%205-37-3Z%22%2F%3E%3Cpath%20d%3D%22m33%2024-17%2026%2013-6%209%206%205-25%209%2025%208-9%2014%203-27-25Z%22%2F%3E%3C%2Fsymbol%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23kote%22%20width%3D%22500%22%20height%3D%221000%22%2F%3E%3C%2Fsvg%3E") 64.2857% 0/138.889% 178.571% no-repeat}
-.kv--cool .kv-fig-slot canvas{filter:sepia(1) hue-rotate(var(--kv-hr)) saturate(2.4) brightness(.95)}
-.kv--dark .kv-fig-slot canvas{filter:sepia(.7) hue-rotate(var(--kv-hr)) saturate(2.2) brightness(.82)}
-.kv--sweet .kv-fig{filter:drop-shadow(0 .8cqh 1.6cqh color-mix(in srgb,var(--kv-edge) 25%,transparent))}
-.kv--cool .kv-fig{filter:drop-shadow(0 0 1.6cqh color-mix(in srgb,var(--kv-accent) 75%,transparent))}
-.kv--dark .kv-fig{filter:drop-shadow(0 0 2.4cqh color-mix(in srgb,var(--kv-accent) 60%,transparent))}
-/* per-work variants: mirrored figure (odd hash) and bust crop (the same figure enlarged ~1.32x about the slot centre, so the face is larger and the waist is cut) */
-.kv.kv--mir .kv-fig .kv-fig-slot{transform:scaleX(-1)}
-.kv.kv--bust .kv-fig .kv-fig-slot{top:calc(var(--kv-hs)*-.04);height:calc(var(--kv-hs)*1.32);width:calc(var(--kv-hs)*1.32*9/14);right:calc(var(--kv-right) - var(--kv-hs)*.32*9/28)}
-.kv--dark .kv-fig::after,.kv--cool .kv-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,var(--kv-bg1),transparent)}
-/* 4 cover lettering (hero + thumbs). Thumbs: soft mood scrim (left on 16:9, bottom on 9:16 / 4:5) and a smaller box */
-.kv-scrim{z-index:3;pointer-events:none}
-.kv--16x9 .kv-scrim{background:linear-gradient(90deg,var(--kv-scrim) 0,var(--kv-scrim) 28%,transparent 62%)}
-.kv--9x16 .kv-scrim,.kv--4x5 .kv-scrim{background:linear-gradient(0deg,var(--kv-scrim) 0,var(--kv-scrim) 16%,transparent 40%)}
-.kv--thumb.kv--16x9 .kv-title{left:2.5cqw;bottom:6cqh}
-.kv--thumb.kv--9x16 .kv-title,.kv--thumb.kv--4x5 .kv-title{left:6cqw;right:6cqw;top:auto;bottom:3cqh;width:auto;writing-mode:horizontal-tb;text-align:center}
-.kv-title{inset:auto;z-index:3;left:2.5cqw;bottom:8cqh;width:max-content;margin:0;
-  pointer-events:none;font-feature-settings:"palt" 0}
-.kv-line{display:block;white-space:nowrap;line-height:1}
-.kv-line+.kv-line{margin-block-start:.08em}
-.kv--4x5 .kv-title{left:5cqw}
-.kv--9x16 .kv-title{left:1.5cqw;top:6cqh;bottom:auto;writing-mode:vertical-rl;text-orientation:mixed}
-.kv--sweet .kv-line{font-family:"Kiwi Maru","Zen Kaku Gothic New",sans-serif;font-weight:500;letter-spacing:.03em;color:#fff;
-  -webkit-text-stroke:.17em var(--kv-accent);paint-order:stroke fill;text-shadow:0 .08em 0 var(--kv-edge),0 .16em .3em color-mix(in srgb,var(--kv-edge) 35%,transparent)}
-.kv--cool .kv-line{font-family:"Shippori Mincho B1","Yu Mincho",serif;font-weight:700;letter-spacing:.18em;color:#fff;
-  text-shadow:0 0 .35em color-mix(in srgb,var(--kv-accent) 85%,transparent),0 .05em .2em rgba(5,12,30,.7)}
-.kv--dark .kv-line{font-family:"Shippori Mincho B1","Yu Mincho",serif;font-weight:700;letter-spacing:.06em;color:var(--kv-accent);
-  -webkit-text-stroke:.035em #fff;paint-order:stroke fill;text-shadow:0 .06em .25em rgba(0,0,0,.8)}
-/* 5 grain */
-.kv-grain{z-index:4;pointer-events:none;opacity:.04;background:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%222%22%20seed%3D%224%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.5%20%200%200%200%200%20.5%20%200%200%200%200%20.5%20%202.4%202.4%202.4%200%20-1.7%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");background-size:220px 220px}
 
-
-.kv-tstep-1,.kv-tstep-2,.kv-tstep-3{margin:0;line-height:1.2;word-break:auto-phrase;text-wrap:balance}
-.kv-tstep-1{font-size:40px}.kv-tstep-2{font-size:32px}.kv-tstep-3{font-size:28px}
-@media (min-width:768px){.kv-tstep-1{font-size:64px}.kv-tstep-2{font-size:48px}.kv-tstep-3{font-size:40px}}
-@media (min-width:1280px){.kv-tstep-1{font-size:72px}}
-@media (max-width:600px){.kv-tsp-40{font-size:40px}.kv-tsp-32{font-size:32px}.kv-tsp-28{font-size:28px}.kv-tsp-24{font-size:24px}}
-@media (max-width:389px){.kv-tsq-40{font-size:40px}.kv-tsq-32{font-size:32px}.kv-tsq-28{font-size:28px}.kv-tsq-24{font-size:24px}}
-
-
-/* ---- tokens ---- */
-.night{
-  --m:48px;
-  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;--s7:128px;
-  --t-title:72px;--t-page:40px;--t-h:24px;--t-li:20px;--t-cr:17px;--t-body:17px;--t-btn:18px;
-  --sec:var(--s6);--gut:24px;
-  --f-mincho:'Shippori Mincho B1','Yu Mincho','Hiragino Mincho ProN',serif;
-  --ink:#fbeee6;--ink-2:#dcc7bd;--night:#120c10;--night-2:#1b1318;--gold:#e7c58a;
-  --mc:#ff7aa2;
+.show{
+  --gmax:1200px;--gm:48px;--gut:24px;--bleed:48px;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
+  --t-label:40px;--t-title:32px;--t-item:18px;--t-cr:17px;--t-btn:17px;
+  position:relative;color:var(--chalk-white);padding-block:var(--s4) var(--s6);overflow-x:clip;
 }
-@media (min-width:768px) and (max-width:1279px){.night{--t-title:56px}}
-@media (max-width:767px){
-  .night{--m:20px;--gut:16px;--sec:var(--s5);--t-title:32px;--t-page:28px;--t-h:20px;--t-li:18px;--t-cr:16px;--t-body:16px;--t-btn:17px}
+@media (max-width:1279px){.show{--t-title:28px}}
+@media (max-width:1023px){.show{--gm:20px;--gut:16px;--bleed:16px;--t-label:32px;--t-title:28px;--t-cr:16px;padding-block:var(--s3) var(--s5)}}
+@media (max-width:767px){.show{--t-label:28px;--t-title:24px}}
+.sh-wrap{width:min(var(--gmax),calc(100% - 2*var(--gm)));margin-inline:auto}
+.show h1,.show h2,.show h3,.show p{margin:0}
+
+
+.sh-board{--bp:12px;margin-inline:calc(var(--bleed) * -1);padding:var(--bp);background:var(--latte);border:var(--line);border-radius:16px;box-shadow:0 9px 0 rgba(90,58,44,.15)}
+.sh-face{--fp:calc(var(--bleed) - var(--bp) - 5px);position:relative;isolation:isolate;padding:var(--fp);background:var(--chalk);border:var(--line);border-radius:8px;color:var(--chalk-white);
+  box-shadow:inset 0 0 0 7px var(--chalk),inset 0 0 0 9px rgba(244,241,234,.5)}
+/* チョークの粉（うっすら）：文字の下。地の色は変えない */
+.sh-face::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:5px;pointer-events:none;background:radial-gradient(ellipse at 18% 8%,rgba(244,241,234,.07),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(244,241,234,.05),transparent 50%)}
+.show .tx{filter:url(#caf-chalk)}
+.sh-label .tx{display:inline-block}
+.sh-label{font:400 var(--t-label)/1.3 var(--f-chalk);letter-spacing:.12em;color:var(--chalk-white);padding-bottom:var(--s1);margin-bottom:var(--s3);border-bottom:2px dashed rgba(244,241,234,.5)}
+
+.sh-item{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--s4);
+  --yt-bg:var(--tone-l);--yt-fg:#1d2620;--yt-ring:var(--chalk-white);--yt-gap:var(--s3);--yt-fb-bg:#26302b;--yt-fb-fg:var(--chalk-white);--yt-fb-line:rgba(244,241,234,.5);--yl-th-bg:#26302b;--yl-th-fg:var(--chalk-white)}
+.sh-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}
+.sh-info::before{content:"";width:48px;height:4px;border-radius:2px;background:var(--tone-l)}
+.sh-title{font:400 var(--t-title)/1.5 var(--f-chalk);color:var(--chalk-white);word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict}
+.sh-by{font:500 var(--t-cr)/1.6 var(--f-body);color:#dedbd2}
+/* 外部リンクは文字のリンク（塗りの操作は再生ボタンの 1 つだけ） */
+.sh-link,.show .yl-chan{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--tone-l);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sh-link:hover,.show .yl-chan:hover,.sh-back:hover{text-decoration-thickness:4px}
+.sh-link:focus-visible,.show .yl-chan:focus-visible,.sh-back:focus-visible{outline:3px solid var(--chalk-white);outline-offset:4px;border-radius:4px}
+.sh-media{min-width:0}
+/* 実サムネイルは黒板にとめた写真：チョークの白い縁（外側に出すので画像の大きさは変わらない） */
+.sh-media .yt-art{box-shadow:0 0 0 6px var(--chalk-white)}
+.sh-rows{min-width:0}
+.sh-end{margin-top:var(--s4);text-align:right}
+.sh-back{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--chalk-white);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sh-back::before{content:"←";display:inline-block}
+
+@media (min-width:1024px){
+  .sh-item[data-ratio="9x16"]{grid-template-rows:auto 1fr}
+  .sh-item[data-ratio="9x16"] .sh-info{grid-column:1/8;grid-row:1}
+  .sh-item[data-ratio="9x16"] .sh-rows{grid-column:1/8;grid-row:2;align-self:end}
+  .sh-item[data-ratio="9x16"] .sh-media{grid-column:9/13;grid-row:1/3}
+  .sh-item[data-ratio="9x16"] .sh-media .yt{width:min(360px,100%)}
+  .sh-item[data-ratio="16x9"] .sh-info{grid-column:1/6;grid-row:1;align-self:center}
+  .sh-item[data-ratio="16x9"] .sh-media{grid-column:6/13;grid-row:1}
+  .sh-item[data-ratio="16x9"] .sh-rows{grid-column:1/-1;grid-row:2}
 }
-[data-mood="sweet"]{--mc:#ff7aa2}[data-mood="cool"]{--mc:#6fa8ff}[data-mood="dark"]{--mc:#e0203c}
-/* ---- grid ---- */
-.g{width:min(1200px,calc(100% - 2*var(--m)));margin-inline:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
-@media (max-width:767px){.g{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.sh-sec{padding-block:var(--sec)}
-.show{position:relative;color:var(--ink)}
-.show h1,.show h2,.show h3{text-align:left;white-space:normal;letter-spacing:0}
-
-
-
-.sh-hero{position:relative;background:radial-gradient(ellipse 70% 40% at 50% 34%,color-mix(in srgb,var(--mc) 15%,transparent),transparent 72%),#0d0709;isolation:isolate}
-.sh-top{position:relative;z-index:1;padding-top:var(--s4)}
-.sh-plate{grid-column:1/-1;justify-self:start;margin:0;padding:8px var(--s3);
-  font:400 var(--t-page)/1.2 var(--f-chalk);color:var(--chalk-white);background:#26302b;
-  border:2px solid rgba(244,241,234,.8);border-radius:6px;box-shadow:0 0 0 4px #26302b,0 10px 24px rgba(0,0,0,.45)}
-.sh-piece{display:block;--yt-ring:var(--mc);--yt-bg:#fff6ea;--yt-fg:#2a1a1f;--yt-fb-bg:#1b1318;--yt-fb-fg:#fbeee6;--yt-fb-line:var(--mc)}
-.sh-stage{position:relative;row-gap:var(--s4);padding-block:var(--s4) var(--s5)}
-/* the screen: a dark bezel with a thin gold line and the mood glow; the picture inside is the whole thumbnail */
-.sh-screen{grid-column:1/-1;grid-row:1;min-width:0;background:#0d0709;border-radius:4px;
-  box-shadow:0 0 0 4px #0d0709,0 0 0 6px #4a2c35,0 0 0 7px rgba(231,197,138,.45),0 0 56px 4px color-mix(in srgb,var(--mc) 32%,transparent),0 24px 48px rgba(0,0,0,.5)}
-.sh-screen .yt-art{border-radius:4px}
-.sh-text{grid-column:1/-1;grid-row:2;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.sh-piece[data-ratio="tall"] .sh-screen{grid-column:9/13}
-.sh-piece[data-ratio="tall"] .sh-text{grid-column:1/8;grid-row:1;align-self:center}
-/* lint floor: hero title >= 48 (step 2) / 40 (step 3) from 1024 (titleStepCSS gives those) and >= 32 below */
-@media (max-width:767px){.sh-text>.kv-tstep-3{font-size:32px}}
-@media (min-width:1024px) and (max-width:1279px){.sh-piece[data-ratio="tall"] .sh-text{grid-column:1/9}}
-@media (min-width:1400px){
-  .sh-piece[data-ratio="wide"] .sh-screen{grid-column:1/8}
-  .sh-piece[data-ratio="wide"] .sh-text{grid-column:8/13;grid-row:1;align-self:center}
-  .sh-piece[data-ratio="wide"] .sh-text>[data-hero-title]{letter-spacing:0} /* 5 columns = 486: 10 characters at 48px (480) */
-}
-/* hero title = titleHTML(work): size by step (kv-tstep-1/2/3 from titleStepCSS), one block per hand-set line */
-.sh-text>[data-hero-title]{margin:0 0 var(--s2);font-family:var(--f-mincho);font-weight:700;line-height:1.45;letter-spacing:.02em;color:#fff}
-.sh-piece[data-mood="sweet"] .sh-text>[data-hero-title]{font-family:'Kiwi Maru',var(--f-mincho);font-weight:500}
-.sh-by{margin:0;font:500 var(--t-cr)/1.6 var(--f-body);color:rgba(255,255,255,.88)}
-/* the one direct YouTube link, always visible (also while the video plays) */
-.sh-cta{margin-top:var(--s3);display:inline-flex;align-items:center;gap:var(--s2);min-height:56px;padding:0 var(--s4) 0 var(--s3);border-radius:999px;
-  background:#fff6ea;color:#2a1a1f;text-decoration:none;font:700 var(--t-btn)/1.2 var(--f-body);
-  box-shadow:0 0 0 3px var(--mc),0 10px 28px rgba(0,0,0,.45);transition:transform 160ms var(--ease)}
-.sh-cta::before{content:"";flex:none;width:0;height:0;border-left:12px solid var(--mc);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.sh-cta:hover{transform:translateY(-2px)}
-.sh-cta:active{transform:scale(.97)}
 @media (max-width:1023px){
-  .sh-piece[data-ratio="tall"] .sh-screen{grid-column:1/-1;width:min(340px,100%);justify-self:start}
-  .sh-piece[data-ratio="tall"] .sh-text{grid-column:1/-1;grid-row:2;align-self:start}
+  .sh-board{--bp:5px}
+  .sh-item{display:flex;flex-direction:column;gap:var(--s3)}
+  .sh-item[data-ratio="9x16"] .sh-media .yt{width:min(320px,100%);margin-inline:auto}
+  .sh-label{margin-bottom:var(--s2)}
 }
 @media (max-width:767px){
-  .sh-top{padding-top:var(--s2)}
-  .sh-screen{box-shadow:0 0 0 3px #0d0709,0 0 0 4px #4a2c35,0 0 0 5px rgba(231,197,138,.45),0 0 32px 2px color-mix(in srgb,var(--mc) 30%,transparent),0 16px 32px rgba(0,0,0,.5)}
-  .sh-stage{row-gap:var(--s3);padding-block:var(--s3) var(--s4)}
-  .sh-piece[data-ratio="tall"] .sh-screen{width:min(260px,100%)}
+  .sh-item[data-ratio="9x16"] .sh-media .yt{width:min(260px,100%)}
+  .sh-label,.sh-info,.sh-rows,.sh-end{padding-inline:var(--s1)}
+  .sh-media .yt-art{box-shadow:0 0 0 4px var(--chalk-white)}
 }
+@media (min-width:768px) and (max-width:1023px){.sh-board{--bp:12px}}
 
 
-.sh-counter{background:radial-gradient(ellipse 60% 50% at 20% 0%,rgba(255,170,90,.1),transparent 70%),linear-gradient(180deg,#160f14,#120c10)}
-.sh-board{grid-column:1/-1;position:relative;isolation:isolate;min-width:0}
-.sh-board::before{content:"";position:absolute;z-index:-1;inset:calc(var(--s4)*-1) calc(var(--s3)*-1);border-radius:10px;
-  background:linear-gradient(180deg,#221820,#1b1318);border:2px solid #4a2c35;box-shadow:inset 0 0 0 6px #1b1318,inset 0 0 0 7px rgba(231,197,138,.35),0 24px 48px rgba(0,0,0,.4)}
-.yl-grp+.yl-grp{margin-top:var(--s4)}
-.show .yl-gh{margin:0 0 var(--s3);font:700 var(--t-h)/1.4 var(--f-body);color:var(--gold)}
-.yl-list{list-style:none;margin:0;padding:0}
-.yl-row{position:relative;display:flex;align-items:center;gap:var(--s2);min-height:72px;padding:var(--s1) var(--s2);text-decoration:none;color:var(--ink);
-  border-bottom:1px solid rgba(251,238,230,.1);transition:background 200ms var(--ease)}
-.yl-list li:first-child .yl-row{border-top:1px solid rgba(251,238,230,.1)}
-.yl-row:hover{background:rgba(255,255,255,.06)}
-.yl-row:focus-visible,.yl-chan:focus-visible{outline:3px solid var(--mc);outline-offset:-3px}
-.yl-th{order:1;--yl-th-bg:#1b1318;--yl-th-fg:var(--mc);border-radius:4px;box-shadow:0 0 0 2px var(--mc),0 0 18px -2px color-mix(in srgb,var(--mc) 55%,transparent)} /* 実サムネイル（mqdefault 16:9）を切り取らず、ミニ画面として 96（SP）/ 128（768 以上） */
-.yl-ti{order:2;flex:0 1 auto;min-width:0;font:700 var(--t-li)/1.3 var(--f-mincho);word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict}
-.yl-row::after{content:"";order:3;flex:1 1 24px;min-width:16px;height:0;border-bottom:2px dotted rgba(251,238,230,.32);align-self:center;margin-top:12px}
-.yl-by{order:4;flex:none;font:500 var(--t-cr)/1.4 var(--f-body);color:var(--ink-2)}
-.yl-go{order:5;flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--mc);color:var(--ink)}
-.yl-row:hover .yl-go{background:var(--mc);color:#1b1318}
-.yl-more{margin:var(--s5) 0 0}
-.yl-chan{display:inline-flex;align-items:center;gap:var(--s1);min-height:56px;padding:0 var(--s3);border-radius:999px;background:#fff6ea;color:#2a1a1f;text-decoration:none;
-  font:700 var(--t-btn)/1.2 var(--f-body);box-shadow:0 0 0 3px var(--mc),0 10px 28px rgba(0,0,0,.45);transition:transform 160ms var(--ease)}
-.yl-chan:hover{transform:translateY(-2px)}
-.yl-chan:active{transform:scale(.97)}
-/* back plate */
-.sh-back{padding-top:0}
-.sh-chalk{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:56px;padding:0 var(--s4);border-radius:6px;text-decoration:none;
-  font:400 var(--t-btn)/1.2 var(--f-chalk);color:var(--chalk-white);background:#26302b;border:2px dashed rgba(244,241,234,.7);box-shadow:0 0 0 4px #26302b,0 10px 24px rgba(0,0,0,.4);transition:transform 160ms var(--ease)}
-.sh-chalk:hover{transform:translateY(-2px) rotate(-.6deg)}
-.sh-chalk:active{transform:scale(.97)}
-@media (max-width:1279px){
-  .yl-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"th ti go" "th by go";column-gap:var(--s2);row-gap:var(--s1);padding-block:var(--s2)}
-  .yl-th{grid-area:th;align-self:center}
-  .yl-row::after{display:none}
-  .yl-ti{grid-area:ti}
-  .yl-by{grid-area:by;align-self:center}
-  .yl-go{grid-area:go;justify-self:end}
-}
-@media (max-width:767px){
-  .sh-board::before{inset:calc(var(--s3)*-1) calc(var(--s2)*-1)}
-  .yl-row{column-gap:var(--s1);padding:var(--s1)}
-  .yl-by{min-width:0}
-}
-@media (max-width:480px){.yl-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"th go" "ti ti" "by by";justify-items:start}.yl-go{justify-self:end}}
+.sh-rows .yl{min-width:0}
+.show .yl-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--gut);margin:0;padding:var(--s3) 0 0;list-style:none;border-top:2px dashed rgba(244,241,234,.5)}
+@media (min-width:1024px){.sh-item[data-ratio="16x9"] .yl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.yl-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"th ti go" "th by go";align-items:center;column-gap:var(--s2);min-height:72px;height:100%;box-sizing:border-box;padding:var(--s1) var(--s2) var(--s1) var(--s2);
+  color:var(--chalk-white);text-decoration:none;border-left:4px solid var(--tone-l);border-radius:2px;transition:background-color 160ms var(--ease)}
+.yl-row:hover{background:rgba(244,241,234,.08)}
+.yl-row:focus-visible{outline:3px solid var(--chalk-white);outline-offset:3px}
+.yl-th{grid-area:th;box-shadow:0 0 0 3px var(--chalk-white)}
+.yl-ti{grid-area:ti;font:700 var(--t-item)/1.5 var(--f-body);word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict}
+.yl-by{grid-area:by;font:500 16px/1.5 var(--f-body);color:#dedbd2}
+.yl-go{grid-area:go;display:inline-flex;color:var(--tone-l)}
+.yl-more{margin:var(--s2) 0 0}
+/* 狭い幅：サムネイルの下に作品名を全幅で（長い作品名も 2 行に収める） */
+@media (max-width:480px){.yl-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"th go" "ti ti" "by by";row-gap:var(--s1);justify-items:start;padding:var(--s1)}.yl-go{justify-self:end}.yl-th{margin-left:3px}}
+@media (max-width:360px){.yl-ti{font-size:17px}}
 
 
-.yt{position:relative}
-/* 実サムネイル：切り取らない（枠の比率 = 画像の比率。object-fit:contain）。画像の上に重ねるのは再生のボタンだけ。YouTube の埋め込みは 200×200 より小さくしない（再生中だけ .yt の高さを 200 以上にする） */
+.yt{position:relative;display:block}
+.yt-stage{position:relative}
+/* 実サムネイル：切り取らない（枠の比率 = 画像の比率。object-fit:contain）。画像の上には何も重ねない（再生ボタンも枠の外）。YouTube の埋め込みは 200×200 より小さくしない（再生中だけ枠の高さを 200 以上にする） */
 .yt-art{position:relative;display:block;margin:0;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--yt-fb-bg,#2a1a1f)}
-.yt.is-playing{min-height:200px}
+.yt.is-playing .yt-stage{min-height:200px}
 .yt-art[data-ratio="9x16"]{aspect-ratio:9/16}
-.yt-img{display:block;width:100%;height:100%;object-fit:contain}
-/* 読み込めなかったとき（onerror → .is-failed）：代替の下地と作品名 */
-.yt-fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;text-align:center;background:var(--yt-fb-bg,#2a1a1f);color:var(--yt-fb-fg,#fff6ea);box-shadow:inset 0 0 0 2px var(--yt-fb-line,rgba(255,255,255,.22))}
+/* 大きさは width/height:100% ではなく min-width:100% + 自動の高さ：読めなかった img（alt=""）は、サイズを CSS で決め打ちしていないとブラウザが壊れた画像のアイコンを描かない。JS なしでも壊れた画像が見えない */
+.yt-img{display:block;width:auto;height:auto;min-width:100%;max-width:100%;max-height:100%;object-fit:contain}
+.yt-art>.yt-img{position:relative;z-index:1}
+.js .yt-art{cursor:pointer}
+/* 代替の下地と作品名は常に絵の「下」の層にある（JS なしでも同じ）。読み込み前・読めなかったときは見え、読めた絵（不透明・枠いっぱい）が上から覆い隠す。絵の上には出ない */
+.yt-fb{display:flex;position:absolute;inset:0;z-index:0;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;text-align:center;background:var(--yt-fb-bg,#2a1a1f);color:var(--yt-fb-fg,#fff6ea);box-shadow:inset 0 0 0 2px var(--yt-fb-line,rgba(255,255,255,.22))}
 .yt-fb-t{font:700 clamp(18px,3.2vw,28px)/1.5 var(--f-body,sans-serif);word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict}
 .yt-art.is-failed .yt-img,.yl-th.is-failed .yt-img{display:none}
-.yt-art.is-failed .yt-fb{display:flex}
 .yl-th{position:relative;display:block;flex:none;width:96px;aspect-ratio:16/9;overflow:hidden;background:var(--yl-th-bg,#2a1a1f)}
 .yl-th.is-failed::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:14px solid var(--yl-th-fg,#fff6ea);border-top:9px solid transparent;border-bottom:9px solid transparent}
 @media (min-width:768px){.yl-th{width:128px}}
-.yt>.yt-open,.yt>.yt-play{position:absolute;inset:0;z-index:5;display:block;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit}
-.js .yt>.yt-open{display:none}
-.yt>.yt-play{display:none;align-items:flex-end;justify-content:flex-end;box-sizing:border-box;padding:var(--yt-pad,12px);cursor:pointer}
-.js .yt>.yt-play{display:flex}
-.yt-badge{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--yt-bg,#fff6ea);color:var(--yt-fg,#2a1a1f);
-  font:700 16px/1 var(--f-body,sans-serif);letter-spacing:.04em;box-shadow:0 0 0 2px var(--yt-ring,#d8445b),0 4px 14px rgba(0,0,0,.35);transition:transform 160ms ease}
-.yt-play:hover .yt-badge{transform:scale(1.04)}
+/* JS なし：枠全体が YouTube へのリンク。JS あり：絵の外の再生ボタン（絵そのものを押しても再生） */
+.yt-stage>.yt-open{position:absolute;inset:0;z-index:5;display:block}
+.js .yt-stage>.yt-open{display:none}
+.yt-play{display:none;margin:var(--yt-gap,16px) 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:var(--yt-radius,999px)}
+.js .yt-play{display:inline-flex}
+.yt-badge{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px 0 20px;border-radius:var(--yt-radius,999px);background:var(--yt-bg,#fff6ea);color:var(--yt-fg,#2a1a1f);
+  font:700 17px/1 var(--f-body,sans-serif);letter-spacing:.04em;box-shadow:var(--yt-shadow,none);transition:transform 160ms ease}
+.yt-play:hover .yt-badge{transform:translateY(-2px)}
 .yt-play:active .yt-badge{transform:scale(.97)}
-.yt-play:focus-visible,.yt-open:focus-visible{outline:3px solid var(--yt-ring,#d8445b);outline-offset:-6px}
+.yt-play:focus-visible,.yt-open:focus-visible{outline:3px solid var(--yt-ring,#d8445b);outline-offset:3px}
+.yt-open:focus-visible{outline-offset:-6px}
 .yt-tri{width:16px;height:16px;flex:none}
-.yt>iframe{position:absolute;inset:0;z-index:6;width:100%;height:100%;border:0;background:#000}
-.yt.is-playing>.yt-play{display:none}
+.yt-stage>iframe{position:absolute;inset:0;z-index:6;width:100%;height:100%;border:0;background:#000}
+.yt.is-playing>.yt-play{visibility:hidden}
+@media (max-width:767px){.js .yt-play{display:flex;width:100%}.yt-badge{width:100%}}
 .yl-ar{width:16px;height:16px;flex:none}
 @media (prefers-reduced-motion:reduce){.yt-badge{transition:none}}
 
@@ -1874,119 +1746,110 @@ details:not([open])>:not(summary){display:none}
   </div>
 </section>
 <section id="song" class="ws ws-song" tabindex="-1" aria-label="歌">
-<div class="show night" data-works data-mood="cool">
-  <section class="sh-hero">
-    <div class="g sh-top"><h2 class="sh-plate"><span class="sr-only">こてつ</span>歌</h2></div>
-<article id="song-work-15UT1wTy__Q" class="sh-piece" data-piece data-mood="cool" data-ratio="tall">
-  <div class="g sh-stage">
-    <div class="sh-screen"><div class="yt" data-yt data-yt-id="15UT1wTy__Q" data-yt-title="YouTube動画：おじゃま虫">
+<div class="show" data-works style="--tone-a:#a63a58;--tone-l:#d39dac;--tone-t:#f6eae7">
+  <h2 class="sr-only">こてつの歌</h2>
+  <div class="sh-wrap">
+    <div class="sh-board">
+      <div class="sh-face">
+        <p class="sh-label" aria-hidden="true"><span class="tx">歌</span></p>
+<article id="song-work-15UT1wTy__Q" class="sh-item" data-ratio="9x16" style="--tone-a:#a63a58;--tone-l:#d39dac;--tone-t:#f6eae7">
+  <div class="sh-info">
+    <h2 class="sh-title" data-hero-title data-work-title="おじゃま虫"><span class="tx">おじゃま虫</span></h2>
+    <p class="sh-by">DECO*27</p>
+    <a class="sh-link" data-hero-cta href="https://www.youtube.com/shorts/15UT1wTy__Q" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="sh-media"><div class="yt" data-yt data-yt-id="15UT1wTy__Q" data-yt-title="YouTube動画：おじゃま虫">
+<div class="yt-stage">
 <figure class="yt-art" data-art data-thumb data-ratio="9x16" aria-label="おじゃま虫"><img class="yt-img" src="https://i.ytimg.com/vi/15UT1wTy__Q/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">おじゃま虫</span></span></figure>
 <a class="yt-open" href="https://www.youtube.com/shorts/15UT1wTy__Q" target="_blank" rel="noopener noreferrer" aria-label="おじゃま虫をYouTubeで開く"></a>
+</div>
 <button class="yt-play" type="button" aria-label="おじゃま虫をここで再生"><span class="yt-badge"><svg class="yt-tri" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span>ここで再生</span></span></button>
 </div></div>
-    <div class="sh-text">
-      <h2 class="kv-tstep-1 kv-tsp-40 kv-tsq-40" data-work-title="おじゃま虫" data-hero-title><span style="display:block;white-space:nowrap">おじゃま虫</span></h2>
-      <p class="sh-by">DECO*27</p>
-      <a class="sh-cta" data-hero-cta href="https://www.youtube.com/shorts/15UT1wTy__Q" target="_blank" rel="noopener noreferrer">YouTubeで聴く</a>
-    </div>
-  </div>
-</article>
-  </section>
-  <section class="sh-sec sh-counter">
-    <div class="g">
-      <div class="sh-board">
-<div class="yl" data-more>
+  <div class="sh-rows"><div class="yl" data-more>
 <div class="yl-grp">
 <ul class="yl-list" aria-label="歌">
-<li><a class="yl-row" id="song-work-_ehBbdIn1Do" href="https://www.youtube.com/shorts/_ehBbdIn1Do" target="_blank" rel="noopener noreferrer" data-mood="sweet" aria-label="恋愛サーキュレーション（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/_ehBbdIn1Do/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>恋愛サーキュレーション</span><span class="yl-by">歌ってみた</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-<li><a class="yl-row" id="song-work-4WzLOrAnNIY" href="https://www.youtube.com/watch?v=4WzLOrAnNIY" target="_blank" rel="noopener noreferrer" data-mood="sweet" aria-label="5周年ありがとう歌枠（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/4WzLOrAnNIY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>5周年ありがとう歌枠</span><span class="yl-by">歌枠</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a class="yl-row" id="song-work-_ehBbdIn1Do" href="https://www.youtube.com/shorts/_ehBbdIn1Do" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#6e4425;--tone-l:#beab9d;--tone-t:#f1ebe2" aria-label="恋愛サーキュレーション（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/_ehBbdIn1Do/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>恋愛サーキュレーション</span><span class="yl-by">歌ってみた</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a class="yl-row" id="song-work-4WzLOrAnNIY" href="https://www.youtube.com/watch?v=4WzLOrAnNIY" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#1b6f77;--tone-l:#8db7bb;--tone-t:#e8efea" aria-label="5周年ありがとう歌枠（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/4WzLOrAnNIY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>5周年ありがとう歌枠</span><span class="yl-by">歌枠</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
 </ul>
 </div>
 <p class="yl-more"><a class="yl-chan" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ" target="_blank" rel="noopener noreferrer"><span>もっと見る｜こてつちゃんねる（YouTube）</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div>
+</div></div>
+</article>
+        <p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
       </div>
     </div>
-  </section>
-  <section class="sh-sec sh-back">
-    <div class="g"><a class="sh-chalk" href="#top">メニューに戻る</a></div>
-  </section>
+  </div>
 </div>
 </section>
 <section id="voice" class="ws ws-voice" tabindex="-1" aria-label="ボイス">
-<div class="show night" data-works data-mood="sweet">
-  <section class="sh-hero">
-    <div class="g sh-top"><h2 class="sh-plate"><span class="sr-only">こてつ</span>ボイス</h2></div>
-<article id="voice-work-q3-bh1oWbyo" class="sh-piece" data-piece data-mood="sweet" data-ratio="wide">
-  <div class="g sh-stage">
-    <div class="sh-screen"><div class="yt" data-yt data-yt-id="q3-bh1oWbyo" data-yt-title="YouTube動画：雨の日、泣いてた犬耳少女を拾ったら…">
+<div class="show" data-works style="--tone-a:#903537;--tone-l:#cda4a5;--tone-t:#f4e9e4">
+  <h2 class="sr-only">こてつのボイス</h2>
+  <div class="sh-wrap">
+    <div class="sh-board">
+      <div class="sh-face">
+        <p class="sh-label" aria-hidden="true"><span class="tx">ボイス</span></p>
+<article id="voice-work-q3-bh1oWbyo" class="sh-item" data-ratio="16x9" style="--tone-a:#903537;--tone-l:#cda4a5;--tone-t:#f4e9e4">
+  <div class="sh-info">
+    <h2 class="sh-title" data-hero-title data-work-title="雨の日、泣いてた犬耳少女を拾ったら…" data-title-long><span class="tx">雨の日、泣いてた犬耳少女を拾ったら…</span></h2>
+    <p class="sh-by">わんこ系彼女</p>
+    <a class="sh-link" data-hero-cta href="https://www.youtube.com/watch?v=q3-bh1oWbyo" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="sh-media"><div class="yt" data-yt data-yt-id="q3-bh1oWbyo" data-yt-title="YouTube動画：雨の日、泣いてた犬耳少女を拾ったら…">
+<div class="yt-stage">
 <figure class="yt-art" data-art data-thumb data-ratio="16x9" aria-label="雨の日、泣いてた犬耳少女を拾ったら…"><img class="yt-img" src="https://i.ytimg.com/vi/q3-bh1oWbyo/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">雨の日、泣いてた犬耳少女を拾ったら…</span></span></figure>
 <a class="yt-open" href="https://www.youtube.com/watch?v=q3-bh1oWbyo" target="_blank" rel="noopener noreferrer" aria-label="雨の日、泣いてた犬耳少女を拾ったら…をYouTubeで開く"></a>
+</div>
 <button class="yt-play" type="button" aria-label="雨の日、泣いてた犬耳少女を拾ったら…をここで再生"><span class="yt-badge"><svg class="yt-tri" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span>ここで再生</span></span></button>
 </div></div>
-    <div class="sh-text">
-      <h2 class="kv-tstep-2 kv-tsp-32 kv-tsq-28" data-work-title="雨の日、泣いてた犬耳少女を拾ったら…" data-hero-title data-title-long><span style="display:block;white-space:nowrap">雨の日、</span><span style="display:block;white-space:nowrap">泣いてた</span><span style="display:block;white-space:nowrap">犬耳少女を拾ったら…</span></h2>
-      <p class="sh-by">わんこ系彼女</p>
-      <a class="sh-cta" data-hero-cta href="https://www.youtube.com/watch?v=q3-bh1oWbyo" target="_blank" rel="noopener noreferrer">YouTubeで聴く</a>
-    </div>
-  </div>
-</article>
-  </section>
-  <section class="sh-sec sh-counter">
-    <div class="g">
-      <div class="sh-board">
-<div class="yl" data-more>
+  <div class="sh-rows"><div class="yl" data-more>
 <div class="yl-grp">
 <ul class="yl-list" aria-label="ボイス">
-<li><a class="yl-row" id="voice-work-CQho_A5NoDc" href="https://www.youtube.com/watch?v=CQho_A5NoDc" target="_blank" rel="noopener noreferrer" data-mood="sweet" aria-label="ずっと好きでした。幼なじみに夜の公園で告白される夜（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/CQho_A5NoDc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>ずっと好きでした。幼なじみに夜の公園で告白される夜</span><span class="yl-by">すれ違いと、ときめき</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-<li><a class="yl-row" id="voice-work-MeOgcqHAfFM" href="https://www.youtube.com/watch?v=MeOgcqHAfFM" target="_blank" rel="noopener noreferrer" data-mood="sweet" aria-label="眠れない夜に、朝まで通話しよ？（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/MeOgcqHAfFM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>眠れない夜に、朝まで通話しよ？</span><span class="yl-by">癒し</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a class="yl-row" id="voice-work-CQho_A5NoDc" href="https://www.youtube.com/watch?v=CQho_A5NoDc" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#0a5590;--tone-l:#91b2cd;--tone-t:#e7eced" aria-label="ずっと好きでした。幼なじみに夜の公園で告白される夜（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/CQho_A5NoDc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>ずっと好きでした。幼なじみに夜の公園で告白される夜</span><span class="yl-by">すれ違いと、ときめき</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a class="yl-row" id="voice-work-MeOgcqHAfFM" href="https://www.youtube.com/watch?v=MeOgcqHAfFM" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#914e48;--tone-l:#c8a7a4;--tone-t:#f4ece6" aria-label="眠れない夜に、朝まで通話しよ？（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/MeOgcqHAfFM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>眠れない夜に、朝まで通話しよ？</span><span class="yl-by">癒し</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
 </ul>
 </div>
 <p class="yl-more"><a class="yl-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div>
+</div></div>
+</article>
+        <p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
       </div>
     </div>
-  </section>
-  <section class="sh-sec sh-back">
-    <div class="g"><a class="sh-chalk" href="#top">メニューに戻る</a></div>
-  </section>
+  </div>
 </div>
 </section>
 <section id="drama" class="ws ws-drama" tabindex="-1" aria-label="朗読・ボイスドラマ">
-<div class="show night" data-works data-mood="dark">
-  <section class="sh-hero">
-    <div class="g sh-top"><h2 class="sh-plate"><span class="sr-only">こてつ</span>朗読・<span class="kw">ボイスドラマ</span></h2></div>
-<article id="drama-work-EkOoxb5VEbg" class="sh-piece" data-piece data-mood="dark" data-ratio="wide">
-  <div class="g sh-stage">
-    <div class="sh-screen"><div class="yt" data-yt data-yt-id="EkOoxb5VEbg" data-yt-title="YouTube動画：にっこにこで、あなたの絶望ぶっ壊しにきました♡">
+<div class="show" data-works style="--tone-a:#ad3946;--tone-l:#d69ca3;--tone-t:#f7e9e5">
+  <h2 class="sr-only">こてつの朗読・<span class="kw">ボイスドラマ</span></h2>
+  <div class="sh-wrap">
+    <div class="sh-board">
+      <div class="sh-face">
+        <p class="sh-label" aria-hidden="true"><span class="tx">朗読・<span class="kw">ボイスドラマ</span></span></p>
+<article id="drama-work-EkOoxb5VEbg" class="sh-item" data-ratio="16x9" style="--tone-a:#ad3946;--tone-l:#d69ca3;--tone-t:#f7e9e5">
+  <div class="sh-info">
+    <h2 class="sh-title" data-hero-title data-work-title="にっこにこで、あなたの絶望ぶっ壊しにきました♡" data-title-long><span class="tx">にっこにこで、あなたの絶望ぶっ壊しにきました♡</span></h2>
+    <p class="sh-by"><span class="kw">ボイスドラマ</span></p>
+    <a class="sh-link" data-hero-cta href="https://www.youtube.com/watch?v=EkOoxb5VEbg" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="sh-media"><div class="yt" data-yt data-yt-id="EkOoxb5VEbg" data-yt-title="YouTube動画：にっこにこで、あなたの絶望ぶっ壊しにきました♡">
+<div class="yt-stage">
 <figure class="yt-art" data-art data-thumb data-ratio="16x9" aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡"><img class="yt-img" src="https://i.ytimg.com/vi/EkOoxb5VEbg/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">にっこにこで、あなたの絶望ぶっ壊しにきました♡</span></span></figure>
 <a class="yt-open" href="https://www.youtube.com/watch?v=EkOoxb5VEbg" target="_blank" rel="noopener noreferrer" aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡をYouTubeで開く"></a>
+</div>
 <button class="yt-play" type="button" aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡をここで再生"><span class="yt-badge"><svg class="yt-tri" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span>ここで再生</span></span></button>
 </div></div>
-    <div class="sh-text">
-      <h2 class="kv-tstep-2 kv-tsp-32 kv-tsq-28" data-work-title="にっこにこで、あなたの絶望ぶっ壊しにきました♡" data-hero-title data-title-long><span style="display:block;white-space:nowrap">にっこにこで、</span><span style="display:block;white-space:nowrap">あなたの絶望</span><span style="display:block;white-space:nowrap">ぶっ壊しにきました♡</span></h2>
-      <p class="sh-by"><span class="kw">ボイスドラマ</span></p>
-      <a class="sh-cta" data-hero-cta href="https://www.youtube.com/watch?v=EkOoxb5VEbg" target="_blank" rel="noopener noreferrer">YouTubeで聴く</a>
-    </div>
-  </div>
-</article>
-  </section>
-  <section class="sh-sec sh-counter">
-    <div class="g">
-      <div class="sh-board">
-<div class="yl" data-more>
+  <div class="sh-rows"><div class="yl" data-more>
 <div class="yl-grp">
 <ul class="yl-list" aria-label="朗読・ボイスドラマ">
-<li><a class="yl-row" id="drama-work-88C3k9yqYLU" href="https://www.youtube.com/watch?v=88C3k9yqYLU" target="_blank" rel="noopener noreferrer" data-mood="dark" aria-label="『コンビニ』（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/88C3k9yqYLU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>『コンビニ』</span><span class="yl-by"><span class="kw">ボイスドラマ</span></span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a class="yl-row" id="drama-work-88C3k9yqYLU" href="https://www.youtube.com/watch?v=88C3k9yqYLU" target="_blank" rel="noopener noreferrer" data-mood="dark" style="--tone-a:#b24f4c;--tone-l:#d59e9d;--tone-t:#f7ece6" aria-label="『コンビニ』（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/88C3k9yqYLU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>『コンビニ』</span><span class="yl-by"><span class="kw">ボイスドラマ</span></span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
 </ul>
 </div>
 <p class="yl-more"><a class="yl-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div>
+</div></div>
+</article>
+        <p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
       </div>
     </div>
-  </section>
-  <section class="sh-sec sh-back">
-    <div class="g"><a class="sh-chalk" href="#top">メニューに戻る</a></div>
-  </section>
+  </div>
 </div>
 </section>
 <section id="profile">
@@ -2222,9 +2085,12 @@ function play(f){
   i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   i.allowFullscreen=true;
   i.referrerPolicy='strict-origin-when-cross-origin';
-  f.appendChild(i);f.classList.add('is-playing');cur=f;
+  f.querySelector('.yt-stage').appendChild(i);f.classList.add('is-playing');cur=f;
 }
-document.querySelectorAll('[data-yt]').forEach(f=>f.querySelector('.yt-play').addEventListener('click',()=>play(f)));
+document.querySelectorAll('[data-yt]').forEach(f=>{
+  f.querySelector('.yt-play').addEventListener('click',()=>play(f));
+  f.querySelector('.yt-art').addEventListener('click',()=>play(f));
+});
 })();</script>
 <script>(()=>{
 const root=document.documentElement,intro=document.getElementById('intro'),page=document.getElementById('page'),skip=document.getElementById('intro-skip');
