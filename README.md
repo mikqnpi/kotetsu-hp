@@ -9,13 +9,14 @@
 | B 夜のカフェバー | 同じ店の夜。全幅の大きな画面で、雰囲気ごとに照明と窓の外が変わる（夜の部、夜更けの雨） |
 | C 季節の特別メニュー | 作品ごとのメニューカード。紙と箔の色で雰囲気を出す |
 
-- トップは⑤のカフェのままです。黒板の「歌」「ボイス」「朗読・ボイスドラマ」から、各作品ページへ移ります。
+- 各パターンは **index.html 1 枚**です。トップ（⑤のカフェ）の下に、作品の節 `#song`（歌）・`#voice`（ボイス）・`#drama`（朗読・ボイスドラマ）が縦に並びます。黒板・メニューの「歌」「ボイス」「朗読・ボイスドラマ」は、同じページの節へのアンカーです。別ページ（song.html など）は公開しません。
+- 作品の切り替えは節の中で完結します。直リンクは `index.html#song-work-<動画ID>` の形です（同じ動画が voice と drama の両方にあるため、id の前に節の名前が付きます）。
 - 作品は、YouTube の本物の題名とリンクです（`artifacts/v22/shared/works.mjs`）。
 - 絵は今は仮の絵です。`works.mjs` の各作品に `art: 'art/<id>.webp'` を指定し、画像を `artifacts/v22/<パターン>/art/` に置けば、本物のイラストや MV の静止画に差し替わります。
 
 ```sh
-node artifacts/v22/<パターン>/build.mjs                  # トップ＋歌・ボイス・朗読ドラマ
-node artifacts/v22/shared/check.mjs <パターン> [song|voice|drama]
+node artifacts/v22/<パターン>/build.mjs                  # index.html（トップ＋#song #voice #drama）
+node artifacts/v22/shared/check.mjs <パターン>           # ページ全体と 3 つの節（作品の欠け・切替・直リンク・キーボード・JSなし）を検査
 npm run deploy                                           # 一覧（v22＋v21）を作り直して公開
 ```
 

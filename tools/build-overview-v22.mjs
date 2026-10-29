@@ -1,4 +1,5 @@
 // Overview in the side-by-side card format, v22 first (three café showcase patterns), the six v21 designs below.
+// v22 patterns are ONE page each (index.html: TOP + #song #voice #drama); the 歌 / ボイス / 朗読 buttons are anchors into it, and 全ページ shows the whole page.
 // Writes side-by-side.html / index.html / roughs.html (repo root, links into artifacts/), artifacts/pages-v22.html
 // (全ページ), and site-overview.html (links into v22/ and v21/ for tools/build-site.mjs).
 // Usage: node tools/build-overview-v22.mjs   (after tools/review-images.mjs --root=artifacts/v22 and for v21)
@@ -21,7 +22,7 @@ const V21 = [
 ].filter(d => has(`artifacts/v21/${d.id}/index.html`));
 const PAGES = [['song', '歌'], ['voice', 'ボイス'], ['drama', '朗読・ドラマ']];
 
-// showcase thumbnail: first 900px of the 1440 drama page (rendered by check.mjs into renders/drama/), shrunk to JPEG.
+// showcase thumbnail: first screen of the #drama section at 1440 (rendered by check.mjs into renders/drama/), shrunk to JPEG.
 const SHOTS = {};
 const showcaseShot = id => SHOTS[id] || '';
 const prepareShots = async b => {
@@ -39,7 +40,8 @@ const card = (d, ver, base, pagesHref) => {
   const dir = `${base}${ver}/${d.id}/`;
   // v22 patterns share the café TOP, so the card shows TOP + the voice-drama showcase side by side.
   const show = ver === 'v22' ? showcaseShot(d.id) : '';
-  const L = [['HTML', `${dir}index.html`], ...PAGES.filter(([p]) => has(`artifacts/${ver}/${d.id}/${p}.html`)).map(([p, l]) => [l, `${dir}${p}.html`]),
+  // v22: 歌・ボイス・朗読は別ページではなく index.html の節（#song #voice #drama）。v21 は従来どおり、別ページがあるものだけ。
+  const L = [['HTML', `${dir}index.html`], ...(ver === 'v22' ? PAGES.map(([p, l]) => [l, `${dir}index.html#${p}`]) : PAGES.filter(([p]) => has(`artifacts/${ver}/${d.id}/${p}.html`)).map(([p, l]) => [l, `${dir}${p}.html`])),
     ['OPENING', `${dir}index.html?intro=1`], ['全ページ', `${pagesHref}#${d.id}`]];
   return `<article class="card"><a class="shot${show ? ' pair' : ''}" href="${dir}index.html" aria-label="${d.ja}"><img src="${jpg64(`artifacts/${ver}/${d.id}/review/1440-hero.jpg`)}" alt="${d.ja}">${show ? `<img src="${show}" alt="${d.ja} 朗読・ボイスドラマ">` : ''}</a>
   <div class="body"><div class="no">${d.no}</div><h2>${d.ja}</h2><div class="links">${L.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div></div></article>`;
@@ -76,7 +78,7 @@ nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px s
 section{padding:32px 0;border-bottom:1px solid var(--line)}h2{color:var(--deep);margin:0 0 16px}.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}figure{margin:0 0 24px}figcaption{font-weight:700;margin-bottom:6px}img{width:100%;display:block;border:1px solid var(--line);background:#fff}
 a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}@media(max-width:800px){.row{grid-template-columns:1fr}}</style></head><body>
 <h1>全ページ</h1><nav>${[...V22, ...V21].map(d => `<a href="#${d.id}">${d.no} ${d.ja}</a>`).join('')}<a href="${rel}index.html">← 一覧へ</a></nav>
-${V22.map(d => `<section id="${d.id}"><h2>${d.no}　${d.ja}</h2>${['index', ...PAGES.map(p => p[0])].map(p => { const r = p === 'index' ? '' : `${p}/`; const label = p === 'index' ? 'トップ' : PAGES.find(x => x[0] === p)[1]; return has(`artifacts/v22/${d.id}/renders/${r}1440-full.jpg`) ? `<div class="row">${fig(`v22/${d.id}/renders/${r}1440-full.jpg`, label + '（PC）', d.ja + ' ' + label)}${fig(`v22/${d.id}/renders/${r}390-full.jpg`, label + '（SP）', d.ja + ' ' + label)}</div>` : ''; }).join('')}${has(`artifacts/v22/${d.id}/renders/intro.jpg`) ? fig(`v22/${d.id}/renders/intro.jpg`, 'OPENING', d.ja + ' OPENING') : ''}</section>`).join('\n')}
+${V22.map(d => `<section id="${d.id}"><h2>${d.no}　${d.ja}</h2>${has(`artifacts/v22/${d.id}/renders/1440-full.jpg`) ? `<div class="row">${fig(`v22/${d.id}/renders/1440-full.jpg`, 'ページ全体（PC）', d.ja)}${fig(`v22/${d.id}/renders/390-full.jpg`, 'ページ全体（SP）', d.ja)}</div>` : ''}${has(`artifacts/v22/${d.id}/renders/intro.jpg`) ? fig(`v22/${d.id}/renders/intro.jpg`, 'OPENING', d.ja + ' OPENING') : ''}</section>`).join('\n')}
 ${V21.map(d => `<section id="${d.id}"><h2>${d.no}　${d.ja}</h2><div class="row">${fig(`v21/${d.id}/renders/1440-full.jpg`, 'PC', d.ja)}${fig(`v21/${d.id}/renders/390-full.jpg`, 'SP', d.ja)}</div>${has(`artifacts/v21/${d.id}/renders/intro.jpg`) ? fig(`v21/${d.id}/renders/intro.jpg`, 'OPENING', d.ja + ' OPENING') : ''}</section>`).join('\n')}
 </body></html>`;
 

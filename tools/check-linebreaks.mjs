@@ -1,4 +1,4 @@
-// Find protected Japanese words that are split across lines, on every v21 page, at several widths.
+// Find protected Japanese words that are split across lines, on the index.html of every v21 / v22 design (--root=artifacts/v22), at several widths.
 // Usage: node tools/check-linebreaks.mjs [design ...]     (default: every design in artifacts/v21)
 // Prints "design page width: 「word」 split as 「…/…」" and exits 1 when any split is found.
 // Fix splits with <span class="nw">word</span> (white-space:nowrap) or by widening the box.
@@ -14,7 +14,8 @@ const named = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const designs = named.length ? named : fs.readdirSync(ROOT).filter(d => fs.existsSync(`${ROOT}/${d}/index.html`));
 const b = await chromium.launch({channel: 'chrome'});
 let bad = 0;
-for (const d of designs) for (const f of fs.readdirSync(`${ROOT}/${d}`).filter(f => f.endsWith('.html'))) for (const w of WIDTHS) {
+// index.html only: the published page of a design (v22 holds the song / voice / drama sections inside it; stale song.html etc. in artifacts/ are not checked)
+for (const d of designs) for (const f of ['index.html']) for (const w of WIDTHS) {
   const p = await b.newPage({viewport: {width: w, height: 900}});
   await p.goto(pathToFileURL(path.resolve(`${ROOT}/${d}/${f}`)).href); await p.evaluate(() => document.fonts.ready);
   const splits = await p.evaluate(WORDS => {

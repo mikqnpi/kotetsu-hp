@@ -46,8 +46,9 @@ for (const d of designs) {
     await ctx.close();
   }
   // 3. skip button, click anywhere, Escape
+  // ?intro=hold keeps the OP up until the visitor acts, so the click cannot race the OP's own end (v22 pages are heavy: the click needs ~0.4 s after load)
   for (const how of ['button', 'click', 'escape']) {
-    const {ctx, p} = await fresh(); await p.goto(url + '?intro=1'); await p.waitForFunction(() => document.documentElement.classList.contains('intro-on'), null, {timeout: 3000}).catch(() => {}); await p.waitForTimeout(150);
+    const {ctx, p} = await fresh(); await p.goto(url + '?intro=hold'); await p.waitForFunction(() => document.documentElement.classList.contains('intro-on'), null, {timeout: 3000}).catch(() => {}); await p.waitForTimeout(150);
     if (!(await shown(p))) { fail(`?intro=1 did not play (${how})`); await ctx.close(); continue; }
     if (how === 'button') await p.locator('#intro-skip').click();
     if (how === 'click') await p.mouse.click(700, 400);
