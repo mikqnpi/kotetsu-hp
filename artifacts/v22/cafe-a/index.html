@@ -779,6 +779,72 @@ details:not([open])>:not(summary){display:none}
 
 .kv-slot{position:relative;margin:0;overflow:hidden}.kv-slot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
+@media (min-width:1024px){
+/* ---- アンカー：ヘッダーは固定ではないので、飛んだ先の上余白は小さくてよい ---- */
+#stream,#song,#voice,#drama,#profile,#works{scroll-margin-top:16px}
+
+/* ---- #stream（配信）：外の余白を詰め、入口 → 黒板（全幅）→ 実況ゲーム｜紹介動画（2 行ぶん）／おねがい → CTA の格子に ----
+   zone の子の順：1 頭 / 2 入口 / 3 黒板 / 4 実況ゲーム（折りたたみ）/ 5 紹介動画 + ほかの動画 / 6 おねがい（折りたたみ）/ 7 CTA */
+#activity{padding:40px 24px 36px}
+.zone-stream{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start;margin-top:0;padding:0 32px 6px}
+.zone-stream>.zone-head{grid-column:1/-1;margin:0 -32px}
+.zone-stream>.blk{max-width:none;margin:0;padding:10px 0}
+.zone-stream>.blk:nth-child(2),.zone-stream>.blk:nth-child(3),.zone-stream>.cta-row{grid-column:1/-1}
+.zone-stream>.blk:nth-child(4),.zone-stream>.blk:nth-child(6){grid-column:1}
+.zone-stream>.blk:nth-child(5){grid-column:2;grid-row:span 2}
+.zone-stream>.cta-row{padding:2px 0 8px}
+.zone-stream .door-sec .door{padding:18px 24px 10px}
+.zone-stream .cboard{max-width:none}
+.zone-stream .kraft,.zone-stream .mbk{max-width:none;margin:0}
+.zone-stream .osu-grid.one{grid-template-columns:minmax(0,1fr)}
+.zone-stream .more{margin-top:14px}
+
+/* ---- #profile：左右の箱の高さを揃える（年表｜ハッシュタグ、目標｜おねがい）。リンク 4 つは 1 行 ---- */
+#profile{padding-bottom:72px}
+.folds>.blk,.duo-goal>.blk{display:flex;flex-direction:column}
+.folds>.blk>*,.duo-goal>.blk>*{flex:1}
+.folds,.duo-goal{align-items:stretch}
+.duo-goal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:1240px;margin:0 auto}
+.duo-goal>.blk{max-width:none;margin:0}
+.duo-goal .kraft{max-width:none;margin:0}
+.folds .cb-face{display:flex;flex-direction:column;justify-content:center}
+.folds .hist.static{display:flex;flex-direction:column;justify-content:center}
+.folds .tg-grid{gap:4px 28px}
+.folds .tg{padding:6px 4px 8px}
+.lk-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:none}
+.lk-grid>li{display:flex}
+.lk-grid .lk-card{flex:1}
+.prow{margin-top:8px}
+
+/* 1024–1099：年表とハッシュタグも 2 列に（年表の写真は SP と同じ「額 | 説明」の行にして狭い箱に収める） */
+@media (max-width:1099px){
+  .folds{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+  .hist .photos{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hist .ph{flex-direction:row;align-items:center;gap:14px;padding-top:0;transform:none!important}
+  .hist .ph-nail{display:none}
+  .hist .ph-fr{flex:none;width:128px;padding:8px}
+  .hist .ph-in{height:84px}
+  .hist .ph-art{width:56px;max-height:68px}
+  .hist .ph figcaption{margin:0;flex:1;align-self:stretch;justify-content:center}
+}
+
+/* ---- #works：呼び鈴は CTA と同じ行（右隣）に置く。DOM の順は変えず grid で並べる ---- */
+#works{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:56px 24px 48px}
+#works>.hd{grid-column:1/-1}
+#works>.works-body{grid-column:1/-1;width:min(1100px,100%);justify-self:center}
+#works>.cta-row{grid-column:2;grid-row:3}
+#works>.resv{grid-column:3;grid-row:3;justify-self:start;margin:0 0 0 24px}
+
+/* ---- フッター：レシートの上下の余白と空きを詰める ---- */
+.ft-in{padding:36px 24px 34px}
+.receipt{min-height:0}
+.rc-in{padding:44px 34px 46px}
+.rc-links{margin:14px 0 10px}
+.rc-stamp{padding-top:0}
+.rc-paw{width:72px}
+}
+
+
 :root{
   --gmax:1200px;--gm:48px;--gut:24px;--bleed:32px;
   --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;--sp-5:64px;--sp-6:96px;--sp-7:128px;
@@ -849,6 +915,24 @@ details:not([open])>:not(summary){display:none}
 @media (max-width:1023px){.gx-media .yt-art{box-shadow:0 0 0 4px var(--cream),0 0 0 6.5px var(--cocoa)}}
 @media (max-width:767px){.gx-media{margin-inline:calc(var(--gm) * -1 + 8px)}}
 
+/* ---- PC（≥1024）：額は左、看板 → 銘板 → 戻るは右の列（節の高さを削る）。DOM の順（看板 → 額 → 銘板 → 戻る）は変えず grid で並べる。額と動画の大きさはそのまま ---- */
+@media (min-width:1024px){
+  .gx{padding-top:calc(14px + var(--sp-3));padding-bottom:calc(var(--sp-3) + 56px)}
+  /* 右の列は 373–406px。「朗読・ボイスドラマ」の札は 40px だと最短でも 425px になり列（1024 では画面の右端）からはみ出して切れるので、タブレットと同じ 32px にする */
+  .gx{--fs-sign:32px}
+  .gx-wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:var(--gut);align-items:start}
+  .gx-art{display:contents}
+  .gx-media{grid-column:1/8;grid-row:1/4;padding-inline:var(--fw)}
+  .gx-sign{grid-column:8/13;grid-row:1;justify-self:start;margin-bottom:var(--sp-3)}
+  .gx-plate{grid-column:8/13;grid-row:2;margin-left:0}
+  .gx-end{grid-column:8/13;grid-row:3;align-self:end;margin-top:var(--sp-2)}
+}
+@media (min-width:1200px){
+  .gx-media{grid-column:1/9;padding-inline:0 calc(var(--fw) + 14px)}
+  .gx-sign,.gx-plate{grid-column:9/13;margin-left:-22.5px}
+  .gx-end{grid-column:9/13}
+}
+
 
 .gx-end{margin:var(--sp-4) 0 0;text-align:right}
 .gx-back{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:48px;color:var(--cocoa);font:700 var(--fs-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
@@ -889,6 +973,7 @@ details:not([open])>:not(summary){display:none}
 @media (prefers-reduced-motion:reduce){.yt-badge{transition:none}}
 
 .ws{scroll-margin-top:84px}
+@media (min-width:1024px){.ws{scroll-margin-top:16px}}
 .ws:focus{outline:none}
 
 /* ---- 土台：初期値は display:none。head のスクリプトが html.intro-on を付けたときだけ出す ---- */

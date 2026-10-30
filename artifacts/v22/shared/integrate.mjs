@@ -24,6 +24,7 @@ ${html}
 </section>`;
 
 export const worksCSS = `.ws{scroll-margin-top:84px}
+@media (min-width:1024px){.ws{scroll-margin-top:16px}}
 .ws:focus{outline:none}`;
 
 export function assertIntegrated(html, where) {

@@ -786,6 +786,72 @@ details:not([open])>:not(summary){display:none}
 .night{background:#120c10;color:#fbeee6}
 
 
+@media (min-width:1024px){
+/* ---- アンカー：ヘッダーは固定ではないので、飛んだ先の上余白は小さくてよい ---- */
+#stream,#song,#voice,#drama,#profile,#works{scroll-margin-top:16px}
+
+/* ---- #stream（配信）：外の余白を詰め、入口 → 黒板（全幅）→ 実況ゲーム｜紹介動画（2 行ぶん）／おねがい → CTA の格子に ----
+   zone の子の順：1 頭 / 2 入口 / 3 黒板 / 4 実況ゲーム（折りたたみ）/ 5 紹介動画 + ほかの動画 / 6 おねがい（折りたたみ）/ 7 CTA */
+#activity{padding:40px 24px 36px}
+.zone-stream{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start;margin-top:0;padding:0 32px 6px}
+.zone-stream>.zone-head{grid-column:1/-1;margin:0 -32px}
+.zone-stream>.blk{max-width:none;margin:0;padding:10px 0}
+.zone-stream>.blk:nth-child(2),.zone-stream>.blk:nth-child(3),.zone-stream>.cta-row{grid-column:1/-1}
+.zone-stream>.blk:nth-child(4),.zone-stream>.blk:nth-child(6){grid-column:1}
+.zone-stream>.blk:nth-child(5){grid-column:2;grid-row:span 2}
+.zone-stream>.cta-row{padding:2px 0 8px}
+.zone-stream .door-sec .door{padding:18px 24px 10px}
+.zone-stream .cboard{max-width:none}
+.zone-stream .kraft,.zone-stream .mbk{max-width:none;margin:0}
+.zone-stream .osu-grid.one{grid-template-columns:minmax(0,1fr)}
+.zone-stream .more{margin-top:14px}
+
+/* ---- #profile：左右の箱の高さを揃える（年表｜ハッシュタグ、目標｜おねがい）。リンク 4 つは 1 行 ---- */
+#profile{padding-bottom:72px}
+.folds>.blk,.duo-goal>.blk{display:flex;flex-direction:column}
+.folds>.blk>*,.duo-goal>.blk>*{flex:1}
+.folds,.duo-goal{align-items:stretch}
+.duo-goal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:1240px;margin:0 auto}
+.duo-goal>.blk{max-width:none;margin:0}
+.duo-goal .kraft{max-width:none;margin:0}
+.folds .cb-face{display:flex;flex-direction:column;justify-content:center}
+.folds .hist.static{display:flex;flex-direction:column;justify-content:center}
+.folds .tg-grid{gap:4px 28px}
+.folds .tg{padding:6px 4px 8px}
+.lk-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:none}
+.lk-grid>li{display:flex}
+.lk-grid .lk-card{flex:1}
+.prow{margin-top:8px}
+
+/* 1024–1099：年表とハッシュタグも 2 列に（年表の写真は SP と同じ「額 | 説明」の行にして狭い箱に収める） */
+@media (max-width:1099px){
+  .folds{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+  .hist .photos{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hist .ph{flex-direction:row;align-items:center;gap:14px;padding-top:0;transform:none!important}
+  .hist .ph-nail{display:none}
+  .hist .ph-fr{flex:none;width:128px;padding:8px}
+  .hist .ph-in{height:84px}
+  .hist .ph-art{width:56px;max-height:68px}
+  .hist .ph figcaption{margin:0;flex:1;align-self:stretch;justify-content:center}
+}
+
+/* ---- #works：呼び鈴は CTA と同じ行（右隣）に置く。DOM の順は変えず grid で並べる ---- */
+#works{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:56px 24px 48px}
+#works>.hd{grid-column:1/-1}
+#works>.works-body{grid-column:1/-1;width:min(1100px,100%);justify-self:center}
+#works>.cta-row{grid-column:2;grid-row:3}
+#works>.resv{grid-column:3;grid-row:3;justify-self:start;margin:0 0 0 24px}
+
+/* ---- フッター：レシートの上下の余白と空きを詰める ---- */
+.ft-in{padding:36px 24px 34px}
+.receipt{min-height:0}
+.rc-in{padding:44px 34px 46px}
+.rc-links{margin:14px 0 10px}
+.rc-stamp{padding-top:0}
+.rc-paw{width:72px}
+}
+
+
 .show{
   --gmax:1200px;--gm:48px;--gut:24px;--bleed:48px;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
@@ -793,6 +859,7 @@ details:not([open])>:not(summary){display:none}
   position:relative;isolation:isolate;color:var(--chalk-white);padding-block:calc(30px + var(--s4)) var(--s6);scroll-margin-top:84px;overflow-x:clip;
 }
 @media (max-width:1279px){.show{--t-title:28px}}
+@media (min-width:1024px){.show{padding-block:calc(30px + var(--s3)) var(--s5);scroll-margin-top:16px}}
 @media (max-width:1023px){.show{--gm:20px;--gut:16px;--bleed:16px;--t-label:32px;--t-title:28px;--t-cr:16px;--t-tab:18px;padding-block:calc(30px + var(--s3)) var(--s5)}}
 @media (max-width:767px){.show{--t-label:28px;--t-title:24px}}
 .sh-wrap{width:min(var(--gmax),calc(100% - 2*var(--gm)));margin-inline:auto}
@@ -833,8 +900,19 @@ details:not([open])>:not(summary){display:none}
 .sh-back::before{content:"←";display:inline-block}
 
 @media (min-width:1024px){
-  .sh-item .sh-info{grid-column:1/6;grid-row:1;align-self:center}
-  .sh-item .sh-media{grid-column:6/13;grid-row:1}
+  /* パネルを 12 列の格子にして、作品の説明（左・絵の高さの中央）｜動画（右）。「メニューに戻る」は説明の下（左列の底）に置き、1 行ぶんの高さを削る。DOM の順は変えない */
+  .sh-panel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--gut)}
+  .sh-label{grid-column:1/-1;grid-row:1}
+  .sh-item{display:contents}
+  .sh-item .sh-info{grid-column:1/6;grid-row:2;align-self:center}
+  .sh-item .sh-media{grid-column:6/13;grid-row:2/4}
+  .show .sh-end{grid-column:1/6;grid-row:3;align-self:end;margin-top:var(--s1);text-align:left}
+  /* お品書きとタブは 1 行（見出しの下線は行の下に引く） */
+  .sh-face{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s4);align-items:end}
+  .sh-face::after{content:"";grid-column:1/-1;grid-row:1;border-bottom:2px dashed rgba(244,241,234,.5)}
+  .show .sh-head{grid-column:1;grid-row:1;margin:0 0 var(--s2);padding-bottom:0;border-bottom:0}
+  .js .sh-face>.sh-tabs{grid-column:2;grid-row:1;margin:0 0 var(--s2)}
+  .show .sh-panel{grid-column:1/-1;margin-top:var(--s3)}
 }
 @media (max-width:1023px){
   .sh-board{--bp:5px}
@@ -902,6 +980,7 @@ details:not([open])>:not(summary){display:none}
 @media (prefers-reduced-motion:reduce){.yt-badge{transition:none}}
 
 .ws{scroll-margin-top:84px}
+@media (min-width:1024px){.ws{scroll-margin-top:16px}}
 .ws:focus{outline:none}
 
 /* ---- 土台：初期値は display:none。head のスクリプトが html.intro-on を付けたときだけ出す ---- */

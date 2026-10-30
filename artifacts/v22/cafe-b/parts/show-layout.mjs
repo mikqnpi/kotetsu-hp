@@ -10,6 +10,7 @@ export const cssShowLayout = String.raw`
   position:relative;isolation:isolate;color:var(--chalk-white);padding-block:calc(30px + var(--s4)) var(--s6);scroll-margin-top:84px;overflow-x:clip;
 }
 @media (max-width:1279px){.show{--t-title:28px}}
+@media (min-width:1024px){.show{padding-block:calc(30px + var(--s3)) var(--s5);scroll-margin-top:16px}}
 @media (max-width:1023px){.show{--gm:20px;--gut:16px;--bleed:16px;--t-label:32px;--t-title:28px;--t-cr:16px;--t-tab:18px;padding-block:calc(30px + var(--s3)) var(--s5)}}
 @media (max-width:767px){.show{--t-label:28px;--t-title:24px}}
 .sh-wrap{width:min(var(--gmax),calc(100% - 2*var(--gm)));margin-inline:auto}

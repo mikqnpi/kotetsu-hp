@@ -61,4 +61,22 @@ export const gHeroCSS = String.raw`
 }
 @media (max-width:1023px){.gx-media .yt-art{box-shadow:0 0 0 4px var(--cream),0 0 0 6.5px var(--cocoa)}}
 @media (max-width:767px){.gx-media{margin-inline:calc(var(--gm) * -1 + 8px)}}
+
+/* ---- PC（≥1024）：額は左、看板 → 銘板 → 戻るは右の列（節の高さを削る）。DOM の順（看板 → 額 → 銘板 → 戻る）は変えず grid で並べる。額と動画の大きさはそのまま ---- */
+@media (min-width:1024px){
+  .gx{padding-top:calc(14px + var(--sp-3));padding-bottom:calc(var(--sp-3) + 56px)}
+  /* 右の列は 373–406px。「朗読・ボイスドラマ」の札は 40px だと最短でも 425px になり列（1024 では画面の右端）からはみ出して切れるので、タブレットと同じ 32px にする */
+  .gx{--fs-sign:32px}
+  .gx-wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:var(--gut);align-items:start}
+  .gx-art{display:contents}
+  .gx-media{grid-column:1/8;grid-row:1/4;padding-inline:var(--fw)}
+  .gx-sign{grid-column:8/13;grid-row:1;justify-self:start;margin-bottom:var(--sp-3)}
+  .gx-plate{grid-column:8/13;grid-row:2;margin-left:0}
+  .gx-end{grid-column:8/13;grid-row:3;align-self:end;margin-top:var(--sp-2)}
+}
+@media (min-width:1200px){
+  .gx-media{grid-column:1/9;padding-inline:0 calc(var(--fw) + 14px)}
+  .gx-sign,.gx-plate{grid-column:9/13;margin-left:-22.5px}
+  .gx-end{grid-column:9/13}
+}
 `;

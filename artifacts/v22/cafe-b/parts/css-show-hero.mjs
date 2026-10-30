@@ -34,8 +34,19 @@ export const cssShowHero = String.raw`
 .sh-back::before{content:"←";display:inline-block}
 
 @media (min-width:1024px){
-  .sh-item .sh-info{grid-column:1/6;grid-row:1;align-self:center}
-  .sh-item .sh-media{grid-column:6/13;grid-row:1}
+  /* パネルを 12 列の格子にして、作品の説明（左・絵の高さの中央）｜動画（右）。「メニューに戻る」は説明の下（左列の底）に置き、1 行ぶんの高さを削る。DOM の順は変えない */
+  .sh-panel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--gut)}
+  .sh-label{grid-column:1/-1;grid-row:1}
+  .sh-item{display:contents}
+  .sh-item .sh-info{grid-column:1/6;grid-row:2;align-self:center}
+  .sh-item .sh-media{grid-column:6/13;grid-row:2/4}
+  .show .sh-end{grid-column:1/6;grid-row:3;align-self:end;margin-top:var(--s1);text-align:left}
+  /* お品書きとタブは 1 行（見出しの下線は行の下に引く） */
+  .sh-face{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s4);align-items:end}
+  .sh-face::after{content:"";grid-column:1/-1;grid-row:1;border-bottom:2px dashed rgba(244,241,234,.5)}
+  .show .sh-head{grid-column:1;grid-row:1;margin:0 0 var(--s2);padding-bottom:0;border-bottom:0}
+  .js .sh-face>.sh-tabs{grid-column:2;grid-row:1;margin:0 0 var(--s2)}
+  .show .sh-panel{grid-column:1/-1;margin-top:var(--s3)}
 }
 @media (max-width:1023px){
   .sh-board{--bp:5px}

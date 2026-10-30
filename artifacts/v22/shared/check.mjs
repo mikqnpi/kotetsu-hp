@@ -57,7 +57,7 @@ const ALL_IMG = KEYS.map(k => HERO_IMG[k]);
 // Pattern B shows the 3 genres as tabs of one board: only the selected panel is visible. openSection() selects it before a section is measured / pressed.
 const openSection = async (pg, k) => {
   const tab = pg.locator(`[role="tab"][aria-controls="${k}"]`);
-  if (await tab.count() && await tab.isVisible() && (await tab.getAttribute('aria-selected')) !== 'true') { await tab.click(); await pg.waitForTimeout(120); }
+  if (await tab.count() && await tab.isVisible() && (await tab.getAttribute('aria-selected')) !== 'true') { await tab.click(); await pg.waitForFunction((k) => { const t = document.querySelector(`[role="tab"][aria-controls="${k}"]`), p = document.getElementById(k); return t.getAttribute('aria-selected') === 'true' && p.checkVisibility(); }, k, {timeout: 2500}).catch(() => {}); }
 };
 const LIVE = !!process.env.CHECK_LIVE_IMG;
 const imgSeen = new Set();
@@ -468,7 +468,12 @@ try {
       await p.locator(`#top [data-entry="${e.key}"]`).click();
       const hash = await p.evaluate(() => location.hash);
       if (hash !== e.href) fail(w, `entry ${e.key} navigated to ${hash}`);
-      else if (!(await p.locator(hash).isVisible())) fail(w, `destination ${hash} not visible`);
+      // B selects the tab on hashchange (asynchronous): wait (finite, 2.5s) until the destination is visible and its tab is selected; a destination that never gets there still fails.
+      else if (!(await p.waitForFunction((h) => {
+        const el = document.querySelector(h), r = el && el.getBoundingClientRect();
+        const tab = document.querySelector(`[role="tab"][aria-controls="${h.slice(1)}"]`);
+        return !!el && el.checkVisibility() && r.width > 0 && r.height > 0 && (!tab || tab.getAttribute('aria-selected') === 'true');
+      }, hash, {timeout: 2500}).then(() => true, () => false))) fail(w, `destination ${hash} not visible / its tab not selected within 2.5s`);
     }
     // menu
     await p.evaluate(() => { history.replaceState(null, '', location.pathname); scrollTo(0, 0); });

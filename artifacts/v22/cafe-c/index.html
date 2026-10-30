@@ -779,6 +779,72 @@ details:not([open])>:not(summary){display:none}
 
 .kv-slot{position:relative;margin:0;overflow:hidden}.kv-slot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
+@media (min-width:1024px){
+/* ---- アンカー：ヘッダーは固定ではないので、飛んだ先の上余白は小さくてよい ---- */
+#stream,#song,#voice,#drama,#profile,#works{scroll-margin-top:16px}
+
+/* ---- #stream（配信）：外の余白を詰め、入口 → 黒板（全幅）→ 実況ゲーム｜紹介動画（2 行ぶん）／おねがい → CTA の格子に ----
+   zone の子の順：1 頭 / 2 入口 / 3 黒板 / 4 実況ゲーム（折りたたみ）/ 5 紹介動画 + ほかの動画 / 6 おねがい（折りたたみ）/ 7 CTA */
+#activity{padding:40px 24px 36px}
+.zone-stream{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start;margin-top:0;padding:0 32px 6px}
+.zone-stream>.zone-head{grid-column:1/-1;margin:0 -32px}
+.zone-stream>.blk{max-width:none;margin:0;padding:10px 0}
+.zone-stream>.blk:nth-child(2),.zone-stream>.blk:nth-child(3),.zone-stream>.cta-row{grid-column:1/-1}
+.zone-stream>.blk:nth-child(4),.zone-stream>.blk:nth-child(6){grid-column:1}
+.zone-stream>.blk:nth-child(5){grid-column:2;grid-row:span 2}
+.zone-stream>.cta-row{padding:2px 0 8px}
+.zone-stream .door-sec .door{padding:18px 24px 10px}
+.zone-stream .cboard{max-width:none}
+.zone-stream .kraft,.zone-stream .mbk{max-width:none;margin:0}
+.zone-stream .osu-grid.one{grid-template-columns:minmax(0,1fr)}
+.zone-stream .more{margin-top:14px}
+
+/* ---- #profile：左右の箱の高さを揃える（年表｜ハッシュタグ、目標｜おねがい）。リンク 4 つは 1 行 ---- */
+#profile{padding-bottom:72px}
+.folds>.blk,.duo-goal>.blk{display:flex;flex-direction:column}
+.folds>.blk>*,.duo-goal>.blk>*{flex:1}
+.folds,.duo-goal{align-items:stretch}
+.duo-goal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:1240px;margin:0 auto}
+.duo-goal>.blk{max-width:none;margin:0}
+.duo-goal .kraft{max-width:none;margin:0}
+.folds .cb-face{display:flex;flex-direction:column;justify-content:center}
+.folds .hist.static{display:flex;flex-direction:column;justify-content:center}
+.folds .tg-grid{gap:4px 28px}
+.folds .tg{padding:6px 4px 8px}
+.lk-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:none}
+.lk-grid>li{display:flex}
+.lk-grid .lk-card{flex:1}
+.prow{margin-top:8px}
+
+/* 1024–1099：年表とハッシュタグも 2 列に（年表の写真は SP と同じ「額 | 説明」の行にして狭い箱に収める） */
+@media (max-width:1099px){
+  .folds{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+  .hist .photos{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hist .ph{flex-direction:row;align-items:center;gap:14px;padding-top:0;transform:none!important}
+  .hist .ph-nail{display:none}
+  .hist .ph-fr{flex:none;width:128px;padding:8px}
+  .hist .ph-in{height:84px}
+  .hist .ph-art{width:56px;max-height:68px}
+  .hist .ph figcaption{margin:0;flex:1;align-self:stretch;justify-content:center}
+}
+
+/* ---- #works：呼び鈴は CTA と同じ行（右隣）に置く。DOM の順は変えず grid で並べる ---- */
+#works{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:56px 24px 48px}
+#works>.hd{grid-column:1/-1}
+#works>.works-body{grid-column:1/-1;width:min(1100px,100%);justify-self:center}
+#works>.cta-row{grid-column:2;grid-row:3}
+#works>.resv{grid-column:3;grid-row:3;justify-self:start;margin:0 0 0 24px}
+
+/* ---- フッター：レシートの上下の余白と空きを詰める ---- */
+.ft-in{padding:36px 24px 34px}
+.receipt{min-height:0}
+.rc-in{padding:44px 34px 46px}
+.rc-links{margin:14px 0 10px}
+.rc-stamp{padding-top:0}
+.rc-paw{width:72px}
+}
+
+
 :root{
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
   --gutter:24px;--cw:min(1200px,calc(100% - 80px));
@@ -886,6 +952,25 @@ details:not([open])>:not(summary){display:none}
 @media (max-width:767px){.sx-media .yt-art{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--cocoa)}}
 @media (prefers-reduced-motion:reduce){.cw-num,.cw-btn,.cw-in{transition:none}}
 
+/* ---- PC（≥1024）：カードは動画が左・説明が右（作品名 → クレジットとリンク → もっと見る）。窓の余白を詰めて高さを削る。DOM の順（説明 → 動画 → もっと見る）は変えず grid で並べる。
+   隣のカードの端（--peek）・矢印・スワイプ・番号のアンカーは今のまま。 ---- */
+@media (min-width:1024px){
+  .sx{--cw-max:1120px;--peek:48px;padding-block:var(--s3)}
+  .sx-glass{padding:var(--s3) 0}
+  .cw-bar{padding-bottom:var(--s1)}
+  .cw-track>#song,.cw-track>#voice,.cw-track>#drama{scroll-margin-top:198px}
+  /* カード = 2 列の格子：動画（左・全高）｜ジャンル札 → 説明 → もっと見る → 戻る（右）。動画は 1440 で 730px（隣のカードは .94 倍でも check の 680px 以上）を守る。隣の端は 48px 見える */
+  .cw-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);grid-template-rows:auto 1fr auto auto;column-gap:var(--s4);row-gap:0;padding:var(--s3) var(--s4) var(--s2);text-align:left}
+  .sx-item{display:contents}
+  .sx-media{grid-column:1;grid-row:1/5}
+  .sx-label{grid-column:2;grid-row:1;align-self:start;margin-bottom:var(--s2)}
+  .sx-info{grid-column:2;grid-row:2;align-self:center;align-items:flex-start}
+  .sx-info::before{align-self:flex-start}
+  .sx-meta{justify-content:flex-start}
+  .sx .yt-more{grid-column:2;grid-row:3;align-self:end;margin-top:0;text-align:left}
+  .sx-end{grid-column:2;grid-row:4;align-self:end}
+}
+
 
 .yt{position:relative;display:block}
 .yt-stage{position:relative}
@@ -921,6 +1006,7 @@ details:not([open])>:not(summary){display:none}
 @media (prefers-reduced-motion:reduce){.yt-badge{transition:none}}
 
 .ws{scroll-margin-top:84px}
+@media (min-width:1024px){.ws{scroll-margin-top:16px}}
 .ws:focus{outline:none}
 
 /* ---- 土台：初期値は display:none。head のスクリプトが html.intro-on を付けたときだけ出す ---- */

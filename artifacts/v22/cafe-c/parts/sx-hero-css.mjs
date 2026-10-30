@@ -99,4 +99,23 @@ export const sxHeroCSS = String.raw`
 }
 @media (max-width:767px){.sx-media .yt-art{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--cocoa)}}
 @media (prefers-reduced-motion:reduce){.cw-num,.cw-btn,.cw-in{transition:none}}
+
+/* ---- PC（≥1024）：カードは動画が左・説明が右（作品名 → クレジットとリンク → もっと見る）。窓の余白を詰めて高さを削る。DOM の順（説明 → 動画 → もっと見る）は変えず grid で並べる。
+   隣のカードの端（--peek）・矢印・スワイプ・番号のアンカーは今のまま。 ---- */
+@media (min-width:1024px){
+  .sx{--cw-max:1120px;--peek:48px;padding-block:var(--s3)}
+  .sx-glass{padding:var(--s3) 0}
+  .cw-bar{padding-bottom:var(--s1)}
+  .cw-track>#song,.cw-track>#voice,.cw-track>#drama{scroll-margin-top:198px}
+  /* カード = 2 列の格子：動画（左・全高）｜ジャンル札 → 説明 → もっと見る → 戻る（右）。動画は 1440 で 730px（隣のカードは .94 倍でも check の 680px 以上）を守る。隣の端は 48px 見える */
+  .cw-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);grid-template-rows:auto 1fr auto auto;column-gap:var(--s4);row-gap:0;padding:var(--s3) var(--s4) var(--s2);text-align:left}
+  .sx-item{display:contents}
+  .sx-media{grid-column:1;grid-row:1/5}
+  .sx-label{grid-column:2;grid-row:1;align-self:start;margin-bottom:var(--s2)}
+  .sx-info{grid-column:2;grid-row:2;align-self:center;align-items:flex-start}
+  .sx-info::before{align-self:flex-start}
+  .sx-meta{justify-content:flex-start}
+  .sx .yt-more{grid-column:2;grid-row:3;align-self:end;margin-top:0;text-align:left}
+  .sx-end{grid-column:2;grid-row:4;align-self:end}
+}
 `;
