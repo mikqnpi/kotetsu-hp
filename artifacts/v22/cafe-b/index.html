@@ -789,14 +789,18 @@ details:not([open])>:not(summary){display:none}
 .show{
   --gmax:1200px;--gm:48px;--gut:24px;--bleed:48px;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
-  --t-label:40px;--t-title:32px;--t-item:18px;--t-cr:17px;--t-btn:17px;
-  position:relative;color:var(--chalk-white);padding-block:var(--s4) var(--s6);overflow-x:clip;
+  --t-label:40px;--t-title:32px;--t-tab:20px;--t-cr:17px;--t-btn:17px;
+  position:relative;isolation:isolate;color:var(--chalk-white);padding-block:calc(30px + var(--s4)) var(--s6);scroll-margin-top:84px;overflow-x:clip;
 }
 @media (max-width:1279px){.show{--t-title:28px}}
-@media (max-width:1023px){.show{--gm:20px;--gut:16px;--bleed:16px;--t-label:32px;--t-title:28px;--t-cr:16px;padding-block:var(--s3) var(--s5)}}
+@media (max-width:1023px){.show{--gm:20px;--gut:16px;--bleed:16px;--t-label:32px;--t-title:28px;--t-cr:16px;--t-tab:18px;padding-block:calc(30px + var(--s3)) var(--s5)}}
 @media (max-width:767px){.show{--t-label:28px;--t-title:24px}}
 .sh-wrap{width:min(var(--gmax),calc(100% - 2*var(--gm)));margin-inline:auto}
-.show h1,.show h2,.show h3,.show p{margin:0}
+.show h2,.show h3,.show p{margin:0}
+/* 配信欄と同じギンガムの地と日よけの帯 */
+.sh-bg,.sh-awn{position:absolute;left:0;width:100%;display:block;pointer-events:none}
+.sh-bg{top:0;height:100%;z-index:-1}
+.sh-awn{top:0;z-index:0}
 
 
 .sh-board{--bp:12px;margin-inline:calc(var(--bleed) * -1);padding:var(--bp);background:var(--latte);border:var(--line);border-radius:16px;box-shadow:0 9px 0 rgba(90,58,44,.15)}
@@ -805,74 +809,70 @@ details:not([open])>:not(summary){display:none}
 /* チョークの粉（うっすら）：文字の下。地の色は変えない */
 .sh-face::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:5px;pointer-events:none;background:radial-gradient(ellipse at 18% 8%,rgba(244,241,234,.07),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(244,241,234,.05),transparent 50%)}
 .show .tx{filter:url(#caf-chalk)}
-.sh-label .tx{display:inline-block}
-.sh-label{font:400 var(--t-label)/1.3 var(--f-chalk);letter-spacing:.12em;color:var(--chalk-white);padding-bottom:var(--s1);margin-bottom:var(--s3);border-bottom:2px dashed rgba(244,241,234,.5)}
+.sh-head,.sh-label{display:block;font:400 var(--t-label)/1.3 var(--f-chalk);letter-spacing:.12em;color:var(--chalk-white);padding-bottom:var(--s1);margin-bottom:var(--s3);border-bottom:2px dashed rgba(244,241,234,.5)}
+.sh-head .tx,.sh-label .tx{display:inline-block}
 
 .sh-item{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--s4);
-  --yt-bg:var(--tone-l);--yt-fg:#1d2620;--yt-ring:var(--chalk-white);--yt-gap:var(--s3);--yt-fb-bg:#26302b;--yt-fb-fg:var(--chalk-white);--yt-fb-line:rgba(244,241,234,.5);--yl-th-bg:#26302b;--yl-th-fg:var(--chalk-white)}
+  --yt-ring:var(--chalk-white);--yt-gap:var(--s3);--yt-shadow:0 4px 0 rgba(0,0,0,.35);--yt-fb-bg:#26302b;--yt-fb-fg:var(--chalk-white);--yt-fb-line:rgba(244,241,234,.5)}
 .sh-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}
-.sh-info::before{content:"";width:48px;height:4px;border-radius:2px;background:var(--tone-l)}
+.sh-info::before{content:"";width:48px;height:4px;border-radius:2px;background:var(--chalk-white)}
 .sh-title{font:400 var(--t-title)/1.5 var(--f-chalk);color:var(--chalk-white);word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict}
 .sh-by{font:500 var(--t-cr)/1.6 var(--f-body);color:#dedbd2}
-/* 外部リンクは文字のリンク（塗りの操作は再生ボタンの 1 つだけ） */
-.sh-link,.show .yl-chan{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--tone-l);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.sh-link:hover,.show .yl-chan:hover,.sh-back:hover{text-decoration-thickness:4px}
-.sh-link:focus-visible,.show .yl-chan:focus-visible,.sh-back:focus-visible{outline:3px solid var(--chalk-white);outline-offset:4px;border-radius:4px}
+/* 外部リンクは文字のリンク（塗りの操作は再生ボタンの 1 つだけ）。「もっと見る」は同じ形で控えめに */
+.sh-link,.show .yt-chan{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--chalk-white);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-color:#e8788a;text-decoration-thickness:3px;text-underline-offset:5px}
+.show .yt-more{align-self:stretch;margin-top:var(--s1);padding-top:var(--s1);border-top:2px dashed rgba(244,241,234,.5)}
+.show .yt-chan{font-weight:500;font-size:16px;text-decoration-thickness:2px;color:#dedbd2}
+.sh-link:hover,.show .yt-chan:hover,.sh-back:hover{text-decoration-thickness:5px}
+.sh-link:focus-visible,.show .yt-chan:focus-visible,.sh-back:focus-visible{outline:3px solid var(--chalk-white);outline-offset:4px;border-radius:4px}
 .sh-media{min-width:0}
 /* 実サムネイルは黒板にとめた写真：チョークの白い縁（外側に出すので画像の大きさは変わらない） */
 .sh-media .yt-art{box-shadow:0 0 0 6px var(--chalk-white)}
-.sh-rows{min-width:0}
+.sh-media .yt{--yt-gap:calc(var(--s3) + 6px)}
 .sh-end{margin-top:var(--s4);text-align:right}
 .sh-back{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--chalk-white);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .sh-back::before{content:"←";display:inline-block}
 
 @media (min-width:1024px){
-  .sh-item[data-ratio="9x16"]{grid-template-rows:auto 1fr}
-  .sh-item[data-ratio="9x16"] .sh-info{grid-column:1/8;grid-row:1}
-  .sh-item[data-ratio="9x16"] .sh-rows{grid-column:1/8;grid-row:2;align-self:end}
-  .sh-item[data-ratio="9x16"] .sh-media{grid-column:9/13;grid-row:1/3}
-  .sh-item[data-ratio="9x16"] .sh-media .yt{width:min(360px,100%)}
-  .sh-item[data-ratio="16x9"] .sh-info{grid-column:1/6;grid-row:1;align-self:center}
-  .sh-item[data-ratio="16x9"] .sh-media{grid-column:6/13;grid-row:1}
-  .sh-item[data-ratio="16x9"] .sh-rows{grid-column:1/-1;grid-row:2}
+  .sh-item .sh-info{grid-column:1/6;grid-row:1;align-self:center}
+  .sh-item .sh-media{grid-column:6/13;grid-row:1}
 }
 @media (max-width:1023px){
   .sh-board{--bp:5px}
   .sh-item{display:flex;flex-direction:column;gap:var(--s3)}
-  .sh-item[data-ratio="9x16"] .sh-media .yt{width:min(320px,100%);margin-inline:auto}
-  .sh-label{margin-bottom:var(--s2)}
 }
 @media (max-width:767px){
-  .sh-item[data-ratio="9x16"] .sh-media .yt{width:min(260px,100%)}
-  .sh-label,.sh-info,.sh-rows,.sh-end{padding-inline:var(--s1)}
+  .sh-head,.sh-label,.sh-info,.sh-end{padding-inline:var(--s1)}
   .sh-media .yt-art{box-shadow:0 0 0 4px var(--chalk-white)}
 }
 @media (min-width:768px) and (max-width:1023px){.sh-board{--bp:12px}}
 
 
-.sh-rows .yl{min-width:0}
-.show .yl-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2) var(--gut);margin:0;padding:var(--s3) 0 0;list-style:none;border-top:2px dashed rgba(244,241,234,.5)}
-@media (min-width:1024px){.sh-item[data-ratio="16x9"] .yl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.yl-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"th ti go" "th by go";align-items:center;column-gap:var(--s2);min-height:72px;height:100%;box-sizing:border-box;padding:var(--s1) var(--s2) var(--s1) var(--s2);
-  color:var(--chalk-white);text-decoration:none;border-left:4px solid var(--tone-l);border-radius:2px;transition:background-color 160ms var(--ease)}
-.yl-row:hover{background:rgba(244,241,234,.08)}
-.yl-row:focus-visible{outline:3px solid var(--chalk-white);outline-offset:3px}
-.yl-th{grid-area:th;box-shadow:0 0 0 3px var(--chalk-white)}
-.yl-ti{grid-area:ti;font:700 var(--t-item)/1.5 var(--f-body);word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict}
-.yl-by{grid-area:by;font:500 16px/1.5 var(--f-body);color:#dedbd2}
-.yl-go{grid-area:go;display:inline-flex;color:var(--tone-l)}
-.yl-more{margin:var(--s2) 0 0}
-/* 狭い幅：サムネイルの下に作品名を全幅で（長い作品名も 2 行に収める） */
-@media (max-width:480px){.yl-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"th go" "ti ti" "by by";row-gap:var(--s1);justify-items:start;padding:var(--s1)}.yl-go{justify-self:end}.yl-th{margin-left:3px}}
-@media (max-width:360px){.yl-ti{font-size:17px}}
+.sh-tabs{display:none}
+.js .sh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);max-width:760px;margin:0 0 var(--s4)}
+.sh-tab{display:flex;align-items:center;justify-content:center;gap:var(--s1);min-height:56px;padding:var(--s1) var(--s2);background:none;color:var(--chalk-white);border:2px dashed rgba(244,241,234,.6);border-radius:10px;
+  font:400 var(--t-tab)/1.3 var(--f-chalk);letter-spacing:.06em;cursor:pointer;text-align:center;transition:background-color 160ms var(--ease)}
+.sh-tab .tx{word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict;text-decoration:none;text-underline-offset:8px;text-decoration-thickness:3px;text-decoration-color:#e8788a}
+.sh-tab:hover{background:rgba(244,241,234,.08)}
+.sh-tab[aria-selected="true"]{border:3px solid var(--chalk-white);background:rgba(244,241,234,.14)}
+.sh-tab[aria-selected="true"] .tx{text-decoration-line:underline}
+.sh-tab:focus-visible{outline:3px solid var(--chalk-white);outline-offset:4px}
+.sh-tab .sh-ti{position:static;width:32px;height:32px;flex:none}
+.js .sh-panel:not(.is-on){display:none}
+.js .sh-label{display:none}
+.sh-panel:focus{outline:none}
+:root:not(.js) .sh-panel+.sh-panel{margin-top:var(--s5);padding-top:var(--s4);border-top:2px dashed rgba(244,241,234,.5)}
+@media (max-width:767px){
+  .js .sh-tabs{grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1.7fr);gap:var(--s1)}
+  .sh-tab{padding-inline:var(--s1)}
+  .sh-tab .sh-ti{display:none}
+}
 
 
 .yt{position:relative;display:block}
 .yt-stage{position:relative}
-/* 実サムネイル：切り取らない（枠の比率 = 画像の比率。object-fit:contain）。画像の上には何も重ねない（再生ボタンも枠の外）。YouTube の埋め込みは 200×200 より小さくしない（再生中だけ枠の高さを 200 以上にする） */
+/* 実サムネイル：切り取らない（枠の比率 = 画像の比率 16:9。object-fit:contain）。画像の上には何も重ねない（再生ボタンも枠の外）。YouTube の埋め込みは 200×200 より小さくしない（再生中だけ枠の高さを 200 以上にする） */
 .yt-art{position:relative;display:block;margin:0;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--yt-fb-bg,#2a1a1f)}
 .yt.is-playing .yt-stage{min-height:200px}
-.yt-art[data-ratio="9x16"]{aspect-ratio:9/16}
 /* 大きさは width/height:100% ではなく min-width:100% + 自動の高さ：読めなかった img（alt=""）は、サイズを CSS で決め打ちしていないとブラウザが壊れた画像のアイコンを描かない。JS なしでも壊れた画像が見えない */
 .yt-img{display:block;width:auto;height:auto;min-width:100%;max-width:100%;max-height:100%;object-fit:contain}
 .yt-art>.yt-img{position:relative;z-index:1}
@@ -880,26 +880,25 @@ details:not([open])>:not(summary){display:none}
 /* 代替の下地と作品名は常に絵の「下」の層にある（JS なしでも同じ）。読み込み前・読めなかったときは見え、読めた絵（不透明・枠いっぱい）が上から覆い隠す。絵の上には出ない */
 .yt-fb{display:flex;position:absolute;inset:0;z-index:0;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;text-align:center;background:var(--yt-fb-bg,#2a1a1f);color:var(--yt-fb-fg,#fff6ea);box-shadow:inset 0 0 0 2px var(--yt-fb-line,rgba(255,255,255,.22))}
 .yt-fb-t{font:700 clamp(18px,3.2vw,28px)/1.5 var(--f-body,sans-serif);word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere;line-break:strict}
-.yt-art.is-failed .yt-img,.yl-th.is-failed .yt-img{display:none}
-.yl-th{position:relative;display:block;flex:none;width:96px;aspect-ratio:16/9;overflow:hidden;background:var(--yl-th-bg,#2a1a1f)}
-.yl-th.is-failed::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:14px solid var(--yl-th-fg,#fff6ea);border-top:9px solid transparent;border-bottom:9px solid transparent}
-@media (min-width:768px){.yl-th{width:128px}}
+.yt-art.is-failed .yt-img{display:none}
 /* JS なし：枠全体が YouTube へのリンク。JS あり：絵の外の再生ボタン（絵そのものを押しても再生） */
 .yt-stage>.yt-open{position:absolute;inset:0;z-index:5;display:block}
 .js .yt-stage>.yt-open{display:none}
 .yt-play{display:none;margin:var(--yt-gap,16px) 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:var(--yt-radius,999px)}
 .js .yt-play{display:inline-flex}
-.yt-badge{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px 0 20px;border-radius:var(--yt-radius,999px);background:var(--yt-bg,#fff6ea);color:var(--yt-fg,#2a1a1f);
-  font:700 17px/1 var(--f-body,sans-serif);letter-spacing:.04em;box-shadow:var(--yt-shadow,none);transition:transform 160ms ease}
+/* 再生ボタンはいちご色（絵の外・塗りの操作はこの 1 つだけ。白い文字で 5:1 以上） */
+.yt-badge{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px 0 20px;border-radius:var(--yt-radius,999px);background:var(--yt-bg,#c8364f);color:var(--yt-fg,#fff);
+  font:700 17px/1 var(--f-body,sans-serif);letter-spacing:.04em;box-shadow:var(--yt-shadow,0 4px 0 rgba(90,58,44,.28));transition:transform 160ms ease}
 .yt-play:hover .yt-badge{transform:translateY(-2px)}
 .yt-play:active .yt-badge{transform:scale(.97)}
-.yt-play:focus-visible,.yt-open:focus-visible{outline:3px solid var(--yt-ring,#d8445b);outline-offset:3px}
+.yt-play:focus-visible,.yt-open:focus-visible{outline:3px solid var(--yt-ring,#c8364f);outline-offset:3px}
 .yt-open:focus-visible{outline-offset:-6px}
 .yt-tri{width:16px;height:16px;flex:none}
 .yt-stage>iframe{position:absolute;inset:0;z-index:6;width:100%;height:100%;border:0;background:#000}
 .yt.is-playing>.yt-play{visibility:hidden}
 @media (max-width:767px){.js .yt-play{display:flex;width:100%}.yt-badge{width:100%}}
-.yl-ar{width:16px;height:16px;flex:none}
+.yt-ar{width:16px;height:16px;flex:none}
+.yt-more{margin:0}
 @media (prefers-reduced-motion:reduce){.yt-badge{transition:none}}
 
 .ws{scroll-margin-top:84px}
@@ -1745,113 +1744,80 @@ details:not([open])>:not(summary){display:none}
 </div>
   </div>
 </section>
-<section id="song" class="ws ws-song" tabindex="-1" aria-label="歌">
-<div class="show" data-works style="--tone-a:#a63a58;--tone-l:#d39dac;--tone-t:#f6eae7">
-  <h2 class="sr-only">こてつの歌</h2>
+<div class="show" id="menu-board" data-works>
+  <svg class="sh-bg" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#caf-pat-gingham)"/></svg>
+  <svg class="sh-awn" data-decor data-name="board-awning-band" aria-hidden="true" focusable="false" width="100%" height="30"><rect x="0" y="1.25" width="100%" height="27.5" fill="url(#caf-pat-awning-thin)"/><path d="M0 28.75H3000" stroke="#5a3a2c" stroke-width="2.5"/></svg>
+  <h2 class="sr-only">こてつの歌・ボイス・朗読</h2>
   <div class="sh-wrap">
     <div class="sh-board">
       <div class="sh-face">
-        <p class="sh-label" aria-hidden="true"><span class="tx">歌</span></p>
-<article id="song-work-15UT1wTy__Q" class="sh-item" data-ratio="9x16" style="--tone-a:#a63a58;--tone-l:#d39dac;--tone-t:#f6eae7">
+        <p class="sh-head" aria-hidden="true"><span class="tx">お品書き</span></p>
+        <div class="sh-tabs" role="tablist" aria-label="歌・ボイス・朗読">
+<button class="sh-tab" type="button" role="tab" id="tab-song" data-tab="song" aria-selected="true" aria-controls="song" tabindex="0"><svg class="d sh-ti" viewBox="0 0 56 56" data-decor data-name="tab-icon-song" aria-hidden="true" focusable="false"><use href="#caf-chalk-note" x="0" y="0" width="56" height="56"/></svg><span class="tx">歌</span></button>
+<button class="sh-tab" type="button" role="tab" id="tab-voice" data-tab="voice" aria-selected="false" aria-controls="voice" tabindex="-1"><svg class="d sh-ti" viewBox="0 0 56 56" data-decor data-name="tab-icon-voice" aria-hidden="true" focusable="false"><use href="#caf-chalk-heart" x="0" y="0" width="56" height="56"/></svg><span class="tx">ボイス</span></button>
+<button class="sh-tab" type="button" role="tab" id="tab-drama" data-tab="drama" aria-selected="false" aria-controls="drama" tabindex="-1"><svg class="d sh-ti" viewBox="0 0 56 56" data-decor data-name="tab-icon-drama" aria-hidden="true" focusable="false"><use href="#caf-chalk-book" x="0" y="0" width="56" height="56"/></svg><span class="tx">朗読・<span class="kw">ボイスドラマ</span></span></button>
+        </div>
+<section id="song" class="ws ws-song sh-panel is-on" tabindex="-1" aria-label="歌">
+<p class="sh-label" aria-hidden="true"><span class="tx">歌</span></p>
+<article id="song-work-4WzLOrAnNIY" class="sh-item">
   <div class="sh-info">
-    <h2 class="sh-title" data-hero-title data-work-title="おじゃま虫"><span class="tx">おじゃま虫</span></h2>
-    <p class="sh-by">DECO*27</p>
-    <a class="sh-link" data-hero-cta href="https://www.youtube.com/shorts/15UT1wTy__Q" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h3 class="sh-title" data-hero-title data-work-title="5周年ありがとう歌枠"><span class="tx">5周年ありがとう歌枠</span></h3>
+    <p class="sh-by">歌枠</p>
+    <a class="sh-link" data-hero-cta href="https://www.youtube.com/watch?v=4WzLOrAnNIY" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="yt-more"><a class="yt-chan" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ" target="_blank" rel="noopener noreferrer"><span>もっと見る｜こてつちゃんねる（YouTube）</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </div>
-  <div class="sh-media"><div class="yt" data-yt data-yt-id="15UT1wTy__Q" data-yt-title="YouTube動画：おじゃま虫">
+  <div class="sh-media"><div class="yt" data-yt data-yt-id="4WzLOrAnNIY" data-yt-title="YouTube動画：5周年ありがとう歌枠">
 <div class="yt-stage">
-<figure class="yt-art" data-art data-thumb data-ratio="9x16" aria-label="おじゃま虫"><img class="yt-img" src="https://i.ytimg.com/vi/15UT1wTy__Q/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">おじゃま虫</span></span></figure>
-<a class="yt-open" href="https://www.youtube.com/shorts/15UT1wTy__Q" target="_blank" rel="noopener noreferrer" aria-label="おじゃま虫をYouTubeで開く"></a>
+<figure class="yt-art" data-art data-thumb aria-label="5周年ありがとう歌枠"><img class="yt-img" src="https://i.ytimg.com/vi/4WzLOrAnNIY/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">5周年ありがとう歌枠</span></span></figure>
+<a class="yt-open" href="https://www.youtube.com/watch?v=4WzLOrAnNIY" target="_blank" rel="noopener noreferrer" aria-label="5周年ありがとう歌枠をYouTubeで開く"></a>
 </div>
-<button class="yt-play" type="button" aria-label="おじゃま虫をここで再生"><span class="yt-badge"><svg class="yt-tri" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span>ここで再生</span></span></button>
-</div></div>
-  <div class="sh-rows"><div class="yl" data-more>
-<div class="yl-grp">
-<ul class="yl-list" aria-label="歌">
-<li><a class="yl-row" id="song-work-_ehBbdIn1Do" href="https://www.youtube.com/shorts/_ehBbdIn1Do" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#6e4425;--tone-l:#beab9d;--tone-t:#f1ebe2" aria-label="恋愛サーキュレーション（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/_ehBbdIn1Do/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>恋愛サーキュレーション</span><span class="yl-by">歌ってみた</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-<li><a class="yl-row" id="song-work-4WzLOrAnNIY" href="https://www.youtube.com/watch?v=4WzLOrAnNIY" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#1b6f77;--tone-l:#8db7bb;--tone-t:#e8efea" aria-label="5周年ありがとう歌枠（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/4WzLOrAnNIY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>5周年ありがとう歌枠</span><span class="yl-by">歌枠</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-</ul>
-</div>
-<p class="yl-more"><a class="yl-chan" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ" target="_blank" rel="noopener noreferrer"><span>もっと見る｜こてつちゃんねる（YouTube）</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+<button class="yt-play" type="button" aria-label="5周年ありがとう歌枠をここで再生"><span class="yt-badge"><svg class="yt-tri" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span>ここで再生</span></span></button>
 </div></div>
 </article>
-        <p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
-      </div>
-    </div>
-  </div>
-</div>
+<p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
 </section>
-<section id="voice" class="ws ws-voice" tabindex="-1" aria-label="ボイス">
-<div class="show" data-works style="--tone-a:#903537;--tone-l:#cda4a5;--tone-t:#f4e9e4">
-  <h2 class="sr-only">こてつのボイス</h2>
-  <div class="sh-wrap">
-    <div class="sh-board">
-      <div class="sh-face">
-        <p class="sh-label" aria-hidden="true"><span class="tx">ボイス</span></p>
-<article id="voice-work-q3-bh1oWbyo" class="sh-item" data-ratio="16x9" style="--tone-a:#903537;--tone-l:#cda4a5;--tone-t:#f4e9e4">
+<section id="voice" class="ws ws-voice sh-panel" tabindex="-1" aria-label="ボイス">
+<p class="sh-label" aria-hidden="true"><span class="tx">ボイス</span></p>
+<article id="voice-work-q3-bh1oWbyo" class="sh-item">
   <div class="sh-info">
-    <h2 class="sh-title" data-hero-title data-work-title="雨の日、泣いてた犬耳少女を拾ったら…" data-title-long><span class="tx">雨の日、泣いてた犬耳少女を拾ったら…</span></h2>
+    <h3 class="sh-title" data-hero-title data-work-title="雨の日、泣いてた犬耳少女を拾ったら…" data-title-long><span class="tx">雨の日、泣いてた犬耳少女を拾ったら…</span></h3>
     <p class="sh-by">わんこ系彼女</p>
-    <a class="sh-link" data-hero-cta href="https://www.youtube.com/watch?v=q3-bh1oWbyo" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sh-link" data-hero-cta href="https://www.youtube.com/watch?v=q3-bh1oWbyo" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="yt-more"><a class="yt-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </div>
   <div class="sh-media"><div class="yt" data-yt data-yt-id="q3-bh1oWbyo" data-yt-title="YouTube動画：雨の日、泣いてた犬耳少女を拾ったら…">
 <div class="yt-stage">
-<figure class="yt-art" data-art data-thumb data-ratio="16x9" aria-label="雨の日、泣いてた犬耳少女を拾ったら…"><img class="yt-img" src="https://i.ytimg.com/vi/q3-bh1oWbyo/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">雨の日、泣いてた犬耳少女を拾ったら…</span></span></figure>
+<figure class="yt-art" data-art data-thumb aria-label="雨の日、泣いてた犬耳少女を拾ったら…"><img class="yt-img" src="https://i.ytimg.com/vi/q3-bh1oWbyo/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">雨の日、泣いてた犬耳少女を拾ったら…</span></span></figure>
 <a class="yt-open" href="https://www.youtube.com/watch?v=q3-bh1oWbyo" target="_blank" rel="noopener noreferrer" aria-label="雨の日、泣いてた犬耳少女を拾ったら…をYouTubeで開く"></a>
 </div>
 <button class="yt-play" type="button" aria-label="雨の日、泣いてた犬耳少女を拾ったら…をここで再生"><span class="yt-badge"><svg class="yt-tri" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span>ここで再生</span></span></button>
 </div></div>
-  <div class="sh-rows"><div class="yl" data-more>
-<div class="yl-grp">
-<ul class="yl-list" aria-label="ボイス">
-<li><a class="yl-row" id="voice-work-CQho_A5NoDc" href="https://www.youtube.com/watch?v=CQho_A5NoDc" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#0a5590;--tone-l:#91b2cd;--tone-t:#e7eced" aria-label="ずっと好きでした。幼なじみに夜の公園で告白される夜（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/CQho_A5NoDc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>ずっと好きでした。幼なじみに夜の公園で告白される夜</span><span class="yl-by">すれ違いと、ときめき</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-<li><a class="yl-row" id="voice-work-MeOgcqHAfFM" href="https://www.youtube.com/watch?v=MeOgcqHAfFM" target="_blank" rel="noopener noreferrer" data-mood="sweet" style="--tone-a:#914e48;--tone-l:#c8a7a4;--tone-t:#f4ece6" aria-label="眠れない夜に、朝まで通話しよ？（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/MeOgcqHAfFM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>眠れない夜に、朝まで通話しよ？</span><span class="yl-by">癒し</span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-</ul>
-</div>
-<p class="yl-more"><a class="yl-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div></div>
 </article>
-        <p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
-      </div>
-    </div>
-  </div>
-</div>
+<p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
 </section>
-<section id="drama" class="ws ws-drama" tabindex="-1" aria-label="朗読・ボイスドラマ">
-<div class="show" data-works style="--tone-a:#ad3946;--tone-l:#d69ca3;--tone-t:#f7e9e5">
-  <h2 class="sr-only">こてつの朗読・<span class="kw">ボイスドラマ</span></h2>
-  <div class="sh-wrap">
-    <div class="sh-board">
-      <div class="sh-face">
-        <p class="sh-label" aria-hidden="true"><span class="tx">朗読・<span class="kw">ボイスドラマ</span></span></p>
-<article id="drama-work-EkOoxb5VEbg" class="sh-item" data-ratio="16x9" style="--tone-a:#ad3946;--tone-l:#d69ca3;--tone-t:#f7e9e5">
+<section id="drama" class="ws ws-drama sh-panel" tabindex="-1" aria-label="朗読・ボイスドラマ">
+<p class="sh-label" aria-hidden="true"><span class="tx">朗読・<span class="kw">ボイスドラマ</span></span></p>
+<article id="drama-work-EkOoxb5VEbg" class="sh-item">
   <div class="sh-info">
-    <h2 class="sh-title" data-hero-title data-work-title="にっこにこで、あなたの絶望ぶっ壊しにきました♡" data-title-long><span class="tx">にっこにこで、あなたの絶望ぶっ壊しにきました♡</span></h2>
+    <h3 class="sh-title" data-hero-title data-work-title="にっこにこで、あなたの絶望ぶっ壊しにきました♡" data-title-long><span class="tx">にっこにこで、あなたの絶望ぶっ壊しにきました♡</span></h3>
     <p class="sh-by"><span class="kw">ボイスドラマ</span></p>
-    <a class="sh-link" data-hero-cta href="https://www.youtube.com/watch?v=EkOoxb5VEbg" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sh-link" data-hero-cta href="https://www.youtube.com/watch?v=EkOoxb5VEbg" target="_blank" rel="noopener noreferrer"><span>YouTubeで聴く</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="yt-more"><a class="yt-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </div>
   <div class="sh-media"><div class="yt" data-yt data-yt-id="EkOoxb5VEbg" data-yt-title="YouTube動画：にっこにこで、あなたの絶望ぶっ壊しにきました♡">
 <div class="yt-stage">
-<figure class="yt-art" data-art data-thumb data-ratio="16x9" aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡"><img class="yt-img" src="https://i.ytimg.com/vi/EkOoxb5VEbg/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">にっこにこで、あなたの絶望ぶっ壊しにきました♡</span></span></figure>
+<figure class="yt-art" data-art data-thumb aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡"><img class="yt-img" src="https://i.ytimg.com/vi/EkOoxb5VEbg/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"><span class="yt-fb" aria-hidden="true"><span class="yt-fb-t">にっこにこで、あなたの絶望ぶっ壊しにきました♡</span></span></figure>
 <a class="yt-open" href="https://www.youtube.com/watch?v=EkOoxb5VEbg" target="_blank" rel="noopener noreferrer" aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡をYouTubeで開く"></a>
 </div>
 <button class="yt-play" type="button" aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡をここで再生"><span class="yt-badge"><svg class="yt-tri" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 3L17 10L5 17Z" fill="currentColor"/></svg><span>ここで再生</span></span></button>
 </div></div>
-  <div class="sh-rows"><div class="yl" data-more>
-<div class="yl-grp">
-<ul class="yl-list" aria-label="朗読・ボイスドラマ">
-<li><a class="yl-row" id="drama-work-88C3k9yqYLU" href="https://www.youtube.com/watch?v=88C3k9yqYLU" target="_blank" rel="noopener noreferrer" data-mood="dark" style="--tone-a:#b24f4c;--tone-l:#d59e9d;--tone-t:#f7ece6" aria-label="『コンビニ』（YouTubeで聴く）"><span class="yl-th" data-thumb aria-hidden="true"><img class="yt-img" src="https://i.ytimg.com/vi/88C3k9yqYLU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('[data-thumb]').classList.add('is-failed')"></span><span class="yl-ti" data-work-title>『コンビニ』</span><span class="yl-by"><span class="kw">ボイスドラマ</span></span><span class="yl-go" aria-hidden="true"><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-</ul>
-</div>
-<p class="yl-more"><a class="yl-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yl-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div></div>
 </article>
-        <p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
+<p class="sh-end"><a class="sh-back" href="#top">メニューに戻る</a></p>
+</section>
       </div>
     </div>
   </div>
 </div>
-</section>
 <section id="profile">
   <svg class="wain" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="104"><rect width="100%" height="104" fill="url(#caf-pat-gingham)"/><path d="M0 1.25H4000" stroke="#5a3a2c" stroke-width="2.5"/></svg>
   <svg class="d pf-lamp l1" viewBox="0 0 64 130" data-decor data-name="wall-lamp-1" aria-hidden="true" focusable="false" style="transform:rotate(2deg)"><use href="#caf-lamp" x="0" y="0" width="64" height="130"/></svg>
@@ -2091,6 +2057,30 @@ document.querySelectorAll('[data-yt]').forEach(f=>{
   f.querySelector('.yt-play').addEventListener('click',()=>play(f));
   f.querySelector('.yt-art').addEventListener('click',()=>play(f));
 });
+document.addEventListener('yt-stop',()=>{if(cur)stop(cur)});
+})();
+(()=>{
+const board=document.getElementById('menu-board');if(!board)return;
+const tabs=[...board.querySelectorAll('[role="tab"]')],keys=tabs.map(t=>t.dataset.tab),panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+panels.forEach((p,i)=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id)});
+const fromHash=()=>{const k=decodeURIComponent(location.hash.slice(1));return keys.includes(k)?k:''};
+function select(k){
+  const was=panels.findIndex(p=>p.classList.contains('is-on'));
+  tabs.forEach((t,i)=>{const on=keys[i]===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;panels[i].classList.toggle('is-on',on)});
+  if(was>=0&&keys[was]!==k)document.dispatchEvent(new Event('yt-stop'));
+}
+function reveal(){const r=board.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)board.scrollIntoView()}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{const k=keys[i];if(!panels[i].classList.contains('is-on'))select(k);if(fromHash()!==k)history.pushState(null,'','#'+k)});
+  t.addEventListener('keydown',e=>{
+    const j={ArrowRight:(i+1)%keys.length,ArrowLeft:(i+keys.length-1)%keys.length,Home:0,End:keys.length-1}[e.key];
+    if(j===undefined)return;e.preventDefault();tabs[j].focus();
+  });
+});
+addEventListener('hashchange',()=>{const k=fromHash();if(k){select(k);reveal()}else if(!location.hash)select(keys[0])});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||e.defaultPrevented||a.pathname!==location.pathname)return;const k=decodeURIComponent(a.hash.slice(1));if(k&&k===fromHash()&&keys.includes(k))requestAnimationFrame(reveal)});
+const k0=fromHash();
+if(k0){select(k0);addEventListener('load',()=>requestAnimationFrame(reveal))}
 })();</script>
 <script>(()=>{
 const root=document.documentElement,intro=document.getElementById('intro'),page=document.getElementById('page'),skip=document.getElementById('intro-skip');

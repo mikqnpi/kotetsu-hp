@@ -32,6 +32,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await p.evaluate(() => document.fonts.ready);
   await p.waitForFunction(() => [...document.querySelectorAll('canvas[data-kv]')].every(c => c.classList.contains('kv-ready')), null, {timeout: 8000}).catch(() => {});
   await p.waitForTimeout(200);
+  // pattern B shows the genres as tabs of one board: select the tab of the section first
+  const tab = p.locator(`[role="tab"][aria-controls="${page}"]`);
+  if (await tab.count() && (await tab.getAttribute('aria-selected')) !== 'true') { await tab.click(); await p.waitForTimeout(150); }
   const r = await p.evaluate(({SCALE, GRID, w, h, page}) => {
     const out = {fail: [], note: []}; const F = m => out.fail.push(m);
     const vis = e => { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };

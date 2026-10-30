@@ -13,13 +13,13 @@ import { activity, profile, works } from './parts/sections.mjs';
 import { protect } from './parts/nw.mjs';
 import { applyIntro } from './parts/intro.mjs';
 import { showPages } from './parts/show-pages.mjs';
-import { sxCSS, sxFontQuery } from './parts/sx-page.mjs';
+import { sxCSS } from './parts/sx-page.mjs';
 import { playerJS } from '../shared/player.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const write = (file, html) => { fs.writeFileSync(path.join(here, file), html); console.log('WROTE', file, Buffer.byteLength(html), 'bytes'); };
 
-// ---- 作品の節（OP なし）：代表の 1 本（見開きの左ページ。押すと youtube-nocookie の動画）+ 残りの YouTube リンク行を #<key> に入れる。作品名の大きさの規則は全節の本文から 1 回で作る
+// ---- 作品の節（OP なし）：ギンガムの地に日除けと木枠のショーウィンドウ。代表の 1 本（押すと youtube-nocookie の動画）+ チャンネルへの文字リンクを #<key> に入れる
 const mains = showPages.map((pg) => scopeFragment(pg.main(), pg.key));
 const sections = showPages.map((pg, i) => worksSection(pg.key, pg.label, mains[i]));
 const css = [sxCSS, worksCSS].join('\n');
@@ -30,7 +30,7 @@ ${activity()}
 ${sections.join('\n')}
 ${profile()}
 ${works()}`;
-const html = applyIntro(protect(shell({ title: facts.name, main, css, js: playerJS, fonts: sxFontQuery })));
+const html = applyIntro(protect(shell({ title: facts.name, main, css, js: playerJS })));
 assertIntegrated(html, 'cafe-c/index.html');
 write('index.html', html);
 

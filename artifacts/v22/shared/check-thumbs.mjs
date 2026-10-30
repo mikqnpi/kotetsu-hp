@@ -1,15 +1,16 @@
-// v22: the real YouTube thumbnails (i.ytimg.com) of the 3 featured works and the 5 link rows.
+// v22: the real YouTube thumbnails (i.ytimg.com) of the 3 featured works (the only works shown; maxresdefault, 16:9).
 // Usage: node artifacts/v22/shared/check-thumbs.mjs   (needs network)
-//   1. fetches the 8 URLs over HTTP: status 200, image/jpeg, JPEG magic, real pixel size (featured wide maxresdefault 1280x720, featured short oar2 1080x1920, rows mqdefault 320x180)
-//   2. every cafe-a / cafe-b / cafe-c index.html contains exactly these 8 URLs as <img src> (nothing else external)
+//   1. fetches the 3 URLs over HTTP: status 200, image/jpeg, JPEG magic, real pixel size (maxresdefault 1280x720)
+//   2. every cafe-a / cafe-b / cafe-c index.html contains exactly these 3 URLs as <img src> (nothing else external)
 // Exit code 1 on any failure.
 import fs from 'node:fs';
-import { featured, MORE, sectionData } from './showcase.mjs';
+import { featured } from './showcase.mjs';
 
 const KEYS = ['song', 'voice', 'drama'];
-const DIM = { maxresdefault: [1280, 720], oar2: [1080, 1920], mqdefault: [320, 180] };
+const DIM = { maxresdefault: [1280, 720] };
 const url = (id, kind) => `https://i.ytimg.com/vi/${id}/${kind}.jpg`;
-const want = KEYS.flatMap((k) => [[url(featured[k], sectionData(k).hero.ratio === '9:16' ? 'oar2' : 'maxresdefault'), `#${k} featured`], ...MORE[k].map((id) => [url(id, 'mqdefault'), `#${k} row ${id}`])]);
+const want = KEYS.map((k) => [url(featured[k], 'maxresdefault'), `#${k} featured`]);
+
 const fails = [];
 
 // JPEG size from the first SOFn marker
@@ -43,4 +44,4 @@ for (const d of ['cafe-a', 'cafe-b', 'cafe-c']) {
   if (bad.length || miss.length || srcs.length !== want.length) fails.push(`${d}: external images differ (unexpected ${bad.join(',') || '-'}, missing ${miss.map(([, w]) => w).join(',') || '-'}, count ${srcs.length})`);
 }
 if (fails.length) { console.log('FAIL\n' + fails.join('\n')); process.exit(1); }
-console.log('ALL THUMBNAIL CHECKS PASSED (8 URLs fetched over HTTP, 3 designs)');
+console.log('ALL THUMBNAIL CHECKS PASSED (3 URLs fetched over HTTP, 3 designs)');

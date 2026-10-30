@@ -3,14 +3,17 @@
 // Reads artifacts/v22/<design>/index.html and artifacts/v22/<design>/check.config.json
 //   {"fonts":["Kaisei Decol", ...]}   // families that must actually load
 // Checks the whole page (layout, text, menu, a11y, motion, no-JS) and each work section (assignment: shared/showcase.mjs):
-//   one featured work per section (song 15UT1wTy__Q / voice q3-bh1oWbyo / drama EkOoxb5VEbg) in a click-to-play frame + at most 2 compact YouTube link rows (showcase.mjs MORE; the whole row is the link, no repeated button text),
-//   exactly the shown works once (all of them exist in shared/works.mjs, which keeps the full data; the video that is in both voice and drama lives in drama only), one clear "もっと見る" link to the existing YouTube channel, a direct YouTube link always visible, no switcher, no empty headings,
+//   one featured work per section (song 4WzLOrAnNIY / voice q3-bh1oWbyo / drama EkOoxb5VEbg) in a click-to-play 16:9 frame; NO other work's thumbnail or list (no .yl-row / [data-more]),
+//   exactly the featured work once (it exists in shared/works.mjs, which keeps the full data), one clear "もっと見る" link (a.yt-chan) to the existing YouTube channel, a direct YouTube link always visible, no empty headings,
 //   no old song-info / voice-info guides, no link to the old song/voice/drama.html pages.
-//   Thumbnails (2026-10-29 request): the 3 featured works and the 5 link rows show the REAL YouTube image from i.ytimg.com/vi/<ID>/ (featured wide = maxresdefault.jpg, featured short = oar2.jpg, rows = mqdefault.jpg),
-//     exactly these 8 URLs and no other external image; never cropped (box aspect = natural aspect, object-fit contain), no text over the featured image (except the play button),
-//     no decoration over it, row thumbs 96px (< 768) / 128px (>= 768) 16:9; when the image fails to load the featured frame shows a ground + the work title and the rows a ground (context with i.ytimg.com aborted).
+//   Pattern B only (it has a [role=tablist]): the 3 genres are tabs of one board. aria-selected / aria-controls / tabpanel, one panel visible, arrow keys move focus and Enter / Space select, #song #voice #drama (direct URL, back / forward, entries) select the tab,
+//     switching stops the playing iframe; without JS the 3 panels are stacked vertically and the tabs are hidden.
+//   Thumbnails (2026-10-30 request): the 3 featured works show the REAL YouTube image from i.ytimg.com/vi/<ID>/maxresdefault.jpg (16:9),
+//     exactly these 3 URLs and no other external image; never cropped (box aspect = natural aspect, object-fit contain), no text over the image (except the play button),
+//     no decoration over it; when the image fails to load the frame shows a ground + the work title (context with i.ytimg.com aborted).
 //     By default i.ytimg.com is answered by a stub image of the real size (reproducible offline); CHECK_LIVE_IMG=1 fetches the real images (and the natural sizes must match the real ones).
 //   Player (JS on): no iframe and no request to YouTube before the click (only the thumbnails from i.ytimg.com); after it exactly one youtube-nocookie iframe (title, size >= 200x200); starting another one replaces it; keyboard.
+//     The play button is strawberry (red, white text >= 4.5) and sits outside the image.
 //   No JS: the frame is a plain link to YouTube, no iframe.
 // Writes artifacts/v22/<design>/report.json, screenshots in renders/ (whole page) and renders/<song|voice|drama>/ (one image per section).
 // Exit code 1 when any check fails. Every failure is listed; nothing is silently skipped.
@@ -18,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
-import {featured, MORE, sectionWorkIds, shownWorkIds, sectionData} from './showcase.mjs';
+import {featured, sectionWorkIds, shownWorkIds, sectionData} from './showcase.mjs';
 
 const design = process.argv[2];
 if (!design) { console.error('usage: check.mjs <design>'); process.exit(2); }
@@ -35,21 +38,27 @@ const fail = (w, m) => fails.push(`[${w}] ${m}`);
 // The work sections and the works they must hold (ids of shared/works.mjs, assignment in shared/showcase.mjs: the voice/drama duplicates live in drama only).
 const KEYS = ['song', 'voice', 'drama'];
 const SECTIONS = Object.fromEntries(KEYS.map(k => [k, shownWorkIds(k)]));
-// Every shown work must exist in works.mjs (the full data stays there; the rest is reached through "もっと見る"), at most 2 link rows per section.
+// Every shown work must exist in works.mjs (the full data stays there; the rest is reached through "もっと見る"). Only the featured work is shown.
+// 2026-10-30 request: the representatives are song 4WzLOrAnNIY (5周年ありがとう歌枠), voice q3-bh1oWbyo, drama EkOoxb5VEbg, all 16:9.
+const WANT = {song: '4WzLOrAnNIY', voice: 'q3-bh1oWbyo', drama: 'EkOoxb5VEbg'};
 for (const k of KEYS) {
   const all = new Set(sectionWorkIds(k));
   for (const id of SECTIONS[k]) if (!all.has(id)) { console.error(`#${k}: ${id} is not in works.mjs`); process.exit(2); }
-  if (MORE[k].length > 2 || new Set(SECTIONS[k]).size !== SECTIONS[k].length) { console.error(`#${k}: at most 2 distinct link rows besides the featured work`); process.exit(2); }
+  if (SECTIONS[k].length !== 1 || featured[k] !== WANT[k] || sectionData(k).hero.ratio !== '16:9') { console.error(`#${k}: expected the single 16:9 representative ${WANT[k]} (got ${SECTIONS[k].join(',')} ${sectionData(k).hero.ratio})`); process.exit(2); }
 }
 const CHANNEL = Object.fromEntries(KEYS.map(k => [k, sectionData(k).channel]));
 const YT_HOST = /(^|\.)(youtube|youtube-nocookie|ytimg|googlevideo|ggpht)\.[a-z.]+$|(^|\.)youtu\.be$/;
 const IMG_HOST = 'i.ytimg.com';
-// The 8 thumbnails of the page (hard-coded on purpose: featured wide = maxresdefault, featured short (9:16) = oar2, link rows = mqdefault) and their real pixel size.
-const IMG_DIM = {maxresdefault: [1280, 720], oar2: [1080, 1920], mqdefault: [320, 180]};
+// The 3 thumbnails of the page (hard-coded on purpose: maxresdefault) and their real pixel size.
+const IMG_DIM = {maxresdefault: [1280, 720]};
 const imgUrl = (id, kind) => `https://${IMG_HOST}/vi/${id}/${kind}.jpg`;
-const HERO_IMG = Object.fromEntries(KEYS.map(k => [k, imgUrl(featured[k], sectionData(k).hero.ratio === '9:16' ? 'oar2' : 'maxresdefault')]));
-const ROW_IMG = Object.fromEntries(KEYS.map(k => [k, MORE[k].map(id => imgUrl(id, 'mqdefault'))]));
-const ALL_IMG = KEYS.flatMap(k => [HERO_IMG[k], ...ROW_IMG[k]]);
+const HERO_IMG = Object.fromEntries(KEYS.map(k => [k, imgUrl(featured[k], 'maxresdefault')]));
+const ALL_IMG = KEYS.map(k => HERO_IMG[k]);
+// Pattern B shows the 3 genres as tabs of one board: only the selected panel is visible. openSection() selects it before a section is measured / pressed.
+const openSection = async (pg, k) => {
+  const tab = pg.locator(`[role="tab"][aria-controls="${k}"]`);
+  if (await tab.count() && await tab.isVisible() && (await tab.getAttribute('aria-selected')) !== 'true') { await tab.click(); await pg.waitForTimeout(120); }
+};
 const LIVE = !!process.env.CHECK_LIVE_IMG;
 const imgSeen = new Set();
 // i.ytimg.com: stub image of the real size (default), the real one (CHECK_LIVE_IMG=1) or aborted (mode 'abort': the failure display)
@@ -177,6 +186,7 @@ async function behaviour(ctx, w) {
     };
   }, k);
   const press = async (k, how) => {
+    await openSection(pg, k);
     await pg.locator(`#${k}`).evaluate(e => e.scrollIntoView({block: 'start'}));
     const b = pg.locator(`#${k} .yt-play`);
     if (how === 'key') { await b.focus(); await pg.keyboard.press('Enter'); } else await b.click();
@@ -184,7 +194,7 @@ async function behaviour(ctx, w) {
     await pg.waitForTimeout(300);
   };
   const expectPlayer = async (what, k, otherPlaying) => {
-    const a = await info(k), id = featured[k], isShort = k === 'song';
+    const a = await info(k), id = featured[k];
     if (a.frames !== 1 || a.id !== id) fail(w, `${what}: #${k} play frames ${a.frames}, id ${a.id} (expected one frame for ${id})`);
     if (!a.playing) fail(w, `${what}: #${k} is not playing after the click`);
     if (a.iframes.length !== 1) fail(w, `${what}: ${a.iframes.length} iframes on the page (expected exactly 1)`);
@@ -196,10 +206,8 @@ async function behaviour(ctx, w) {
       if (!f.title || f.title.length < 4) fail(w, `${what}: iframe has no title`);
       if (!f.fs || !/picture-in-picture/.test(f.allow || '')) fail(w, `${what}: iframe lacks allowfullscreen / allow`);
       if (f.rect.width < 200 || f.rect.height < 200) fail(w, `${what}: player ${Math.round(f.rect.width)}×${Math.round(f.rect.height)} (YouTube needs >= 200×200)`);
-      const ratio = f.rect.width / f.rect.height;
-      if (w === 1440 && (isShort ? f.rect.height < 560 : f.rect.width < 560)) fail(w, `${what}: player only ${Math.round(f.rect.width)}×${Math.round(f.rect.height)} at 1440`);
-      if (!isShort && w === 390 && f.rect.width < 340) fail(w, `${what}: player only ${Math.round(f.rect.width)}px wide at 390`);
-      if (isShort && (ratio > 0.7 || ratio < 0.5)) fail(w, `${what}: the short's player is ${ratio.toFixed(2)} (expected ~9:16)`);
+      if (w === 1440 && f.rect.width < 560) fail(w, `${what}: player only ${Math.round(f.rect.width)}×${Math.round(f.rect.height)} at 1440`);
+      if (w === 390 && f.rect.width < 340) fail(w, `${what}: player only ${Math.round(f.rect.width)}px wide at 390`);
       notes.push(`${what} #${k} player ${Math.round(f.rect.width)}×${Math.round(f.rect.height)} @${w}`);
     }
     if (!a.cta || !a.cta.shown || !a.cta.href.includes(id) || a.cta.h < 44) fail(w, `${what}: the direct YouTube link is not visible while playing (#${k})`);
@@ -219,6 +227,76 @@ async function behaviour(ctx, w) {
   await press('drama', 'key');
   await expectPlayer('keyboard', 'drama', (await info('voice')).playing);
   await pg.close();
+}
+
+// Pattern B only: the 3 genres are tabs of one board (role=tablist). ARIA, keyboard (arrows move focus, Enter / Space select), URL (#song #voice #drama, back / forward, direct URL), the playing iframe stops on a switch.
+async function tabBehaviour(ctx, w) {
+  const pg = await ctx.newPage();
+  pg.on('pageerror', e => fail(w, `tabs: JS error ${e.message}`));
+  await ctx.route((u) => YT_HOST.test(u.hostname) && u.hostname !== IMG_HOST, (r) => r.fulfill({contentType: 'text/html', body: '<!doctype html><title>stub</title>stub player'}));
+  await pg.goto(url, {waitUntil: 'networkidle'}); await ready(pg);
+  if (!(await pg.locator('[role="tablist"]').count())) { await pg.close(); return false; }
+  const st = () => pg.evaluate((keys) => {
+    const vis = (e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+    const tabs = [...document.querySelectorAll('[role="tab"]')], list = document.querySelector('[role="tablist"]').getBoundingClientRect();
+    return {
+      n: tabs.length, keys: tabs.map(t => t.dataset.tab),
+      sel: tabs.filter(t => t.getAttribute('aria-selected') === 'true').map(t => t.dataset.tab),
+      tabbable: tabs.filter(t => t.tabIndex === 0).map(t => t.dataset.tab),
+      ctl: tabs.map(t => t.getAttribute('aria-controls')),
+      panels: keys.map(k => { const p = document.getElementById(k); return {k, role: p.getAttribute('role'), lab: p.getAttribute('aria-labelledby'), vis: vis(p)}; }),
+      tabIds: tabs.map(t => t.id), focus: document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.tab || '' : '',
+      hash: location.hash, listTop: list.top, listBottom: list.bottom, vh: innerHeight, iframes: document.querySelectorAll('iframe').length,
+      playing: [...document.querySelectorAll('[data-yt].is-playing')].length, tabH: Math.min(...tabs.map(t => t.getBoundingClientRect().height)),
+    };
+  }, KEYS);
+  const only = (s, k, what) => {
+    if (s.sel.join() !== k) fail(w, `tabs ${what}: aria-selected ${s.sel.join() || 'none'} (expected only ${k})`);
+    if (s.tabbable.join() !== k) fail(w, `tabs ${what}: tabindex=0 on ${s.tabbable.join() || 'none'} (expected only ${k})`);
+    const vis = s.panels.filter(p => p.vis).map(p => p.k);
+    if (vis.join() !== k) fail(w, `tabs ${what}: visible panels ${vis.join() || 'none'} (expected only ${k})`);
+  };
+  let s = await st();
+  if (s.n !== 3 || s.keys.join() !== KEYS.join()) fail(w, `tabs: ${s.n} tabs ${s.keys.join()} (expected ${KEYS.join()})`);
+  if (s.ctl.join() !== KEYS.join()) fail(w, `tabs: aria-controls ${s.ctl.join()} (expected ${KEYS.join()})`);
+  if (s.panels.some((p, i) => p.role !== 'tabpanel' || p.lab !== s.tabIds[i])) fail(w, `tabs: the panels need role=tabpanel and aria-labelledby = their tab (${JSON.stringify(s.panels)})`);
+  if (s.tabH < 44) fail(w, `tabs: a tab is only ${Math.round(s.tabH)}px tall`);
+  only(s, 'song', 'initially');
+  const tab = (k) => pg.locator(`[role="tab"][data-tab="${k}"]`);
+  // keyboard: arrows move the focus only, Enter / Space select
+  await pg.locator('#menu-board').evaluate(e => e.scrollIntoView({block: 'start'}));
+  await tab('song').focus(); await pg.keyboard.press('ArrowRight');
+  s = await st(); if (s.focus !== 'voice') fail(w, `tabs: ArrowRight moved the focus to "${s.focus}" (expected voice)`); only(s, 'song', 'after ArrowRight (focus only)');
+  await pg.keyboard.press('Enter');
+  s = await st(); only(s, 'voice', 'after Enter'); if (s.hash !== '#voice') fail(w, `tabs: Enter on voice left the hash ${s.hash}`);
+  await pg.keyboard.press('ArrowRight'); await pg.keyboard.press('Space');
+  s = await st(); only(s, 'drama', 'after ArrowRight + Space'); if (s.hash !== '#drama') fail(w, `tabs: Space on drama left the hash ${s.hash}`);
+  await pg.keyboard.press('ArrowRight'); s = await st(); if (s.focus !== 'song') fail(w, `tabs: ArrowRight from the last tab went to "${s.focus}" (expected song: wraps)`);
+  await pg.keyboard.press('End'); s = await st(); if (s.focus !== 'drama') fail(w, `tabs: End went to "${s.focus}"`);
+  await pg.keyboard.press('Home'); s = await st(); if (s.focus !== 'song') fail(w, `tabs: Home went to "${s.focus}"`);
+  await pg.keyboard.press('ArrowLeft'); s = await st(); if (s.focus !== 'drama') fail(w, `tabs: ArrowLeft from the first tab went to "${s.focus}" (expected drama: wraps)`);
+  // switching stops the playing iframe (only one iframe at a time, none after a switch)
+  await pg.locator('#drama .yt-play').click(); await pg.waitForSelector('#drama iframe', {timeout: 4000}).catch(() => {});
+  s = await st(); if (s.iframes !== 1) fail(w, `tabs: ${s.iframes} iframes after pressing play (expected 1)`);
+  await tab('voice').focus(); await pg.keyboard.press('Enter');
+  s = await st(); only(s, 'voice', 'after switching while playing'); if (s.iframes !== 0 || s.playing !== 0) fail(w, `tabs: the playing iframe was not stopped by the switch (iframes ${s.iframes}, playing ${s.playing})`);
+  // history: song(no hash) → #voice → #drama → #voice
+  await tab('song').click(); s = await st(); only(s, 'song', 'after clicking the song tab');
+  await pg.goBack(); await pg.waitForTimeout(200); s = await st(); only(s, 'voice', 'after Back (to #voice)');
+  await pg.goBack(); await pg.waitForTimeout(200); s = await st(); only(s, 'drama', 'after Back (to #drama)');
+  await pg.goForward(); await pg.waitForTimeout(200); s = await st(); only(s, 'voice', 'after Forward (to #voice)');
+  await pg.goBack(); await pg.goBack(); await pg.goBack(); await pg.waitForTimeout(200); s = await st(); only(s, 'song', 'after Back to the first entry');
+  await pg.close();
+  // direct URL: the tab for #voice / #drama is selected and the board is in view (tab list visible)
+  for (const k of ['voice', 'drama', 'song']) {
+    const q = await ctx.newPage();
+    await q.goto(url + '#' + k, {waitUntil: 'networkidle'}); await q.waitForTimeout(700);
+    const r = await q.evaluate((k) => { const vis = (e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return c.display !== 'none' && r.width > 0 && r.height > 0; }; const l = document.querySelector('[role="tablist"]').getBoundingClientRect(); return {sel: [...document.querySelectorAll('[role="tab"]')].filter(t => t.getAttribute('aria-selected') === 'true').map(t => t.dataset.tab).join(), vis: vis(document.getElementById(k)), top: l.top, bottom: l.bottom, vh: innerHeight}; }, k);
+    if (r.sel !== k || !r.vis) fail(w, `direct URL #${k}: selected ${r.sel}, panel visible ${r.vis}`);
+    if (r.bottom < 0 || r.top > r.vh) fail(w, `direct URL #${k}: the tab list is out of view (top ${Math.round(r.top)})`);
+    await q.close();
+  }
+  return true;
 }
 
 try {
@@ -276,75 +354,87 @@ try {
     if (f.kv.some(k => !k.ready)) fail(w, 'kv canvas not rendered');
     if (f.targets.length) fail(w, 'interactive targets under 44px: ' + f.targets.slice(0, 8).join(' / '));
     if (f.sections.length) fail(w, 'missing section ids ' + f.sections.join(','));
-    // work sections #song #voice #drama (docs/v22-cafe-showcase.md, shared/showcase.mjs, shared/integrate.mjs): the featured work in a click-to-play frame, the others as YouTube link rows, a way back to #top
-    const secs = await p.evaluate((keys) => keys.map((k) => {
-      const s = document.getElementById(k);
-      if (!s) return {k, missing: true};
-      const vis = (e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
-      const rows = [...s.querySelectorAll('a.yl-row')];
-      return {
-        k,
-        arts: [...s.querySelectorAll('[data-art]')].map(e => { const r = e.getBoundingClientRect(); return {w: r.width, h: r.height, label: e.getAttribute('aria-label') || e.querySelector('[aria-label]')?.getAttribute('aria-label') || ''}; }),
-        // real thumbnails: the featured one (inside .yt-art) and one per link row (.yl-th); the box they sit in is measured too (never cropped = same aspect)
-        thumbs: [...s.querySelectorAll('img.yt-img')].map(i => { const hero = !!i.closest('.yt-art'), bx = i.closest('.yt-art, .yl-th').getBoundingClientRect(), r = i.getBoundingClientRect(); return {src: i.getAttribute('src'), hero, ok: i.complete && i.naturalWidth > 0, nw: i.naturalWidth, nh: i.naturalHeight, fit: getComputedStyle(i).objectFit, bw: bx.width, bh: bx.height, iw: r.width, ih: r.height, alt: i.getAttribute('alt'), shown: vis(i), row: i.closest('a.yl-row')?.id.slice(k.length + 6) || ''}; }),
-        ids: [...s.querySelectorAll(`[id^="${k}-work-"]`)].map(a => a.id.slice(k.length + 6)),
-        yt: [...s.querySelectorAll('a[href*="youtube.com"]')].map(a => a.getAttribute('href')),
-        frames: [...s.querySelectorAll('[data-yt]')].map(e => e.dataset.ytId),
-        heroCta: [...s.querySelectorAll('[data-hero-cta]')].map(a => ({href: a.getAttribute('href'), shown: vis(a)})),
-        rows: rows.map(a => ({id: a.id.slice(k.length + 6), href: a.getAttribute('href'), ext: a.target === '_blank' && /noopener/.test(a.rel), h: Math.round(a.getBoundingClientRect().height), shown: vis(a)})),
-        chan: [...s.querySelectorAll('a.yl-chan')].map(a => ({href: a.getAttribute('href'), text: a.textContent.trim(), ext: a.target === '_blank' && /noopener/.test(a.rel), shown: vis(a)})),
-        rowText: rows.map(a => a.textContent.trim()),
-        emptyHeads: [...s.querySelectorAll('h2,h3,h4,.yl-gh')].filter(h => !h.textContent.trim() || (h.matches('.yl-gh') && !h.nextElementSibling?.querySelector('a.yl-row'))).map(h => h.className || h.tagName).slice(0, 3),
-        current: s.querySelectorAll('[aria-current]').length,
-        back: !!s.querySelector('a[href="#top"]'),
-        spread: !!s.querySelector('[data-spread]'),
-        h: Math.round(s.getBoundingClientRect().height),
-      };
-    }), KEYS);
+    // work sections #song #voice #drama (docs/v22-cafe-showcase.md, shared/showcase.mjs, shared/integrate.mjs): the featured work in a click-to-play frame, a text link to the channel, a way back to #top. (B: each panel is opened first.)
+    const secs = [];
+    for (const k of KEYS) {
+      await openSection(p, k);
+      secs.push(await p.evaluate((k) => {
+        const s = document.getElementById(k);
+        if (!s) return {k, missing: true};
+        const vis = (e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+        const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+        const rgbOf = (t) => (t.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+        const btn = s.querySelector('.yt-play .yt-badge'), art = s.querySelector('.yt-art');
+        const bs = btn && getComputedStyle(btn), br = btn && btn.getBoundingClientRect(), ar = art && art.getBoundingClientRect();
+        let play = null;
+        if (btn && art) { const bg = rgbOf(bs.backgroundColor), fg = rgbOf(bs.color); play = {bg, fg, contrast: (Math.max(lum(bg), lum(fg)) + .05) / (Math.min(lum(bg), lum(fg)) + .05), outside: br.top >= ar.bottom - 1 || br.bottom <= ar.top + 1, shown: vis(btn), h: br.height}; }
+        return {
+          k,
+          arts: [...s.querySelectorAll('[data-art]')].map(e => { const r = e.getBoundingClientRect(); return {w: r.width, h: r.height, label: e.getAttribute('aria-label') || e.querySelector('[aria-label]')?.getAttribute('aria-label') || ''}; }),
+          // real thumbnails: the featured one (inside .yt-art); the box they sit in is measured too (never cropped = same aspect)
+          thumbs: [...s.querySelectorAll('img.yt-img')].map(i => { const bx = i.closest('.yt-art').getBoundingClientRect(), r = i.getBoundingClientRect(); return {src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0, nw: i.naturalWidth, nh: i.naturalHeight, fit: getComputedStyle(i).objectFit, bw: bx.width, bh: bx.height, iw: r.width, ih: r.height, alt: i.getAttribute('alt'), shown: vis(i)}; }),
+          ids: [...s.querySelectorAll(`[id^="${k}-work-"]`)].map(a => a.id.slice(k.length + 6)),
+          yt: [...s.querySelectorAll('a[href*="youtube.com"]')].map(a => a.getAttribute('href')),
+          frames: [...s.querySelectorAll('[data-yt]')].map(e => e.dataset.ytId),
+          heroCta: [...s.querySelectorAll('[data-hero-cta]')].map(a => ({href: a.getAttribute('href'), shown: vis(a)})),
+          rows: s.querySelectorAll('a.yl-row, [data-more], .yl-th').length,
+          chan: [...s.querySelectorAll('a.yt-chan')].map(a => ({href: a.getAttribute('href'), text: a.textContent.trim(), ext: a.target === '_blank' && /noopener/.test(a.rel), shown: vis(a)})),
+          emptyHeads: [...s.querySelectorAll('h2,h3,h4')].filter(h => !h.textContent.trim()).map(h => h.className || h.tagName).slice(0, 3),
+          current: s.querySelectorAll('[aria-current]').length,
+          back: !!s.querySelector('a[href="#top"]'),
+          visible: vis(s),
+          play,
+          h: Math.round(s.getBoundingClientRect().height),
+        };
+      }, k));
+    }
     for (const s of secs) {
       if (s.missing) { fail(w, `section #${s.k} missing`); continue; }
       const want = SECTIONS[s.k], id = featured[s.k];
-      if (s.ids.length !== want.length || want.some(x => !s.ids.includes(x)) || new Set(s.ids).size !== s.ids.length) fail(w, `#${s.k}: works differ from shared/showcase.mjs (page ${s.ids.length}, expected ${want.length}, each once)`);
-      for (const x of want) { if (!s.yt.some(h => h.includes(x))) fail(w, `#${s.k}: no YouTube link for ${x}`); }
+      if (!s.visible) fail(w, `#${s.k}: not visible after selecting it`);
+      if (s.ids.length !== want.length || want.some(x => !s.ids.includes(x))) fail(w, `#${s.k}: works differ from shared/showcase.mjs (page ${s.ids.join(',')}, expected only ${want.join(',')})`);
+      if (!s.yt.some(h => h.includes(id))) fail(w, `#${s.k}: no YouTube link for ${id}`);
       if (s.frames.join() !== id) fail(w, `#${s.k}: play frames ${s.frames.join(',') || 'none'} (expected only ${id})`);
       if (s.heroCta.length !== 1 || !s.heroCta[0].href.includes(id) || !s.heroCta[0].shown) fail(w, `#${s.k}: the featured work needs one visible direct YouTube link ([data-hero-cta])`);
-      if (s.rows.length !== want.length - 1 || s.rows.length > 2 || s.rows.some(r => r.id === id)) fail(w, `#${s.k}: ${s.rows.length} link rows (expected ${want.length - 1}, at most 2, without the featured work)`);
+      if (s.rows) fail(w, `#${s.k}: other works' thumbnails / link rows are not shown any more (found ${s.rows})`);
       // the rest of the works is reached through one clear "もっと見る" link to the existing YouTube channel
       if (s.chan.length !== 1 || s.chan[0].href !== CHANNEL[s.k].href || !s.chan[0].text.includes('もっと見る') || !s.chan[0].ext || !s.chan[0].shown) fail(w, `#${s.k}: needs exactly one visible external "もっと見る" link to ${CHANNEL[s.k].href} (found ${JSON.stringify(s.chan)})`);
-      // no repeated button text in the rows (the whole row is the link), no empty headings
-      if (s.rowText.some(t => t.includes('YouTubeで'))) fail(w, `#${s.k}: link rows repeat a "YouTubeで…" button text (${s.rowText.join(' / ')})`);
       if (s.emptyHeads.length) fail(w, `#${s.k}: empty heading ${s.emptyHeads.join(',')}`);
-      for (const r of s.rows) { if (!r.shown) fail(w, `#${s.k}: row ${r.id} is not visible`); if (!r.ext || !/youtube\.com\/(watch|shorts)/.test(r.href) || !r.href.includes(r.id)) fail(w, `#${s.k}: row ${r.id} is not an external YouTube link (${r.href})`); if (r.h > 180) fail(w, `#${s.k}: row ${r.id} is ${r.h}px tall (compact rows <= 180)`); }
-      if (s.current) fail(w, `#${s.k}: aria-current found (no switcher any more)`);
+      if (s.current) fail(w, `#${s.k}: aria-current found (no switcher)`);
       if (!s.back) fail(w, `#${s.k}: no link back to #top`);
       if (!s.arts.length) fail(w, `#${s.k}: no [data-art] artwork slot`);
       if (s.arts.some(a => !a.label)) fail(w, `#${s.k}: every [data-art] needs an aria-label with the work title`);
-      const big = Math.max(0, ...s.arts.map(a => a.w)), tall = Math.max(0, ...s.arts.map(a => a.h));
-      // docs/v22-design-quality.md 1-5: landscape hero >= 9 cols wide, portrait hero >= 600 tall; pattern C's book spread is 6 columns = 588px
-      const minW = s.spread ? 580 : 680;
-      if (w === 1440 && big < minW && tall < 600) fail(w, `#${s.k}: largest artwork only ${Math.round(big)}×${Math.round(tall)} at 1440 (>= ${minW} wide or >= 600 tall expected)`);
-      if (w === 390 && big < 340 && tall < 440) fail(w, `#${s.k}: largest artwork only ${Math.round(big)}×${Math.round(tall)} at 390 (>= 340 wide, or a portrait >= 440 tall, expected)`);
-      // real thumbnails: the featured one (exactly its URL), one small one per row (mqdefault), loaded, never cropped, sized 96 / 128
-      const heroT = s.thumbs.filter(t => t.hero), rowT = s.thumbs.filter(t => !t.hero);
-      if (heroT.length !== 1 || heroT[0].src !== HERO_IMG[s.k]) fail(w, `#${s.k}: featured thumbnail ${heroT.map(t => t.src).join(',') || 'none'} (expected ${HERO_IMG[s.k]})`);
-      if (rowT.length !== ROW_IMG[s.k].length || rowT.some((t, i) => t.src !== ROW_IMG[s.k][i])) fail(w, `#${s.k}: row thumbnails ${rowT.map(t => t.src).join(',') || 'none'} (expected ${ROW_IMG[s.k].join(',')})`);
+      const big = Math.max(0, ...s.arts.map(a => a.w));
+      // docs/v22-design-quality.md 1-5: the landscape hero is large (>= 680 wide at 1440, >= 340 at 390)
+      if (w === 1440 && big < 680) fail(w, `#${s.k}: largest artwork only ${Math.round(big)}px wide at 1440 (>= 680 expected)`);
+      if (w === 390 && big < 340) fail(w, `#${s.k}: largest artwork only ${Math.round(big)}px wide at 390 (>= 340 expected)`);
+      // the play button: strawberry (red), white text, outside the image
+      if (!s.play || !s.play.shown) fail(w, `#${s.k}: no visible play button`);
+      else {
+        const [r, g, bl] = s.play.bg;
+        if (!(r >= 170 && g <= 90 && bl <= 120 && r > g * 2)) fail(w, `#${s.k}: the play button is rgb(${s.play.bg}) (expected strawberry red)`);
+        if (s.play.contrast < 4.5) fail(w, `#${s.k}: play button contrast ${s.play.contrast.toFixed(2)} (< 4.5)`);
+        if (!s.play.outside) fail(w, `#${s.k}: the play button overlaps the thumbnail`);
+      }
+      // the real thumbnail: exactly its URL, loaded, never cropped
+      if (s.thumbs.length !== 1 || s.thumbs[0].src !== HERO_IMG[s.k]) fail(w, `#${s.k}: thumbnails ${s.thumbs.map(t => t.src).join(',') || 'none'} (expected only ${HERO_IMG[s.k]})`);
       for (const t of s.thumbs) {
-        const what = `#${s.k} ${t.hero ? 'featured' : 'row ' + t.row} thumbnail`, kind = (t.src.match(/\/([a-z0-9]+)\.jpg$/) || [])[1], d = IMG_DIM[kind];
+        const what = `#${s.k} thumbnail`, kind = (t.src.match(/\/([a-z0-9]+)\.jpg$/) || [])[1], d = IMG_DIM[kind];
         if (!t.ok || !t.shown) { fail(w, `${what} did not load / is not visible (${t.src})`); continue; }
         if (d && (t.nw !== d[0] || t.nh !== d[1])) fail(w, `${what}: natural size ${t.nw}×${t.nh} (expected ${d[0]}×${d[1]})`);
         const nat = t.nw / t.nh, box = t.bw / t.bh;
         if (t.fit !== 'contain' && t.fit !== 'fill') fail(w, `${what}: object-fit ${t.fit} (never crop: contain)`);
         if (Math.abs(box / nat - 1) > 0.02 || Math.abs(t.iw / t.ih / nat - 1) > 0.02) fail(w, `${what}: box ${Math.round(t.bw)}×${Math.round(t.bh)} is not the image's ${t.nw}:${t.nh} (cropped or stretched)`);
-        if (t.alt !== '') fail(w, `${what}: alt must be empty (the title is in the frame's aria-label / the row text)`);
-        if (!t.hero && Math.abs(t.bw - (w >= 768 ? 128 : 96)) > 1) fail(w, `${what}: ${Math.round(t.bw)}px wide (expected ${w >= 768 ? 128 : 96} at ${w})`);
-        if (t.hero && w === 1440 && (kind === 'oar2' ? t.bh < 600 : t.bw < 580)) fail(w, `${what}: only ${Math.round(t.bw)}×${Math.round(t.bh)} at 1440`);
+        if (t.alt !== '') fail(w, `${what}: alt must be empty (the title is in the frame's aria-label)`);
+        if (w === 1440 && t.bw < 580) fail(w, `${what}: only ${Math.round(t.bw)}×${Math.round(t.bh)} at 1440`);
       }
       if (w === 390 && s.h > 1500) fail(w, `#${s.k}: section is ${s.h}px tall at 390 (compact sections <= 1500)`);
-      if (w === 1440 || w === 390) notes.push(`#${s.k}@${w}: ${s.ids.length} works (1 player + ${s.rows.length} rows), section ${s.h}px`);
+      if (w === 1440 || w === 390) notes.push(`#${s.k}@${w}: 1 player, section ${s.h}px`);
     }
-    // external images: exactly the 8 i.ytimg.com thumbnails above, nothing else from YouTube / Google
+    await openSection(p, KEYS[0]);
+    // external images: exactly the 3 i.ytimg.com thumbnails above, nothing else from YouTube / Google
     const imgs = await p.evaluate(() => [...document.querySelectorAll('img[src]')].map(i => i.getAttribute('src')).filter(s => /^(https?:)?\/\//.test(s)));
-    if (imgs.length !== ALL_IMG.length || ALL_IMG.some(u => !imgs.includes(u)) || new Set(imgs).size !== imgs.length) fail(w, `external images must be exactly the ${ALL_IMG.length} thumbnails of i.ytimg.com (found ${imgs.length}: ${imgs.filter(u => !ALL_IMG.includes(u)).slice(0, 3).join(',') || 'missing/duplicate ones'})`);
+    if (imgs.length !== ALL_IMG.length || ALL_IMG.some(u => !imgs.includes(u)) || new Set(imgs).size !== imgs.length) fail(w, `external images must be exactly the ${ALL_IMG.length} thumbnails of i.ytimg.com (nothing else, no other work) (found ${imgs.length}: ${imgs.filter(u => !ALL_IMG.includes(u)).slice(0, 3).join(',') || 'missing/duplicate ones'})`);
     if (await p.evaluate(() => !!document.querySelector('iframe'))) fail(w, 'no iframe before the click (the player loads only when pressed)');
     if (w === 1440) notes.push(`page height ${f.pageH}px`);
     if (!f.footer) fail(w, 'missing <footer>');
@@ -359,6 +449,7 @@ try {
     await p.screenshot({path: `${out}/${tag}-hero.png`});
     if ([1440, 390].includes(w)) for (const k of KEYS) { // first screen of each work section (renders/<song|voice|drama>/; tools/build-overview-v22.mjs uses drama/1440-hero.png)
       fs.mkdirSync(`${out}/${k}`, {recursive: true});
+      await openSection(p, k);
       await p.locator('#' + k).evaluate(e => e.scrollIntoView({block: 'start'})); await p.waitForTimeout(150);
       await p.screenshot({path: `${out}/${k}/${tag}-hero.png`});
     }
@@ -418,7 +509,7 @@ try {
     }
     const running = await p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
     if (running) fail(w, `reduced motion: ${running} running animations`);
-    if ([1440, 390].includes(w)) await behaviour(ctx, w);
+    if ([1440, 390].includes(w)) { await behaviour(ctx, w); if (await tabBehaviour(ctx, w)) notes.push(`tabs @${w} checked`); }
     await ctx.close();
     console.log(`checked ${w}`);
   }
@@ -450,32 +541,40 @@ try {
       if (!(await p.locator(`#${k} .yt-art img.yt-img`).count())) fail('noJS', `#${k}: the thumbnail is missing without JS`);
       if (await p.locator(`#${k} .yt-play`).isVisible()) fail('noJS', `#${k}: a play button is shown without JS`);
       if (await p.locator(`#${k} iframe`).count()) fail('noJS', `#${k}: iframe without JS`);
-      if (!(await p.locator(`#${k} a.yl-row`).count())) fail('noJS', `#${k}: no link rows`);
+      if (!(await p.locator(`#${k} a.yt-chan`).isVisible())) fail('noJS', `#${k}: the channel link is not visible`);
+    }
+    // no JS: the tabs (pattern B) are hidden and the 3 sections are all visible, stacked top to bottom without overlap
+    if (await p.locator('[role="tablist"]').count()) {
+      if (await p.locator('[role="tablist"]').isVisible()) fail('noJS', 'the tab list is shown without JS (it cannot work)');
+      const bx = [];
+      for (const k of KEYS) bx.push(await p.locator('#' + k).boundingBox());
+      for (let i = 1; i < bx.length; i++) if (!bx[i] || !bx[i - 1] || bx[i].y < bx[i - 1].y + bx[i - 1].height - 1) fail('noJS', 'the 3 sections are not stacked vertically (each below the previous one)');
+      if (await p.locator('[role="tabpanel"]').count()) fail('noJS', 'tabpanel roles exist without JS');
     }
     await p.screenshot({path: `${out}/390-nojs.png`});
     await ctx.close();
   }
   {
-    // the thumbnails cannot be loaded (i.ytimg.com aborted): a ground + the work title in the featured frame, a ground in the rows; the page still reads and works. Desktop and phone.
+    // the thumbnails cannot be loaded (i.ytimg.com aborted): a ground + the work title in the frame; the page still reads and works. Desktop and phone.
     for (const [w, h] of [[1440, 900], [390, 844]]) {
       const ctx = await b.newContext({viewport: {width: w, height: h}, reducedMotion: 'reduce'});
       await stubImg(ctx, 'abort');
       const p = await ctx.newPage(); await p.goto(url, {waitUntil: 'networkidle'}); await ready(p);
-      const r = await p.evaluate((keys) => keys.map((k) => {
+      const r = [];
+      for (const k of KEYS) { await openSection(p, k); r.push(await p.evaluate((k) => {
         const s = document.getElementById(k), vis = (e) => { const c = getComputedStyle(e), b = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
         const art = s.querySelector('.yt-art'), fb = art && art.querySelector('.yt-fb-t');
         const box = art && art.getBoundingClientRect();
         return {k, failed: !!art && art.classList.contains('is-failed'), imgShown: !!art && vis(art.querySelector('img')), fbShown: !!fb && vis(fb), fbText: fb ? fb.textContent : '', fbSize: fb ? parseFloat(getComputedStyle(fb).fontSize) : 0, title: art ? art.getAttribute('aria-label') : '',
           fbInside: !!fb && (() => { const b = fb.getBoundingClientRect(); return b.left >= box.left - 1 && b.right <= box.right + 1 && b.top >= box.top - 1 && b.bottom <= box.bottom + 1; })(),
-          rows: [...s.querySelectorAll('a.yl-row')].map((a) => ({failed: a.querySelector('.yl-th').classList.contains('is-failed'), imgShown: vis(a.querySelector('img')), title: a.querySelector('.yl-ti') ? vis(a.querySelector('.yl-ti')) : false})),
           play: !!s.querySelector('.yt-play'), open: !!s.querySelector('.yt-open')};
-      }), KEYS);
+      }, k)); }
+      await openSection(p, KEYS[0]);
       for (const s of r) {
         const what = `thumbnail failure @${w} #${s.k}`;
         if (!s.failed || s.imgShown || !s.fbShown) fail(w, `${what}: the featured frame does not switch to the fallback (failed ${s.failed}, image shown ${s.imgShown}, fallback shown ${s.fbShown})`);
         if (s.fbText !== s.title || !s.fbText) fail(w, `${what}: the fallback shows 「${s.fbText}」 (expected the work title 「${s.title}」)`);
         if (s.fbSize < 16 || !s.fbInside) fail(w, `${what}: fallback title ${s.fbSize}px / inside the frame ${s.fbInside}`);
-        if (s.rows.some((x) => !x.failed || x.imgShown || !x.title)) fail(w, `${what}: the rows do not show the fallback ground with the title (${JSON.stringify(s.rows)})`);
         if (!s.play || !s.open) fail(w, `${what}: the play button / the direct link is gone`);
       }
       const f = await p.evaluate(probe);
