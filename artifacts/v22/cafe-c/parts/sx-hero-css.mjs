@@ -1,7 +1,7 @@
 // C「ショーウィンドウ」：配信欄と同じギンガムの地に、赤白の日除け + 木枠の窓を 3 つ（歌・ボイス・朗読）。窓の中に代表の 1 本を飾る。
 //   色：ギンガム・クリーム・ココア・いちご・ラテ（サムネイルの色は使わない）。再生ボタンはいちご色（絵の外）。
-//   ≥1024（12 列）：サムネイル 1–7 列（690×388）｜作品名・クレジット・リンクは 8–12 列。窓は本文の列より外へ --bleed だけ出る（サムネイルの左端が列の線に乗る）。
-//   ≤1023：1 列。ガラスの文字 → サムネイル → 再生ボタン（絵の外）→ 作品名 → クレジット → リンク。
+//   ≥1024：正面から展示する構図。ガラスの左に縦書きのジャンル札、その右に 1 本の縦の流れ（中央ぞろえ）：作品名 → クレジット + YouTube への直接リンク → 横長 16:9 の動画（12 列の 3–11 列。左端は列の線）→ 再生ボタン（絵の外）→ もっと見る。
+//   ≤1023：1 列。横書きのジャンル札 → 作品名・クレジット・リンク（左ぞろえ）→ 動画 → 再生ボタン（絵の外）→ もっと見る。
 //   日除けと窓シルの飾りは窓の外側と木枠の上だけ（ガラスの中の文字やサムネイルには重ならない）。サムネイルにはガラスの細い縁以外、何も重ねない。
 export const sxHeroCSS = String.raw`
 .sx{--wb:24px;--bleed:56px;--ov:12px;position:relative;isolation:isolate;color:var(--cocoa);font:500 17px/1.7 var(--f-body);padding-block:var(--s4) var(--s4);overflow-x:clip}
@@ -21,7 +21,7 @@ export const sxHeroCSS = String.raw`
 /* 手描きのガラス文字（節の名前） */
 .sx-label{display:inline-block;margin:0 0 var(--s3);padding-bottom:var(--s1);border-bottom:3px double var(--strawberry);font:500 var(--t-label)/1.3 var(--f-head);letter-spacing:.2em;color:var(--cocoa)}
 
-.sx-item{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--s3);
+.sx-item{display:flex;flex-direction:column;gap:var(--s3);min-width:0;
   --yt-gap:calc(var(--s3) + 6px);--yt-ring:var(--strawberry);--yt-fb-bg:#f3e3d2;--yt-fb-fg:var(--cocoa);--yt-fb-line:rgba(90,58,44,.45)}
 .sx-media{min-width:0}
 /* 実サムネイルはガラスにとめた写真：白い縁 + 細い罫（外側に出すので画像の大きさは変わらない） */
@@ -29,6 +29,7 @@ export const sxHeroCSS = String.raw`
 .sx-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}
 .sx-info::before{content:"";width:48px;height:4px;border-radius:2px;background:var(--strawberry)}
 .sx-title{font:500 var(--t-title)/1.5 var(--f-head);color:var(--cocoa)}
+.sx-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s3);row-gap:0}
 .sx-by{font:500 var(--t-credit)/1.6 var(--f-body)}
 /* 外部リンクは文字のリンク（塗りの操作は再生ボタンの 1 つだけ）。「もっと見る」は同じ形で控えめに */
 .sx-link,.sx .yt-chan{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--cocoa);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-color:var(--strawberry);text-decoration-thickness:3px;text-underline-offset:5px}
@@ -49,11 +50,15 @@ export const sxHeroCSS = String.raw`
 .sx-back::before{content:"←";display:inline-block}
 
 @media (min-width:1024px){
-  .sx-item .sx-media{grid-column:1/8;grid-row:1}
-  .sx-item .sx-info{grid-column:8/13;grid-row:1;align-self:center}
-}
-@media (max-width:1023px){
-  .sx-item{display:flex;flex-direction:column;gap:var(--s3)}
+  /* 左：縦書きのジャンル札（木札）／右：中央ぞろえの 1 本の流れ */
+  .sx-glass{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
+  .sx-label{grid-column:1/3;justify-self:start;margin:0;writing-mode:vertical-rl;padding:var(--s3) var(--s2);letter-spacing:.3em;line-height:1.4;border:3px double var(--strawberry);border-radius:8px;background:#fff;box-shadow:0 5px 0 rgba(90,58,44,.15)}
+  .sx-item{grid-column:3/12;align-items:center;text-align:center}
+  .sx-info{align-self:stretch;align-items:stretch}
+  .sx-info::before{align-self:center}
+  .sx-meta{justify-content:center}
+  .sx-media{width:100%}
+  .sx .yt-more{align-self:stretch;text-align:center}
 }
 @media (max-width:767px){.sx-media .yt-art{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--cocoa)}}
 `;

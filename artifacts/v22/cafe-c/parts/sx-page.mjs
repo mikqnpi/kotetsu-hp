@@ -1,5 +1,5 @@
 // sx-page: v22 C「ショーウィンドウ」— 作品の節（song / voice / drama）の組み立て。配信欄につづくギンガムの地に、赤白の日除けと木枠のショーウィンドウが 3 つ（歌・ボイス・朗読）。
-//   窓の中：ガラスに手描きの文字（節の名前）→ 代表の 1 本（サムネイルと作品名など）。窓の下は木の張り出し（ウィンドウシル）に手描きのカップなどを置く。
+//   窓の中：ガラスのジャンル札（PC は縦書きで左、モバイルは横書きで上）→ 代表の 1 本（作品名 → クレジットとリンク → 動画 → 再生 → もっと見る）。窓の下は木の張り出し（ウィンドウシル）に手描きのカップなどを置く。
 //   sxMain({ key, label, hero, channel }) → 節の中身（<div class="sx" data-page="…">）。build.mjs が scopeFragment() と worksSection() で index.html の #<key> にする
 //     hero / channel は shared/showcase.mjs の sectionData()。
 //   sxCSS = 全節の共通 CSS
