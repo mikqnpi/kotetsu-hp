@@ -1,8 +1,8 @@
-// sx-page: v22 C「ショーウィンドウ」— 作品の節（song / voice / drama）の組み立て。配信欄につづくギンガムの地に、赤白の日除けと木枠のショーウィンドウが 3 つ（歌・ボイス・朗読）。
-//   窓の中：ガラスのジャンル札（PC は縦書きで左、モバイルは横書きで上）→ 代表の 1 本（作品名 → クレジットとリンク → 動画 → 再生 → もっと見る）。窓の下は木の張り出し（ウィンドウシル）に手描きのカップなどを置く。
-//   sxMain({ key, label, hero, channel }) → 節の中身（<div class="sx" data-page="…">）。build.mjs が scopeFragment() と worksSection() で index.html の #<key> にする
-//     hero / channel は shared/showcase.mjs の sectionData()。
-//   sxCSS = 全節の共通 CSS
+// sx-page: v22 C「ショーウィンドウ」— 歌・ボイス・朗読の 3 枚のカードを、赤白の日除けと木枠の 1 つの窓の中に横一列に並べる（スクロールスナップ）。配信欄につづくギンガムの地。
+//   sxMain({ key, label, hero, channel }) → 1 枚のカードの中身（.cw-in：ジャンル札 → 代表の 1 本（作品名 → クレジットと直接リンク → 動画 → 再生 → もっと見る）→ メニューに戻る）。
+//     build.mjs が scopeFragment() と worksSection() で index.html の #<key> のカードにする。hero / channel は shared/showcase.mjs の sectionData()。
+//   sxShow([{ key, short, html }]) → 窓ぜんたい（日除け・上段の矢印と番号 #song #voice #drama・カードの列・窓シルの置き物）。html は worksSection() の出力。
+//   sxCSS = 窓・カード・共通の CSS。動きは sx-js.mjs（前後の移動・隣のカードの端を押したとき・履歴・再生中の 1 本の停止）。
 import { playerCSS } from '../../shared/player.mjs';
 import { deco } from './dom.mjs';
 import { sxGrid } from './sx-grid.mjs';
@@ -11,28 +11,44 @@ import { sxHeroCSS } from './sx-hero-css.mjs';
 
 export const sxCSS = [sxGrid, sxHeroCSS, playerCSS].join('\n');
 
-// 窓のシルに置くもの（手描きのカップ・ケーキ・肉球）。左右のはしに 2 つずつ
-const SILL = {
-  song: [['caf-latte-cup', 'sill-cup', 'l1', 0], ['caf-paw', 'sill-paw', 'r1', 14]],
-  voice: [['caf-strawberry-cake', 'sill-cake', 'l1', 0], ['caf-latte-cup', 'sill-cup', 'r1', 0]],
-  drama: [['caf-latte-cup', 'sill-cup', 'l1', 0], ['caf-strawberry-cake', 'sill-cake', 'r1', 0]],
-};
+// 窓シルに置くもの（手描きのカップ・ケーキ・肉球）
+const SILL = [['caf-latte-cup', 'sill-cup', 'l1', 0], ['caf-strawberry-cake', 'sill-cake', 'r1', 0], ['caf-paw', 'sill-paw', 'r2', 14]];
+
+const chevron = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export function sxMain({ key, label, hero, channel }) {
-  const sill = SILL[key].map(([sym, name, pos, rot]) => deco(sym, `${name}-${key}`, { cls: `sx-it ${pos}`, rot })).join('');
-  return `<div class="sx" data-page="${key}">
-<svg class="sx-bg" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#caf-pat-gingham)"/></svg>
+  return `<div class="cw-in" data-page="${key}">
 <h1 class="sr-only">こてつの${label}</h1>
-<div class="sx-sheet g">
-<svg class="sx-awn" data-decor data-name="window-awning-${key}" aria-hidden="true" focusable="false" width="100%" height="78"><defs><pattern id="awn-${key}" width="96" height="76" patternUnits="userSpaceOnUse"><use href="#caf-awning-unit" width="96" height="76"/></pattern></defs><rect y="1" width="100%" height="76" fill="url(#awn-${key})"/></svg>
-<div class="sx-window">
-<div class="sx-glass">
 <p class="sx-label" aria-hidden="true">${label}</p>
 ${panel(hero, { channel })}
+<p class="sx-end"><a class="sx-back" href="#top">メニューに戻る</a></p>
+</div>`;
+}
+
+export function sxShow(cards) {
+  const sill = SILL.map(([sym, name, pos, rot]) => deco(sym, name, { cls: `sx-it ${pos}`, rot })).join('');
+  const nums = cards.map((c, i) => `<a class="cw-num" href="#${c.key}" aria-label="${i + 1} ${c.short}"><span>${i + 1}</span> <span class="cw-nm">${c.short}</span></a>`).join('\n');
+  return `<div class="sx" data-cw>
+<svg class="sx-bg" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#caf-pat-gingham)"/></svg>
+<div class="sx-sheet">
+<svg class="sx-awn" data-decor data-name="window-awning" aria-hidden="true" focusable="false" width="100%" height="78"><defs><pattern id="awn-show" width="96" height="76" patternUnits="userSpaceOnUse"><use href="#caf-awning-unit" width="96" height="76"/></pattern></defs><rect y="1" width="100%" height="76" fill="url(#awn-show)"/></svg>
+<div class="sx-window">
+<div class="sx-glass">
+<h2 class="sr-only">こてつの歌・ボイス・朗読</h2>
+<div class="cw-bar">
+<button class="cw-btn" type="button" data-dir="-1" aria-label="前のジャンル">${chevron('M12.5 3.5 6 10l6.5 6.5')}</button>
+<nav class="cw-nums" aria-label="歌・ボイス・朗読の番号">
+${nums}
+</nav>
+<button class="cw-btn" type="button" data-dir="1" aria-label="次のジャンル">${chevron('M7.5 3.5 14 10l-6.5 6.5')}</button>
+</div>
+<p class="sr-only" role="status" data-cw-live></p>
+<div class="cw-track" tabindex="0" role="region" aria-label="歌・ボイス・朗読">
+${cards.map((c) => c.html).join('\n')}
+</div>
 </div>
 </div>
 <div class="sx-ledge" aria-hidden="true">${sill}</div>
-<p class="sx-end"><a class="sx-back" href="#top">メニューに戻る</a></p>
 </div>
 </div>`;
 }

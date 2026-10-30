@@ -792,24 +792,58 @@ details:not([open])>:not(summary){display:none}
 .sx h1,.sx h2,.sx h3,.sx p,.sx ul{margin:0}
 
 
-.sx{--wb:24px;--bleed:56px;--ov:12px;position:relative;isolation:isolate;color:var(--cocoa);font:500 17px/1.7 var(--f-body);padding-block:var(--s4) var(--s4);overflow-x:clip}
-@media (max-width:1023px){.sx{--wb:10px;--bleed:14px;--ov:0px;padding-block:var(--s3) var(--s3)}}
+.sx{--wb:24px;--peek:64px;--gap:24px;--cw-max:880px;position:relative;isolation:isolate;color:var(--cocoa);font:500 17px/1.7 var(--f-body);padding-block:var(--s4) var(--s4);overflow-x:clip}
+@media (max-width:1023px){.sx{--wb:12px;--peek:36px;--gap:16px;padding-block:var(--s3) var(--s3)}}
+@media (max-width:599px){.sx{--wb:6px;--peek:10px;--gap:8px}}
 .sx-bg{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
-.sx-sheet{position:relative}
+.sx-sheet{position:relative;width:min(1320px,calc(100% - 32px));margin-inline:auto}
+@media (max-width:1023px){.sx-sheet{width:calc(100% - 20px)}}
+@media (max-width:599px){.sx-sheet{width:100%}}
 
 /* ---- 赤白の日除け（窓より左右に少し出る。下の縁が木枠にかかる） ---- */
-.sx-awn{position:relative;z-index:2;display:block;max-width:none;width:calc(100% + 2 * var(--bleed) + 28px);margin:0 calc(-14px - var(--bleed)) -18px;pointer-events:none;filter:drop-shadow(0 5px 0 rgba(90,58,44,.15))}
+.sx-awn{position:relative;z-index:2;display:block;max-width:none;width:calc(100% + 28px);margin:0 -14px -18px;pointer-events:none;filter:drop-shadow(0 5px 0 rgba(90,58,44,.15))}
 
-/* ---- 木枠の窓 ---- */
-.sx-window{position:relative;margin-inline:calc(var(--bleed) * -1);padding:var(--wb);background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 3px,transparent 3px 14px),linear-gradient(#b98a5b,#a87a4c);border:var(--line);border-radius:10px;box-shadow:inset 0 0 0 3px #d7b27d,0 9px 0 rgba(90,58,44,.18)}
-.sx-glass{position:relative;isolation:isolate;padding:var(--s4) calc(var(--bleed) - var(--wb) - 5px) var(--s5);background:#fffaf0;border:var(--line);border-radius:4px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.7)}
+/* ---- 木枠の窓とガラス ---- */
+.sx-window{position:relative;padding:var(--wb);background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 3px,transparent 3px 14px),linear-gradient(#b98a5b,#a87a4c);border:var(--line);border-radius:10px;box-shadow:inset 0 0 0 3px #d7b27d,0 9px 0 rgba(90,58,44,.18)}
+.sx-glass{position:relative;isolation:isolate;padding:var(--s4) 0 var(--s5);background:#fffaf0;border:var(--line);border-radius:4px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.7)}
 /* ガラスの照り返し（文字やサムネイルの裏） */
 .sx-glass::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 58%,rgba(255,255,255,.65) 58% 66%,transparent 66% 72%,rgba(255,255,255,.5) 72% 76%,transparent 76%),linear-gradient(#fffdf6,#fff2dc)}
-@media (max-width:1023px){.sx-glass{padding-top:var(--s3);padding-bottom:var(--s4)}}
-/* 手描きのガラス文字（節の名前） */
-.sx-label{display:inline-block;margin:0 0 var(--s3);padding-bottom:var(--s1);border-bottom:3px double var(--strawberry);font:500 var(--t-label)/1.3 var(--f-head);letter-spacing:.2em;color:var(--cocoa)}
+@media (max-width:1023px){.sx-glass{padding-top:var(--s3);padding-bottom:var(--s3)}}
+@media (max-width:599px){.sx-window{border-inline:0;border-radius:0}.sx-glass{border-inline:0;border-radius:0}}
 
-.sx-item{display:flex;flex-direction:column;gap:var(--s3);min-width:0;
+/* ---- 上段：前へ / 番号 / 次へ（48px 以上。矢印は JS があるときだけ） ---- */
+.cw-bar{display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s2) var(--s2)}
+@media (max-width:599px){.cw-bar{gap:var(--s1);padding-inline:var(--s1)}}
+.cw-nums{display:flex;gap:var(--s1)}
+.cw-num,.cw-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:48px;min-height:48px;padding:0;border:var(--line);border-radius:999px;background:#fff;color:var(--cocoa);font:700 var(--t-btn)/1 var(--f-body);text-decoration:none;box-shadow:0 3px 0 rgba(90,58,44,.2);cursor:pointer;transition:transform 160ms var(--ease)}
+.cw-num{padding-inline:12px}
+.cw-num:hover,.cw-btn:hover{transform:translateY(-2px)}
+.cw-num[aria-current]{background:var(--cocoa);color:var(--cream)}
+.cw-num:focus-visible,.cw-btn:focus-visible,.cw-track:focus-visible{outline:3px solid var(--strawberry);outline-offset:3px}
+.cw-track:focus-visible{outline-offset:-3px}
+.cw-btn{display:none;width:48px}
+.js .cw-btn{display:inline-flex}
+.cw-btn svg{width:20px;height:20px;flex:none}
+.cw-btn[aria-disabled="true"]{border-style:dashed;color:rgba(90,58,44,.45);box-shadow:none;cursor:default;transform:none}
+/* ジャンル名は ≥600 だけ見せる（狭い画面は番号だけ。名前は aria-label「1 歌」に残る） */
+.cw-nm{display:none}
+@media (min-width:600px){.cw-nm{display:inline}.cw-num{padding-inline:18px}}
+
+/* ---- 3 枚のカードの列（横スクロール + スナップ）：中央の 1 枚が大きく、隣は端だけ見える ---- */
+.cw-track{--w:min(var(--cw-max),calc(100% - 2 * (var(--peek) + var(--gap))));position:relative;display:flex;align-items:stretch;gap:var(--gap);padding-block:14px 12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a87a4c transparent}
+.cw-track>.ws{display:flex;flex:0 0 var(--w);min-width:0;scroll-snap-align:center;scroll-snap-stop:always;scroll-margin-top:260px}
+@media (max-width:1023px){.cw-track>.ws{scroll-margin-top:210px}}
+.cw-track>.ws:first-child{margin-left:calc((100% - var(--w)) / 2)}
+.cw-track>.ws:last-child{margin-right:calc((100% - var(--w)) / 2)}
+.cw-in{display:flex;flex:1;flex-direction:column;gap:var(--s3);min-width:0;transform-origin:center;transition:transform 240ms var(--ease),filter 240ms var(--ease)}
+/* JS あり：中央以外のカードは少し控えめに（透明にはしない）。押すとそのカードへ移る */
+.js .cw-track>.ws:not(.is-cur){cursor:pointer}
+.js .cw-track>.ws:not(.is-cur) .cw-in{filter:saturate(.7) brightness(.96)}
+@media (min-width:768px){.js .cw-track>.ws:not(.is-cur) .cw-in{transform:scale(.94)}}
+/* 手描きのガラス文字（ジャンルの札） */
+.sx-label{align-self:flex-start;margin:0;padding-bottom:var(--s1);border-bottom:3px double var(--strawberry);font:500 var(--t-label)/1.3 var(--f-head);letter-spacing:.2em;color:var(--cocoa)}
+
+.sx-item{display:flex;flex:1;flex-direction:column;gap:var(--s3);min-width:0;
   --yt-gap:calc(var(--s3) + 6px);--yt-ring:var(--strawberry);--yt-fb-bg:#f3e3d2;--yt-fb-fg:var(--cocoa);--yt-fb-line:rgba(90,58,44,.45)}
 .sx-media{min-width:0}
 /* 実サムネイルはガラスにとめた写真：白い縁 + 細い罫（外側に出すので画像の大きさは変わらない） */
@@ -821,34 +855,36 @@ details:not([open])>:not(summary){display:none}
 .sx-by{font:500 var(--t-credit)/1.6 var(--f-body)}
 /* 外部リンクは文字のリンク（塗りの操作は再生ボタンの 1 つだけ）。「もっと見る」は同じ形で控えめに */
 .sx-link,.sx .yt-chan{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--cocoa);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-color:var(--strawberry);text-decoration-thickness:3px;text-underline-offset:5px}
-.sx .yt-more{align-self:stretch;margin-top:var(--s1);padding-top:var(--s1);border-top:2px dashed rgba(90,58,44,.45)}
+.sx .yt-more{align-self:stretch;margin-top:auto;padding-top:var(--s1);border-top:2px dashed rgba(90,58,44,.45)}
 .sx .yt-chan{font-weight:500;font-size:16px;text-decoration-thickness:2px}
 .sx-link:hover,.sx .yt-chan:hover,.sx-back:hover{text-decoration-thickness:5px}
 .sx-link:focus-visible,.sx .yt-chan:focus-visible,.sx-back:focus-visible{outline:3px solid var(--strawberry);outline-offset:4px;border-radius:4px}
-
-/* ---- 窓シル（木の張り出し）と置き物 ---- */
-.sx-ledge{position:relative;z-index:1;height:18px;margin-inline:calc(var(--bleed) * -1 - var(--ov));background:linear-gradient(#c79a67,#a87a4c);border:var(--line);border-radius:4px;box-shadow:0 6px 0 rgba(90,58,44,.18)}
-.sx-it{bottom:100%;height:auto}
-.sx-it.l1{left:calc(var(--bleed) + 24px);width:84px}
-.sx-it.r1{right:calc(var(--bleed) + 24px);width:84px}
-.sx-it[data-name^="sill-paw"]{width:44px}
-@media (max-width:1023px){.sx-it{display:none}}
-.sx-end{margin-top:var(--s4);text-align:right}
+.sx-end{text-align:right}
 .sx-back{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;color:var(--cocoa);font:700 var(--t-btn)/1.4 var(--f-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .sx-back::before{content:"←";display:inline-block}
 
-@media (min-width:1024px){
-  /* 左：縦書きのジャンル札（木札）／右：中央ぞろえの 1 本の流れ */
-  .sx-glass{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
-  .sx-label{grid-column:1/3;justify-self:start;margin:0;writing-mode:vertical-rl;padding:var(--s3) var(--s2);letter-spacing:.3em;line-height:1.4;border:3px double var(--strawberry);border-radius:8px;background:#fff;box-shadow:0 5px 0 rgba(90,58,44,.15)}
-  .sx-item{grid-column:3/12;align-items:center;text-align:center}
+/* ---- 窓シル（木の張り出し）と置き物 ---- */
+.sx-ledge{position:relative;z-index:1;height:18px;margin-inline:-12px;background:linear-gradient(#c79a67,#a87a4c);border:var(--line);border-radius:4px;box-shadow:0 6px 0 rgba(90,58,44,.18)}
+@media (max-width:599px){.sx-ledge{margin-inline:0;border-radius:0;border-inline:0}}
+.sx-it{bottom:100%;height:auto;width:84px}
+.sx-it.l1{left:calc(var(--wb) + 24px)}
+.sx-it.r1{right:calc(var(--wb) + 24px)}
+.sx-it.r2{right:calc(var(--wb) + 124px);width:44px}
+@media (max-width:1023px){.sx-it{display:none}}
+
+/* ≥768：カードは紙の札（中央ぞろえ）。<768 は紙なしで動画を列いっぱいに（左ぞろえ） */
+@media (min-width:768px){
+  .cw-in{padding:var(--s3) var(--s4) var(--s2);background:#fffdf7;border:var(--line);border-radius:14px;box-shadow:0 6px 0 rgba(90,58,44,.15)}
+  .sx-label{align-self:center}
+  .sx-item{align-items:center;text-align:center}
   .sx-info{align-self:stretch;align-items:stretch}
   .sx-info::before{align-self:center}
   .sx-meta{justify-content:center}
   .sx-media{width:100%}
-  .sx .yt-more{align-self:stretch;text-align:center}
+  .sx .yt-more{text-align:center}
 }
 @media (max-width:767px){.sx-media .yt-art{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--cocoa)}}
+@media (prefers-reduced-motion:reduce){.cw-num,.cw-btn,.cw-in{transition:none}}
 
 
 .yt{position:relative;display:block}
@@ -1727,14 +1763,27 @@ details:not([open])>:not(summary){display:none}
 </div>
   </div>
 </section>
-<section id="song" class="ws ws-song" tabindex="-1" aria-label="歌">
-<div class="sx" data-page="song">
+<div class="sx" data-cw>
 <svg class="sx-bg" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#caf-pat-gingham)"/></svg>
-<h2 class="sr-only">こてつの歌</h2>
-<div class="sx-sheet g">
-<svg class="sx-awn" data-decor data-name="window-awning-song" aria-hidden="true" focusable="false" width="100%" height="78"><defs><pattern id="awn-song" width="96" height="76" patternUnits="userSpaceOnUse"><use href="#caf-awning-unit" width="96" height="76"/></pattern></defs><rect y="1" width="100%" height="76" fill="url(#awn-song)"/></svg>
+<div class="sx-sheet">
+<svg class="sx-awn" data-decor data-name="window-awning" aria-hidden="true" focusable="false" width="100%" height="78"><defs><pattern id="awn-show" width="96" height="76" patternUnits="userSpaceOnUse"><use href="#caf-awning-unit" width="96" height="76"/></pattern></defs><rect y="1" width="100%" height="76" fill="url(#awn-show)"/></svg>
 <div class="sx-window">
 <div class="sx-glass">
+<h2 class="sr-only">こてつの歌・ボイス・朗読</h2>
+<div class="cw-bar">
+<button class="cw-btn" type="button" data-dir="-1" aria-label="前のジャンル"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 3.5 6 10l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<nav class="cw-nums" aria-label="歌・ボイス・朗読の番号">
+<a class="cw-num" href="#song" aria-label="1 歌"><span>1</span> <span class="cw-nm">歌</span></a>
+<a class="cw-num" href="#voice" aria-label="2 ボイス"><span>2</span> <span class="cw-nm">ボイス</span></a>
+<a class="cw-num" href="#drama" aria-label="3 朗読"><span>3</span> <span class="cw-nm">朗読</span></a>
+</nav>
+<button class="cw-btn" type="button" data-dir="1" aria-label="次のジャンル"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 3.5 14 10l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<p class="sr-only" role="status" data-cw-live></p>
+<div class="cw-track" tabindex="0" role="region" aria-label="歌・ボイス・朗読">
+<section id="song" class="ws ws-song" tabindex="-1" aria-label="歌">
+<div class="cw-in" data-page="song">
+<h2 class="sr-only">こてつの歌</h2>
 <p class="sx-label" aria-hidden="true">歌</p>
 <article class="sx-item" id="song-work-4WzLOrAnNIY">
   <div class="sx-info">
@@ -1753,21 +1802,12 @@ details:not([open])>:not(summary){display:none}
 </div></div>
   <p class="yt-more"><a class="yt-chan" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ" target="_blank" rel="noopener noreferrer"><span>もっと見る｜こてつちゃんねる（YouTube）</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </article>
-</div>
-</div>
-<div class="sx-ledge" aria-hidden="true"><svg class="d sx-it l1" viewBox="2 21 160 97" data-decor data-name="sill-cup-song" aria-hidden="true" focusable="false"><use href="#caf-latte-cup" x="2" y="21" width="160" height="97"/></svg><svg class="d sx-it r1" viewBox="0 0 40 40" data-decor data-name="sill-paw-song" aria-hidden="true" focusable="false" style="transform:rotate(14deg)"><use href="#caf-paw" x="0" y="0" width="40" height="40"/></svg></div>
 <p class="sx-end"><a class="sx-back" href="#top">メニューに戻る</a></p>
-</div>
 </div>
 </section>
 <section id="voice" class="ws ws-voice" tabindex="-1" aria-label="ボイス">
-<div class="sx" data-page="voice">
-<svg class="sx-bg" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#caf-pat-gingham)"/></svg>
+<div class="cw-in" data-page="voice">
 <h2 class="sr-only">こてつのボイス</h2>
-<div class="sx-sheet g">
-<svg class="sx-awn" data-decor data-name="window-awning-voice" aria-hidden="true" focusable="false" width="100%" height="78"><defs><pattern id="awn-voice" width="96" height="76" patternUnits="userSpaceOnUse"><use href="#caf-awning-unit" width="96" height="76"/></pattern></defs><rect y="1" width="100%" height="76" fill="url(#awn-voice)"/></svg>
-<div class="sx-window">
-<div class="sx-glass">
 <p class="sx-label" aria-hidden="true">ボイス</p>
 <article class="sx-item" id="voice-work-q3-bh1oWbyo">
   <div class="sx-info">
@@ -1786,21 +1826,12 @@ details:not([open])>:not(summary){display:none}
 </div></div>
   <p class="yt-more"><a class="yt-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </article>
-</div>
-</div>
-<div class="sx-ledge" aria-hidden="true"><svg class="d sx-it l1" viewBox="0 0 110 90" data-decor data-name="sill-cake-voice" aria-hidden="true" focusable="false"><use href="#caf-strawberry-cake" x="0" y="0" width="110" height="90"/></svg><svg class="d sx-it r1" viewBox="2 21 160 97" data-decor data-name="sill-cup-voice" aria-hidden="true" focusable="false"><use href="#caf-latte-cup" x="2" y="21" width="160" height="97"/></svg></div>
 <p class="sx-end"><a class="sx-back" href="#top">メニューに戻る</a></p>
-</div>
 </div>
 </section>
 <section id="drama" class="ws ws-drama" tabindex="-1" aria-label="朗読・ボイスドラマ">
-<div class="sx" data-page="drama">
-<svg class="sx-bg" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#caf-pat-gingham)"/></svg>
+<div class="cw-in" data-page="drama">
 <h2 class="sr-only">こてつの朗読・<span class="kw">ボイスドラマ</span></h2>
-<div class="sx-sheet g">
-<svg class="sx-awn" data-decor data-name="window-awning-drama" aria-hidden="true" focusable="false" width="100%" height="78"><defs><pattern id="awn-drama" width="96" height="76" patternUnits="userSpaceOnUse"><use href="#caf-awning-unit" width="96" height="76"/></pattern></defs><rect y="1" width="100%" height="76" fill="url(#awn-drama)"/></svg>
-<div class="sx-window">
-<div class="sx-glass">
 <p class="sx-label" aria-hidden="true">朗読・<span class="kw">ボイスドラマ</span></p>
 <article class="sx-item" id="drama-work-EkOoxb5VEbg">
   <div class="sx-info">
@@ -1819,13 +1850,15 @@ details:not([open])>:not(summary){display:none}
 </div></div>
   <p class="yt-more"><a class="yt-chan" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span>もっと見る｜<span class="kw">こてつぼいす</span>（YouTube）</span><svg class="yt-ar" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </article>
-</div>
-</div>
-<div class="sx-ledge" aria-hidden="true"><svg class="d sx-it l1" viewBox="2 21 160 97" data-decor data-name="sill-cup-drama" aria-hidden="true" focusable="false"><use href="#caf-latte-cup" x="2" y="21" width="160" height="97"/></svg><svg class="d sx-it r1" viewBox="0 0 110 90" data-decor data-name="sill-cake-drama" aria-hidden="true" focusable="false"><use href="#caf-strawberry-cake" x="0" y="0" width="110" height="90"/></svg></div>
 <p class="sx-end"><a class="sx-back" href="#top">メニューに戻る</a></p>
 </div>
-</div>
 </section>
+</div>
+</div>
+</div>
+<div class="sx-ledge" aria-hidden="true"><svg class="d sx-it l1" viewBox="2 21 160 97" data-decor data-name="sill-cup" aria-hidden="true" focusable="false"><use href="#caf-latte-cup" x="2" y="21" width="160" height="97"/></svg><svg class="d sx-it r1" viewBox="0 0 110 90" data-decor data-name="sill-cake" aria-hidden="true" focusable="false"><use href="#caf-strawberry-cake" x="0" y="0" width="110" height="90"/></svg><svg class="d sx-it r2" viewBox="0 0 40 40" data-decor data-name="sill-paw" aria-hidden="true" focusable="false" style="transform:rotate(14deg)"><use href="#caf-paw" x="0" y="0" width="40" height="40"/></svg></div>
+</div>
+</div>
 <section id="profile">
   <svg class="wain" data-decor="bg" aria-hidden="true" focusable="false" width="100%" height="104"><rect width="100%" height="104" fill="url(#caf-pat-gingham)"/><path d="M0 1.25H4000" stroke="#5a3a2c" stroke-width="2.5"/></svg>
   <svg class="d pf-lamp l1" viewBox="0 0 64 130" data-decor data-name="wall-lamp-1" aria-hidden="true" focusable="false" style="transform:rotate(2deg)"><use href="#caf-lamp" x="0" y="0" width="64" height="130"/></svg>
@@ -2066,6 +2099,57 @@ document.querySelectorAll('[data-yt]').forEach(f=>{
   f.querySelector('.yt-art').addEventListener('click',()=>play(f));
 });
 document.addEventListener('yt-stop',()=>{if(cur)stop(cur)});
+})();
+(()=>{
+const root=document.querySelector('[data-cw]');if(!root)return;
+const track=root.querySelector('.cw-track'),cards=[...track.children].filter(k=>k.classList.contains('ws'));
+const nums=[...root.querySelectorAll('.cw-num')],btns=[...root.querySelectorAll('.cw-btn')],live=root.querySelector('[data-cw-live]');
+if(!cards.length)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let cur=-1,lock=false,tries=0,timer=0,committed='';
+const idAt=i=>cards[i].id;
+const leftOf=i=>cards[i].offsetLeft-(track.clientWidth-cards[i].offsetWidth)/2;
+const nearest=()=>{const c=track.scrollLeft+track.clientWidth/2;let b=0,d=Infinity;cards.forEach((k,i)=>{const x=Math.abs(k.offsetLeft+k.offsetWidth/2-c);if(x<d){d=x;b=i}});return b};
+const fromHash=()=>cards.findIndex(k=>k.id===decodeURIComponent(location.hash.slice(1)));
+function setCur(i){
+  if(i===cur)return;
+  const first=cur<0;cur=i;
+  const a=document.activeElement;
+  if(!first)document.dispatchEvent(new Event('yt-stop'));
+  cards.forEach((k,j)=>{k.classList.toggle('is-cur',j===i);const x=k.querySelector('.cw-in');if(x)x.inert=j!==i});
+  if(a&&a!==track&&track.contains(a)&&!cards[i].contains(a))track.focus({preventScroll:true});
+  nums.forEach((n,j)=>{if(j===i)n.setAttribute('aria-current','true');else n.removeAttribute('aria-current')});
+  btns.forEach(b=>b.setAttribute('aria-disabled',String((+b.dataset.dir<0&&i===0)||(+b.dataset.dir>0&&i===cards.length-1))));
+  if(live)live.textContent=(i+1)+' / '+cards.length+' '+(nums[i]?nums[i].textContent.replace(/^\s*\d+\s*/,''):'');
+}
+const arm=()=>{clearTimeout(timer);timer=setTimeout(settle,140)};
+function push(i){const id=idAt(i);if(id===committed)return;committed=id;if(decodeURIComponent(location.hash.slice(1))!==id)history.pushState(null,'','#'+id)}
+// スクロールが止まった位置で決める。滑らせている途中（まだ動き出す前を含む）は目的のカードを保つ。つかんだら（touch / wheel）手動に戻す
+function settle(){
+  if(lock&&++tries<20&&Math.abs(track.scrollLeft-leftOf(cur))>2){arm();return}
+  lock=false;const n=nearest();setCur(n);push(n);
+}
+const free=()=>{lock=false};
+['touchstart','wheel'].forEach(t=>track.addEventListener(t,free,{passive:true}));
+function goTo(i,pushIt){
+  i=Math.max(0,Math.min(cards.length-1,i));
+  lock=true;tries=0;setCur(i);
+  track.scrollTo({left:leftOf(i),behavior:reduce.matches?'auto':'smooth'});
+  if(pushIt)push(i);else committed=idAt(i);
+  arm();
+}
+track.addEventListener('scroll',()=>{if(!lock)setCur(nearest());arm()},{passive:true});
+nums.forEach((n,i)=>n.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();goTo(i,true)}));
+btns.forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-disabled')!=='true')goTo(cur+(+b.dataset.dir),true)}));
+track.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.ws'),i=cards.indexOf(k);if(i<0||i===cur)return;e.preventDefault();e.stopPropagation();goTo(i,true)},true);
+root.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.key==='ArrowLeft')goTo(cur-1,true);else if(e.key==='ArrowRight')goTo(cur+1,true);else return;
+  e.preventDefault();
+});
+addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)goTo(i,false);else if(!location.hash)goTo(0,false)});
+addEventListener('resize',()=>{track.scrollTo({left:leftOf(cur),behavior:'auto'})});
+const i0=Math.max(0,fromHash());committed=idAt(i0);setCur(i0);track.scrollLeft=leftOf(i0);
 })();</script>
 <script>(()=>{
 const root=document.documentElement,intro=document.getElementById('intro'),page=document.getElementById('page'),skip=document.getElementById('intro-skip');

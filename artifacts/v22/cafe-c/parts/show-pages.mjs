@@ -3,7 +3,8 @@
 import { sectionData } from '../../shared/showcase.mjs';
 import { sxMain } from './sx-page.mjs';
 
+const SHORT = { song: '歌', voice: 'ボイス', drama: '朗読' }; // 番号の横に出す短い名前
 export const showPages = ['song', 'voice', 'drama'].map((key) => {
   const d = sectionData(key);
-  return { key, label: d.label, main: () => sxMain({ key, label: d.label, hero: d.hero, channel: d.channel }) };
+  return { key, label: d.label, short: SHORT[key], main: () => sxMain({ key, label: d.label, hero: d.hero, channel: d.channel }) };
 });
