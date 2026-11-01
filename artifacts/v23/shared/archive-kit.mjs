@@ -8,6 +8,10 @@
 //   engineJS                … タブ／小カテゴリー／検索／直リンク #cat-sub ／「すべて見る」／横スクロールの矢印
 import { categories, works, featured, channels } from './data.mjs';
 import { figureDataURL } from '../../v22/shared/kit.mjs';
+import fs from 'node:fs';
+
+// 再生リストの本数（tools/collect-playlists.mjs が作る。無ければ本数は出さない）
+const PL = (() => { try { const j = JSON.parse(fs.readFileSync(new URL('./playlists.json', import.meta.url), 'utf8')); return Object.fromEntries([...(j.main || []), ...(j.voice || [])].map((p) => [p.id, p])); } catch { return {}; } })();
 
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -44,6 +48,20 @@ export const featuredItems = () => featured.map((f) => {
   return { ...it, lead: f.lead || it.note };
 });
 export const moreOf = (cat) => (cat.more ? channels[cat.more] : null);
+/** 小カテゴリーの先頭 n 本だけ（残りは YouTube の「すべて見る」へ） */
+export const groupsLimited = (catKey, n) => groupsOf(catKey).map((g) => ({ ...g, items: g.items.slice(0, n) }));
+/** 小カテゴリーの「すべて見る」の行き先：再生リストなら本数つき、チャンネルのタブ・検索なら本数なし、無ければ null */
+export function subMore(sub) {
+  if (sub.list) { const p = PL[sub.list]; return { href: `https://www.youtube.com/playlist?list=${sub.list}`, count: p && Number.isFinite(p.count) ? p.count : null }; }
+  if (sub.href) return { href: sub.href, count: null };
+  return null;
+}
+/** 「〇〇をすべて見る（n本）↗」。YouTube へ（新しいタブ） */
+export function subMoreLink(sub, cls = 'asm', { short = false } = {}) {
+  const m = subMore(sub);
+  if (!m) return '';
+  return `<a class="${cls}" href="${esc(m.href)}" ${ext} data-sub-more>${icon('play-yt')}<span>${short ? '' : esc(sub.label) + 'を'}すべて見る${m.count ? `<span class="asm-n">（${m.count}本）</span>` : ''}</span>${extIcon}</a>`;
+}
 
 // ---------------------------------------------------------------- 部品
 const ICONS = {
@@ -56,6 +74,7 @@ const ICONS = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   left: '<path d="M14.5 5l-7 7 7 7"/>',
   right: '<path d="M9.5 5l7 7-7 7"/>',
+  'play-yt': '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>',
 };
 export const icon = (name, cls = '') => `<svg class="arc-ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
@@ -142,6 +161,10 @@ ${flavorCSS}
 .acr a{color:inherit;font-weight:700;text-underline-offset:3px;min-height:24px}
 .amore{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:var(--cocoa);font:700 17px/1.4 var(--f-body);text-underline-offset:4px}
 .amore:hover{color:#b8334b}
+.asm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:var(--cocoa);font:700 17px/1.4 var(--f-body);text-underline-offset:4px}
+.asm .arc-ic{width:22px;height:22px;color:#c8364f}
+.asm-n{font-weight:500;color:#6b4a3c}
+.asm:hover{color:#b8334b}
 @media (prefers-reduced-motion:reduce){[data-arc] *,#pick *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 `;
 
@@ -206,7 +229,7 @@ function render(){
   const label=q?'「'+st.q.trim()+'」':(pl?pl.dataset.label:'')+(gl?'・'+gl.dataset.label:'');
   root.querySelectorAll('[data-cur]').forEach(e=>{e.textContent=label});
   root.dataset.cat=st.cat;root.dataset.sub=st.sub;root.classList.toggle('is-search',!!q);
-  if(live&&!first)live.textContent=label+' '+total+'件';first=false;
+  if(live&&!first)live.textContent=q?label+' '+total+'件':label;first=false;
   if(tablist){const on=tabs.find(t=>t.classList.contains('is-in'));if(on&&tablist.scrollWidth>tablist.clientWidth+2){tablist.scrollLeft=on.offsetLeft-(tablist.clientWidth-on.offsetWidth)/2}}
   updScrollers();
 }

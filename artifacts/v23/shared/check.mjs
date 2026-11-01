@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { items, categories, featuredItems } from './archive-kit.mjs';
+import { categories, featuredItems, groupsLimited, subMore } from './archive-kit.mjs';
 
 const pat = process.argv[2];
 if (!pat) { console.error('usage: check.mjs <pattern>'); process.exit(2); }
@@ -27,19 +27,21 @@ async function open(width, hash = '', js = true) {
 }
 const vis = (p, sel) => p.$$eval(sel, (es) => es.filter((e) => e.offsetParent !== null || getComputedStyle(e).position === 'fixed').length);
 
+const LIMIT = { 'menu-a': 4, 'case-b': 6, 'order-c': 4 }[pat];
+const items = categories.flatMap((c) => groupsLimited(c.key, LIMIT).flatMap((g) => g.items));
 const videos = items.filter((i) => !i.illust);
 const illusts = items.filter((i) => i.illust);
 const mode = pat === 'case-b' ? 'scroll' : 'filter';
-const preview = { 'menu-a': 4, 'case-b': 0, 'order-c': 3 }[pat];
+
 
 for (const W of [1440, 390]) {
   console.log(`\n== ${pat} @${W}`);
   const { p, ctx, errors, thumbs } = await open(W);
   // 1. 作品の過不足とリンク
   const data = await p.$$eval('[data-item]', (es) => es.map((e) => { const a = e.querySelector('a[href*="youtube.com"]'); return { a: a && a.href, t: a && a.target, r: a && a.rel, credit: !!e.querySelector('.acr') }; }));
-  ok(data.length === items.length, `作品の数 ${data.length} = data.mjs ${items.length}`);
+  ok(data.length === items.length, `作品の数 ${data.length} = 各小カテゴリー先頭 ${LIMIT} 本の合計 ${items.length}`);
   const hrefs = new Set(data.map((d) => d.a).filter(Boolean));
-  ok(videos.every((v) => hrefs.has(v.href)), 'data.mjs のすべての動画が YouTube へのリンク');
+  ok(videos.every((v) => hrefs.has(v.href)), '載せた動画はすべて YouTube へのリンク');
   ok(data.filter((d) => d.a).every((d) => d.t === '_blank' && /noopener/.test(d.r)), 'YouTube のリンクは新しいタブ（noopener）');
   ok(data.filter((d) => d.credit).length === illusts.length, `イラスト ${illusts.length} 点すべてにクレジット`);
   const fe = await p.$$eval('#pick a[href*="youtube.com"]', (as) => [...new Set(as.map((a) => a.href))]);
@@ -66,16 +68,14 @@ for (const W of [1440, 390]) {
   await p.evaluate(() => scrollTo(0, document.querySelector('#archive').offsetTop)); await p.waitForTimeout(400);
   const leaked = hiddenIds.filter((id) => thumbs.has(id));
   ok(leaked.length === 0, `開いていないタブのサムネイルを取りに行かない${leaked.length ? '：' + leaked.length + ' 枚' : ''}`);
-  // 4. 「すべて」の先頭 N 件と「すべて見る」
-  if (preview) {
-    const g = await p.$$eval(`[data-panel="${first}"] [data-group]`, (gs, n) => gs.map((g) => ({ k: g.dataset.group, vis: [...g.querySelectorAll('[data-item]')].filter((e) => e.offsetParent).length, all: g.querySelectorAll('[data-item]').length, more: !!(g.querySelector('[data-more]') && g.querySelector('[data-more]').offsetParent) })), preview);
-    ok(g.every((x) => x.vis === Math.min(x.all, preview) && x.more === x.all > preview), `「すべて」は小カテゴリーごとに先頭 ${preview} 件＋すべて見る`);
-    const big = g.find((x) => x.all > preview);
-    await p.click(`[data-group="${big.k}"] [data-more]`); await p.waitForTimeout(300);
-    const after = await p.$$eval(`[data-panel="${first}"] [data-group]`, (gs) => gs.filter((g) => g.offsetParent).map((g) => [g.dataset.group, [...g.querySelectorAll('[data-item]')].filter((e) => e.offsetParent).length]));
-    ok(after.length === 1 && after[0][0] === big.k && after[0][1] === big.all, `「すべて見る」で ${big.k} の ${big.all} 件だけ`);
-    ok(await p.evaluate(() => location.hash) === '#' + big.k, 'URL が #' + big.k);
-  }
+  // 4. 各小カテゴリーは先頭 LIMIT 本まで。「すべて見る」は YouTube へ（再生リストなら本数つき、それ以外は本数なし、行き先が無ければ出さない）
+  const gs = await p.$$eval('[data-group]', (gs) => gs.map((g) => { const a = g.querySelector('[data-sub-more]'); return { k: g.dataset.group, n: g.querySelectorAll('[data-item]').length, href: a && a.href, t: a && a.target, txt: a && a.textContent }; }));
+  const exp = categories.flatMap((c) => c.subs.map((s) => ({ k: `${c.key}-${s.key}`, m: subMore(s) })));
+  ok(gs.every((g) => g.n <= LIMIT), `各小カテゴリーは ${LIMIT} 本まで`);
+  const bad = exp.filter(({ k, m }) => { const g = gs.find((x) => x.k === k); if (!g) return false; if (!m) return !!g.href; return g.href !== m.href || g.t !== '_blank' || (m.count ? !g.txt.includes(`（${m.count}本）`) : /本）/.test(g.txt)); });
+  ok(bad.length === 0, `「すべて見る」の行き先と本数（再生リストだけ本数）${bad.length ? '：' + bad.map((b) => b.k).join(', ') : ''}`);
+  const cnt = await p.evaluate(() => [...document.querySelectorAll('#archive *')].filter((e) => e.offsetParent && e.children.length === 0 && /\d+\s*件/.test(e.textContent)).map((e) => e.textContent.trim()));
+  ok(cnt.length === 0, `アーカイブに件数の表示なし${cnt.length ? '：' + cnt.slice(0, 3).join(' / ') : ''}`);
   // 5. タブ（大カテゴリー）の切り替え
   const goSel = (k) => (pat === 'order-c' ? `.oc-cats [data-go="${k}"]` : `[data-tablist] [data-go="${k}"]`);
   await p.click(goSel('career')); await p.waitForTimeout(500);

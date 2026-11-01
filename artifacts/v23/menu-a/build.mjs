@@ -4,10 +4,10 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, write, heading, deco } from '../shared/base.mjs';
-import { categories, groupsOf, itemsOf, featuredItems, thumb, illustArt, creditLine, icon, extIcon, esc, ext, aria, moreLink } from '../shared/archive-kit.mjs';
+import { categories, groupsLimited, subMoreLink, featuredItems, thumb, illustArt, creditLine, icon, extIcon, esc, ext, aria, moreLink } from '../shared/archive-kit.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const PREVIEW = 4;
+const LIMIT = 4; // 各小カテゴリーに出す数（残りは YouTube の「すべて見る」へ）
 
 // ---------------------------------------------------------------- 本日のおすすめ
 const catLine = (it) => `<p class="pk-cats"><span class="pk-cat">${icon(it.cat.icon)}<span>${it.cat.label}</span></span><span class="pk-sub">${it.sub.label}</span></p>`;
@@ -57,21 +57,19 @@ function card(it) {
 }
 
 function panel(cat) {
-  const groups = groupsOf(cat.key);
-  const total = itemsOf(cat.key).length;
-  const chips = [`<a class="ab-chip" href="#${cat.key}" data-go="${cat.key}">すべて<span class="ab-cn">${total}</span></a>`,
-    ...groups.map((g) => `<a class="ab-chip" href="#${cat.key}-${g.sub.key}" data-go="${cat.key}-${g.sub.key}">${g.sub.label}<span class="ab-cn">${g.items.length}</span></a>`)].join('');
+  const groups = groupsLimited(cat.key, LIMIT);
+  const chips = [`<a class="ab-chip" href="#${cat.key}" data-go="${cat.key}">すべて</a>`,
+    ...groups.map((g) => `<a class="ab-chip" href="#${cat.key}-${g.sub.key}" data-go="${cat.key}-${g.sub.key}">${g.sub.label}</a>`)].join('');
   const body = groups.map((g) => `<section class="ab-group" id="${cat.key}-${g.sub.key}" data-group="${cat.key}-${g.sub.key}" data-label="${g.sub.label}">
-  <h4 class="ab-gh"><span>${g.sub.label}</span><span class="ab-gn">${g.items.length}件</span></h4>
+  <h4 class="ab-gh"><span>${g.sub.label}</span></h4>
   <ul class="ab-grid${cat.key === 'illust' ? ' is-il' : ''}">
 ${g.items.map(card).join('\n')}
   </ul>
-  <p class="ab-more-w"><a class="ab-more" href="#${cat.key}-${g.sub.key}" data-go="${cat.key}-${g.sub.key}" data-more hidden><span>${g.sub.label}をすべて見る（${g.items.length}）</span>${icon('right')}</a></p>
+  ${subMoreLink(g.sub) ? `<p class="ab-more-w">${subMoreLink(g.sub)}</p>` : ''}
 </section>`).join('\n');
   return `<div class="ab-panel" id="${cat.key}" data-panel="${cat.key}" data-label="${cat.label}" data-flavor="${cat.flavor}">
   <div class="ab-head">
     <h3 class="ab-h">${icon(cat.icon)}<span>${cat.label}</span></h3>
-    <p class="ab-total"><span data-count>${total}</span>件</p>
     ${moreLink(cat, 'amore ab-yt')}
   </div>
   <nav class="ab-chips" aria-label="${cat.label}の小カテゴリー">${chips}</nav>
@@ -81,7 +79,7 @@ ${body}
 
 function archive() {
   const tabs = categories.map((c) => `<a class="ab-tab" href="#${c.key}" data-go="${c.key}" data-flavor="${c.flavor}">${icon(c.icon)}<span class="ab-tl">${c.label}</span><span class="ab-ts">${c.short}</span></a>`).join('');
-  return `<section id="archive" class="ab" data-arc='{"preview":${PREVIEW},"tabs":true}'>
+  return `<section id="archive" class="ab" data-arc='{"tabs":true}'>
 <div class="cw">
 ${heading('作品アーカイブ')}
 <div class="ab-book" data-arc-top>

@@ -4,10 +4,10 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, write, deco } from '../shared/base.mjs';
-import { categories, groupsOf, itemsOf, featuredItems, thumb, illustArt, creditLine, icon, extIcon, esc, ext, aria, moreLink } from '../shared/archive-kit.mjs';
+import { categories, groupsLimited, subMoreLink, featuredItems, thumb, illustArt, creditLine, icon, extIcon, esc, ext, aria, moreLink } from '../shared/archive-kit.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const PREVIEW = 3;
+const LIMIT = 4; // 各小カテゴリーに出す数（残りは YouTube の「すべて見る」へ）
 
 // ---------------------------------------------------------------- 本日のおすすめ（黒板の前の 4 品）
 function pick() {
@@ -52,16 +52,16 @@ function row(it) {
 }
 
 function panel(cat) {
-  const groups = groupsOf(cat.key);
+  const groups = groupsLimited(cat.key, LIMIT);
   const body = groups.map((g) => `<section class="oc-group" id="${cat.key}-${g.sub.key}" data-group="${cat.key}-${g.sub.key}" data-label="${g.sub.label}">
-  <h4 class="oc-gh"><span>${g.sub.label}</span><span class="oc-gn">${g.items.length}件</span></h4>
+  <h4 class="oc-gh"><span>${g.sub.label}</span></h4>
   <ol class="oc-list">
 ${g.items.map(row).join('\n')}
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#${cat.key}-${g.sub.key}" data-go="${cat.key}-${g.sub.key}" data-more hidden><span>${g.sub.label}をすべて見る（${g.items.length}）</span>${icon('right')}</a></p>
+  ${subMoreLink(g.sub) ? `<p class="oc-more-w">${subMoreLink(g.sub)}</p>` : ''}
 </section>`).join('\n');
   return `<div class="oc-panel" id="${cat.key}" data-panel="${cat.key}" data-label="${cat.label}" data-flavor="${cat.flavor}">
-  <h3 class="oc-ph">${icon(cat.icon)}<span>${cat.label}</span><span class="oc-pn">${itemsOf(cat.key).length}件</span></h3>
+  <h3 class="oc-ph">${icon(cat.icon)}<span>${cat.label}</span></h3>
   <nav class="oc-mchips" aria-label="${cat.label}の小カテゴリー"><a class="oc-mc" href="#${cat.key}" data-go="${cat.key}">すべて</a>${groups.map((g) => `<a class="oc-mc" href="#${cat.key}-${g.sub.key}" data-go="${cat.key}-${g.sub.key}">${g.sub.label}</a>`).join('')}</nav>
 ${body}
   <p class="oc-yt">${moreLink(cat)}</p>
@@ -70,8 +70,8 @@ ${body}
 
 function board() {
   const list = categories.map((c) => {
-    const subs = groupsOf(c.key).map((g) => `<li><a class="oc-sl" href="#${c.key}-${g.sub.key}" data-go="${c.key}-${g.sub.key}"><span>${g.sub.label}</span><span class="oc-n2">${g.items.length}</span></a></li>`).join('');
-    return `<li class="oc-c" data-flavor="${c.flavor}"><a class="oc-cl" href="#${c.key}" data-go="${c.key}">${icon(c.icon)}<span class="oc-cll">${c.label}</span><span class="oc-cls">${c.short}</span><span class="oc-n2">${itemsOf(c.key).length}</span></a>
+    const subs = groupsLimited(c.key, LIMIT).map((g) => `<li><a class="oc-sl" href="#${c.key}-${g.sub.key}" data-go="${c.key}-${g.sub.key}"><span>${g.sub.label}</span></a></li>`).join('');
+    return `<li class="oc-c" data-flavor="${c.flavor}"><a class="oc-cl" href="#${c.key}" data-go="${c.key}">${icon(c.icon)}<span class="oc-cll">${c.label}</span><span class="oc-cls">${c.short}</span></a>
       <ul class="oc-subs">${subs}</ul></li>`;
   }).join('\n');
   return `<aside class="oc-side">
@@ -86,7 +86,7 @@ ${list}
 }
 
 function archive() {
-  return `<section id="archive" class="oc" data-arc='{"preview":${PREVIEW},"subMode":"filter","tabs":false}'>
+  return `<section id="archive" class="oc" data-arc='{"subMode":"filter","tabs":false}'>
 <div class="cw">
 <h2 class="oc-h">${deco('caf-paw', 'title-paw-l', { cls: 'hdp', rot: -14 })}<span>作品アーカイブ</span>${deco('caf-paw', 'title-paw-r', { cls: 'hdp', rot: 14 })}</h2>
 <div class="oc-wrap" data-arc-top>
@@ -98,9 +98,9 @@ ${board()}
       <input id="oc-q" type="search" data-q placeholder="曲名・ゲーム名・企業名などでさがす" autocomplete="off" enterkeyhint="search">
       <button class="oc-qx" type="button" data-q-clear hidden aria-label="検索をやめる">${icon('close')}</button>
     </form>
-    <div class="oc-status"><p class="oc-cur"><span data-cur>${categories[0].label}</span><span class="oc-cnt"><span data-count>${itemsOf(categories[0].key).length}</span>件</span></p></div>
+    <div class="oc-status"><p class="oc-cur"><span data-cur>${categories[0].label}</span></p></div>
     <p class="sr-only" data-live aria-live="polite"></p>
-    <div class="oc-empty" data-empty hidden><p>見つかりませんでした。</p><button class="oc-reset" type="button" data-q-clear>検索をやめる</button></div>
+    <div class="oc-empty" data-empty hidden><p>このページには見つかりませんでした。</p><div class="oc-empty-b"><a class="asm" data-yt-q href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/search" target="_blank" rel="noopener noreferrer">${icon('play-yt')}<span>YouTubeのチャンネル内でさがす</span>${extIcon}</a><button class="oc-reset" type="button" data-q-clear>検索をやめる</button></div></div>
     <div class="oc-slip">
 ${categories.map(panel).join('\n')}
     </div>
@@ -181,7 +181,8 @@ const css = String.raw`
 .oc-cnt{font:700 17px/1 var(--f-body);color:#6b4a3c}
 .oc-cnt span{font-size:24px;color:var(--cocoa);margin-right:2px}
 .oc-empty{margin-top:24px;padding:40px 24px;text-align:center;background:#fff;border:2.5px dashed rgba(90,58,44,.4);border-radius:12px;font:500 17px/1.8 var(--f-body)}
-.oc-reset{min-height:48px;margin-top:16px;padding:0 24px;border:var(--line);border-radius:999px;background:var(--strawberry);color:#fff;font:700 17px/1 var(--f-body);cursor:pointer;box-shadow:0 4px 0 var(--cocoa)}
+.oc-empty-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin-top:16px}
+.oc-reset{min-height:48px;padding:0 24px;border:var(--line);border-radius:999px;background:var(--strawberry);color:#fff;font:700 17px/1 var(--f-body);cursor:pointer;box-shadow:0 4px 0 var(--cocoa)}
 .oc-panel+.oc-panel{margin-top:64px}
 .arc-on:not(.is-search) .oc-panel+.oc-panel{margin-top:0}
 .oc-ph{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding-bottom:12px;border-bottom:2.5px solid var(--cocoa);font:500 28px/1.4 var(--f-head);color:var(--cocoa)}
@@ -270,7 +271,8 @@ a.oc-a:hover .oc-t{color:#b8334b}
 
 // スマホ：上に付いてくる帯の中で、選んだ大カテゴリーを見える位置に寄せる
 const js = String.raw`(()=>{const ul=document.querySelector('.oc-cats');if(!ul)return;const f=()=>{const on=ul.querySelector('.oc-cl.is-in');if(on&&ul.scrollWidth>ul.clientWidth+2){const li=on.parentElement;ul.scrollLeft=li.offsetLeft-(ul.clientWidth-li.offsetWidth)/2}};
-new MutationObserver(f).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});f()})();`;
+new MutationObserver(f).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});f();
+const q=document.querySelector('[data-q]'),a=document.querySelector('[data-yt-q]');if(q&&a){const base=a.href;q.addEventListener('input',()=>{a.href=base+(q.value.trim()?'?query='+encodeURIComponent(q.value.trim()):'')})}})();`;
 
 const html = page({ pick: pick(), archive: archive(), css, js });
 await write(here, html);

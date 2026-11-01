@@ -887,6 +887,10 @@ details:not([open])>:not(summary){display:none}
 .acr a{color:inherit;font-weight:700;text-underline-offset:3px;min-height:24px}
 .amore{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:var(--cocoa);font:700 17px/1.4 var(--f-body);text-underline-offset:4px}
 .amore:hover{color:#b8334b}
+.asm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:var(--cocoa);font:700 17px/1.4 var(--f-body);text-underline-offset:4px}
+.asm .arc-ic{width:22px;height:22px;color:#c8364f}
+.asm-n{font-weight:500;color:#6b4a3c}
+.asm:hover{color:#b8334b}
 @media (prefers-reduced-motion:reduce){[data-arc] *,#pick *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 
@@ -971,7 +975,8 @@ details:not([open])>:not(summary){display:none}
 .oc-cnt{font:700 17px/1 var(--f-body);color:#6b4a3c}
 .oc-cnt span{font-size:24px;color:var(--cocoa);margin-right:2px}
 .oc-empty{margin-top:24px;padding:40px 24px;text-align:center;background:#fff;border:2.5px dashed rgba(90,58,44,.4);border-radius:12px;font:500 17px/1.8 var(--f-body)}
-.oc-reset{min-height:48px;margin-top:16px;padding:0 24px;border:var(--line);border-radius:999px;background:var(--strawberry);color:#fff;font:700 17px/1 var(--f-body);cursor:pointer;box-shadow:0 4px 0 var(--cocoa)}
+.oc-empty-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin-top:16px}
+.oc-reset{min-height:48px;padding:0 24px;border:var(--line);border-radius:999px;background:var(--strawberry);color:#fff;font:700 17px/1 var(--f-body);cursor:pointer;box-shadow:0 4px 0 var(--cocoa)}
 .oc-panel+.oc-panel{margin-top:64px}
 .arc-on:not(.is-search) .oc-panel+.oc-panel{margin-top:0}
 .oc-ph{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding-bottom:12px;border-bottom:2.5px solid var(--cocoa);font:500 28px/1.4 var(--f-head);color:var(--cocoa)}
@@ -1859,7 +1864,7 @@ a.oc-a:hover .oc-t{color:#b8334b}
 </div>
 </div>
 </section>
-<section id="archive" class="oc" data-arc='{"preview":3,"subMode":"filter","tabs":false}'>
+<section id="archive" class="oc" data-arc='{"subMode":"filter","tabs":false}'>
 <div class="cw">
 <h2 class="oc-h"><svg class="d hdp" viewBox="0 0 40 40" data-decor data-name="title-paw-l" aria-hidden="true" focusable="false" style="transform:rotate(-14deg)"><use href="#caf-paw" x="0" y="0" width="40" height="40"/></svg><span>作品アーカイブ</span><svg class="d hdp" viewBox="0 0 40 40" data-decor data-name="title-paw-r" aria-hidden="true" focusable="false" style="transform:rotate(14deg)"><use href="#caf-paw" x="0" y="0" width="40" height="40"/></svg></h2>
 <div class="oc-wrap" data-arc-top>
@@ -1867,16 +1872,16 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <div class="oc-board">
     <p class="oc-bt" aria-hidden="true">おしながき</p>
     <nav aria-label="作品のカテゴリー"><ul class="oc-cats">
-<li class="oc-c" data-flavor="berry"><a class="oc-cl" href="#music" data-go="music"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span class="oc-cll">音楽・音声作品</span><span class="oc-cls">音楽・音声</span><span class="oc-n2">19</span></a>
-      <ul class="oc-subs"><li><a class="oc-sl" href="#music-cover" data-go="music-cover"><span>歌ってみた</span><span class="oc-n2">6</span></a></li><li><a class="oc-sl" href="#music-situation" data-go="music-situation"><span><span class="kw">シチュエーションボイス</span></span><span class="oc-n2">10</span></a></li><li><a class="oc-sl" href="#music-reading" data-go="music-reading"><span>朗読</span><span class="oc-n2">3</span></a></li></ul></li>
-<li class="oc-c" data-flavor="mint"><a class="oc-cl" href="#stream" data-go="stream"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span class="oc-cll">配信アーカイブ</span><span class="oc-cls">配信アーカイブ</span><span class="oc-n2">26</span></a>
-      <ul class="oc-subs"><li><a class="oc-sl" href="#stream-game" data-go="stream-game"><span>ゲーム実況</span><span class="oc-n2">8</span></a></li><li><a class="oc-sl" href="#stream-utawaku" data-go="stream-utawaku"><span>歌枠</span><span class="oc-n2">5</span></a></li><li><a class="oc-sl" href="#stream-serifu" data-go="stream-serifu"><span>セリフ枠</span><span class="oc-n2">4</span></a></li><li><a class="oc-sl" href="#stream-talk" data-go="stream-talk"><span>雑談</span><span class="oc-n2">5</span></a></li><li><a class="oc-sl" href="#stream-project" data-go="stream-project"><span>企画配信</span><span class="oc-n2">4</span></a></li></ul></li>
-<li class="oc-c" data-flavor="custard"><a class="oc-cl" href="#video" data-go="video"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span class="oc-cll">動画コンテンツ</span><span class="oc-cls">動画</span><span class="oc-n2">18</span></a>
-      <ul class="oc-subs"><li><a class="oc-sl" href="#video-voiceclip" data-go="video-voiceclip"><span>ボイス動画</span><span class="oc-n2">5</span></a></li><li><a class="oc-sl" href="#video-clip" data-go="video-clip"><span>切り抜き</span><span class="oc-n2">5</span></a></li><li><a class="oc-sl" href="#video-vlog" data-go="video-vlog"><span>Vlog</span><span class="oc-n2">3</span></a></li><li><a class="oc-sl" href="#video-planned" data-go="video-planned"><span>企画動画</span><span class="oc-n2">5</span></a></li></ul></li>
-<li class="oc-c" data-flavor="blueberry"><a class="oc-cl" href="#illust" data-go="illust"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span class="oc-cll">イラストギャラリー</span><span class="oc-cls">イラスト</span><span class="oc-n2">6</span></a>
-      <ul class="oc-subs"><li><a class="oc-sl" href="#illust-single" data-go="illust-single"><span>一枚絵</span><span class="oc-n2">2</span></a></li><li><a class="oc-sl" href="#illust-sd" data-go="illust-sd"><span>SDイラスト</span><span class="oc-n2">2</span></a></li><li><a class="oc-sl" href="#illust-season" data-go="illust-season"><span>季節・イベントイラスト</span><span class="oc-n2">2</span></a></li></ul></li>
-<li class="oc-c" data-flavor="choco"><a class="oc-cl" href="#career" data-go="career"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span class="oc-cll">活動・案件実績</span><span class="oc-cls">活動・案件実績</span><span class="oc-n2">20</span></a>
-      <ul class="oc-subs"><li><a class="oc-sl" href="#career-pr" data-go="career-pr"><span>企業案件</span><span class="oc-n2">12</span></a></li><li><a class="oc-sl" href="#career-event" data-go="career-event"><span>イベント出演</span><span class="oc-n2">3</span></a></li><li><a class="oc-sl" href="#career-collab" data-go="career-collab"><span>コラボ実績</span><span class="oc-n2">5</span></a></li></ul></li>
+<li class="oc-c" data-flavor="berry"><a class="oc-cl" href="#music" data-go="music"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span class="oc-cll">音楽・音声作品</span><span class="oc-cls">音楽・音声</span></a>
+      <ul class="oc-subs"><li><a class="oc-sl" href="#music-cover" data-go="music-cover"><span>歌ってみた</span></a></li><li><a class="oc-sl" href="#music-situation" data-go="music-situation"><span><span class="kw">シチュエーションボイス</span></span></a></li><li><a class="oc-sl" href="#music-reading" data-go="music-reading"><span>朗読</span></a></li></ul></li>
+<li class="oc-c" data-flavor="mint"><a class="oc-cl" href="#stream" data-go="stream"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span class="oc-cll">配信アーカイブ</span><span class="oc-cls">配信アーカイブ</span></a>
+      <ul class="oc-subs"><li><a class="oc-sl" href="#stream-game" data-go="stream-game"><span>ゲーム実況</span></a></li><li><a class="oc-sl" href="#stream-utawaku" data-go="stream-utawaku"><span>歌枠</span></a></li><li><a class="oc-sl" href="#stream-serifu" data-go="stream-serifu"><span>セリフ枠</span></a></li><li><a class="oc-sl" href="#stream-talk" data-go="stream-talk"><span>雑談</span></a></li><li><a class="oc-sl" href="#stream-project" data-go="stream-project"><span>企画配信</span></a></li></ul></li>
+<li class="oc-c" data-flavor="custard"><a class="oc-cl" href="#video" data-go="video"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span class="oc-cll">動画コンテンツ</span><span class="oc-cls">動画</span></a>
+      <ul class="oc-subs"><li><a class="oc-sl" href="#video-voiceclip" data-go="video-voiceclip"><span>ボイス動画</span></a></li><li><a class="oc-sl" href="#video-clip" data-go="video-clip"><span>切り抜き</span></a></li><li><a class="oc-sl" href="#video-vlog" data-go="video-vlog"><span>Vlog</span></a></li><li><a class="oc-sl" href="#video-planned" data-go="video-planned"><span>企画動画</span></a></li></ul></li>
+<li class="oc-c" data-flavor="blueberry"><a class="oc-cl" href="#illust" data-go="illust"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span class="oc-cll">イラストギャラリー</span><span class="oc-cls">イラスト</span></a>
+      <ul class="oc-subs"><li><a class="oc-sl" href="#illust-single" data-go="illust-single"><span>一枚絵</span></a></li><li><a class="oc-sl" href="#illust-sd" data-go="illust-sd"><span>SDイラスト</span></a></li><li><a class="oc-sl" href="#illust-season" data-go="illust-season"><span>季節・イベントイラスト</span></a></li></ul></li>
+<li class="oc-c" data-flavor="choco"><a class="oc-cl" href="#career" data-go="career"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span class="oc-cll">活動・案件実績</span><span class="oc-cls">活動・案件実績</span></a>
+      <ul class="oc-subs"><li><a class="oc-sl" href="#career-pr" data-go="career-pr"><span>企業案件</span></a></li><li><a class="oc-sl" href="#career-event" data-go="career-event"><span>イベント出演</span></a></li><li><a class="oc-sl" href="#career-collab" data-go="career-collab"><span>コラボ実績</span></a></li></ul></li>
     </ul></nav>
     <svg class="d oc-bcup" viewBox="0 0 56 56" data-decor data-name="board-cup" aria-hidden="true" focusable="false"><use href="#caf-chalk-cup" x="0" y="0" width="56" height="56"/></svg>
   </div>
@@ -1888,15 +1893,15 @@ a.oc-a:hover .oc-t{color:#b8334b}
       <input id="oc-q" type="search" data-q placeholder="曲名・ゲーム名・企業名などでさがす" autocomplete="off" enterkeyhint="search">
       <button class="oc-qx" type="button" data-q-clear hidden aria-label="検索をやめる"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </form>
-    <div class="oc-status"><p class="oc-cur"><span data-cur>音楽・音声作品</span><span class="oc-cnt"><span data-count>19</span>件</span></p></div>
+    <div class="oc-status"><p class="oc-cur"><span data-cur>音楽・音声作品</span></p></div>
     <p class="sr-only" data-live aria-live="polite"></p>
-    <div class="oc-empty" data-empty hidden><p>見つかりませんでした。</p><button class="oc-reset" type="button" data-q-clear>検索をやめる</button></div>
+    <div class="oc-empty" data-empty hidden><p>このページには見つかりませんでした。</p><div class="oc-empty-b"><a class="asm" data-yt-q href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/search" target="_blank" rel="noopener noreferrer"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>YouTubeのチャンネル内でさがす</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="oc-reset" type="button" data-q-clear>検索をやめる</button></div></div>
     <div class="oc-slip">
 <div class="oc-panel" id="music" data-panel="music" data-label="音楽・音声作品" data-flavor="berry">
-  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span>音楽・音声作品</span><span class="oc-pn">19件</span></h3>
+  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span>音楽・音声作品</span></h3>
   <nav class="oc-mchips" aria-label="音楽・音声作品の小カテゴリー"><a class="oc-mc" href="#music" data-go="music">すべて</a><a class="oc-mc" href="#music-cover" data-go="music-cover">歌ってみた</a><a class="oc-mc" href="#music-situation" data-go="music-situation"><span class="kw">シチュエーションボイス</span></a><a class="oc-mc" href="#music-reading" data-go="music-reading">朗読</a></nav>
 <section class="oc-group" id="music-cover" data-group="music-cover" data-label="歌ってみた">
-  <h4 class="oc-gh"><span>歌ってみた</span><span class="oc-gn">6件</span></h4>
+  <h4 class="oc-gh"><span>歌ってみた</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="おじゃま虫 大好きすぎて、君に歌いたくなった。歌声ギャップの歌ってみた。 deco*27 ショート 歌ってみた 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/shorts/15UT1wTy__Q" target="_blank" rel="noopener noreferrer" aria-label="おじゃま虫（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">おじゃま虫</span><img src="https://i.ytimg.com/vi/15UT1wTy__Q/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -1918,21 +1923,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub">歌ってみた</span><span class="oc-tag">#一発撮り</span></span><span class="oc-t clamp2" data-work-title>ピースサイン</span><span class="oc-n clamp2">誰かのヒーローになれますように。一発撮りで歌った元気が出る歌。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="ピエロ(アカペラ) 気持ちを込めて、アカペラの一発撮り。 アカペラ 一発撮り ショート 歌ってみた 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/shorts/Jffx3-jHQz8" target="_blank" rel="noopener noreferrer" aria-label="ピエロ（アカペラ）（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">ピエロ（アカペラ）</span><img src="https://i.ytimg.com/vi/Jffx3-jHQz8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub">歌ってみた</span><span class="oc-tag">#アカペラ</span><span class="oc-tag">#一発撮り</span></span><span class="oc-t clamp2" data-work-title>ピエロ（アカペラ）</span><span class="oc-n clamp2">気持ちを込めて、アカペラの一発撮り。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="ラヴィ(寝起きで一発撮り) 寝起きのまま、一発撮りで歌ってみた。 一発撮り ショート 歌ってみた 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/shorts/p22ZlZbb04o" target="_blank" rel="noopener noreferrer" aria-label="ラヴィ（寝起きで一発撮り）（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">ラヴィ（寝起きで一発撮り）</span><img src="https://i.ytimg.com/vi/p22ZlZbb04o/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub">歌ってみた</span><span class="oc-tag">#一発撮り</span></span><span class="oc-t clamp2" data-work-title>ラヴィ（寝起きで一発撮り）</span><span class="oc-n clamp2">寝起きのまま、一発撮りで歌ってみた。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#music-cover" data-go="music-cover" data-more hidden><span>歌ってみたをすべて見る（6）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4atcy5t4mhT-Aodsa-7FGfWu" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>歌ってみたをすべて見る<span class="asm-n">（6本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="music-situation" data-group="music-situation" data-label="シチュエーションボイス">
-  <h4 class="oc-gh"><span><span class="kw">シチュエーションボイス</span></span><span class="oc-gn">10件</span></h4>
+  <h4 class="oc-gh"><span><span class="kw">シチュエーションボイス</span></span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="雨の日、泣いてた犬耳少女を拾ったら... その涙の奥に“すき”があふれてた。わんこ系彼女のシリーズ。 わんこ系彼女 こてつぼいす シチュエーションボイス 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=q3-bh1oWbyo" target="_blank" rel="noopener noreferrer" aria-label="雨の日、泣いてた犬耳少女を拾ったら…（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">雨の日、泣いてた犬耳少女を拾ったら…</span><img src="https://i.ytimg.com/vi/q3-bh1oWbyo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -1954,41 +1949,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub"><span class="kw">シチュエーションボイス</span></span><span class="oc-tag">#甘ギャル護衛</span><span class="oc-tag">#<span class="kw">こてつぼいす</span></span></span><span class="oc-t clamp2" data-work-title>護衛任務中に恋しても…守り抜ける？</span><span class="oc-n clamp2">甘々×プロ意識のギャップ。甘ギャル護衛シリーズ。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="紅茶の魔法と秘密の約束 特別なサロンで、癒しのティータイム。 魔法 asmr こてつぼいす シチュエーションボイス 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=QMmouClTFgc" target="_blank" rel="noopener noreferrer" aria-label="紅茶の魔法と秘密の約束（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">紅茶の魔法と秘密の約束</span><img src="https://i.ytimg.com/vi/QMmouClTFgc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub"><span class="kw">シチュエーションボイス</span></span><span class="oc-tag">#魔法</span><span class="oc-tag">#ASMR</span></span><span class="oc-t clamp2" data-work-title>紅茶の魔法と秘密の約束</span><span class="oc-n clamp2">特別なサロンで、癒しのティータイム。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="やさしい冒険へ。バッジを集める癒しの物語 眠れない夜に聴く、やさしい冒険のお話。 眠れない夜 こてつぼいす シチュエーションボイス 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=AZkKul9_lFA" target="_blank" rel="noopener noreferrer" aria-label="やさしい冒険へ。バッジを集める癒しの物語（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">やさしい冒険へ。バッジを集める癒しの物語</span><img src="https://i.ytimg.com/vi/AZkKul9_lFA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub"><span class="kw">シチュエーションボイス</span></span><span class="oc-tag">#眠れない夜</span><span class="oc-tag">#<span class="kw">こてつぼいす</span></span></span><span class="oc-t clamp2" data-work-title>やさしい冒険へ。バッジを集める癒しの物語</span><span class="oc-n clamp2">眠れない夜に聴く、やさしい冒険のお話。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="こてつポーション店 耳としっぽが生える、癒しのポーション店。 後輩彼女 asmr こてつぼいす シチュエーションボイス 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=_yZy8of8rXI" target="_blank" rel="noopener noreferrer" aria-label="こてつポーション店（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">こてつポーション店</span><img src="https://i.ytimg.com/vi/_yZy8of8rXI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub"><span class="kw">シチュエーションボイス</span></span><span class="oc-tag">#後輩彼女</span><span class="oc-tag">#ASMR</span></span><span class="oc-t clamp2" data-work-title>こてつポーション店</span><span class="oc-n clamp2">耳としっぽが生える、癒しのポーション店。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間 日常・甘々。なんでもない帰り道の幸せ。 日常 こてつぼいす シチュエーションボイス 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=Z_Lj1o2yLT8" target="_blank" rel="noopener noreferrer" aria-label="スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間</span><img src="https://i.ytimg.com/vi/Z_Lj1o2yLT8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub"><span class="kw">シチュエーションボイス</span></span><span class="oc-tag">#日常</span><span class="oc-tag">#<span class="kw">こてつぼいす</span></span></span><span class="oc-t clamp2" data-work-title>スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間</span><span class="oc-n clamp2">日常・甘々。なんでもない帰り道の幸せ。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="大好きな配信者に攫われて、もう戻れなくなってて... 甘いだけじゃない、ヤンデレのシチュエーションボイス。 ヤンデレ こてつぼいす シチュエーションボイス 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=JraYSPv8agg" target="_blank" rel="noopener noreferrer" aria-label="大好きな配信者に攫われて、もう戻れなくなってて…（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">大好きな配信者に攫われて、もう戻れなくなってて…</span><img src="https://i.ytimg.com/vi/JraYSPv8agg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub"><span class="kw">シチュエーションボイス</span></span><span class="oc-tag">#ヤンデレ</span><span class="oc-tag">#<span class="kw">こてつぼいす</span></span></span><span class="oc-t clamp2" data-work-title>大好きな配信者に攫われて、もう戻れなくなってて…</span><span class="oc-n clamp2">甘いだけじゃない、ヤンデレの<span class="kw">シチュエーションボイス</span>。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="スケジュールも心も、全部こてつが管理するね♡ ヤンデレのシリーズ。こてつがぜんぶ管理します。 ヤンデレ こてつぼいす シチュエーションボイス 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=Rc4pYv_7_M8" target="_blank" rel="noopener noreferrer" aria-label="スケジュールも心も、全部こてつが管理するね♡（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">スケジュールも心も、全部こてつが管理するね♡</span><img src="https://i.ytimg.com/vi/Rc4pYv_7_M8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">音楽・音声</span><span class="oc-sub"><span class="kw">シチュエーションボイス</span></span><span class="oc-tag">#ヤンデレ</span><span class="oc-tag">#<span class="kw">こてつぼいす</span></span></span><span class="oc-t clamp2" data-work-title>スケジュールも心も、全部こてつが管理するね♡</span><span class="oc-n clamp2">ヤンデレのシリーズ。こてつがぜんぶ管理します。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#music-situation" data-go="music-situation" data-more hidden><span><span class="kw">シチュエーションボイス</span>をすべて見る（10）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PLhE7RbwQhiL7efvuLCiKouL7jO4BzRpsc" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span><span class="kw">シチュエーションボイス</span>をすべて見る<span class="asm-n">（32本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="music-reading" data-group="music-reading" data-label="朗読">
-  <h4 class="oc-gh"><span>朗読</span><span class="oc-gn">3件</span></h4>
+  <h4 class="oc-gh"><span>朗読</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="にっこにこで、あなたの絶望ぶっ壊しにきました♡ にっこにこで迫る、ダークなボイスドラマ。 ボイスドラマ こてつぼいす 朗読 音楽・音声作品" data-flavor="berry"><a class="oc-a" href="https://www.youtube.com/watch?v=EkOoxb5VEbg" target="_blank" rel="noopener noreferrer" aria-label="にっこにこで、あなたの絶望ぶっ壊しにきました♡（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">にっこにこで、あなたの絶望ぶっ壊しにきました♡</span><img src="https://i.ytimg.com/vi/EkOoxb5VEbg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2006,15 +1971,15 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#music-reading" data-go="music-reading" data-more hidden><span>朗読をすべて見る（3）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4avbvoS30EBx24r6j6ChCrHY" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>朗読をすべて見る<span class="asm-n">（4本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
   <p class="oc-yt"><a class="amore" href="https://www.youtube.com/@%E4%BB%94%E7%8A%AC%E4%B9%83%E3%81%93%E3%81%A6%E3%81%A4" target="_blank" rel="noopener noreferrer"><span><span class="kw">こてつぼいす</span>でもっと見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 <div class="oc-panel" id="stream" data-panel="stream" data-label="配信アーカイブ" data-flavor="mint">
-  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span>配信アーカイブ</span><span class="oc-pn">26件</span></h3>
+  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span>配信アーカイブ</span></h3>
   <nav class="oc-mchips" aria-label="配信アーカイブの小カテゴリー"><a class="oc-mc" href="#stream" data-go="stream">すべて</a><a class="oc-mc" href="#stream-game" data-go="stream-game">ゲーム実況</a><a class="oc-mc" href="#stream-utawaku" data-go="stream-utawaku">歌枠</a><a class="oc-mc" href="#stream-serifu" data-go="stream-serifu">セリフ枠</a><a class="oc-mc" href="#stream-talk" data-go="stream-talk">雑談</a><a class="oc-mc" href="#stream-project" data-go="stream-project">企画配信</a></nav>
 <section class="oc-group" id="stream-game" data-group="stream-game" data-label="ゲーム実況">
-  <h4 class="oc-gh"><span>ゲーム実況</span><span class="oc-gn">8件</span></h4>
+  <h4 class="oc-gh"><span>ゲーム実況</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="ff14 #20 モグル・モグxii世討滅戦へ!? 新生ストーリーを新キャラで振り返る、まったり実況。 ff14 ゲーム実況 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=A1lmE9079aM" target="_blank" rel="noopener noreferrer" aria-label="FF14 #20 モグル・モグXII世討滅戦へ！？（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">FF14 #20 モグル・モグXII世討滅戦へ！？</span><img src="https://i.ytimg.com/vi/A1lmE9079aM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2036,31 +2001,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">ゲーム実況</span><span class="oc-tag">#My Little Puppy</span></span><span class="oc-t clamp2" data-work-title>My Little Puppy #3</span><span class="oc-n clamp2">虹の橋を渡った犬が、飼い主を迎えに行く感動の物語。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="god eater resurrection #4 4時間プチ耐久 記憶を取り戻せ。うろ覚えの思い出し実況。 ゴッドイーター ゲーム実況 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=eQnorvIfjC4" target="_blank" rel="noopener noreferrer" aria-label="GOD EATER RESURRECTION #4 4時間プチ耐久（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">GOD EATER RESURRECTION #4 4時間プチ耐久</span><img src="https://i.ytimg.com/vi/eQnorvIfjC4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">ゲーム実況</span><span class="oc-tag">#ゴッドイーター</span></span><span class="oc-t clamp2" data-work-title>GOD EATER RESURRECTION #4 4時間プチ耐久</span><span class="oc-n clamp2">記憶を取り戻せ。うろ覚えの思い出し実況。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="モンハンワイルズ 参加型 初心者さん大歓迎。みんなで素材集めと装備作り。 モンハンワイルズ 参加型 ゲーム実況 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=tpUse-LKcc0" target="_blank" rel="noopener noreferrer" aria-label="モンハンワイルズ 参加型（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">モンハンワイルズ 参加型</span><img src="https://i.ytimg.com/vi/tpUse-LKcc0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">ゲーム実況</span><span class="oc-tag">#モンハンワイルズ</span><span class="oc-tag">#参加型</span></span><span class="oc-t clamp2" data-work-title>モンハンワイルズ 参加型</span><span class="oc-n clamp2">初心者さん大歓迎。みんなで素材集めと装備作り。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="ネオアーティファクト #19 完全初見で、ソシャゲのストーリーを楽しむ。 ネオアーティファクト ゲーム実況 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=EROX48LVXQU" target="_blank" rel="noopener noreferrer" aria-label="ネオアーティファクト #19（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">ネオアーティファクト #19</span><img src="https://i.ytimg.com/vi/EROX48LVXQU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">ゲーム実況</span><span class="oc-tag">#ネオアーティファクト</span></span><span class="oc-t clamp2" data-work-title>ネオアーティファクト #19</span><span class="oc-n clamp2">完全初見で、ソシャゲのストーリーを楽しむ。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="fast food simulator ハンバーガーが作れない店員の、ゆる雑談。 fast food simulator ゲーム実況 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=6HuISK362l0" target="_blank" rel="noopener noreferrer" aria-label="Fast Food Simulator（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">Fast Food Simulator</span><img src="https://i.ytimg.com/vi/6HuISK362l0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">ゲーム実況</span><span class="oc-tag">#Fast Food Simulator</span></span><span class="oc-t clamp2" data-work-title>Fast Food Simulator</span><span class="oc-n clamp2">ハンバーガーが作れない店員の、ゆる雑談。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#stream-game" data-go="stream-game" data-more hidden><span>ゲーム実況をすべて見る（8）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/streams" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>ゲーム実況をすべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="stream-utawaku" data-group="stream-utawaku" data-label="歌枠">
-  <h4 class="oc-gh"><span>歌枠</span><span class="oc-gn">5件</span></h4>
+  <h4 class="oc-gh"><span>歌枠</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="5周年ありがとう歌枠 活動 5 周年。感謝を込めて歌う記念配信。 記念配信 歌枠 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=4WzLOrAnNIY" target="_blank" rel="noopener noreferrer" aria-label="5周年ありがとう歌枠（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">5周年ありがとう歌枠</span><img src="https://i.ytimg.com/vi/4WzLOrAnNIY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2082,16 +2027,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">歌枠</span><span class="oc-tag">#HoneyWorks</span></span><span class="oc-t clamp2" data-work-title>HoneyWorks曲縛り</span><span class="oc-n clamp2">ハニワ好き集合。HoneyWorks の曲をたくさん。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="ハロウィン歌枠 アニソンと j-pop を楽しく歌うハロウィン。 ハロウィン アニソン j-pop 歌枠 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=sf7ddx-fNfw" target="_blank" rel="noopener noreferrer" aria-label="ハロウィン歌枠（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">ハロウィン歌枠</span><img src="https://i.ytimg.com/vi/sf7ddx-fNfw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">歌枠</span><span class="oc-tag">#ハロウィン</span><span class="oc-tag">#<span class="kw">アニソン</span></span></span><span class="oc-t clamp2" data-work-title>ハロウィン歌枠</span><span class="oc-n clamp2"><span class="kw">アニソン</span>と J-POP を楽しく歌うハロウィン。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#stream-utawaku" data-go="stream-utawaku" data-more hidden><span>歌枠をすべて見る（5）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4asxanApxyP1pp5VZzvoNWPX" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>歌枠をすべて見る<span class="asm-n">（43本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="stream-serifu" data-group="stream-serifu" data-label="セリフ枠">
-  <h4 class="oc-gh"><span>セリフ枠</span><span class="oc-gn">4件</span></h4>
+  <h4 class="oc-gh"><span>セリフ枠</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="秋の夜にまったりセリフ枠 いろんなシチュエーションを演じる、秋の夜のセリフ読み。 シチュエーションボイス セリフ枠 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=jYMAODMgEtk" target="_blank" rel="noopener noreferrer" aria-label="秋の夜にまったりセリフ枠（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">秋の夜にまったりセリフ枠</span><img src="https://i.ytimg.com/vi/jYMAODMgEtk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2114,10 +2054,10 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#stream-serifu" data-go="stream-serifu" data-more hidden><span>セリフ枠をすべて見る（4）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4atvITQRdPR3deEbjDNHbZYD" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>セリフ枠をすべて見る<span class="asm-n">（26本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="stream-talk" data-group="stream-talk" data-label="雑談">
-  <h4 class="oc-gh"><span>雑談</span><span class="oc-gn">5件</span></h4>
+  <h4 class="oc-gh"><span>雑談</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="8月をみんなで振り返ろう! 9月の予定と作戦会議もする雑談配信。 振り返り 雑談 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=hQl_9pDimCg" target="_blank" rel="noopener noreferrer" aria-label="8月をみんなで振り返ろう！（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">8月をみんなで振り返ろう！</span><img src="https://i.ytimg.com/vi/hQl_9pDimCg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2139,16 +2079,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">雑談</span><span class="oc-tag">#初見歓迎</span></span><span class="oc-t clamp2" data-work-title>9月最初の土曜日！まったりお話</span><span class="oc-n clamp2">月初めも<span class="kw">ゆるふぁい</span>。初見歓迎の雑談。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="昼活69日目 お昼雑談 土曜のまったり、のんびりトーク。 昼活 雑談 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=Hr6y-2bGpLY" target="_blank" rel="noopener noreferrer" aria-label="昼活69日目 お昼雑談（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">昼活69日目 お昼雑談</span><img src="https://i.ytimg.com/vi/Hr6y-2bGpLY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">配信アーカイブ</span><span class="oc-sub">雑談</span><span class="oc-tag">#昼活</span></span><span class="oc-t clamp2" data-work-title>昼活69日目 お昼雑談</span><span class="oc-n clamp2">土曜のまったり、のんびりトーク。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#stream-talk" data-go="stream-talk" data-more hidden><span>雑談をすべて見る（5）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4auN4pyibJk6ySpVYpeyRwuz" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>雑談をすべて見る<span class="asm-n">（86本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="stream-project" data-group="stream-project" data-label="企画配信">
-  <h4 class="oc-gh"><span>企画配信</span><span class="oc-gn">4件</span></h4>
+  <h4 class="oc-gh"><span>企画配信</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="5周年記念 ありがとう配信 これまでの活動を振り返りながら、感謝を伝える。 記念配信 企画配信 配信アーカイブ" data-flavor="mint"><a class="oc-a" href="https://www.youtube.com/watch?v=u7jjXJSQqsg" target="_blank" rel="noopener noreferrer" aria-label="5周年記念 ありがとう配信（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">5周年記念 ありがとう配信</span><img src="https://i.ytimg.com/vi/u7jjXJSQqsg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2171,15 +2106,15 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#stream-project" data-go="stream-project" data-more hidden><span>企画配信をすべて見る（4）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4av7K2LdCWdVI-vKvTD2W93X" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>企画配信をすべて見る<span class="asm-n">（19本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
   <p class="oc-yt"><a class="amore" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ" target="_blank" rel="noopener noreferrer"><span>こてつちゃんねるでもっと見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 <div class="oc-panel" id="video" data-panel="video" data-label="動画コンテンツ" data-flavor="custard">
-  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span>動画コンテンツ</span><span class="oc-pn">18件</span></h3>
+  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span>動画コンテンツ</span></h3>
   <nav class="oc-mchips" aria-label="動画コンテンツの小カテゴリー"><a class="oc-mc" href="#video" data-go="video">すべて</a><a class="oc-mc" href="#video-voiceclip" data-go="video-voiceclip">ボイス動画</a><a class="oc-mc" href="#video-clip" data-go="video-clip">切り抜き</a><a class="oc-mc" href="#video-vlog" data-go="video-vlog">Vlog</a><a class="oc-mc" href="#video-planned" data-go="video-planned">企画動画</a></nav>
 <section class="oc-group" id="video-voiceclip" data-group="video-voiceclip" data-label="ボイス動画">
-  <h4 class="oc-gh"><span>ボイス動画</span><span class="oc-gn">5件</span></h4>
+  <h4 class="oc-gh"><span>ボイス動画</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="筋トレを頑張る君に、ポンコツ彼女がプロテインを作ってくれる 甘々・癒やし・日常のボイス動画。 シチュエーションボイス ボイス動画 動画コンテンツ" data-flavor="custard"><a class="oc-a" href="https://www.youtube.com/watch?v=7xG31N5jh1w" target="_blank" rel="noopener noreferrer" aria-label="筋トレを頑張る君に、ポンコツ彼女がプロテインを作ってくれる（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">筋トレを頑張る君に、ポンコツ彼女がプロテインを作ってくれる</span><img src="https://i.ytimg.com/vi/7xG31N5jh1w/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2201,16 +2136,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">動画</span><span class="oc-sub">ボイス動画</span><span class="oc-tag">#おやすみボイス</span></span><span class="oc-t clamp2" data-work-title>今日もおつかれさま。おやすみの魔法を</span><span class="oc-n clamp2">夜に聴きたい、おやすみボイス。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="お布団から出られたあなたへ こてつがそばにいる朝。 おはようボイス ショート ボイス動画 動画コンテンツ" data-flavor="custard"><a class="oc-a" href="https://www.youtube.com/shorts/cFEPE02vVKE" target="_blank" rel="noopener noreferrer" aria-label="お布団から出られたあなたへ（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">お布団から出られたあなたへ</span><img src="https://i.ytimg.com/vi/cFEPE02vVKE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">動画</span><span class="oc-sub">ボイス動画</span><span class="oc-tag">#おはようボイス</span></span><span class="oc-t clamp2" data-work-title>お布団から出られたあなたへ</span><span class="oc-n clamp2">こてつがそばにいる朝。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#video-voiceclip" data-go="video-voiceclip" data-more hidden><span>ボイス動画をすべて見る（5）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4avCl4O9bArKl6e5Ny-ndSnD" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>ボイス動画をすべて見る<span class="asm-n">（273本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="video-clip" data-group="video-clip" data-label="切り抜き">
-  <h4 class="oc-gh"><span>切り抜き</span><span class="oc-gn">5件</span></h4>
+  <h4 class="oc-gh"><span>切り抜き</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="3メートルのスマホってなに!? 朝活での言い間違い。 朝活 ショート 切り抜き 動画コンテンツ" data-flavor="custard"><a class="oc-a" href="https://www.youtube.com/shorts/IDdC8rytuZQ" target="_blank" rel="noopener noreferrer" aria-label="3メートルのスマホってなに！？（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">3メートルのスマホってなに！？</span><img src="https://i.ytimg.com/vi/IDdC8rytuZQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2232,16 +2162,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">動画</span><span class="oc-sub">切り抜き</span><span class="oc-tag">#ネオアーティファクト</span></span><span class="oc-t clamp2" data-work-title>『きみの胸で鼓動する宝物』←怖すぎるんだが</span><span class="oc-n clamp2">ネオアーティファクトの実況から。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="誕生日配信で感極まって想いを叫ぶ! 誕生日配信の切り抜き。 誕生日 切り抜き 動画コンテンツ" data-flavor="custard"><a class="oc-a" href="https://www.youtube.com/watch?v=CLiV1d0tFOc" target="_blank" rel="noopener noreferrer" aria-label="誕生日配信で感極まって想いを叫ぶ！（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">誕生日配信で感極まって想いを叫ぶ！</span><img src="https://i.ytimg.com/vi/CLiV1d0tFOc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">動画</span><span class="oc-sub">切り抜き</span><span class="oc-tag">#誕生日</span></span><span class="oc-t clamp2" data-work-title>誕生日配信で感極まって想いを叫ぶ！</span><span class="oc-n clamp2">誕生日配信の切り抜き。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#video-clip" data-go="video-clip" data-more hidden><span>切り抜きをすべて見る（5）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4avQ6m_y8GXcP6IVMmazNiCM" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>切り抜きをすべて見る<span class="asm-n">（18本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="video-vlog" data-group="video-vlog" data-label="Vlog">
-  <h4 class="oc-gh"><span>Vlog</span><span class="oc-gn">3件</span></h4>
+  <h4 class="oc-gh"><span>Vlog</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="夜でもok?ルイボス×豆乳が優秀すぎた ノンカフェインで簡単。こてつの好きな飲み物。 ルイボス豆乳ラテ ショート vlog 動画コンテンツ" data-flavor="custard"><a class="oc-a" href="https://www.youtube.com/shorts/_Yr54nBrhUI" target="_blank" rel="noopener noreferrer" aria-label="夜でもOK？ルイボス×豆乳が優秀すぎた（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">夜でもOK？ルイボス×豆乳が優秀すぎた</span><img src="https://i.ytimg.com/vi/_Yr54nBrhUI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2259,10 +2184,10 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#video-vlog" data-go="video-vlog" data-more hidden><span>Vlogをすべて見る（3）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/shorts" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>Vlogをすべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="video-planned" data-group="video-planned" data-label="企画動画">
-  <h4 class="oc-gh"><span>企画動画</span><span class="oc-gn">5件</span></h4>
+  <h4 class="oc-gh"><span>企画動画</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="新衣装予告 ティザーpv 9月7日、新衣装のお披露目に向けた予告。 新衣装 企画動画 動画コンテンツ" data-flavor="custard"><a class="oc-a" href="https://www.youtube.com/watch?v=Hs7d54ZMC2M" target="_blank" rel="noopener noreferrer" aria-label="新衣装予告 ティザーPV（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">新衣装予告 ティザーPV</span><img src="https://i.ytimg.com/vi/Hs7d54ZMC2M/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2284,21 +2209,16 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">動画</span><span class="oc-sub">企画動画</span><span class="oc-tag">#あるある</span></span><span class="oc-t clamp2" data-work-title>推しプレ開封リハと本番のテンション差</span><span class="oc-n clamp2">VTuberあるある。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="学力テスト こてつ回答編 リスナーと一緒の学力テスト企画、こてつの回答。 企画 企画動画 動画コンテンツ" data-flavor="custard"><a class="oc-a" href="https://www.youtube.com/watch?v=QQ8D7ry_E8k" target="_blank" rel="noopener noreferrer" aria-label="学力テスト こてつ回答編（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">学力テスト こてつ回答編</span><img src="https://i.ytimg.com/vi/QQ8D7ry_E8k/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">動画</span><span class="oc-sub">企画動画</span><span class="oc-tag">#企画</span></span><span class="oc-t clamp2" data-work-title>学力テスト こてつ回答編</span><span class="oc-n clamp2">リスナーと一緒の学力テスト企画、こてつの回答。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#video-planned" data-go="video-planned" data-more hidden><span>企画動画をすべて見る（5）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4as4tDmp_4IYsMgE9L-cBgu-" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>企画動画をすべて見る<span class="asm-n">（14本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
   <p class="oc-yt"><a class="amore" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ" target="_blank" rel="noopener noreferrer"><span>こてつちゃんねるでもっと見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 <div class="oc-panel" id="illust" data-panel="illust" data-label="イラストギャラリー" data-flavor="blueberry">
-  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span>イラストギャラリー</span><span class="oc-pn">6件</span></h3>
+  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span>イラストギャラリー</span></h3>
   <nav class="oc-mchips" aria-label="イラストギャラリーの小カテゴリー"><a class="oc-mc" href="#illust" data-go="illust">すべて</a><a class="oc-mc" href="#illust-single" data-go="illust-single">一枚絵</a><a class="oc-mc" href="#illust-sd" data-go="illust-sd">SDイラスト</a><a class="oc-mc" href="#illust-season" data-go="illust-season">季節・イベントイラスト</a></nav>
 <section class="oc-group" id="illust-single" data-group="illust-single" data-label="一枚絵">
-  <h4 class="oc-gh"><span>一枚絵</span><span class="oc-gn">2件</span></h4>
+  <h4 class="oc-gh"><span>一枚絵</span></h4>
   <ol class="oc-list">
 <li class="oc-row oc-il" data-item data-q="こてつ 立ち絵 live2d・イラスト 一枚絵 イラストギャラリー イラル様" data-flavor="blueberry"><div class="oc-a">
   <span class="oc-th"><span class="aill aill-n1" role="img" aria-label="こてつ 立ち絵"><span class="aill-fig aill-single" aria-hidden="true"></span></span></span>
@@ -2309,10 +2229,10 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">イラスト</span><span class="oc-sub">一枚絵</span></span><span class="oc-t clamp2" data-work-title>新衣装（2025年9月）</span><p class="acr"><span class="acr-k">イラスト</span><span>制作者名</span></p></span>
 </div></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#illust-single" data-go="illust-single" data-more hidden><span>一枚絵をすべて見る（2）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  
 </section>
 <section class="oc-group" id="illust-sd" data-group="illust-sd" data-label="SDイラスト">
-  <h4 class="oc-gh"><span>SDイラスト</span><span class="oc-gn">2件</span></h4>
+  <h4 class="oc-gh"><span>SDイラスト</span></h4>
   <ol class="oc-list">
 <li class="oc-row oc-il" data-item data-q="sdこてつ sdイラスト イラストギャラリー 制作者名" data-flavor="blueberry"><div class="oc-a">
   <span class="oc-th"><span class="aill aill-n1" role="img" aria-label="SDこてつ"><span class="aill-fig aill-sd" aria-hidden="true"></span><span class="asmp" aria-hidden="true">見本</span></span></span>
@@ -2323,10 +2243,10 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">イラスト</span><span class="oc-sub">SDイラスト</span></span><span class="oc-t clamp2" data-work-title>SDこてつ（スタンプ）</span><p class="acr"><span class="acr-k">イラスト</span><span>制作者名</span></p></span>
 </div></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#illust-sd" data-go="illust-sd" data-more hidden><span>SDイラストをすべて見る（2）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  
 </section>
 <section class="oc-group" id="illust-season" data-group="illust-season" data-label="季節・イベントイラスト">
-  <h4 class="oc-gh"><span>季節・イベントイラスト</span><span class="oc-gn">2件</span></h4>
+  <h4 class="oc-gh"><span>季節・イベントイラスト</span></h4>
   <ol class="oc-list">
 <li class="oc-row oc-il" data-item data-q="ハロウィン 季節・イベントイラスト イラストギャラリー 制作者名" data-flavor="blueberry"><div class="oc-a">
   <span class="oc-th"><span class="aill aill-n1" role="img" aria-label="ハロウィン"><span class="aill-fig aill-season" aria-hidden="true"></span><span class="asmp" aria-hidden="true">見本</span></span></span>
@@ -2337,15 +2257,15 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">イラスト</span><span class="oc-sub">季節・イベントイラスト</span></span><span class="oc-t clamp2" data-work-title>誕生日（9月14日）</span><p class="acr"><span class="acr-k">イラスト</span><span>制作者名</span></p></span>
 </div></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#illust-season" data-go="illust-season" data-more hidden><span>季節・イベントイラストをすべて見る（2）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  
 </section>
   <p class="oc-yt"></p>
 </div>
 <div class="oc-panel" id="career" data-panel="career" data-label="活動・案件実績" data-flavor="choco">
-  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span>活動・案件実績</span><span class="oc-pn">20件</span></h3>
+  <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span>活動・案件実績</span></h3>
   <nav class="oc-mchips" aria-label="活動・案件実績の小カテゴリー"><a class="oc-mc" href="#career" data-go="career">すべて</a><a class="oc-mc" href="#career-pr" data-go="career-pr">企業案件</a><a class="oc-mc" href="#career-event" data-go="career-event">イベント出演</a><a class="oc-mc" href="#career-collab" data-go="career-collab">コラボ実績</a></nav>
 <section class="oc-group" id="career-pr" data-group="career-pr" data-label="企業案件">
-  <h4 class="oc-gh"><span>企業案件</span><span class="oc-gn">12件</span></h4>
+  <h4 class="oc-gh"><span>企業案件</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="nte: neverness to everness #1 pr 企画「ぶいきゃす」。超現実都市を完全初見で。 nte ぶいきゃす pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=4hP1dYCFz1o" target="_blank" rel="noopener noreferrer" aria-label="NTE: Neverness to Everness #1（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">NTE: Neverness to Everness #1</span><img src="https://i.ytimg.com/vi/4hP1dYCFz1o/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2367,51 +2287,11 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#ネオアーティファクト</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>ネオアーティファクト #12</span><span class="oc-n clamp2">PR の実況。ソシャゲ初心者が物語の核心へ。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="ラパン 第一章 pr の実況。操作が下手すぎてやばいのは...? ラパン pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=Wf6VWLUEeNo" target="_blank" rel="noopener noreferrer" aria-label="ラパン 第一章（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">ラパン 第一章</span><img src="https://i.ytimg.com/vi/Wf6VWLUEeNo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#ラパン</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>ラパン 第一章</span><span class="oc-n clamp2">PR の実況。操作が下手すぎてやばいのは…？</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="コネクテッド・クルー 体験版 推理アドベンチャーを 1 時間プレイした pr 配信。 connected clue pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=YE0syY30rGs" target="_blank" rel="noopener noreferrer" aria-label="コネクテッド・クルー 体験版（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">コネクテッド・クルー 体験版</span><img src="https://i.ytimg.com/vi/YE0syY30rGs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#Connected Clue</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>コネクテッド・クルー 体験版</span><span class="oc-n clamp2">推理アドベンチャーを 1 時間プレイした PR 配信。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="緑茶×こてつ コラボpr配信 限定グッズも紹介。 couleur 緑茶 pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=6m8U0bi_J7k" target="_blank" rel="noopener noreferrer" aria-label="緑茶×こてつ コラボPR配信（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">緑茶×こてつ コラボPR配信</span><img src="https://i.ytimg.com/vi/6m8U0bi_J7k/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#Couleur</span><span class="oc-tag">#緑茶</span></span><span class="oc-t clamp2" data-work-title>緑茶×こてつ コラボPR配信</span><span class="oc-n clamp2">限定グッズも紹介。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="100時間カレー × こてつ アレンジ実食。甘くてスパイシーな冒険。 100時間カレー pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=1Ah21u9TI60" target="_blank" rel="noopener noreferrer" aria-label="100時間カレー × こてつ（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">100時間カレー × こてつ</span><img src="https://i.ytimg.com/vi/1Ah21u9TI60/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#100時間カレー</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>100時間カレー × こてつ</span><span class="oc-n clamp2"><span class="kw">アレンジ</span>実食。甘くてスパイシーな冒険。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="カフェミモザさんとコラボ 限定スイーツとクーポンの pr。 カフェミモザ pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=yQqaVv8zYho" target="_blank" rel="noopener noreferrer" aria-label="カフェミモザさんとコラボ（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">カフェミモザさんとコラボ</span><img src="https://i.ytimg.com/vi/yQqaVv8zYho/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#カフェミモザ</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>カフェミモザさんとコラボ</span><span class="oc-n clamp2">限定スイーツとクーポンの PR。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="白雪小町×sweetspentas ガトーショコラ コラボスイーツを試食してレビュー。 sweetspentas pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=x-SVkT-6lzI" target="_blank" rel="noopener noreferrer" aria-label="白雪小町×SweetsPentas ガトーショコラ（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">白雪小町×SweetsPentas ガトーショコラ</span><img src="https://i.ytimg.com/vi/x-SVkT-6lzI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#SweetsPentas</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>白雪小町×SweetsPentas ガトーショコラ</span><span class="oc-n clamp2">コラボスイーツを試食してレビュー。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="バニラ醤油でスイーツを味わう 甘じょっぱい醤スイーツの pr 配信。 醤スイーツ pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=wGb7-yuSGsE" target="_blank" rel="noopener noreferrer" aria-label="バニラ醤油でスイーツを味わう（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">バニラ醤油でスイーツを味わう</span><img src="https://i.ytimg.com/vi/wGb7-yuSGsE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#醤スイーツ</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>バニラ醤油でスイーツを味わう</span><span class="oc-n clamp2">甘じょっぱい醤スイーツの PR 配信。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="oc-row" data-item data-q="giptでウィッシュリスト作り 推し活がもっと楽しくなる、ウィッシュリストの pr。 gipt pr 企業案件 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=_dyK2pADYZ4" target="_blank" rel="noopener noreferrer" aria-label="Giptでウィッシュリスト作り（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">Giptでウィッシュリスト作り</span><img src="https://i.ytimg.com/vi/_dyK2pADYZ4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">企業案件</span><span class="oc-tag">#Gipt</span><span class="oc-tag">#PR</span></span><span class="oc-t clamp2" data-work-title>Giptでウィッシュリスト作り</span><span class="oc-n clamp2">推し活がもっと楽しくなる、ウィッシュリストの PR。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#career-pr" data-go="career-pr" data-more hidden><span>企業案件をすべて見る（12）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/search?query=PR" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>企業案件をすべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
 <section class="oc-group" id="career-event" data-group="career-event" data-label="イベント出演">
-  <h4 class="oc-gh"><span>イベント出演</span><span class="oc-gn">3件</span></h4>
+  <h4 class="oc-gh"><span>イベント出演</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="雀魂 青華杯 初心者が準決勝進出!?大会に出場。 雀魂 大会 イベント出演 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=oD5yYw40gVY" target="_blank" rel="noopener noreferrer" aria-label="雀魂 青華杯（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">雀魂 青華杯</span><img src="https://i.ytimg.com/vi/oD5yYw40gVY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2429,10 +2309,10 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#career-event" data-go="career-event" data-more hidden><span>イベント出演をすべて見る（3）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  
 </section>
 <section class="oc-group" id="career-collab" data-group="career-collab" data-label="コラボ実績">
-  <h4 class="oc-gh"><span>コラボ実績</span><span class="oc-gn">5件</span></h4>
+  <h4 class="oc-gh"><span>コラボ実績</span></h4>
   <ol class="oc-list">
 <li class="oc-row" data-item data-q="こてつとなぁさんが行く!トリックアンドトリート! なぁさんとの企画で、歌ってみた。 なぁさん 歌ってみた コラボ実績 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=9oPS0lPyXsM" target="_blank" rel="noopener noreferrer" aria-label="こてつとなぁさんが行く！トリックアンドトリート！（YouTubeで開く）">
   <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">こてつとなぁさんが行く！トリックアンドトリート！</span><img src="https://i.ytimg.com/vi/9oPS0lPyXsM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
@@ -2454,13 +2334,8 @@ a.oc-a:hover .oc-t{color:#b8334b}
   <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">コラボ実績</span><span class="oc-tag">#くまさん</span><span class="oc-tag">#バイオハザード6</span></span><span class="oc-t clamp2" data-work-title>バイオハザード6 コラボ</span><span class="oc-n clamp2">くまさんとのホラーコラボ。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="oc-row" data-item data-q="対談雑談企画 コラボで対談する雑談企画。 対談 コラボ実績 活動・案件実績" data-flavor="choco"><a class="oc-a" href="https://www.youtube.com/watch?v=HgkdQj7B38c" target="_blank" rel="noopener noreferrer" aria-label="対談雑談企画（YouTubeで開く）">
-  <span class="oc-th"><span class="ath"><span class="ath-fb" aria-hidden="true">対談雑談企画</span><img src="https://i.ytimg.com/vi/HgkdQj7B38c/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="oc-tx"><span class="oc-chips"><span class="oc-chip">活動・案件実績</span><span class="oc-sub">コラボ実績</span><span class="oc-tag">#対談</span></span><span class="oc-t clamp2" data-work-title>対談雑談企画</span><span class="oc-n clamp2">コラボで対談する雑談企画。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ol>
-  <p class="oc-more-w"><a class="oc-more" href="#career-collab" data-go="career-collab" data-more hidden><span>コラボ実績をすべて見る（5）</span><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></a></p>
+  <p class="oc-more-w"><a class="asm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/search?query=%E3%82%B3%E3%83%A9%E3%83%9C" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>コラボ実績をすべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </section>
   <p class="oc-yt"><a class="amore" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ" target="_blank" rel="noopener noreferrer"><span>こてつちゃんねるでもっと見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
@@ -2728,7 +2603,7 @@ function render(){
   const label=q?'「'+st.q.trim()+'」':(pl?pl.dataset.label:'')+(gl?'・'+gl.dataset.label:'');
   root.querySelectorAll('[data-cur]').forEach(e=>{e.textContent=label});
   root.dataset.cat=st.cat;root.dataset.sub=st.sub;root.classList.toggle('is-search',!!q);
-  if(live&&!first)live.textContent=label+' '+total+'件';first=false;
+  if(live&&!first)live.textContent=q?label+' '+total+'件':label;first=false;
   if(tablist){const on=tabs.find(t=>t.classList.contains('is-in'));if(on&&tablist.scrollWidth>tablist.clientWidth+2){tablist.scrollLeft=on.offsetLeft-(tablist.clientWidth-on.offsetWidth)/2}}
   updScrollers();
 }
@@ -2759,7 +2634,8 @@ if(parse(k0)){go(k0,{});addEventListener('load',()=>{go(k0,{scroll:true});const 
 window.arcGo=go;
 })();</script>
 <script>(()=>{const ul=document.querySelector('.oc-cats');if(!ul)return;const f=()=>{const on=ul.querySelector('.oc-cl.is-in');if(on&&ul.scrollWidth>ul.clientWidth+2){const li=on.parentElement;ul.scrollLeft=li.offsetLeft-(ul.clientWidth-li.offsetWidth)/2}};
-new MutationObserver(f).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});f()})();</script>
+new MutationObserver(f).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});f();
+const q=document.querySelector('[data-q]'),a=document.querySelector('[data-yt-q]');if(q&&a){const base=a.href;q.addEventListener('input',()=>{a.href=base+(q.value.trim()?'?query='+encodeURIComponent(q.value.trim()):'')})}})();</script>
 <script>(()=>{
 const root=document.documentElement,intro=document.getElementById('intro'),page=document.getElementById('page'),skip=document.getElementById('intro-skip');
 if(!intro||!skip||!root.classList.contains('intro-on'))return;

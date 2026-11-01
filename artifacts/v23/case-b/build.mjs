@@ -4,9 +4,10 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, write, heading, deco } from '../shared/base.mjs';
-import { categories, groupsOf, itemsOf, featuredItems, thumb, illustArt, creditLine, icon, extIcon, esc, ext, aria, moreLink } from '../shared/archive-kit.mjs';
+import { categories, groupsLimited, subMoreLink, featuredItems, thumb, illustArt, creditLine, icon, extIcon, esc, ext, aria, moreLink } from '../shared/archive-kit.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const LIMIT = 6; // 各棚に出す数（残りは YouTube の「すべて見る」へ）
 
 // ---------------------------------------------------------------- 本日のおすすめ（ポスター）
 function pick() {
@@ -69,12 +70,11 @@ function card(it) {
 }
 
 function panel(cat) {
-  const groups = groupsOf(cat.key);
-  const total = itemsOf(cat.key).length;
-  const jumps = groups.map((g) => `<a class="bc-jump" href="#${cat.key}-${g.sub.key}" data-go="${cat.key}-${g.sub.key}" data-scroll>${g.sub.label}<span>${g.items.length}</span></a>`).join('');
+  const groups = groupsLimited(cat.key, LIMIT);
+  const jumps = groups.map((g) => `<a class="bc-jump" href="#${cat.key}-${g.sub.key}" data-go="${cat.key}-${g.sub.key}" data-scroll>${g.sub.label}</a>`).join('');
   const shelves = groups.map((g) => `<section class="bc-shelf" id="${cat.key}-${g.sub.key}" data-group="${cat.key}-${g.sub.key}" data-label="${g.sub.label}" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">${g.sub.label}</span><span class="bc-sh-n">${g.items.length}件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">${g.sub.label}</span>${subMoreLink(g.sub, 'asm bc-sm', { short: true })}</h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="${g.sub.label}の前へ">${icon('left')}</button><button class="bc-arr" type="button" data-dir="1" aria-label="${g.sub.label}の次へ">${icon('right')}</button></div>
   </div>
   <ul class="bc-track${cat.key === 'illust' ? ' is-il' : ''}" data-track tabindex="0" aria-label="${g.sub.label}">
@@ -84,7 +84,7 @@ ${g.items.map(card).join('\n')}
 </section>`).join('\n');
   return `<div class="bc-panel" id="${cat.key}" data-panel="${cat.key}" data-label="${cat.label}" data-flavor="${cat.flavor}">
   <div class="bc-head">
-    <h3 class="bc-h">${icon(cat.icon)}<span>${cat.label}</span><span class="bc-total"><span data-count>${total}</span>件</span></h3>
+    <h3 class="bc-h">${icon(cat.icon)}<span>${cat.label}</span></h3>
     <nav class="bc-jumps" aria-label="${cat.label}の棚">${jumps}</nav>
   </div>
 ${shelves}
@@ -93,7 +93,7 @@ ${shelves}
 }
 
 function archive() {
-  const tags = categories.map((c, i) => `<a class="bc-tag" href="#${c.key}" data-go="${c.key}" data-flavor="${c.flavor}" style="--r:${[-3, 2, -2, 3, -1][i]}deg"><span class="bc-tag-in">${icon(c.icon)}<span class="bc-tl">${c.label}</span><span class="bc-ts">${c.short}</span><span class="bc-tn">${itemsOf(c.key).length}</span></span></a>`).join('');
+  const tags = categories.map((c, i) => `<a class="bc-tag" href="#${c.key}" data-go="${c.key}" data-flavor="${c.flavor}" style="--r:${[-3, 2, -2, 3, -1][i]}deg"><span class="bc-tag-in">${icon(c.icon)}<span class="bc-tl">${c.label}</span><span class="bc-ts">${c.short}</span></span></a>`).join('');
   return `<section id="archive" class="bc" data-arc='{"preview":0,"subMode":"scroll","tabs":true}'>
 <div class="cw">
 ${heading('作品アーカイブ')}
@@ -173,12 +173,12 @@ const css = String.raw`
 .bc-total span{font-size:24px;color:var(--cocoa)}
 .bc-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .bc-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--cocoa);border-radius:999px;background:#fff;color:var(--cocoa);font:700 16px/1.2 var(--f-body);text-decoration:none;transition:transform 160ms var(--ease)}
-.bc-jump span{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:999px;background:var(--paper);color:var(--ink);font:700 14px/1 var(--f-body)}
-[data-flavor="choco"] .bc-jump span{background:#3b2722;color:#f3d7a6}
+
+
 .bc-jump:hover{transform:translateY(-2px)}
 .bc-shelf{position:relative;margin-top:40px}
 .bc-sh-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-.bc-sh-t{display:flex;align-items:center;gap:12px;font:700 20px/1.4 var(--f-body)}
+.bc-sh-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font:700 20px/1.4 var(--f-body)}
 .bc-plate{display:inline-block;padding:6px 18px;border:2px solid var(--cocoa);border-radius:6px;background:linear-gradient(180deg,#e7c98f,#c9a15a);color:#3b2722;box-shadow:0 3px 0 rgba(90,58,44,.25)}
 .bc-sh-n{font:700 16px/1 var(--f-body);color:#6b4a3c}
 .bc-arrows{gap:8px}

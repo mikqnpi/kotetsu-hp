@@ -22,17 +22,33 @@ export const channels = {
 };
 
 // 大カテゴリーと小カテゴリー（表示順）。flavor = 紙と箔の色（archive-kit.mjs の FLAVOR）。more = 「YouTube でもっと見る」の行き先
+// 小カテゴリーの「すべて見る」（サイトに出すのは各小カテゴリーの先頭の数本だけ。残りは YouTube で見てもらう）
+//   list  : 再生リスト ID → 再生リストへ飛ばし、本数（playlists.json）を「（n本）」で出す。いちばん良い
+//   href  : 再生リストが 1 つにまとまっていないもの → チャンネルのタブや検索へ飛ばす。本数は出さない
+//   どちらも無い → 「すべて見る」を出さない（載せている分で全部）
+const S = (q) => `${CH_MAIN}/search?query=${encodeURIComponent(q)}`;
 export const categories = [
   { key: 'music', label: '音楽・音声作品', short: '音楽・音声', flavor: 'berry', icon: 'note', more: 'voice',
-    subs: [{ key: 'cover', label: '歌ってみた' }, { key: 'situation', label: 'シチュエーションボイス' }, { key: 'reading', label: '朗読' }] },
+    subs: [{ key: 'cover', label: '歌ってみた', list: 'PL7Ch0rACq4atcy5t4mhT-Aodsa-7FGfWu' },
+      { key: 'situation', label: 'シチュエーションボイス', list: 'PLhE7RbwQhiL7efvuLCiKouL7jO4BzRpsc' },
+      { key: 'reading', label: '朗読', list: 'PL7Ch0rACq4avbvoS30EBx24r6j6ChCrHY' }] },
   { key: 'stream', label: '配信アーカイブ', short: '配信アーカイブ', flavor: 'mint', icon: 'live', more: 'main',
-    subs: [{ key: 'game', label: 'ゲーム実況' }, { key: 'utawaku', label: '歌枠' }, { key: 'serifu', label: 'セリフ枠' }, { key: 'talk', label: '雑談' }, { key: 'project', label: '企画配信' }] },
+    subs: [{ key: 'game', label: 'ゲーム実況', href: `${CH_MAIN}/streams` },
+      { key: 'utawaku', label: '歌枠', list: 'PL7Ch0rACq4asxanApxyP1pp5VZzvoNWPX' },
+      { key: 'serifu', label: 'セリフ枠', list: 'PL7Ch0rACq4atvITQRdPR3deEbjDNHbZYD' },
+      { key: 'talk', label: '雑談', list: 'PL7Ch0rACq4auN4pyibJk6ySpVYpeyRwuz' },
+      { key: 'project', label: '企画配信', list: 'PL7Ch0rACq4av7K2LdCWdVI-vKvTD2W93X' }] },
   { key: 'video', label: '動画コンテンツ', short: '動画', flavor: 'custard', icon: 'film', more: 'main',
-    subs: [{ key: 'voiceclip', label: 'ボイス動画' }, { key: 'clip', label: '切り抜き' }, { key: 'vlog', label: 'Vlog' }, { key: 'planned', label: '企画動画' }] },
+    subs: [{ key: 'voiceclip', label: 'ボイス動画', list: 'PL7Ch0rACq4avCl4O9bArKl6e5Ny-ndSnD' },
+      { key: 'clip', label: '切り抜き', list: 'PL7Ch0rACq4avQ6m_y8GXcP6IVMmazNiCM' },
+      { key: 'vlog', label: 'Vlog', href: `${CH_MAIN}/shorts` },
+      { key: 'planned', label: '企画動画', list: 'PL7Ch0rACq4as4tDmp_4IYsMgE9L-cBgu-' }] },
   { key: 'illust', label: 'イラストギャラリー', short: 'イラスト', flavor: 'blueberry', icon: 'brush', more: null,
     subs: [{ key: 'single', label: '一枚絵' }, { key: 'sd', label: 'SDイラスト' }, { key: 'season', label: '季節・イベントイラスト' }] },
   { key: 'career', label: '活動・案件実績', short: '活動・案件実績', flavor: 'choco', icon: 'star', more: 'main',
-    subs: [{ key: 'pr', label: '企業案件' }, { key: 'event', label: 'イベント出演' }, { key: 'collab', label: 'コラボ実績' }] },
+    subs: [{ key: 'pr', label: '企業案件', href: S('PR') },
+      { key: 'event', label: 'イベント出演' },
+      { key: 'collab', label: 'コラボ実績', href: S('コラボ') }] },
 ];
 
 // 本日のおすすめ（代表作品）。動画 ID を並べるだけ。lead = おすすめの一言（無ければ note）

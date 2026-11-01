@@ -887,6 +887,10 @@ details:not([open])>:not(summary){display:none}
 .acr a{color:inherit;font-weight:700;text-underline-offset:3px;min-height:24px}
 .amore{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:var(--cocoa);font:700 17px/1.4 var(--f-body);text-underline-offset:4px}
 .amore:hover{color:#b8334b}
+.asm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:var(--cocoa);font:700 17px/1.4 var(--f-body);text-underline-offset:4px}
+.asm .arc-ic{width:22px;height:22px;color:#c8364f}
+.asm-n{font-weight:500;color:#6b4a3c}
+.asm:hover{color:#b8334b}
 @media (prefers-reduced-motion:reduce){[data-arc] *,#pick *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 
@@ -966,12 +970,12 @@ details:not([open])>:not(summary){display:none}
 .bc-total span{font-size:24px;color:var(--cocoa)}
 .bc-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .bc-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--cocoa);border-radius:999px;background:#fff;color:var(--cocoa);font:700 16px/1.2 var(--f-body);text-decoration:none;transition:transform 160ms var(--ease)}
-.bc-jump span{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:999px;background:var(--paper);color:var(--ink);font:700 14px/1 var(--f-body)}
-[data-flavor="choco"] .bc-jump span{background:#3b2722;color:#f3d7a6}
+
+
 .bc-jump:hover{transform:translateY(-2px)}
 .bc-shelf{position:relative;margin-top:40px}
 .bc-sh-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-.bc-sh-t{display:flex;align-items:center;gap:12px;font:700 20px/1.4 var(--f-body)}
+.bc-sh-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font:700 20px/1.4 var(--f-body)}
 .bc-plate{display:inline-block;padding:6px 18px;border:2px solid var(--cocoa);border-radius:6px;background:linear-gradient(180deg,#e7c98f,#c9a15a);color:#3b2722;box-shadow:0 3px 0 rgba(90,58,44,.25)}
 .bc-sh-n{font:700 16px/1 var(--f-body);color:#6b4a3c}
 .bc-arrows{gap:8px}
@@ -1852,17 +1856,17 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 <div class="cw">
 <h2 class="hd"><svg class="d hdp" viewBox="0 0 40 40" data-decor data-name="title-paw-l" aria-hidden="true" focusable="false" style="transform:rotate(-14deg)"><use href="#caf-paw" x="0" y="0" width="40" height="40"/></svg><span class="hdt">作品アーカイブ</span><svg class="d hdp" viewBox="0 0 40 40" data-decor data-name="title-paw-r" aria-hidden="true" focusable="false" style="transform:rotate(14deg)"><use href="#caf-paw" x="0" y="0" width="40" height="40"/></svg></h2>
 <div class="bc-rail" aria-hidden="true"></div>
-<nav class="bc-tags" data-tablist="作品のカテゴリー"><a class="bc-tag" href="#music" data-go="music" data-flavor="berry" style="--r:-3deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span class="bc-tl">音楽・音声作品</span><span class="bc-ts">音楽・音声</span><span class="bc-tn">19</span></span></a><a class="bc-tag" href="#stream" data-go="stream" data-flavor="mint" style="--r:2deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span class="bc-tl">配信アーカイブ</span><span class="bc-ts">配信アーカイブ</span><span class="bc-tn">26</span></span></a><a class="bc-tag" href="#video" data-go="video" data-flavor="custard" style="--r:-2deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span class="bc-tl">動画コンテンツ</span><span class="bc-ts">動画</span><span class="bc-tn">18</span></span></a><a class="bc-tag" href="#illust" data-go="illust" data-flavor="blueberry" style="--r:3deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span class="bc-tl">イラストギャラリー</span><span class="bc-ts">イラスト</span><span class="bc-tn">6</span></span></a><a class="bc-tag" href="#career" data-go="career" data-flavor="choco" style="--r:-1deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span class="bc-tl">活動・案件実績</span><span class="bc-ts">活動・案件実績</span><span class="bc-tn">20</span></span></a></nav>
+<nav class="bc-tags" data-tablist="作品のカテゴリー"><a class="bc-tag" href="#music" data-go="music" data-flavor="berry" style="--r:-3deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span class="bc-tl">音楽・音声作品</span><span class="bc-ts">音楽・音声</span></span></a><a class="bc-tag" href="#stream" data-go="stream" data-flavor="mint" style="--r:2deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span class="bc-tl">配信アーカイブ</span><span class="bc-ts">配信アーカイブ</span></span></a><a class="bc-tag" href="#video" data-go="video" data-flavor="custard" style="--r:-2deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span class="bc-tl">動画コンテンツ</span><span class="bc-ts">動画</span></span></a><a class="bc-tag" href="#illust" data-go="illust" data-flavor="blueberry" style="--r:3deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span class="bc-tl">イラストギャラリー</span><span class="bc-ts">イラスト</span></span></a><a class="bc-tag" href="#career" data-go="career" data-flavor="choco" style="--r:-1deg"><span class="bc-tag-in"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span class="bc-tl">活動・案件実績</span><span class="bc-ts">活動・案件実績</span></span></a></nav>
 <div class="bc-case" data-arc-top>
   <p class="sr-only" data-live aria-live="polite"></p>
 <div class="bc-panel" id="music" data-panel="music" data-label="音楽・音声作品" data-flavor="berry">
   <div class="bc-head">
-    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span>音楽・音声作品</span><span class="bc-total"><span data-count>19</span>件</span></h3>
-    <nav class="bc-jumps" aria-label="音楽・音声作品の棚"><a class="bc-jump" href="#music-cover" data-go="music-cover" data-scroll>歌ってみた<span>6</span></a><a class="bc-jump" href="#music-situation" data-go="music-situation" data-scroll><span class="kw">シチュエーションボイス</span><span>10</span></a><a class="bc-jump" href="#music-reading" data-go="music-reading" data-scroll>朗読<span>3</span></a></nav>
+    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5.5l10-2v12.5"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><span>音楽・音声作品</span></h3>
+    <nav class="bc-jumps" aria-label="音楽・音声作品の棚"><a class="bc-jump" href="#music-cover" data-go="music-cover" data-scroll>歌ってみた</a><a class="bc-jump" href="#music-situation" data-go="music-situation" data-scroll><span class="kw">シチュエーションボイス</span></a><a class="bc-jump" href="#music-reading" data-go="music-reading" data-scroll>朗読</a></nav>
   </div>
 <section class="bc-shelf" id="music-cover" data-group="music-cover" data-label="歌ってみた" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">歌ってみた</span><span class="bc-sh-n">6件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">歌ってみた</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4atcy5t4mhT-Aodsa-7FGfWu" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（6本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="歌ってみたの前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="歌ってみたの次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="歌ってみた">
@@ -1901,7 +1905,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="music-situation" data-group="music-situation" data-label="シチュエーションボイス" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate"><span class="kw">シチュエーションボイス</span></span><span class="bc-sh-n">10件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate"><span class="kw">シチュエーションボイス</span></span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PLhE7RbwQhiL7efvuLCiKouL7jO4BzRpsc" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（32本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="シチュエーションボイスの前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="シチュエーションボイスの次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="シチュエーションボイス">
@@ -1935,32 +1939,12 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
   <span class="bc-tx"><span class="bc-t clamp2" data-work-title>やさしい冒険へ。バッジを集める癒しの物語</span><span class="bc-n clamp2">眠れない夜に聴く、やさしい冒険のお話。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="bc-it" data-item data-q="こてつポーション店 耳としっぽが生える、癒しのポーション店。 後輩彼女 asmr こてつぼいす シチュエーションボイス 音楽・音声作品"><a class="bc-card" href="https://www.youtube.com/watch?v=_yZy8of8rXI" target="_blank" rel="noopener noreferrer" aria-label="こてつポーション店（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">こてつポーション店</span><img src="https://i.ytimg.com/vi/_yZy8of8rXI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>こてつポーション店</span><span class="bc-n clamp2">耳としっぽが生える、癒しのポーション店。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間 日常・甘々。なんでもない帰り道の幸せ。 日常 こてつぼいす シチュエーションボイス 音楽・音声作品"><a class="bc-card" href="https://www.youtube.com/watch?v=Z_Lj1o2yLT8" target="_blank" rel="noopener noreferrer" aria-label="スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間</span><img src="https://i.ytimg.com/vi/Z_Lj1o2yLT8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>スーパー帰り、彼女と手を繋いで帰るだけの幸せな時間</span><span class="bc-n clamp2">日常・甘々。なんでもない帰り道の幸せ。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="大好きな配信者に攫われて、もう戻れなくなってて... 甘いだけじゃない、ヤンデレのシチュエーションボイス。 ヤンデレ こてつぼいす シチュエーションボイス 音楽・音声作品"><a class="bc-card" href="https://www.youtube.com/watch?v=JraYSPv8agg" target="_blank" rel="noopener noreferrer" aria-label="大好きな配信者に攫われて、もう戻れなくなってて…（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">大好きな配信者に攫われて、もう戻れなくなってて…</span><img src="https://i.ytimg.com/vi/JraYSPv8agg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>大好きな配信者に攫われて、もう戻れなくなってて…</span><span class="bc-n clamp2">甘いだけじゃない、ヤンデレの<span class="kw">シチュエーションボイス</span>。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="スケジュールも心も、全部こてつが管理するね♡ ヤンデレのシリーズ。こてつがぜんぶ管理します。 ヤンデレ こてつぼいす シチュエーションボイス 音楽・音声作品"><a class="bc-card" href="https://www.youtube.com/watch?v=Rc4pYv_7_M8" target="_blank" rel="noopener noreferrer" aria-label="スケジュールも心も、全部こてつが管理するね♡（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">スケジュールも心も、全部こてつが管理するね♡</span><img src="https://i.ytimg.com/vi/Rc4pYv_7_M8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>スケジュールも心も、全部こてつが管理するね♡</span><span class="bc-n clamp2">ヤンデレのシリーズ。こてつがぜんぶ管理します。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ul>
   <div class="bc-board" aria-hidden="true"></div>
 </section>
 <section class="bc-shelf" id="music-reading" data-group="music-reading" data-label="朗読" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">朗読</span><span class="bc-sh-n">3件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">朗読</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4avbvoS30EBx24r6j6ChCrHY" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（4本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="朗読の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="朗読の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="朗読">
@@ -1986,12 +1970,12 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </div>
 <div class="bc-panel" id="stream" data-panel="stream" data-label="配信アーカイブ" data-flavor="mint">
   <div class="bc-head">
-    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span>配信アーカイブ</span><span class="bc-total"><span data-count>26</span>件</span></h3>
-    <nav class="bc-jumps" aria-label="配信アーカイブの棚"><a class="bc-jump" href="#stream-game" data-go="stream-game" data-scroll>ゲーム実況<span>8</span></a><a class="bc-jump" href="#stream-utawaku" data-go="stream-utawaku" data-scroll>歌枠<span>5</span></a><a class="bc-jump" href="#stream-serifu" data-go="stream-serifu" data-scroll>セリフ枠<span>4</span></a><a class="bc-jump" href="#stream-talk" data-go="stream-talk" data-scroll>雑談<span>5</span></a><a class="bc-jump" href="#stream-project" data-go="stream-project" data-scroll>企画配信<span>4</span></a></nav>
+    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.2 8.4v4.7l4.1-2.35z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg><span>配信アーカイブ</span></h3>
+    <nav class="bc-jumps" aria-label="配信アーカイブの棚"><a class="bc-jump" href="#stream-game" data-go="stream-game" data-scroll>ゲーム実況</a><a class="bc-jump" href="#stream-utawaku" data-go="stream-utawaku" data-scroll>歌枠</a><a class="bc-jump" href="#stream-serifu" data-go="stream-serifu" data-scroll>セリフ枠</a><a class="bc-jump" href="#stream-talk" data-go="stream-talk" data-scroll>雑談</a><a class="bc-jump" href="#stream-project" data-go="stream-project" data-scroll>企画配信</a></nav>
   </div>
 <section class="bc-shelf" id="stream-game" data-group="stream-game" data-label="ゲーム実況" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">ゲーム実況</span><span class="bc-sh-n">8件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">ゲーム実況</span><a class="asm bc-sm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/streams" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="ゲーム実況の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="ゲーム実況の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="ゲーム実況">
@@ -2025,22 +2009,12 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
   <span class="bc-tx"><span class="bc-t clamp2" data-work-title>モンハンワイルズ 参加型</span><span class="bc-n clamp2">初心者さん大歓迎。みんなで素材集めと装備作り。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="bc-it" data-item data-q="ネオアーティファクト #19 完全初見で、ソシャゲのストーリーを楽しむ。 ネオアーティファクト ゲーム実況 配信アーカイブ"><a class="bc-card" href="https://www.youtube.com/watch?v=EROX48LVXQU" target="_blank" rel="noopener noreferrer" aria-label="ネオアーティファクト #19（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">ネオアーティファクト #19</span><img src="https://i.ytimg.com/vi/EROX48LVXQU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>ネオアーティファクト #19</span><span class="bc-n clamp2">完全初見で、ソシャゲのストーリーを楽しむ。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="fast food simulator ハンバーガーが作れない店員の、ゆる雑談。 fast food simulator ゲーム実況 配信アーカイブ"><a class="bc-card" href="https://www.youtube.com/watch?v=6HuISK362l0" target="_blank" rel="noopener noreferrer" aria-label="Fast Food Simulator（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">Fast Food Simulator</span><img src="https://i.ytimg.com/vi/6HuISK362l0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>Fast Food Simulator</span><span class="bc-n clamp2">ハンバーガーが作れない店員の、ゆる雑談。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ul>
   <div class="bc-board" aria-hidden="true"></div>
 </section>
 <section class="bc-shelf" id="stream-utawaku" data-group="stream-utawaku" data-label="歌枠" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">歌枠</span><span class="bc-sh-n">5件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">歌枠</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4asxanApxyP1pp5VZzvoNWPX" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（43本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="歌枠の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="歌枠の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="歌枠">
@@ -2074,7 +2048,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="stream-serifu" data-group="stream-serifu" data-label="セリフ枠" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">セリフ枠</span><span class="bc-sh-n">4件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">セリフ枠</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4atvITQRdPR3deEbjDNHbZYD" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（26本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="セリフ枠の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="セリフ枠の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="セリフ枠">
@@ -2103,7 +2077,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="stream-talk" data-group="stream-talk" data-label="雑談" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">雑談</span><span class="bc-sh-n">5件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">雑談</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4auN4pyibJk6ySpVYpeyRwuz" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（86本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="雑談の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="雑談の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="雑談">
@@ -2137,7 +2111,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="stream-project" data-group="stream-project" data-label="企画配信" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">企画配信</span><span class="bc-sh-n">4件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">企画配信</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4av7K2LdCWdVI-vKvTD2W93X" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（19本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="企画配信の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="企画配信の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="企画配信">
@@ -2168,12 +2142,12 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </div>
 <div class="bc-panel" id="video" data-panel="video" data-label="動画コンテンツ" data-flavor="custard">
   <div class="bc-head">
-    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span>動画コンテンツ</span><span class="bc-total"><span data-count>18</span>件</span></h3>
-    <nav class="bc-jumps" aria-label="動画コンテンツの棚"><a class="bc-jump" href="#video-voiceclip" data-go="video-voiceclip" data-scroll>ボイス動画<span>5</span></a><a class="bc-jump" href="#video-clip" data-go="video-clip" data-scroll>切り抜き<span>5</span></a><a class="bc-jump" href="#video-vlog" data-go="video-vlog" data-scroll>Vlog<span>3</span></a><a class="bc-jump" href="#video-planned" data-go="video-planned" data-scroll>企画動画<span>5</span></a></nav>
+    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span>動画コンテンツ</span></h3>
+    <nav class="bc-jumps" aria-label="動画コンテンツの棚"><a class="bc-jump" href="#video-voiceclip" data-go="video-voiceclip" data-scroll>ボイス動画</a><a class="bc-jump" href="#video-clip" data-go="video-clip" data-scroll>切り抜き</a><a class="bc-jump" href="#video-vlog" data-go="video-vlog" data-scroll>Vlog</a><a class="bc-jump" href="#video-planned" data-go="video-planned" data-scroll>企画動画</a></nav>
   </div>
 <section class="bc-shelf" id="video-voiceclip" data-group="video-voiceclip" data-label="ボイス動画" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">ボイス動画</span><span class="bc-sh-n">5件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">ボイス動画</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4avCl4O9bArKl6e5Ny-ndSnD" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（273本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="ボイス動画の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="ボイス動画の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="ボイス動画">
@@ -2207,7 +2181,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="video-clip" data-group="video-clip" data-label="切り抜き" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">切り抜き</span><span class="bc-sh-n">5件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">切り抜き</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4avQ6m_y8GXcP6IVMmazNiCM" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（18本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="切り抜きの前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="切り抜きの次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="切り抜き">
@@ -2241,7 +2215,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="video-vlog" data-group="video-vlog" data-label="Vlog" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">Vlog</span><span class="bc-sh-n">3件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">Vlog</span><a class="asm bc-sm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/shorts" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="Vlogの前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="Vlogの次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="Vlog">
@@ -2265,7 +2239,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="video-planned" data-group="video-planned" data-label="企画動画" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">企画動画</span><span class="bc-sh-n">5件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">企画動画</span><a class="asm bc-sm" href="https://www.youtube.com/playlist?list=PL7Ch0rACq4as4tDmp_4IYsMgE9L-cBgu-" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る<span class="asm-n">（14本）</span></span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="企画動画の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="企画動画の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="企画動画">
@@ -2301,12 +2275,12 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </div>
 <div class="bc-panel" id="illust" data-panel="illust" data-label="イラストギャラリー" data-flavor="blueberry">
   <div class="bc-head">
-    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span>イラストギャラリー</span><span class="bc-total"><span data-count>6</span>件</span></h3>
-    <nav class="bc-jumps" aria-label="イラストギャラリーの棚"><a class="bc-jump" href="#illust-single" data-go="illust-single" data-scroll>一枚絵<span>2</span></a><a class="bc-jump" href="#illust-sd" data-go="illust-sd" data-scroll>SDイラスト<span>2</span></a><a class="bc-jump" href="#illust-season" data-go="illust-season" data-scroll>季節・イベントイラスト<span>2</span></a></nav>
+    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span>イラストギャラリー</span></h3>
+    <nav class="bc-jumps" aria-label="イラストギャラリーの棚"><a class="bc-jump" href="#illust-single" data-go="illust-single" data-scroll>一枚絵</a><a class="bc-jump" href="#illust-sd" data-go="illust-sd" data-scroll>SDイラスト</a><a class="bc-jump" href="#illust-season" data-go="illust-season" data-scroll>季節・イベントイラスト</a></nav>
   </div>
 <section class="bc-shelf" id="illust-single" data-group="illust-single" data-label="一枚絵" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">一枚絵</span><span class="bc-sh-n">2件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">一枚絵</span></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="一枚絵の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="一枚絵の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track is-il" data-track tabindex="0" aria-label="一枚絵">
@@ -2323,7 +2297,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="illust-sd" data-group="illust-sd" data-label="SDイラスト" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">SDイラスト</span><span class="bc-sh-n">2件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">SDイラスト</span></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="SDイラストの前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="SDイラストの次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track is-il" data-track tabindex="0" aria-label="SDイラスト">
@@ -2340,7 +2314,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="illust-season" data-group="illust-season" data-label="季節・イベントイラスト" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">季節・イベントイラスト</span><span class="bc-sh-n">2件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">季節・イベントイラスト</span></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="季節・イベントイラストの前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="季節・イベントイラストの次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track is-il" data-track tabindex="0" aria-label="季節・イベントイラスト">
@@ -2359,12 +2333,12 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </div>
 <div class="bc-panel" id="career" data-panel="career" data-label="活動・案件実績" data-flavor="choco">
   <div class="bc-head">
-    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span>活動・案件実績</span><span class="bc-total"><span data-count>20</span>件</span></h3>
-    <nav class="bc-jumps" aria-label="活動・案件実績の棚"><a class="bc-jump" href="#career-pr" data-go="career-pr" data-scroll>企業案件<span>12</span></a><a class="bc-jump" href="#career-event" data-go="career-event" data-scroll>イベント出演<span>3</span></a><a class="bc-jump" href="#career-collab" data-go="career-collab" data-scroll>コラボ実績<span>5</span></a></nav>
+    <h3 class="bc-h"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span>活動・案件実績</span></h3>
+    <nav class="bc-jumps" aria-label="活動・案件実績の棚"><a class="bc-jump" href="#career-pr" data-go="career-pr" data-scroll>企業案件</a><a class="bc-jump" href="#career-event" data-go="career-event" data-scroll>イベント出演</a><a class="bc-jump" href="#career-collab" data-go="career-collab" data-scroll>コラボ実績</a></nav>
   </div>
 <section class="bc-shelf" id="career-pr" data-group="career-pr" data-label="企業案件" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">企業案件</span><span class="bc-sh-n">12件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">企業案件</span><a class="asm bc-sm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/search?query=PR" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="企業案件の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="企業案件の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="企業案件">
@@ -2398,42 +2372,12 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
   <span class="bc-tx"><span class="bc-t clamp2" data-work-title>コネクテッド・クルー 体験版</span><span class="bc-n clamp2">推理アドベンチャーを 1 時間プレイした PR 配信。</span></span>
   <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a></li>
-<li class="bc-it" data-item data-q="緑茶×こてつ コラボpr配信 限定グッズも紹介。 couleur 緑茶 pr 企業案件 活動・案件実績"><a class="bc-card" href="https://www.youtube.com/watch?v=6m8U0bi_J7k" target="_blank" rel="noopener noreferrer" aria-label="緑茶×こてつ コラボPR配信（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">緑茶×こてつ コラボPR配信</span><img src="https://i.ytimg.com/vi/6m8U0bi_J7k/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>緑茶×こてつ コラボPR配信</span><span class="bc-n clamp2">限定グッズも紹介。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="100時間カレー × こてつ アレンジ実食。甘くてスパイシーな冒険。 100時間カレー pr 企業案件 活動・案件実績"><a class="bc-card" href="https://www.youtube.com/watch?v=1Ah21u9TI60" target="_blank" rel="noopener noreferrer" aria-label="100時間カレー × こてつ（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">100時間カレー × こてつ</span><img src="https://i.ytimg.com/vi/1Ah21u9TI60/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>100時間カレー × こてつ</span><span class="bc-n clamp2"><span class="kw">アレンジ</span>実食。甘くてスパイシーな冒険。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="カフェミモザさんとコラボ 限定スイーツとクーポンの pr。 カフェミモザ pr 企業案件 活動・案件実績"><a class="bc-card" href="https://www.youtube.com/watch?v=yQqaVv8zYho" target="_blank" rel="noopener noreferrer" aria-label="カフェミモザさんとコラボ（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">カフェミモザさんとコラボ</span><img src="https://i.ytimg.com/vi/yQqaVv8zYho/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>カフェミモザさんとコラボ</span><span class="bc-n clamp2">限定スイーツとクーポンの PR。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="白雪小町×sweetspentas ガトーショコラ コラボスイーツを試食してレビュー。 sweetspentas pr 企業案件 活動・案件実績"><a class="bc-card" href="https://www.youtube.com/watch?v=x-SVkT-6lzI" target="_blank" rel="noopener noreferrer" aria-label="白雪小町×SweetsPentas ガトーショコラ（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">白雪小町×SweetsPentas ガトーショコラ</span><img src="https://i.ytimg.com/vi/x-SVkT-6lzI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>白雪小町×SweetsPentas ガトーショコラ</span><span class="bc-n clamp2">コラボスイーツを試食してレビュー。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="バニラ醤油でスイーツを味わう 甘じょっぱい醤スイーツの pr 配信。 醤スイーツ pr 企業案件 活動・案件実績"><a class="bc-card" href="https://www.youtube.com/watch?v=wGb7-yuSGsE" target="_blank" rel="noopener noreferrer" aria-label="バニラ醤油でスイーツを味わう（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">バニラ醤油でスイーツを味わう</span><img src="https://i.ytimg.com/vi/wGb7-yuSGsE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>バニラ醤油でスイーツを味わう</span><span class="bc-n clamp2">甘じょっぱい醤スイーツの PR 配信。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
-<li class="bc-it" data-item data-q="giptでウィッシュリスト作り 推し活がもっと楽しくなる、ウィッシュリストの pr。 gipt pr 企業案件 活動・案件実績"><a class="bc-card" href="https://www.youtube.com/watch?v=_dyK2pADYZ4" target="_blank" rel="noopener noreferrer" aria-label="Giptでウィッシュリスト作り（YouTubeで開く）">
-  <span class="bc-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">Giptでウィッシュリスト作り</span><img src="https://i.ytimg.com/vi/_dyK2pADYZ4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
-  <span class="bc-tx"><span class="bc-t clamp2" data-work-title>Giptでウィッシュリスト作り</span><span class="bc-n clamp2">推し活がもっと楽しくなる、ウィッシュリストの PR。</span></span>
-  <svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a></li>
   </ul>
   <div class="bc-board" aria-hidden="true"></div>
 </section>
 <section class="bc-shelf" id="career-event" data-group="career-event" data-label="イベント出演" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">イベント出演</span><span class="bc-sh-n">3件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">イベント出演</span></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="イベント出演の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="イベント出演の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="イベント出演">
@@ -2457,7 +2401,7 @@ a.bc-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(90,58,44,.14
 </section>
 <section class="bc-shelf" id="career-collab" data-group="career-collab" data-label="コラボ実績" data-scroller>
   <div class="bc-sh-head">
-    <h4 class="bc-sh-t"><span class="bc-plate">コラボ実績</span><span class="bc-sh-n">5件</span></h4>
+    <h4 class="bc-sh-t"><span class="bc-plate">コラボ実績</span><a class="asm bc-sm" href="https://www.youtube.com/channel/UCJQTNIuyS_7TRgxDt84FkRQ/search?query=%E3%82%B3%E3%83%A9%E3%83%9C" target="_blank" rel="noopener noreferrer" data-sub-more><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg><span>すべて見る</span><svg class="arc-ext" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4h9v9M16 4 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
     <div class="bc-arrows js-only"><button class="bc-arr" type="button" data-dir="-1" aria-label="コラボ実績の前へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5l-7 7 7 7"/></svg></button><button class="bc-arr" type="button" data-dir="1" aria-label="コラボ実績の次へ"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
   </div>
   <ul class="bc-track" data-track tabindex="0" aria-label="コラボ実績">
@@ -2753,7 +2697,7 @@ function render(){
   const label=q?'「'+st.q.trim()+'」':(pl?pl.dataset.label:'')+(gl?'・'+gl.dataset.label:'');
   root.querySelectorAll('[data-cur]').forEach(e=>{e.textContent=label});
   root.dataset.cat=st.cat;root.dataset.sub=st.sub;root.classList.toggle('is-search',!!q);
-  if(live&&!first)live.textContent=label+' '+total+'件';first=false;
+  if(live&&!first)live.textContent=q?label+' '+total+'件':label;first=false;
   if(tablist){const on=tabs.find(t=>t.classList.contains('is-in'));if(on&&tablist.scrollWidth>tablist.clientWidth+2){tablist.scrollLeft=on.offsetLeft-(tablist.clientWidth-on.offsetWidth)/2}}
   updScrollers();
 }
