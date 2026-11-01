@@ -1,5 +1,24 @@
 # こてつ 公式サイト — デザイン見本
 
+## 最新：v23 C「季節の特別メニュー」× 作品アーカイブ（3パターン）
+C案の採用と「過去作品・配信・イラスト・活動実績をジャンル別に探せるポートフォリオ兼アーカイブに」という要望で、C のトップ（カフェ）を保ったまま 3 パターン作りました（[設計](<docs/v23-archive-design.md>)、比較ページ [artifacts/v23/index.html](<artifacts/v23/index.html>)）。
+
+| パターン | 探し方 |
+|---|---|
+| [A メニューブック](<artifacts/v23/menu-a/index.html>) | 冊子のしおり（5 カテゴリーのタブ）＋小カテゴリーの札＋カードの格子 |
+| [B ショーケース](<artifacts/v23/case-b/index.html>) | 値札のタブ＋ガラスのショーケース。小カテゴリーごとの棚を横にスワイプ |
+| [C オーダー票](<artifacts/v23/order-c/index.html>) | 黒板の品書き（全カテゴリーの目次）＋キーワード検索＋伝票の行 |
+
+- 3つとも 1 ページ（`#music #stream #video #illust #career`、小カテゴリーは `#stream-game` などで直リンク）。作品は押すと YouTube へ。JS なしでも全作品が読めます。
+- 作品の追加・更新は [data.mjs](<artifacts/v23/shared/data.mjs>) に 1 行足してビルドするだけ（サムネイルとリンクは動画 ID から自動）。題はすべて実在の動画です。
+- イラストは素材待ちのため見本の枠（「見本」の判・制作者名の欄）。届いたら `img` と `credit` を埋めます。
+
+```sh
+node artifacts/v23/<menu-a|case-b|order-c>/build.mjs   # 生成
+node artifacts/v23/shared/check.mjs <パターン>          # 検査（過不足・リンク・クレジット・はみ出し・タブ・直リンク・検索・JSなし）
+node artifacts/v23/build-index.mjs                     # 比較ページと renders/cover-*.jpg
+```
+
 ## 最新：v22 わんこカフェ × 作品ショーケース（3パターン）
 こてつさんから「⑤わんこカフェが好み。トップはカフェで、各ページでは歌やボイスの作品を大きく、作品の世界観に合わせて見せたい」という要望があり、3パターン作りました（[設計](<docs/v22-cafe-showcase.md>)）。
 

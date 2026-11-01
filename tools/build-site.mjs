@@ -1,4 +1,5 @@
 // Build site/ = the static site that gets deployed to Cloudflare Pages (https://kotetsu-hp.pages.dev/).
+// v23 (2026-11-01): + three archive patterns (site/v23/<pattern>/index.html, one page each: #pick #archive).
 // v22 (2026-10-29): overview = three café showcase patterns (v22) + the six v21 one-page designs.
 //   site/index.html, site/roughs.html  <- site-overview.html   (node tools/build-overview-v22.mjs)
 //   site/pages.html                    <- site-pages.html      (全ページ)
@@ -13,7 +14,7 @@ import path from 'node:path';
 const out = 'site';
 const PUBLISH = ['index.html'];
 // Inputs (site-*.html, artifacts/v21, artifacts/v22, renders/art) are tracked in git and kept in sync when the overview is regenerated; if any is missing, fail loudly instead of publishing a partial site.
-const missingInputs = ['site-overview.html', 'site-pages.html', 'artifacts/v21', 'artifacts/v22'].filter(f => !fs.existsSync(f));
+const missingInputs = ['site-overview.html', 'site-pages.html', 'artifacts/v21', 'artifacts/v22', 'artifacts/v23'].filter(f => !fs.existsSync(f));
 if (missingInputs.length) { console.error('FAIL: missing build input(s): ' + missingInputs.join(', ') + '\n(see README "公開サイトのビルド入力")'); process.exit(1); }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
@@ -22,7 +23,7 @@ fs.copyFileSync('site-overview.html', path.join(out, 'roughs.html'));
 fs.copyFileSync('site-pages.html', path.join(out, 'pages.html'));
 const copy = (src, dst) => { if (fs.existsSync(src)) { fs.mkdirSync(path.dirname(dst), {recursive: true}); fs.copyFileSync(src, dst); } else console.warn('missing ' + src); };
 let designs = 0;
-for (const ver of ['v22', 'v21']) {
+for (const ver of ['v23', 'v22', 'v21']) {
   const SRC = `artifacts/${ver}`;
   for (const d of fs.readdirSync(SRC).filter(d => fs.existsSync(`${SRC}/${d}/index.html`) && fs.existsSync(`${SRC}/${d}/build.mjs`))) {
     designs++;
@@ -33,7 +34,7 @@ for (const ver of ['v22', 'v21']) {
 }
 // Guards: v22 patterns hold the work sections inside index.html, and nothing else of a design is published as HTML.
 const problems = [];
-for (const ver of ['v22', 'v21']) {
+for (const ver of ['v23', 'v22', 'v21']) {
   const base = `${out}/${ver}`;
   if (!fs.existsSync(base)) continue;
   for (const d of fs.readdirSync(base)) {
@@ -43,6 +44,10 @@ for (const ver of ['v22', 'v21']) {
       const html = fs.readFileSync(`${base}/${d}/index.html`, 'utf8');
       for (const id of ['song', 'voice', 'drama']) if (!html.includes(`<section id="${id}"`)) problems.push(`${base}/${d}/index.html: section #${id} missing`);
       if (/href="(?:\.\/)?(song|voice|drama)\.html/.test(html)) problems.push(`${base}/${d}/index.html: links to an old separate page`);
+    }
+    if (ver === 'v23') {
+      const html = fs.readFileSync(`${base}/${d}/index.html`, 'utf8');
+      for (const id of ['pick', 'archive', 'music', 'stream', 'video', 'illust', 'career']) if (!html.includes(`id="${id}"`)) problems.push(`${base}/${d}/index.html: #${id} missing`);
     }
   }
 }
