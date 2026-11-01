@@ -1,4 +1,4 @@
-﻿// v23 C「オーダー票」 — node artifacts/v23/order-c/build.mjs → index.html
+// v23 C「オーダー票」 — node artifacts/v23/order-c/build.mjs → index.html
 //   本日のおすすめ = 黒板の前に並ぶ、同じ大きさのおすすめ 4 品（スマホは横にスワイプ）
 //   作品アーカイブ = 左に黒板の品書き（全カテゴリーの目次・画面に付いてくる）＋右にキーワード検索と伝票の行。「すべて」は小カテゴリーごとに先頭 3 件
 import path from 'node:path';

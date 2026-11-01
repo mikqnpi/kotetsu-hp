@@ -1,4 +1,4 @@
-﻿// v23 B「ショーケース」 — node artifacts/v23/case-b/build.mjs → index.html
+// v23 B「ショーケース」 — node artifacts/v23/case-b/build.mjs → index.html
 //   本日のおすすめ = 季節の特別メニューのポスター（1 枚ずつ大きく。矢印・点・スワイプ。自動では送らない）
 //   作品アーカイブ = 下がった値札（大カテゴリーのタブ）＋ガラスのショーケース。小カテゴリーごとの棚を横にスクロールして眺める
 import path from 'node:path';

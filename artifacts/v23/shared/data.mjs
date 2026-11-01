@@ -23,26 +23,28 @@ export const channels = {
 
 // 大カテゴリーと小カテゴリー（表示順）。flavor = 紙と箔の色（archive-kit.mjs の FLAVOR）。more = 「YouTube でもっと見る」の行き先
 // 小カテゴリーの「すべて見る」（サイトに出すのは各小カテゴリーの先頭の数本だけ。残りは YouTube で見てもらう）
-//   list  : 再生リスト ID → 再生リストへ飛ばし、本数（playlists.json）を「（n本）」で出す。いちばん良い
-//   href  : 再生リストが 1 つにまとまっていないもの → チャンネルのタブや検索へ飛ばす。本数は出さない
+//   href  : いまの行き先（チャンネルのタブ・チャンネル内検索）。本数は出さない
+//   list  : 再生リスト ID（将来用）。USE_PLAYLISTS を true にすると、再生リストへ飛ばして本数（playlists.json）を「（n本）」で出す
 //   どちらも無い → 「すべて見る」を出さない（載せている分で全部）
+export const USE_PLAYLISTS = false; // 2026-11-01：再生リストでの対応はいったん保留
 const S = (q) => `${CH_MAIN}/search?query=${encodeURIComponent(q)}`;
+const SV = (q) => `${CH_VOICE}/search?query=${encodeURIComponent(q)}`;
 export const categories = [
   { key: 'music', label: '音楽・音声作品', short: '音楽・音声', flavor: 'berry', icon: 'note', more: 'voice',
-    subs: [{ key: 'cover', label: '歌ってみた', list: 'PL7Ch0rACq4atcy5t4mhT-Aodsa-7FGfWu' },
-      { key: 'situation', label: 'シチュエーションボイス', list: 'PLhE7RbwQhiL7efvuLCiKouL7jO4BzRpsc' },
-      { key: 'reading', label: '朗読', list: 'PL7Ch0rACq4avbvoS30EBx24r6j6ChCrHY' }] },
+    subs: [{ key: 'cover', label: '歌ってみた', href: S('歌ってみた'), list: 'PL7Ch0rACq4atcy5t4mhT-Aodsa-7FGfWu' },
+      { key: 'situation', label: 'シチュエーションボイス', href: `${CH_VOICE}/videos`, list: 'PLhE7RbwQhiL7efvuLCiKouL7jO4BzRpsc' },
+      { key: 'reading', label: '朗読', href: SV('ボイスドラマ'), list: 'PL7Ch0rACq4avbvoS30EBx24r6j6ChCrHY' }] },
   { key: 'stream', label: '配信アーカイブ', short: '配信アーカイブ', flavor: 'mint', icon: 'live', more: 'main',
     subs: [{ key: 'game', label: 'ゲーム実況', href: `${CH_MAIN}/streams` },
-      { key: 'utawaku', label: '歌枠', list: 'PL7Ch0rACq4asxanApxyP1pp5VZzvoNWPX' },
-      { key: 'serifu', label: 'セリフ枠', list: 'PL7Ch0rACq4atvITQRdPR3deEbjDNHbZYD' },
-      { key: 'talk', label: '雑談', list: 'PL7Ch0rACq4auN4pyibJk6ySpVYpeyRwuz' },
-      { key: 'project', label: '企画配信', list: 'PL7Ch0rACq4av7K2LdCWdVI-vKvTD2W93X' }] },
+      { key: 'utawaku', label: '歌枠', href: S('歌枠'), list: 'PL7Ch0rACq4asxanApxyP1pp5VZzvoNWPX' },
+      { key: 'serifu', label: 'セリフ枠', href: S('セリフ枠'), list: 'PL7Ch0rACq4atvITQRdPR3deEbjDNHbZYD' },
+      { key: 'talk', label: '雑談', href: S('雑談'), list: 'PL7Ch0rACq4auN4pyibJk6ySpVYpeyRwuz' },
+      { key: 'project', label: '企画配信', href: S('企画'), list: 'PL7Ch0rACq4av7K2LdCWdVI-vKvTD2W93X' }] },
   { key: 'video', label: '動画コンテンツ', short: '動画', flavor: 'custard', icon: 'film', more: 'main',
-    subs: [{ key: 'voiceclip', label: 'ボイス動画', list: 'PL7Ch0rACq4avCl4O9bArKl6e5Ny-ndSnD' },
-      { key: 'clip', label: '切り抜き', list: 'PL7Ch0rACq4avQ6m_y8GXcP6IVMmazNiCM' },
+    subs: [{ key: 'voiceclip', label: 'ボイス動画', href: `${CH_MAIN}/shorts`, list: 'PL7Ch0rACq4avCl4O9bArKl6e5Ny-ndSnD' },
+      { key: 'clip', label: '切り抜き', href: S('切り抜き'), list: 'PL7Ch0rACq4avQ6m_y8GXcP6IVMmazNiCM' },
       { key: 'vlog', label: 'Vlog', href: `${CH_MAIN}/shorts` },
-      { key: 'planned', label: '企画動画', list: 'PL7Ch0rACq4as4tDmp_4IYsMgE9L-cBgu-' }] },
+      { key: 'planned', label: '企画動画', href: `${CH_MAIN}/videos`, list: 'PL7Ch0rACq4as4tDmp_4IYsMgE9L-cBgu-' }] },
   { key: 'illust', label: 'イラストギャラリー', short: 'イラスト', flavor: 'blueberry', icon: 'brush', more: null,
     subs: [{ key: 'single', label: '一枚絵' }, { key: 'sd', label: 'SDイラスト' }, { key: 'season', label: '季節・イベントイラスト' }] },
   { key: 'career', label: '活動・案件実績', short: '活動・案件実績', flavor: 'choco', icon: 'star', more: 'main',

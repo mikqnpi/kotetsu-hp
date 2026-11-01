@@ -1,4 +1,4 @@
-﻿// v23 作品アーカイブの共通部品（A / B / C）。データは data.mjs だけ。各パターンはここの部品でカードと一覧を組む。
+// v23 作品アーカイブの共通部品（A / B / C）。データは data.mjs だけ。各パターンはここの部品でカードと一覧を組む。
 //   items / itemsOf(cat) / groupsOf(cat) / featuredItems()  … data.mjs を表示用に整えたもの（href・サムネイル・検索の文字）
 //   thumb(it, {max})        … 16:9 のサムネイル（mqdefault 320×180、lazy）。max=true は代表作品用（maxres → hq）
 //   illustArt(it)           … イラストの絵（img か見本の絵）＋「見本」の判
@@ -6,7 +6,7 @@
 //   icon(name) / extIcon    … 線のアイコン
 //   arcCSS                  … 紙と箔（[data-flavor]）・サムネイル・札・判などの土台
 //   engineJS                … タブ／小カテゴリー／検索／直リンク #cat-sub ／「すべて見る」／横スクロールの矢印
-import { categories, works, featured, channels } from './data.mjs';
+import { categories, works, featured, channels, USE_PLAYLISTS } from './data.mjs';
 import { figureDataURL } from '../../v22/shared/kit.mjs';
 import fs from 'node:fs';
 
@@ -52,7 +52,7 @@ export const moreOf = (cat) => (cat.more ? channels[cat.more] : null);
 export const groupsLimited = (catKey, n) => groupsOf(catKey).map((g) => ({ ...g, items: g.items.slice(0, n) }));
 /** 小カテゴリーの「すべて見る」の行き先：再生リストなら本数つき、チャンネルのタブ・検索なら本数なし、無ければ null */
 export function subMore(sub) {
-  if (sub.list) { const p = PL[sub.list]; return { href: `https://www.youtube.com/playlist?list=${sub.list}`, count: p && Number.isFinite(p.count) ? p.count : null }; }
+  if (USE_PLAYLISTS && sub.list) { const p = PL[sub.list]; return { href: `https://www.youtube.com/playlist?list=${sub.list}`, count: p && Number.isFinite(p.count) ? p.count : null }; }
   if (sub.href) return { href: sub.href, count: null };
   return null;
 }

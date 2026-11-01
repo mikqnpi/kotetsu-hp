@@ -1,4 +1,4 @@
-﻿// 目視用の縮小画像：node artifacts/v23/shared/shots.mjs <パターン> [幅=1440] [from=#pick] [高さ=2400] [hash]
+// 目視用の縮小画像：node artifacts/v23/shared/shots.mjs <パターン> [幅=1440] [from=#pick] [高さ=2400] [hash]
 //   → artifacts/v23/_review/<パターン>-<幅>-<n>.jpg（1440 は 0.5 倍、390 は 1 倍）
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';

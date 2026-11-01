@@ -1,4 +1,4 @@
-﻿// v23 A「メニューブック」 — node artifacts/v23/menu-a/build.mjs → index.html
+// v23 A「メニューブック」 — node artifacts/v23/menu-a/build.mjs → index.html
 //   本日のおすすめ = メニューの見開き（左に大きな 1 本、右に 3 本）
 //   作品アーカイブ = 冊子のしおり（5 つの大カテゴリーのタブ）＋小カテゴリーの札＋カードの格子。「すべて」は小カテゴリーごとに先頭 4 件
 import path from 'node:path';

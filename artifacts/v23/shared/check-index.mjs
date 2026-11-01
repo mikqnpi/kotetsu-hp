@@ -1,4 +1,4 @@
-﻿import { chromium } from 'playwright'; import { pathToFileURL } from 'node:url'; import path from 'node:path';
+import { chromium } from 'playwright'; import { pathToFileURL } from 'node:url'; import path from 'node:path';
 const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
 const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
 await p.goto(pathToFileURL(path.resolve('artifacts/v23/index.html')).href); await p.waitForTimeout(500);

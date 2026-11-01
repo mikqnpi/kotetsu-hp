@@ -1,4 +1,4 @@
-﻿// 2 つのチャンネルの再生リスト（ID・題・本数）を集める → artifacts/v23/shared/playlists.json
+// 2 つのチャンネルの再生リスト（ID・題・本数）を集める → artifacts/v23/shared/playlists.json
 //   build.mjs は「すべて見る（n本）」の本数をここから読む。自動更新にするときは、毎日のビルドの前にこれ（または YouTube Data API の playlists.list）を動かす。
 import fs from 'node:fs';
 import { chromium } from 'playwright';

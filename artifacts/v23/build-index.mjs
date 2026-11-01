@@ -1,4 +1,4 @@
-﻿// v23 の比較ページ：node artifacts/v23/build-index.mjs → artifacts/v23/index.html（＋各パターンの renders/cover-*.jpg）
+// v23 の比較ページ：node artifacts/v23/build-index.mjs → artifacts/v23/index.html（＋各パターンの renders/cover-*.jpg）
 //   --no-shots で画像を撮り直さない
 import fs from 'node:fs';
 import path from 'node:path';
