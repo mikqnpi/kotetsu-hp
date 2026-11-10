@@ -40,8 +40,8 @@ function heroV23() {
   return out;
 }
 
-function menu() {
-  const items = menuNav.map((n) => `<a class="m-item" href="${n.href}"><span class="mi-l">${n.label}</span></a>`).join('');
+function menu(pickLabel) {
+  const items = menuNav.map((n) => (n.href === '#pick' && pickLabel ? { ...n, label: pickLabel } : n)).map((n) => `<a class="m-item" href="${n.href}"><span class="mi-l">${n.label}</span></a>`).join('');
   return `<div id="menu-overlay" hidden>
   <div class="menu-backdrop" data-close-menu></div>
   <div id="menu-dialog" role="dialog" aria-modal="true" aria-label="メニュー">
@@ -90,7 +90,7 @@ const contactCSS = String.raw`
 @media (max-width:767px){#contact{padding:64px 20px 72px}.ct-card{padding:40px 20px 28px}.ct-row{gap:24px}#contact .bellbox{height:150px}}
 `;
 
-export function page({ pick, archive, css = '', js = '', title = `${facts.name}｜作品アーカイブ` }) {
+export function page({ pick, archive, css = '', js = '', pickLabel, title = `${facts.name}｜作品アーカイブ` }) {
   const main = `${heroV23()}
 ${pick}
 ${archive}
@@ -115,7 +115,7 @@ ${main}
 </main>
 ${footer()}
 </div>
-${menu()}
+${menu(pickLabel)}
 <script>${kvScript}</script>
 <script>${menuJS}</script>
 <script>${engineJS}</script>${js ? `\n<script>${js}</script>` : ''}
