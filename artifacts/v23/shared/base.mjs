@@ -90,7 +90,7 @@ const contactCSS = String.raw`
 @media (max-width:767px){#contact{padding:64px 20px 72px}.ct-card{padding:40px 20px 28px}.ct-row{gap:24px}#contact .bellbox{height:150px}}
 `;
 
-export function page({ pick, archive, css = '', js = '', pickLabel, title = `${facts.name}｜作品アーカイブ` }) {
+export function page({ pick, archive, css = '', js = '', pickLabel, fonts = fontQuery, title = `${facts.name}｜作品アーカイブ` }) {
   const main = `${heroV23()}
 ${pick}
 ${archive}
@@ -102,7 +102,7 @@ ${contact()}`;
 <meta name="description" content="仔犬系VTuber こてつの、歌ってみた・シチュエーションボイス・配信アーカイブ・動画・イラスト・活動実績をジャンル別にまとめたアーカイブ。">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://i.ytimg.com">
-${fontsLink(fontQuery)}
+${fontsLink(fonts)}
 <style>${baseCSS}
 ${arcCSS}
 ${contactCSS}

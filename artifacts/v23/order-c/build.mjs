@@ -4,6 +4,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, write, deco } from '../shared/base.mjs';
+import { fontQuery } from '../../v22/cafe-c/parts/shell.mjs';
 import { categories, groupsLimited, subMoreLink, featuredItems, thumb, illustArt, creditLine, icon, extIcon, esc, ext, aria, moreLink } from '../shared/archive-kit.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -118,7 +119,7 @@ const css = String.raw`
 .op{background:radial-gradient(ellipse at 30% 20%,rgba(244,241,234,.08),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(244,241,234,.06),transparent 50%),#2f3a33}
 .op::before,.op::after{content:"";position:absolute;left:0;right:0;height:14px;background:linear-gradient(180deg,#b88b55,#8e6037);border-block:2.5px solid var(--cocoa)}
 .op::before{top:0}.op::after{bottom:0}
-.op-h{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 40px;font:400 44px/1.3 var(--f-chalk);color:var(--chalk-white);letter-spacing:.18em;text-transform:uppercase}
+.op-h{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 40px;font:400 48px/1.3 'Fredericka the Great',var(--f-chalk);color:var(--chalk-white);letter-spacing:.14em;text-shadow:0 0 1px rgba(244,241,234,.9),1.5px 1px 0 rgba(244,241,234,.28),-1px 0 2px rgba(244,241,234,.35)}
 .op-hs{position:static;width:32px;height:32px;flex:none}
 .op-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .op-it{min-width:0}
@@ -274,5 +275,5 @@ const js = String.raw`(()=>{const ul=document.querySelector('.oc-cats');if(!ul)r
 new MutationObserver(f).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});f();
 const q=document.querySelector('[data-q]'),a=document.querySelector('[data-yt-q]');if(q&&a){const base=a.href;q.addEventListener('input',()=>{a.href=base+(q.value.trim()?'?query='+encodeURIComponent(q.value.trim()):'')})}})();`;
 
-const html = page({ pick: pick(), archive: archive(), css, js, pickLabel: 'PICK UP' });
+const html = page({ pick: pick(), archive: archive(), css, js, pickLabel: 'PICK UP', fonts: fontQuery + '&family=Fredericka+the+Great' });
 await write(here, html);
