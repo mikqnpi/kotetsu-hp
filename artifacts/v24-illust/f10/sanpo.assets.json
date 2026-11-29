@@ -1,0 +1,43 @@
+{
+ "_note": "案 sanpo の絵（設計役が先に用意した初期値。切り抜きと幅は、実装する人が元の絵と出来上がりを見て直してよい）。形は tools/manifest.json と同じ。src は kotetsu_sozai からの相対パス。キーは sanpo- で始める",
+ "images": {
+  "sanpo-room": {
+   "src": "背景まとめ\\cafe_haikei.png",
+   "widths": [
+    500,
+    900
+   ],
+   "q": 64,
+   "crop": [
+    0.48,
+    0,
+    1,
+    0.92
+   ]
+  },
+  "sanpo-stand": {
+   "src": "立ち絵書き出し\\01デフォルト_ニコニコ.png",
+   "widths": [
+    340,
+    680
+   ],
+   "q": 80
+  },
+  "sanpo-staff": {
+   "src": "SDまとめ\\型紙PNG(木製コースター)A.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  },
+  "sanpo-wave": {
+   "src": "SDまとめ\\ED_静止画.png",
+   "widths": [
+    160,
+    320
+   ],
+   "q": 80
+  }
+ }
+}

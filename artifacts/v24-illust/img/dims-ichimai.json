@@ -1,0 +1,62 @@
+{
+ "ichimai-hero": {
+  "ratio": 1.7778,
+  "alpha": false,
+  "files": [
+   {
+    "w": 800,
+    "h": 450,
+    "file": "ichimai-hero-800.webp",
+    "kb": 17.6
+   },
+   {
+    "w": 1280,
+    "h": 720,
+    "file": "ichimai-hero-1280.webp",
+    "kb": 31.8
+   },
+   {
+    "w": 1920,
+    "h": 1080,
+    "file": "ichimai-hero-1920.webp",
+    "kb": 52.1
+   }
+  ]
+ },
+ "ichimai-face": {
+  "ratio": 3.1111,
+  "alpha": false,
+  "files": [
+   {
+    "w": 640,
+    "h": 206,
+    "file": "ichimai-face-640.webp",
+    "kb": 8.1
+   },
+   {
+    "w": 1280,
+    "h": 411,
+    "file": "ichimai-face-1280.webp",
+    "kb": 19.0
+   }
+  ]
+ },
+ "ichimai-hand": {
+  "ratio": 3.0,
+  "alpha": false,
+  "files": [
+   {
+    "w": 640,
+    "h": 213,
+    "file": "ichimai-hand-640.webp",
+    "kb": 7.3
+   },
+   {
+    "w": 1280,
+    "h": 427,
+    "file": "ichimai-hand-1280.webp",
+    "kb": 16.1
+   }
+  ]
+ }
+}

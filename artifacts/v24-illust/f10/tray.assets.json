@@ -1,0 +1,29 @@
+{
+ "_note": "案 tray の絵。形は tools/manifest.json と同じ。src は kotetsu_sozai からの相対パス。2026-11-22 に元の絵を開いて確認：tray-tea＝赤髪・犬耳のこてつ（アイスティーの卓）、tray-cushion＝同（クッションでマグ）、tray-cup＝人物なしのコーヒーカップ。カレー2.png はカレーではなくハート目の別の絵だったので使わない",
+ "images": {
+  "tray-tea": {
+   "src": "SDまとめ\\紅茶コースターAキャラのみ.png",
+   "widths": [
+    280,
+    560
+   ],
+   "q": 80
+  },
+  "tray-cushion": {
+   "src": "SDまとめ\\グッズ用SD③.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  },
+  "tray-cup": {
+   "src": "背景まとめ\\コーヒーパッケージ背景①.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  }
+ }
+}

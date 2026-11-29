@@ -1,0 +1,50 @@
+{
+ "f7b-kote": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 420,
+    "h": 451,
+    "file": "f7b-kote-420.webp",
+    "kb": 21.1
+   },
+   {
+    "w": 640,
+    "h": 687,
+    "file": "f7b-kote-640.webp",
+    "kb": 34.2
+   },
+   {
+    "w": 900,
+    "h": 966,
+    "file": "f7b-kote-900.webp",
+    "kb": 52.1
+   }
+  ]
+ },
+ "f7b-kote-wink": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 640,
+    "h": 687,
+    "file": "f7b-kote-wink-640.webp",
+    "kb": 31.6
+   }
+  ]
+ },
+ "f7b-kote-doya": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 640,
+    "h": 687,
+    "file": "f7b-kote-doya-640.webp",
+    "kb": 34.9
+   }
+  ]
+ }
+}

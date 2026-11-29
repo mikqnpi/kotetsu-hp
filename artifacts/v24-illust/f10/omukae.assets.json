@@ -1,0 +1,6 @@
+{
+ "_note": "案 omukae（お出迎え）の絵。形は tools/manifest.json と同じ。src は kotetsu_sozai からの相対パス。2026-11-29 に元の絵を開いて確かめた：omukae-kote＝赤髪・茶色のたれ犬耳・しっぽのこてつ（黒い上着で片手を上げる全身。腰から上を使う）",
+ "images": {
+  "omukae-kote": { "src": "透過まとめ\\アクスタ用等身イラスト.png", "crop": [0, 0, 1, 0.45], "widths": [520, 860, 1200], "q": 76 }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "_note": "案 counter の絵（設計役が先に用意した初期値。切り抜きと幅は、実装する人が元の絵と出来上がりを見て直してよい）。形は tools/manifest.json と同じ。src は kotetsu_sozai からの相対パス。キーは counter- で始める",
+ "images": {
+  "counter-staff": {
+   "src": "SDまとめ\\型紙PNG(木製コースター)A.png",
+   "widths": [
+    240,
+    480
+   ],
+   "q": 80
+  },
+  "counter-sofa": {
+   "src": "SDまとめ\\型紙PNG(木製コースター)B.png",
+   "widths": [
+    240,
+    480
+   ],
+   "q": 80
+  },
+  "counter-coa": {
+   "src": "SDまとめ\\コースターA.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  },
+  "counter-cob": {
+   "src": "SDまとめ\\コースターB.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  },
+  "counter-choco": {
+   "src": "SDまとめ\\パッケージキャラのみ.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  },
+  "counter-toast": {
+   "src": "SDまとめ\\teaパッケージ.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  }
+ }
+}

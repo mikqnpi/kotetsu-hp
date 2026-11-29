@@ -1,0 +1,26 @@
+{
+ "omukae-kote": {
+  "ratio": 1.1886,
+  "alpha": true,
+  "files": [
+   {
+    "w": 520,
+    "h": 438,
+    "file": "omukae-kote-520.webp",
+    "kb": 34.0
+   },
+   {
+    "w": 860,
+    "h": 724,
+    "file": "omukae-kote-860.webp",
+    "kb": 62.2
+   },
+   {
+    "w": 1200,
+    "h": 1010,
+    "file": "omukae-kote-1200.webp",
+    "kb": 92.8
+   }
+  ]
+ }
+}

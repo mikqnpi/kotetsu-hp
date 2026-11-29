@@ -1,0 +1,272 @@
+{
+ "shimei-niko": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-niko-720.webp",
+    "kb": 55.2
+   }
+  ]
+ },
+ "shimei-wink": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-wink-720.webp",
+    "kb": 53.1
+   }
+  ]
+ },
+ "shimei-doya": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-doya-720.webp",
+    "kb": 53.2
+   }
+  ]
+ },
+ "shimei-kira": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-kira-720.webp",
+    "kb": 55.2
+   }
+  ]
+ },
+ "shimei-tere": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-tere-720.webp",
+    "kb": 43.1
+   }
+  ]
+ },
+ "shimei-odoroki": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-odoroki-720.webp",
+    "kb": 47.0
+   }
+  ]
+ },
+ "shimei-naki": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-naki-720.webp",
+    "kb": 54.3
+   }
+  ]
+ },
+ "shimei-ikari": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-ikari-720.webp",
+    "kb": 53.2
+   }
+  ]
+ },
+ "shimei-ni": {
+  "ratio": 0.7637,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 943,
+    "file": "shimei-ni-720.webp",
+    "kb": 50.9
+   }
+  ]
+ },
+ "shimei-t-niko": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-niko-96.webp",
+    "kb": 3.5
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-niko-192.webp",
+    "kb": 8.3
+   }
+  ]
+ },
+ "shimei-t-wink": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-wink-96.webp",
+    "kb": 3.2
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-wink-192.webp",
+    "kb": 7.4
+   }
+  ]
+ },
+ "shimei-t-doya": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-doya-96.webp",
+    "kb": 3.3
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-doya-192.webp",
+    "kb": 8.1
+   }
+  ]
+ },
+ "shimei-t-kira": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-kira-96.webp",
+    "kb": 3.4
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-kira-192.webp",
+    "kb": 8.4
+   }
+  ]
+ },
+ "shimei-t-tere": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-tere-96.webp",
+    "kb": 3.1
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-tere-192.webp",
+    "kb": 7.4
+   }
+  ]
+ },
+ "shimei-t-odoroki": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-odoroki-96.webp",
+    "kb": 2.9
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-odoroki-192.webp",
+    "kb": 6.6
+   }
+  ]
+ },
+ "shimei-t-naki": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-naki-96.webp",
+    "kb": 3.4
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-naki-192.webp",
+    "kb": 8.2
+   }
+  ]
+ },
+ "shimei-t-ikari": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-ikari-96.webp",
+    "kb": 3.3
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-ikari-192.webp",
+    "kb": 8.1
+   }
+  ]
+ },
+ "shimei-t-ni": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 96,
+    "h": 87,
+    "file": "shimei-t-ni-96.webp",
+    "kb": 2.5
+   },
+   {
+    "w": 192,
+    "h": 174,
+    "file": "shimei-t-ni-192.webp",
+    "kb": 6.0
+   }
+  ]
+ }
+}

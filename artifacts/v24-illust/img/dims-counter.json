@@ -1,0 +1,110 @@
+{
+ "counter-staff": {
+  "ratio": 0.7115,
+  "alpha": true,
+  "files": [
+   {
+    "w": 240,
+    "h": 337,
+    "file": "counter-staff-240.webp",
+    "kb": 23.7
+   },
+   {
+    "w": 480,
+    "h": 675,
+    "file": "counter-staff-480.webp",
+    "kb": 54.6
+   }
+  ]
+ },
+ "counter-sofa": {
+  "ratio": 0.7544,
+  "alpha": true,
+  "files": [
+   {
+    "w": 240,
+    "h": 318,
+    "file": "counter-sofa-240.webp",
+    "kb": 20.6
+   },
+   {
+    "w": 480,
+    "h": 636,
+    "file": "counter-sofa-480.webp",
+    "kb": 46.9
+   }
+  ]
+ },
+ "counter-coa": {
+  "ratio": 1.0023,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 200,
+    "file": "counter-coa-200.webp",
+    "kb": 10.5
+   },
+   {
+    "w": 400,
+    "h": 399,
+    "file": "counter-coa-400.webp",
+    "kb": 26.1
+   }
+  ]
+ },
+ "counter-cob": {
+  "ratio": 1.0023,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 200,
+    "file": "counter-cob-200.webp",
+    "kb": 11.0
+   },
+   {
+    "w": 400,
+    "h": 399,
+    "file": "counter-cob-400.webp",
+    "kb": 27.8
+   }
+  ]
+ },
+ "counter-choco": {
+  "ratio": 1.0221,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 196,
+    "file": "counter-choco-200.webp",
+    "kb": 10.6
+   },
+   {
+    "w": 400,
+    "h": 391,
+    "file": "counter-choco-400.webp",
+    "kb": 23.9
+   }
+  ]
+ },
+ "counter-toast": {
+  "ratio": 0.6792,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 294,
+    "file": "counter-toast-200.webp",
+    "kb": 16.8
+   },
+   {
+    "w": 400,
+    "h": 589,
+    "file": "counter-toast-400.webp",
+    "kb": 39.0
+   }
+  ]
+ }
+}

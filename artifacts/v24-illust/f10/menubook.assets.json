@@ -1,0 +1,53 @@
+{
+ "_note": "案 menubook の絵（設計役が先に用意した初期値。切り抜きと幅は、実装する人が元の絵と出来上がりを見て直してよい）。形は tools/manifest.json と同じ。src は kotetsu_sozai からの相対パス。キーは menubook- で始める",
+ "images": {
+  "menubook-cover": {
+   "src": "SDまとめ\\型紙PNG(木製コースター)A.png",
+   "widths": [
+    280,
+    560
+   ],
+   "q": 80
+  },
+  "menubook-cake": {
+   "src": "SDまとめ\\2.png",
+   "widths": [
+    240,
+    480
+   ],
+   "q": 80
+  },
+  "menubook-tea": {
+   "src": "SDまとめ\\紅茶コースターAキャラのみ.png",
+   "widths": [
+    240,
+    480
+   ],
+   "q": 80
+  },
+  "menubook-fork": {
+   "src": "SDまとめ\\紅茶パッケージキャラのみ.png",
+   "widths": [
+    200,
+    400
+   ],
+   "q": 80
+  },
+  "menubook-coffee": {
+   "src": "背景まとめ\\コーヒーパッケージ背景①.png",
+   "widths": [
+    160,
+    320
+   ],
+   "q": 80
+  },
+  "menubook-roll": {
+   "src": "背景まとめ\\紅茶パッケージ背景①.png",
+   "widths": [
+    160,
+    320
+   ],
+   "q": 80
+  }
+ }
+}

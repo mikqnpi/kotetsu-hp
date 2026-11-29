@@ -1,0 +1,8 @@
+{
+ "_note": "案 ichimai（壁の一枚絵）の絵。元は一枚絵まとめ/cafe_illustration.png（赤髪・茶色の犬耳のこてつ。2026-11-22 に元の絵を開いて確認済み）。顔の帯は目の高さ、手の帯は胸の手と差し出した手が入る切り方。黒板の切り抜きは使わないので消した",
+ "images": {
+  "ichimai-hero": { "src": "一枚絵まとめ\\cafe_illustration.png", "widths": [800, 1280, 1920], "q": 70 },
+  "ichimai-face": { "src": "一枚絵まとめ\\cafe_illustration.png", "widths": [640, 1280], "q": 72, "crop": [0.22, 0.24, 0.78, 0.56] },
+  "ichimai-hand": { "src": "一枚絵まとめ\\cafe_illustration.png", "widths": [640, 1280], "q": 72, "crop": [0.40, 0.66, 0.94, 0.98] }
+ }
+}

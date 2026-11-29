@@ -1,0 +1,122 @@
+{
+ "madobe-sky-am": {
+  "ratio": 2.4695,
+  "alpha": false,
+  "files": [
+   {
+    "w": 640,
+    "h": 259,
+    "file": "madobe-sky-am-640.webp",
+    "kb": 1.5
+   },
+   {
+    "w": 1280,
+    "h": 518,
+    "file": "madobe-sky-am-1280.webp",
+    "kb": 3.9
+   }
+  ]
+ },
+ "madobe-sky-eve": {
+  "ratio": 2.5397,
+  "alpha": true,
+  "files": [
+   {
+    "w": 640,
+    "h": 252,
+    "file": "madobe-sky-eve-640.webp",
+    "kb": 10.8
+   },
+   {
+    "w": 1280,
+    "h": 504,
+    "file": "madobe-sky-eve-1280.webp",
+    "kb": 26.0
+   }
+  ]
+ },
+ "madobe-sky-night": {
+  "ratio": 2.2222,
+  "alpha": false,
+  "files": [
+   {
+    "w": 640,
+    "h": 288,
+    "file": "madobe-sky-night-640.webp",
+    "kb": 1.7
+   },
+   {
+    "w": 1280,
+    "h": 576,
+    "file": "madobe-sky-night-1280.webp",
+    "kb": 7.2
+   }
+  ]
+ },
+ "madobe-hood": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 300,
+    "h": 322,
+    "file": "madobe-hood-300.webp",
+    "kb": 10.8
+   },
+   {
+    "w": 480,
+    "h": 515,
+    "file": "madobe-hood-480.webp",
+    "kb": 19.0
+   }
+  ]
+ },
+ "madobe-noho": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 480,
+    "h": 515,
+    "file": "madobe-noho-480.webp",
+    "kb": 23.0
+   }
+  ]
+ },
+ "madobe-rest": {
+  "ratio": 0.8449,
+  "alpha": true,
+  "files": [
+   {
+    "w": 140,
+    "h": 166,
+    "file": "madobe-rest-140.webp",
+    "kb": 8.6
+   },
+   {
+    "w": 280,
+    "h": 331,
+    "file": "madobe-rest-280.webp",
+    "kb": 19.6
+   }
+  ]
+ },
+ "madobe-cup": {
+  "ratio": 1.1304,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 106,
+    "file": "madobe-cup-120.webp",
+    "kb": 5.3
+   },
+   {
+    "w": 240,
+    "h": 212,
+    "file": "madobe-cup-240.webp",
+    "kb": 12.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "zine-cover": {
+  "ratio": 0.535,
+  "alpha": true,
+  "files": [
+   {
+    "w": 320,
+    "h": 598,
+    "file": "zine-cover-320.webp",
+    "kb": 30.7
+   },
+   {
+    "w": 640,
+    "h": 1196,
+    "file": "zine-cover-640.webp",
+    "kb": 70.0
+   }
+  ]
+ },
+ "zine-nante": {
+  "ratio": 1.1662,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 137,
+    "file": "zine-nante-160.webp",
+    "kb": 6.8
+   },
+   {
+    "w": 320,
+    "h": 274,
+    "file": "zine-nante-320.webp",
+    "kb": 14.8
+   }
+  ]
+ },
+ "zine-aori": {
+  "ratio": 1.0,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 160,
+    "file": "zine-aori-160.webp",
+    "kb": 5.2
+   },
+   {
+    "w": 320,
+    "h": 320,
+    "file": "zine-aori-320.webp",
+    "kb": 10.9
+   }
+  ]
+ },
+ "zine-naki": {
+  "ratio": 1.0596,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 151,
+    "file": "zine-naki-160.webp",
+    "kb": 6.4
+   },
+   {
+    "w": 320,
+    "h": 302,
+    "file": "zine-naki-320.webp",
+    "kb": 13.8
+   }
+  ]
+ },
+ "zine-banzai": {
+  "ratio": 1.0,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 160,
+    "file": "zine-banzai-160.webp",
+    "kb": 8.3
+   },
+   {
+    "w": 320,
+    "h": 320,
+    "file": "zine-banzai-320.webp",
+    "kb": 18.1
+   }
+  ]
+ },
+ "zine-megane": {
+  "ratio": 1.0,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 160,
+    "file": "zine-megane-160.webp",
+    "kb": 7.4
+   },
+   {
+    "w": 320,
+    "h": 320,
+    "file": "zine-megane-320.webp",
+    "kb": 16.1
+   }
+  ]
+ },
+ "zine-kusa": {
+  "ratio": 1.0707,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 112,
+    "file": "zine-kusa-120.webp",
+    "kb": 4.8
+   },
+   {
+    "w": 240,
+    "h": 224,
+    "file": "zine-kusa-240.webp",
+    "kb": 9.6
+   }
+  ]
+ }
+}

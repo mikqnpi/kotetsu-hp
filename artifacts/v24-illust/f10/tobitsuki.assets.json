@@ -1,0 +1,8 @@
+{
+ "_note": "案 tobitsuki（とびつき）の絵。形は tools/manifest.json と同じ。src は kotetsu_sozai からの相対パス。3 枚とも元の絵を開いて、赤髪・茶色のたれ犬耳のこてつだと確かめた。tobitsuki-kote＝両手を広げて飛びつく（店先の主役・オープニングの写し。余白は自動で落ちて 2807:2116、下の端は絵の切れ目）。tobitsuki-guide＝片手を上げて跳ねる全身（こてつについて）。tobitsuki-order＝お盆でお茶を運ぶ SD（お仕事のご依頼。左と下は絵の端で切れている）",
+ "images": {
+  "tobitsuki-kote": { "src": "透過まとめ\\こてつ様1枚絵_背景なし高画質.png", "widths": [720, 1000, 1280, 1700], "q": 78 },
+  "tobitsuki-guide": { "src": "透過まとめ\\アクスタ用等身イラスト.png", "widths": [360, 560, 800], "q": 76 },
+  "tobitsuki-order": { "src": "スタンプまとめ\\スタンプイラスト4\\文字無し\\いらっしゃい(文字無し).png", "widths": [240, 480], "q": 80 }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "tobitsuki-kote": {
+  "ratio": 1.3266,
+  "alpha": true,
+  "files": [
+   {
+    "w": 720,
+    "h": 543,
+    "file": "tobitsuki-kote-720.webp",
+    "kb": 47.5
+   },
+   {
+    "w": 1000,
+    "h": 754,
+    "file": "tobitsuki-kote-1000.webp",
+    "kb": 70.5
+   },
+   {
+    "w": 1280,
+    "h": 965,
+    "file": "tobitsuki-kote-1280.webp",
+    "kb": 94.5
+   },
+   {
+    "w": 1700,
+    "h": 1282,
+    "file": "tobitsuki-kote-1700.webp",
+    "kb": 132.0
+   }
+  ]
+ },
+ "tobitsuki-guide": {
+  "ratio": 0.535,
+  "alpha": true,
+  "files": [
+   {
+    "w": 360,
+    "h": 673,
+    "file": "tobitsuki-guide-360.webp",
+    "kb": 32.7
+   },
+   {
+    "w": 560,
+    "h": 1047,
+    "file": "tobitsuki-guide-560.webp",
+    "kb": 55.4
+   },
+   {
+    "w": 800,
+    "h": 1495,
+    "file": "tobitsuki-guide-800.webp",
+    "kb": 83.8
+   }
+  ]
+ },
+ "tobitsuki-order": {
+  "ratio": 1.0753,
+  "alpha": true,
+  "files": [
+   {
+    "w": 240,
+    "h": 223,
+    "file": "tobitsuki-order-240.webp",
+    "kb": 10.4
+   },
+   {
+    "w": 480,
+    "h": 446,
+    "file": "tobitsuki-order-480.webp",
+    "kb": 20.6
+   }
+  ]
+ }
+}

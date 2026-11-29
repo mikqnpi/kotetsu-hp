@@ -1,0 +1,146 @@
+{
+ "scrap-photo": {
+  "ratio": 0.8533,
+  "alpha": false,
+  "files": [
+   {
+    "w": 480,
+    "h": 562,
+    "file": "scrap-photo-480.webp",
+    "kb": 16.4
+   },
+   {
+    "w": 900,
+    "h": 1055,
+    "file": "scrap-photo-900.webp",
+    "kb": 35.6
+   }
+  ]
+ },
+ "scrap-cake": {
+  "ratio": 0.7658,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 261,
+    "file": "scrap-cake-200.webp",
+    "kb": 15.9
+   },
+   {
+    "w": 400,
+    "h": 522,
+    "file": "scrap-cake-400.webp",
+    "kb": 36.9
+   }
+  ]
+ },
+ "scrap-irasshai": {
+  "ratio": 1.0753,
+  "alpha": true,
+  "files": [
+   {
+    "w": 140,
+    "h": 130,
+    "file": "scrap-irasshai-140.webp",
+    "kb": 5.8
+   },
+   {
+    "w": 280,
+    "h": 260,
+    "file": "scrap-irasshai-280.webp",
+    "kb": 12.2
+   }
+  ]
+ },
+ "scrap-tasukaru": {
+  "ratio": 0.904,
+  "alpha": true,
+  "files": [
+   {
+    "w": 140,
+    "h": 155,
+    "file": "scrap-tasukaru-140.webp",
+    "kb": 5.5
+   },
+   {
+    "w": 280,
+    "h": 310,
+    "file": "scrap-tasukaru-280.webp",
+    "kb": 11.9
+   }
+  ]
+ },
+ "scrap-otsu": {
+  "ratio": 1.0,
+  "alpha": true,
+  "files": [
+   {
+    "w": 140,
+    "h": 140,
+    "file": "scrap-otsu-140.webp",
+    "kb": 5.8
+   },
+   {
+    "w": 280,
+    "h": 280,
+    "file": "scrap-otsu-280.webp",
+    "kb": 13.0
+   }
+  ]
+ },
+ "scrap-panda": {
+  "ratio": 0.996,
+  "alpha": true,
+  "files": [
+   {
+    "w": 140,
+    "h": 141,
+    "file": "scrap-panda-140.webp",
+    "kb": 6.0
+   },
+   {
+    "w": 280,
+    "h": 281,
+    "file": "scrap-panda-280.webp",
+    "kb": 12.7
+   }
+  ]
+ },
+ "scrap-kusa": {
+  "ratio": 1.0707,
+  "alpha": true,
+  "files": [
+   {
+    "w": 100,
+    "h": 93,
+    "file": "scrap-kusa-100.webp",
+    "kb": 4.0
+   },
+   {
+    "w": 200,
+    "h": 187,
+    "file": "scrap-kusa-200.webp",
+    "kb": 8.2
+   }
+  ]
+ },
+ "scrap-pen": {
+  "ratio": 1.0,
+  "alpha": true,
+  "anim": {
+   "file": "scrap-pen-160.webp",
+   "kb": 73.6,
+   "frames": 12,
+   "ms": 996
+  },
+  "files": [
+   {
+    "w": 160,
+    "h": 160,
+    "file": "scrap-pen-poster-160.webp",
+    "kb": 7.3
+   }
+  ]
+ }
+}

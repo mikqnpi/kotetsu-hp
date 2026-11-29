@@ -1,0 +1,8 @@
+{
+ "_note": "F7b の磨き直しで足す絵（f7-wanko.mjs の F7b の側だけが使う）。形は tools/manifest.json と同じ。作り方：python -X utf8 -I tools/make-images.py --manifest f7b.assets.json --dims dims-f7b.json f7b- 。f7b-kote＝hero5 と同じ絵・同じ範囲（デフォルトの立ち絵のニコニコ。赤髪・茶色のたれ犬耳のこてつ本人）の大きい版。窓枠からはみ出す大きさで出すため。表情の 2 枚も同じ範囲（押して替えたときに位置がずれない）",
+ "images": {
+  "f7b-kote": { "src": "立ち絵書き出し\\01デフォルト_ニコニコ.png", "trim_as": "立ち絵書き出し\\01デフォルト_ニコニコ.png", "crop": [0.05, 0, 0.95, 0.41], "widths": [420, 640, 900], "q": 80 },
+  "f7b-kote-wink": { "src": "立ち絵書き出し\\01デフォルト_ウインク.png", "trim_as": "立ち絵書き出し\\01デフォルト_ニコニコ.png", "crop": [0.05, 0, 0.95, 0.41], "widths": [640], "q": 80 },
+  "f7b-kote-doya": { "src": "立ち絵書き出し\\01デフォルト_どや！.png", "trim_as": "立ち絵書き出し\\01デフォルト_ニコニコ.png", "crop": [0.05, 0, 0.95, 0.41], "widths": [640], "q": 80 }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "omukae3-kote": {
+  "ratio": 1.1886,
+  "alpha": true,
+  "files": [
+   {
+    "w": 520,
+    "h": 438,
+    "file": "omukae3-kote-520.webp",
+    "kb": 34.0
+   },
+   {
+    "w": 860,
+    "h": 724,
+    "file": "omukae3-kote-860.webp",
+    "kb": 62.2
+   },
+   {
+    "w": 1200,
+    "h": 1010,
+    "file": "omukae3-kote-1200.webp",
+    "kb": 92.8
+   }
+  ]
+ },
+ "omukae3-kitchen": {
+  "ratio": 1.4143,
+  "alpha": false,
+  "files": [
+   {
+    "w": 960,
+    "h": 679,
+    "file": "omukae3-kitchen-960.webp",
+    "kb": 33.5
+   },
+   {
+    "w": 1280,
+    "h": 905,
+    "file": "omukae3-kitchen-1280.webp",
+    "kb": 50.7
+   }
+  ]
+ },
+ "omukae3-kitchen-sp": {
+  "ratio": 2.4398,
+  "alpha": false,
+  "files": [
+   {
+    "w": 800,
+    "h": 328,
+    "file": "omukae3-kitchen-sp-800.webp",
+    "kb": 10.6
+   },
+   {
+    "w": 1300,
+    "h": 533,
+    "file": "omukae3-kitchen-sp-1300.webp",
+    "kb": 18.9
+   },
+   {
+    "w": 1900,
+    "h": 779,
+    "file": "omukae3-kitchen-sp-1900.webp",
+    "kb": 28.5
+   }
+  ]
+ },
+ "omukae3-cake": {
+  "ratio": 1.039,
+  "alpha": true,
+  "files": [
+   {
+    "w": 220,
+    "h": 212,
+    "file": "omukae3-cake-220.webp",
+    "kb": 10.5
+   },
+   {
+    "w": 440,
+    "h": 423,
+    "file": "omukae3-cake-440.webp",
+    "kb": 22.1
+   }
+  ]
+ }
+}

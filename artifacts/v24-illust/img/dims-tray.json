@@ -1,0 +1,56 @@
+{
+ "tray-tea": {
+  "ratio": 0.8516,
+  "alpha": true,
+  "files": [
+   {
+    "w": 280,
+    "h": 329,
+    "file": "tray-tea-280.webp",
+    "kb": 18.6
+   },
+   {
+    "w": 560,
+    "h": 658,
+    "file": "tray-tea-560.webp",
+    "kb": 42.1
+   }
+  ]
+ },
+ "tray-cushion": {
+  "ratio": 0.8449,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 237,
+    "file": "tray-cushion-200.webp",
+    "kb": 13.3
+   },
+   {
+    "w": 400,
+    "h": 473,
+    "file": "tray-cushion-400.webp",
+    "kb": 29.2
+   }
+  ]
+ },
+ "tray-cup": {
+  "ratio": 1.1304,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 177,
+    "file": "tray-cup-200.webp",
+    "kb": 10.0
+   },
+   {
+    "w": 400,
+    "h": 354,
+    "file": "tray-cup-400.webp",
+    "kb": 22.2
+   }
+  ]
+ }
+}

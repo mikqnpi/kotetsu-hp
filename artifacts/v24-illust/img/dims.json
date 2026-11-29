@@ -1,0 +1,1136 @@
+{
+ "hero": {
+  "ratio": 0.8159,
+  "alpha": true,
+  "files": [
+   {
+    "w": 240,
+    "h": 294,
+    "file": "hero-240.webp",
+    "kb": 13.6
+   },
+   {
+    "w": 480,
+    "h": 588,
+    "file": "hero-480.webp",
+    "kb": 32.8
+   },
+   {
+    "w": 720,
+    "h": 882,
+    "file": "hero-720.webp",
+    "kb": 52.6
+   }
+  ]
+ },
+ "logo": {
+  "ratio": 2.3794,
+  "alpha": true,
+  "files": [
+   {
+    "w": 420,
+    "h": 177,
+    "file": "logo-420.webp",
+    "kb": 14.8
+   },
+   {
+    "w": 840,
+    "h": 353,
+    "file": "logo-840.webp",
+    "kb": 31.7
+   }
+  ]
+ },
+ "profile": {
+  "ratio": 0.8483,
+  "alpha": true,
+  "files": [
+   {
+    "w": 300,
+    "h": 354,
+    "file": "profile-300.webp",
+    "kb": 15.0
+   },
+   {
+    "w": 600,
+    "h": 707,
+    "file": "profile-600.webp",
+    "kb": 34.6
+   }
+  ]
+ },
+ "sd-stand": {
+  "ratio": 0.5888,
+  "alpha": true,
+  "files": [
+   {
+    "w": 300,
+    "h": 510,
+    "file": "sd-stand-300.webp",
+    "kb": 29.9
+   },
+   {
+    "w": 597,
+    "h": 1014,
+    "file": "sd-stand-597.webp",
+    "kb": 56.5
+   }
+  ]
+ },
+ "g-cafe": {
+  "ratio": 1.7778,
+  "alpha": false,
+  "files": [
+   {
+    "w": 200,
+    "h": 112,
+    "file": "g-cafe-200.webp",
+    "kb": 3.3
+   },
+   {
+    "w": 320,
+    "h": 180,
+    "file": "g-cafe-320.webp",
+    "kb": 6.3
+   },
+   {
+    "w": 640,
+    "h": 360,
+    "file": "g-cafe-640.webp",
+    "kb": 15.6
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "g-cafe-1600.webp",
+    "kb": 49.7
+   }
+  ]
+ },
+ "g-autumn": {
+  "ratio": 1.3333,
+  "alpha": false,
+  "files": [
+   {
+    "w": 200,
+    "h": 150,
+    "file": "g-autumn-200.webp",
+    "kb": 8.0
+   },
+   {
+    "w": 320,
+    "h": 240,
+    "file": "g-autumn-320.webp",
+    "kb": 15.5
+   },
+   {
+    "w": 640,
+    "h": 480,
+    "file": "g-autumn-640.webp",
+    "kb": 40.4
+   },
+   {
+    "w": 1600,
+    "h": 1200,
+    "file": "g-autumn-1600.webp",
+    "kb": 117.2
+   }
+  ]
+ },
+ "g-park": {
+  "ratio": 1.7778,
+  "alpha": false,
+  "files": [
+   {
+    "w": 200,
+    "h": 112,
+    "file": "g-park-200.webp",
+    "kb": 5.6
+   },
+   {
+    "w": 320,
+    "h": 180,
+    "file": "g-park-320.webp",
+    "kb": 11.3
+   },
+   {
+    "w": 640,
+    "h": 360,
+    "file": "g-park-640.webp",
+    "kb": 28.8
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "g-park-1600.webp",
+    "kb": 89.6
+   }
+  ]
+ },
+ "g-sd-stand": {
+  "ratio": 0.5888,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 340,
+    "file": "g-sd-stand-200.webp",
+    "kb": 18.7
+   },
+   {
+    "w": 320,
+    "h": 544,
+    "file": "g-sd-stand-320.webp",
+    "kb": 31.8
+   },
+   {
+    "w": 597,
+    "h": 1014,
+    "file": "g-sd-stand-597.webp",
+    "kb": 56.5
+   }
+  ]
+ },
+ "g-coaster": {
+  "ratio": 1.0023,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 200,
+    "file": "g-coaster-200.webp",
+    "kb": 10.0
+   },
+   {
+    "w": 320,
+    "h": 319,
+    "file": "g-coaster-320.webp",
+    "kb": 18.4
+   },
+   {
+    "w": 640,
+    "h": 639,
+    "file": "g-coaster-640.webp",
+    "kb": 42.7
+   },
+   {
+    "w": 1600,
+    "h": 1596,
+    "file": "g-coaster-1600.webp",
+    "kb": 126.7
+   }
+  ]
+ },
+ "g-sd-cake": {
+  "ratio": 0.7658,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 261,
+    "file": "g-sd-cake-200.webp",
+    "kb": 15.3
+   },
+   {
+    "w": 320,
+    "h": 418,
+    "file": "g-sd-cake-320.webp",
+    "kb": 27.5
+   },
+   {
+    "w": 640,
+    "h": 836,
+    "file": "g-sd-cake-640.webp",
+    "kb": 59.5
+   },
+   {
+    "w": 762,
+    "h": 995,
+    "file": "g-sd-cake-762.webp",
+    "kb": 62.5
+   }
+  ]
+ },
+ "g-xmas": {
+  "ratio": 1.7778,
+  "alpha": false,
+  "files": [
+   {
+    "w": 200,
+    "h": 112,
+    "file": "g-xmas-200.webp",
+    "kb": 4.6
+   },
+   {
+    "w": 320,
+    "h": 180,
+    "file": "g-xmas-320.webp",
+    "kb": 8.6
+   },
+   {
+    "w": 640,
+    "h": 360,
+    "file": "g-xmas-640.webp",
+    "kb": 21.0
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "g-xmas-1600.webp",
+    "kb": 68.3
+   }
+  ]
+ },
+ "g-newyear": {
+  "ratio": 1.7778,
+  "alpha": false,
+  "files": [
+   {
+    "w": 200,
+    "h": 112,
+    "file": "g-newyear-200.webp",
+    "kb": 6.0
+   },
+   {
+    "w": 320,
+    "h": 180,
+    "file": "g-newyear-320.webp",
+    "kb": 11.2
+   },
+   {
+    "w": 640,
+    "h": 360,
+    "file": "g-newyear-640.webp",
+    "kb": 27.2
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "g-newyear-1600.webp",
+    "kb": 91.9
+   }
+  ]
+ },
+ "g-easter": {
+  "ratio": 0.6667,
+  "alpha": false,
+  "files": [
+   {
+    "w": 200,
+    "h": 300,
+    "file": "g-easter-200.webp",
+    "kb": 12.1
+   },
+   {
+    "w": 320,
+    "h": 480,
+    "file": "g-easter-320.webp",
+    "kb": 28.7
+   },
+   {
+    "w": 640,
+    "h": 960,
+    "file": "g-easter-640.webp",
+    "kb": 85.8
+   },
+   {
+    "w": 1600,
+    "h": 2400,
+    "file": "g-easter-1600.webp",
+    "kb": 276.5
+   }
+  ]
+ },
+ "g-valentine": {
+  "ratio": 1.4143,
+  "alpha": false,
+  "files": [
+   {
+    "w": 200,
+    "h": 141,
+    "file": "g-valentine-200.webp",
+    "kb": 5.8
+   },
+   {
+    "w": 320,
+    "h": 226,
+    "file": "g-valentine-320.webp",
+    "kb": 11.7
+   },
+   {
+    "w": 640,
+    "h": 453,
+    "file": "g-valentine-640.webp",
+    "kb": 32.0
+   },
+   {
+    "w": 1600,
+    "h": 1131,
+    "file": "g-valentine-1600.webp",
+    "kb": 112.5
+   }
+  ]
+ },
+ "s-welcome": {
+  "ratio": 1.0753,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 149,
+    "file": "s-welcome-160.webp",
+    "kb": 6.3
+   },
+   {
+    "w": 320,
+    "h": 298,
+    "file": "s-welcome-320.webp",
+    "kb": 13.6
+   }
+  ]
+ },
+ "s-coffee": {
+  "ratio": 0.9192,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 218,
+    "file": "s-coffee-200.webp",
+    "kb": 13.3
+   },
+   {
+    "w": 400,
+    "h": 435,
+    "file": "s-coffee-400.webp",
+    "kb": 31.9
+   }
+  ]
+ },
+ "s-tea": {
+  "ratio": 0.8516,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 188,
+    "file": "s-tea-160.webp",
+    "kb": 9.1
+   },
+   {
+    "w": 320,
+    "h": 376,
+    "file": "s-tea-320.webp",
+    "kb": 20.7
+   }
+  ]
+ },
+ "s-work": {
+  "ratio": 0.8002,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 200,
+    "file": "s-work-160.webp",
+    "kb": 8.8
+   },
+   {
+    "w": 320,
+    "h": 400,
+    "file": "s-work-320.webp",
+    "kb": 19.9
+   }
+  ]
+ },
+ "s-otsu": {
+  "ratio": 1.1141,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 144,
+    "file": "s-otsu-160.webp",
+    "kb": 5.7
+   },
+   {
+    "w": 320,
+    "h": 287,
+    "file": "s-otsu-320.webp",
+    "kb": 12.7
+   }
+  ]
+ },
+ "s-cake": {
+  "ratio": 0.7658,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 209,
+    "file": "s-cake-160.webp",
+    "kb": 11.6
+   },
+   {
+    "w": 320,
+    "h": 418,
+    "file": "s-cake-320.webp",
+    "kb": 27.5
+   }
+  ]
+ },
+ "hero1": {
+  "ratio": 0.535,
+  "alpha": true,
+  "files": [
+   {
+    "w": 380,
+    "h": 710,
+    "file": "hero1-380.webp",
+    "kb": 37.8
+   },
+   {
+    "w": 560,
+    "h": 1047,
+    "file": "hero1-560.webp",
+    "kb": 59.7
+   },
+   {
+    "w": 760,
+    "h": 1421,
+    "file": "hero1-760.webp",
+    "kb": 85.8
+   }
+  ]
+ },
+ "hero2-sp": {
+  "ratio": 0.8,
+  "alpha": false,
+  "files": [
+   {
+    "w": 400,
+    "h": 500,
+    "file": "hero2-sp-400.webp",
+    "kb": 15.8
+   },
+   {
+    "w": 720,
+    "h": 900,
+    "file": "hero2-sp-720.webp",
+    "kb": 33.0
+   }
+  ]
+ },
+ "p-fufu": {
+  "ratio": 1.2335,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 97,
+    "file": "p-fufu-120.webp",
+    "kb": 4.8
+   },
+   {
+    "w": 240,
+    "h": 195,
+    "file": "p-fufu-240.webp",
+    "kb": 11.4
+   }
+  ]
+ },
+ "p-wink": {
+  "ratio": 1.2335,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 97,
+    "file": "p-wink-120.webp",
+    "kb": 4.9
+   },
+   {
+    "w": 240,
+    "h": 195,
+    "file": "p-wink-240.webp",
+    "kb": 11.7
+   }
+  ]
+ },
+ "p-nishi": {
+  "ratio": 1.2335,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 97,
+    "file": "p-nishi-120.webp",
+    "kb": 5.0
+   },
+   {
+    "w": 240,
+    "h": 195,
+    "file": "p-nishi-240.webp",
+    "kb": 12.2
+   }
+  ]
+ },
+ "p-sleep": {
+  "ratio": 0.8449,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 189,
+    "file": "p-sleep-160.webp",
+    "kb": 9.7
+   },
+   {
+    "w": 320,
+    "h": 379,
+    "file": "p-sleep-320.webp",
+    "kb": 21.9
+   }
+  ]
+ },
+ "p-jump": {
+  "ratio": 0.6898,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 232,
+    "file": "p-jump-160.webp",
+    "kb": 10.5
+   },
+   {
+    "w": 320,
+    "h": 464,
+    "file": "p-jump-320.webp",
+    "kb": 23.4
+   }
+  ]
+ },
+ "p-wave": {
+  "ratio": 0.6975,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 229,
+    "file": "p-wave-160.webp",
+    "kb": 11.1
+   },
+   {
+    "w": 320,
+    "h": 459,
+    "file": "p-wave-320.webp",
+    "kb": 25.0
+   }
+  ]
+ },
+ "p-lie": {
+  "ratio": 1.1336,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 176,
+    "file": "p-lie-200.webp",
+    "kb": 9.7
+   },
+   {
+    "w": 400,
+    "h": 353,
+    "file": "p-lie-400.webp",
+    "kb": 21.7
+   }
+  ]
+ },
+ "p-sign": {
+  "ratio": 0.7598,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 211,
+    "file": "p-sign-160.webp",
+    "kb": 9.2
+   },
+   {
+    "w": 320,
+    "h": 421,
+    "file": "p-sign-320.webp",
+    "kb": 20.2
+   }
+  ]
+ },
+ "p-kimono": {
+  "ratio": 0.6224,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 257,
+    "file": "p-kimono-160.webp",
+    "kb": 13.2
+   },
+   {
+    "w": 320,
+    "h": 514,
+    "file": "p-kimono-320.webp",
+    "kb": 29.6
+   }
+  ]
+ },
+ "p-cushion": {
+  "ratio": 0.9923,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 161,
+    "file": "p-cushion-160.webp",
+    "kb": 8.7
+   },
+   {
+    "w": 320,
+    "h": 322,
+    "file": "p-cushion-320.webp",
+    "kb": 20.3
+   }
+  ]
+ },
+ "p-fork": {
+  "ratio": 0.7017,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 228,
+    "file": "p-fork-160.webp",
+    "kb": 11.1
+   },
+   {
+    "w": 320,
+    "h": 456,
+    "file": "p-fork-320.webp",
+    "kb": 26.4
+   }
+  ]
+ },
+ "o-bone": {
+  "ratio": 0.94,
+  "alpha": true,
+  "files": [
+   {
+    "w": 80,
+    "h": 85,
+    "file": "o-bone-80.webp",
+    "kb": 2.0
+   },
+   {
+    "w": 160,
+    "h": 170,
+    "file": "o-bone-160.webp",
+    "kb": 4.1
+   }
+  ]
+ },
+ "o-bones": {
+  "ratio": 1.1786,
+  "alpha": true,
+  "files": [
+   {
+    "w": 80,
+    "h": 68,
+    "file": "o-bones-80.webp",
+    "kb": 2.6
+   },
+   {
+    "w": 160,
+    "h": 136,
+    "file": "o-bones-160.webp",
+    "kb": 5.6
+   }
+  ]
+ },
+ "o-bowl": {
+  "ratio": 1.1557,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 104,
+    "file": "o-bowl-120.webp",
+    "kb": 3.9
+   },
+   {
+    "w": 240,
+    "h": 208,
+    "file": "o-bowl-240.webp",
+    "kb": 8.3
+   }
+  ]
+ },
+ "o-bowl2": {
+  "ratio": 1.2191,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 98,
+    "file": "o-bowl2-120.webp",
+    "kb": 3.5
+   },
+   {
+    "w": 240,
+    "h": 197,
+    "file": "o-bowl2-240.webp",
+    "kb": 7.4
+   }
+  ]
+ },
+ "o-cake": {
+  "ratio": 1.039,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 115,
+    "file": "o-cake-120.webp",
+    "kb": 5.0
+   },
+   {
+    "w": 240,
+    "h": 231,
+    "file": "o-cake-240.webp",
+    "kb": 11.2
+   }
+  ]
+ },
+ "o-coffee": {
+  "ratio": 1.1304,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 142,
+    "file": "o-coffee-160.webp",
+    "kb": 7.4
+   },
+   {
+    "w": 320,
+    "h": 283,
+    "file": "o-coffee-320.webp",
+    "kb": 16.6
+   }
+  ]
+ },
+ "o-tea": {
+  "ratio": 0.9778,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 164,
+    "file": "o-tea-160.webp",
+    "kb": 7.8
+   },
+   {
+    "w": 320,
+    "h": 327,
+    "file": "o-tea-320.webp",
+    "kb": 18.9
+   }
+  ]
+ },
+ "st-okaeri": {
+  "ratio": 1.0,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 120,
+    "file": "st-okaeri-120.webp",
+    "kb": 4.1
+   },
+   {
+    "w": 240,
+    "h": 240,
+    "file": "st-okaeri-240.webp",
+    "kb": 9.1
+   }
+  ]
+ },
+ "st-kiss": {
+  "ratio": 1.0,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 120,
+    "file": "st-kiss-120.webp",
+    "kb": 4.5
+   },
+   {
+    "w": 240,
+    "h": 240,
+    "file": "st-kiss-240.webp",
+    "kb": 9.8
+   }
+  ]
+ },
+ "st-itte": {
+  "ratio": 1.0558,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 114,
+    "file": "st-itte-120.webp",
+    "kb": 4.7
+   },
+   {
+    "w": 240,
+    "h": 227,
+    "file": "st-itte-240.webp",
+    "kb": 10.4
+   }
+  ]
+ },
+ "bg-stars": {
+  "ratio": 1.7778,
+  "alpha": false,
+  "files": [
+   {
+    "w": 800,
+    "h": 450,
+    "file": "bg-stars-800.webp",
+    "kb": 1.8
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "bg-stars-1600.webp",
+    "kb": 12.8
+   }
+  ]
+ },
+ "st-hajime": {
+  "ratio": 0.7354,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 163,
+    "file": "st-hajime-120.webp",
+    "kb": 5.4
+   },
+   {
+    "w": 240,
+    "h": 326,
+    "file": "st-hajime-240.webp",
+    "kb": 11.7
+   }
+  ]
+ },
+ "tl-model": {
+  "ratio": 0.7065,
+  "alpha": true,
+  "files": [
+   {
+    "w": 160,
+    "h": 226,
+    "file": "tl-model-160.webp",
+    "kb": 8.9
+   },
+   {
+    "w": 320,
+    "h": 453,
+    "file": "tl-model-320.webp",
+    "kb": 21.4
+   }
+  ]
+ },
+ "profile5": {
+  "ratio": 0.7949,
+  "alpha": true,
+  "files": [
+   {
+    "w": 300,
+    "h": 377,
+    "file": "profile5-300.webp",
+    "kb": 18.3
+   },
+   {
+    "w": 600,
+    "h": 755,
+    "file": "profile5-600.webp",
+    "kb": 42.6
+   }
+  ]
+ },
+ "profile5-wink": {
+  "ratio": 0.7949,
+  "alpha": true,
+  "files": [
+   {
+    "w": 400,
+    "h": 503,
+    "file": "profile5-wink-400.webp",
+    "kb": 24.2
+   }
+  ]
+ },
+ "profile5-kira": {
+  "ratio": 0.7949,
+  "alpha": true,
+  "files": [
+   {
+    "w": 400,
+    "h": 503,
+    "file": "profile5-kira-400.webp",
+    "kb": 26.4
+   }
+  ]
+ },
+ "face-cry": {
+  "ratio": 1.1031,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 181,
+    "file": "face-cry-200.webp",
+    "kb": 8.3
+   }
+  ]
+ },
+ "hero5": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 360,
+    "h": 387,
+    "file": "hero5-360.webp",
+    "kb": 17.1
+   },
+   {
+    "w": 600,
+    "h": 644,
+    "file": "hero5-600.webp",
+    "kb": 31.8
+   }
+  ]
+ },
+ "hero5-wink": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 480,
+    "h": 515,
+    "file": "hero5-wink-480.webp",
+    "kb": 22.7
+   }
+  ]
+ },
+ "hero5-doya": {
+  "ratio": 0.9313,
+  "alpha": true,
+  "files": [
+   {
+    "w": 480,
+    "h": 515,
+    "file": "hero5-doya-480.webp",
+    "kb": 25.0
+   }
+  ]
+ },
+ "a-bye": {
+  "ratio": 0.7273,
+  "alpha": true,
+  "anim": {
+   "file": "a-bye-136.webp",
+   "kb": 170.7,
+   "frames": 25,
+   "ms": 5000
+  },
+  "files": [
+   {
+    "w": 136,
+    "h": 187,
+    "file": "a-bye-poster-136.webp",
+    "kb": 9.1
+   }
+  ]
+ },
+ "a-lie": {
+  "ratio": 1.203,
+  "alpha": true,
+  "anim": {
+   "file": "a-lie-160.webp",
+   "kb": 127.8,
+   "frames": 25,
+   "ms": 5000
+  },
+  "files": [
+   {
+    "w": 160,
+    "h": 133,
+    "file": "a-lie-poster-160.webp",
+    "kb": 7.3
+   }
+  ]
+ },
+ "f6b-kitchen": {
+  "ratio": 1.3683,
+  "alpha": false,
+  "files": [
+   {
+    "w": 480,
+    "h": 351,
+    "file": "f6b-kitchen-480.webp",
+    "kb": 14.0
+   },
+   {
+    "w": 720,
+    "h": 526,
+    "file": "f6b-kitchen-720.webp",
+    "kb": 25.6
+   },
+   {
+    "w": 960,
+    "h": 702,
+    "file": "f6b-kitchen-960.webp",
+    "kb": 37.5
+   }
+  ]
+ },
+ "f7b-kitchen": {
+  "ratio": 1.3683,
+  "alpha": false,
+  "files": [
+   {
+    "w": 480,
+    "h": 351,
+    "file": "f7b-kitchen-480.webp",
+    "kb": 8.6
+   },
+   {
+    "w": 720,
+    "h": 526,
+    "file": "f7b-kitchen-720.webp",
+    "kb": 13.1
+   },
+   {
+    "w": 960,
+    "h": 702,
+    "file": "f7b-kitchen-960.webp",
+    "kb": 18.2
+   }
+  ]
+ }
+}

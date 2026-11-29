@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v24 イラスト差し替え 案の比較</title>
+<style>
+:root{--bg:#fbf3e6;--ink:#3b2722;--line:#d9c7b3;--acc:#c9374f}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Yu Gothic UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:21px;margin:40px 0 8px;border-bottom:2px solid var(--line);padding-bottom:4px}
+a{color:var(--acc)}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid var(--line);padding:4px 10px;text-align:right}th:first-child,td:first-child{text-align:left}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+h3{font-size:17px;margin:20px 0 4px}figure{margin:0}.sp{max-width:300px}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}figcaption{font-size:13px;opacity:.8}
+ul{padding-left:20px}
+.tx td,.tx th{text-align:left;vertical-align:top}details summary{cursor:pointer;color:var(--acc)}
+</style></head><body><main>
+<h1>v24 イラスト差し替え 3案＋TOP 2案＋リブランディング 3案（C オーダー票ベース）</h1>
+<p>見本。素材は <code>kotetsu_sozai</code> の画像・動画 921 点を一覧シートで確認し（wav 5 点と拡張子なし 1 点は見られず）、使える絵だけを WebP の縮小版にしたもの。v23 C の完成 HTML に後から差し込んだ見本で、本番は <code>data.mjs</code> とビルドに組み込む。題はすべて仮題、制作者名は確認中。</p>
+
+<h2>新しい 2 案（世界観はわんこカフェのまま、絵を大きく・さわって遊べる）</h2>
+<p>どちらも最初の画面の主役は絵 1 枚。お出迎え3 と違い、カウンター・窓枠・奥の景色は置かない。自動の動きは息づかい 1 つだけで、ほかの動きはすべて、さわったことへの返事。オープニングは約 2 秒。</p>
+<h3>A なでなで — <a href="f10-nadenade/index.html">開く</a>（<a href="f10-nadenade/index.html?intro=0">オープニングなし</a>）</h3>
+<p>いちばん近い席で、こてつが顔を寄せてくる。顔のどアップを左に、右の壁に吊り札と行き先 6 つ。頭をなでる・顔をつつく・おやつをあげるで、表情が 6 通りに替わる。12 秒ほうっておくと目を閉じる。下の場面も同じ近さで、ウインク → 得意顔と表情が替わる。</p>
+<div class="row">
+<figure><a href="f10-nadenade/index.html"><img src="renders/fv1920/nadenade-1920.jpg" alt="なでなで 1920×1080 の最初の画面" loading="lazy"></a><figcaption>1920×1080</figcaption></figure>
+<figure><a href="f10-nadenade/index.html"><img src="renders/fv1920/nadenade-1440.jpg" alt="なでなで 1440×900 の最初の画面" loading="lazy"></a><figcaption>1440×900</figcaption></figure>
+<figure class="sp"><a href="f10-nadenade/index.html"><img src="renders/fv1920/nadenade-390.jpg" alt="なでなで 390×844 の最初の画面" loading="lazy"></a><figcaption>390×844</figcaption></figure>
+</div>
+<figure><img src="renders/fv1920/nadenade-play.jpg" alt="なでなでの遊び：なでる・つつく・おやつで表情が替わる様子" loading="lazy"><figcaption>遊びの様子（1440×900）：なでる → のほほん → ニコニコ／つつく → 驚き → 照れ／おやつ → キラキラ → ニッ</figcaption></figure>
+<figure><img src="renders/fv1920/nadenade-intro.jpg" alt="なでなでのオープニングのコマ" loading="lazy"><figcaption>オープニング：鼻先のどアップから、すっと引いて店先へ</figcaption></figure>
+<h3>B とびつき — <a href="f10-tobitsuki/index.html">開く</a>（<a href="f10-tobitsuki/index.html?intro=0">オープニングなし</a>）</h3>
+<p>店に入ったとたん、足もとからこてつが両手を広げて飛びついてくる。絵は中央で左右対称、頭の後ろに横長の吊り札 1 枚。左右の手のひらを押すとハイタッチで、回数を数え、5 回目に小さなこてつが跳ねる。マウスを動かすと、こてつと札が少しずれる。下の場面はカメラが引いて、全身 → 小さな SD と続く。</p>
+<div class="row">
+<figure><a href="f10-tobitsuki/index.html"><img src="renders/fv1920/tobitsuki-1920.jpg" alt="とびつき 1920×1080 の最初の画面" loading="lazy"></a><figcaption>1920×1080</figcaption></figure>
+<figure><a href="f10-tobitsuki/index.html"><img src="renders/fv1920/tobitsuki-1440.jpg" alt="とびつき 1440×900 の最初の画面" loading="lazy"></a><figcaption>1440×900</figcaption></figure>
+<figure class="sp"><a href="f10-tobitsuki/index.html"><img src="renders/fv1920/tobitsuki-390.jpg" alt="とびつき 390×844 の最初の画面" loading="lazy"></a><figcaption>390×844</figcaption></figure>
+</div>
+<figure><img src="renders/fv1920/tobitsuki-play.jpg" alt="とびつきの遊び：ハイタッチ 1 回目から 5 回目まで" loading="lazy"><figcaption>遊びの様子（1440×900）：ハイタッチ 1〜5 回目。手のひらに肉球の印、下の札に回数</figcaption></figure>
+<figure><img src="renders/fv1920/tobitsuki-intro.jpg" alt="とびつきのオープニングのコマ" loading="lazy"><figcaption>オープニング：足もとから 2 回のぞいて、跳ねて定位置へ</figcaption></figure>
+
+<h2>お出迎え3（奥に台所の絵） —<a href="f10-omukae3/index.html">開く</a>（<a href="f10-omukae3/index.html?intro=0">オープニングなし</a>）</h2>
+<p>見本 B を実装した版。こてつの後ろのいちばん奥に、素材の台所の絵（バレンタインイラストの背景）を右寄せで置き、左へ薄れさせた。字の下に絵の細部は来ない。899px 以下は頭の後ろが無地の戸棚になる切り方に替えた。ぼけた明かりの丸は外した。</p>
+<div class="row">
+<figure><a href="f10-omukae3/index.html"><img src="renders/fv1920/omukae3-1920.jpg" alt="お出迎え3 1920×1080 の最初の画面" loading="lazy"></a><figcaption>1920×1080</figcaption></figure>
+<figure><a href="f10-omukae3/index.html"><img src="renders/fv1920/omukae3-1440.jpg" alt="お出迎え3 1440×900 の最初の画面" loading="lazy"></a><figcaption>1440×900</figcaption></figure>
+<figure class="sp"><a href="f10-omukae3/index.html"><img src="renders/fv1920/omukae3-390.jpg" alt="お出迎え3 390×844 の最初の画面" loading="lazy"></a><figcaption>390×844</figcaption></figure>
+</div>
+
+<h2>光と壁で場面に（お出迎え2・F7・F7b） — <a href="f10-omukae2/index.html">お出迎え2</a>／<a href="f7-wanko/index.html">F7</a>／<a href="f7b-wanko/index.html">F7b</a></h2>
+<p>「模様の壁」を「午後の光が左上から入る店先」にした。物は足さず、影と光と壁の作りだけを足した（最初の画面の物の数は同じ）。光源は左上の 1 つと電球。壁は左上を明るく右下を少し深く、日よけの下に波形の影の帯、電球ごとに小さな暖色のにじみ、ロゴと丸い看板は壁に影を落とす。お出迎え2 は天板に厚みと縁のハイライト、伝票の接地の影。F7・F7b は窓台の高さから下を板張りの腰壁にして水平線を作り、床は奥を暗く、窓にガラスの映り込み・帯の下の影・窓台の厚み、黒板は奥で少し小さく、1600 以上は場面だけ 1440 まで広げた。F7b は窓の中の台所を絵を作る段で少しぼかした。光と壁の CSS は <code>light.mjs</code>、案は <code>f10/omukae2.mjs</code>・<code>f7-wanko.mjs</code>。前の案（お出迎え・F6・F6b）はそのまま残してある。</p>
+<div class="row">
+<figure><a href="renders/fv1920/light-omukae-compare-1920.jpg"><img src="renders/fv1920/light-omukae-compare-1920.jpg" alt="お出迎え（上）とお出迎え2（下） 1920×1080" loading="lazy"></a><figcaption>お出迎え（上）とお出迎え2（下） 1920×1080</figcaption></figure>
+<figure><a href="renders/fv1920/light-omukae-compare-1440.jpg"><img src="renders/fv1920/light-omukae-compare-1440.jpg" alt="お出迎え（上）とお出迎え2（下） 1440×900" loading="lazy"></a><figcaption>お出迎え（上）とお出迎え2（下） 1440×900</figcaption></figure>
+<figure><a href="renders/fv1920/light-omukae-compare-390.jpg"><img src="renders/fv1920/light-omukae-compare-390.jpg" alt="お出迎え（左）とお出迎え2（右） 390×844" loading="lazy"></a><figcaption>お出迎え（左）とお出迎え2（右） 390×844</figcaption></figure>
+</div>
+<div class="row">
+<figure><a href="renders/fv1920/light-f7-compare-1920.jpg"><img src="renders/fv1920/light-f7-compare-1920.jpg" alt="F6（上）と F7（下） 1920×1080" loading="lazy"></a><figcaption>F6（上）と F7（下） 1920×1080</figcaption></figure>
+<figure class="sp"><a href="renders/fv1920/light-f7-compare-390.jpg"><img src="renders/fv1920/light-f7-compare-390.jpg" alt="F6（左）と F7（右） 390×844" loading="lazy"></a><figcaption>F6（左）と F7（右） 390×844</figcaption></figure>
+<figure><a href="renders/fv1920/light-f7b-compare-1920.jpg"><img src="renders/fv1920/light-f7b-compare-1920.jpg" alt="F6b（上）と F7b（下） 1920×1080" loading="lazy"></a><figcaption>F6b（上）と F7b（下） 1920×1080</figcaption></figure>
+<figure class="sp"><a href="renders/fv1920/light-f7b-compare-390.jpg"><img src="renders/fv1920/light-f7b-compare-390.jpg" alt="F6b（左）と F7b（右） 390×844" loading="lazy"></a><figcaption>F6b（左）と F7b（右） 390×844</figcaption></figure>
+</div>
+
+<h2>F6 わんこのおみせ（F5 の磨き直し） — <a href="f6-wanko/index.html">開く</a>（<a href="f6-wanko/index.html?intro=0">オープニングなし</a>）</h2>
+<p>F5 の世界観と要素はそのままに、「これは何で、なぜここにあるのか」を言えない物を外すか、言える場所へ移した案。店先：床の上の肉球の札（玄関マット）を外し、ガーランドは床の高さからひさしの下へ、立て看板の黒板は脚を床に着け、窓のこてつを大きくした。狭い画面では黒板を横長の品書きにした。PICK UP の SD は見出しの行の中へ、こてつについての左右のランプは外し、プロフィールの 2 列は下の線をそろえた。お仕事のご依頼は、白紙の札を持っていた SD が注文票そのものを持ち、注文票を左右 2 つに分けた。作りは <code>f6-wanko.mjs</code>。</p>
+<div class="row">
+<figure><a href="f6-wanko/index.html"><img src="renders/fv1920/F6-1920.jpg" alt="F6 1920×1080 の最初の画面" loading="lazy"></a><figcaption>1920×1080</figcaption></figure>
+<figure><a href="f6-wanko/index.html"><img src="renders/fv1920/F6-1440.jpg" alt="F6 1440×900 の最初の画面" loading="lazy"></a><figcaption>1440×900</figcaption></figure>
+<figure class="sp"><a href="f6-wanko/index.html"><img src="renders/fv1920/F6-390.jpg" alt="F6 390×844 の最初の画面" loading="lazy"></a><figcaption>390×844</figcaption></figure>
+</div>
+<div class="row">
+<figure><a href="renders/fv1920/F6-compare-1920.jpg"><img src="renders/fv1920/F6-compare-1920.jpg" alt="F5（左）と F6（右）の最初の画面 1920×1080" loading="lazy"></a><figcaption>F5（左）と F6（右） 1920×1080</figcaption></figure>
+<figure class="sp"><a href="renders/fv1920/F6-compare-390.jpg"><img src="renders/fv1920/F6-compare-390.jpg" alt="F5（左）と F6（右）の最初の画面 390×844" loading="lazy"></a><figcaption>F5（左）と F6（右） 390×844</figcaption></figure>
+</div>
+<div class="row">
+<figure><a href="renders/F6-full-1440.jpg"><img src="renders/F6-full-1440.jpg" alt="F6 全ページ 1440" loading="lazy"></a><figcaption>全ページ 1440</figcaption></figure>
+<figure><a href="renders/F6-full-390.jpg"><img src="renders/F6-full-390.jpg" alt="F6 全ページ 390" loading="lazy"></a><figcaption>全ページ 390</figcaption></figure>
+</div>
+<h2>F6b 窓の中を素材の台所の絵に — <a href="f6b-wanko/index.html">開く</a>（<a href="f6b-wanko/index.html?intro=0">オープニングなし</a>）</h2>
+<p>F6 の窓の中（壁・棚・棚の小物・ランプ）をやめ、素材の台所の絵（バレンタインイラストの背景）を窓いっぱいに入れた。わんこのマフィンの天板とミトンに寄せて切り、電子レンジはその下で切った。丸い看板の中＝素材のコーヒーの絵。ほかは F6 と同じ。</p>
+<div class="row">
+<figure><a href="f6b-wanko/index.html"><img src="renders/fv1920/F6b-1920.jpg" alt="F6b 1920×1080 の最初の画面" loading="lazy"></a><figcaption>1920×1080</figcaption></figure>
+<figure><a href="f6b-wanko/index.html"><img src="renders/fv1920/F6b-1440.jpg" alt="F6b 1440×900 の最初の画面" loading="lazy"></a><figcaption>1440×900</figcaption></figure>
+<figure class="sp"><a href="f6b-wanko/index.html"><img src="renders/fv1920/F6b-390.jpg" alt="F6b 390×844 の最初の画面" loading="lazy"></a><figcaption>390×844</figcaption></figure>
+</div>
+<div class="row">
+<figure><a href="renders/fv1920/F6b-compare-1920.jpg"><img src="renders/fv1920/F6b-compare-1920.jpg" alt="F6（左）と F6b（右）の最初の画面 1920×1080" loading="lazy"></a><figcaption>F6（左）と F6b（右） 1920×1080</figcaption></figure>
+<figure><a href="renders/fv1920/F6b-compare-1440.jpg"><img src="renders/fv1920/F6b-compare-1440.jpg" alt="F6（左）と F6b（右）の最初の画面 1440×900" loading="lazy"></a><figcaption>F6（左）と F6b（右） 1440×900</figcaption></figure>
+<figure class="sp"><a href="renders/fv1920/F6b-compare-390.jpg"><img src="renders/fv1920/F6b-compare-390.jpg" alt="F6（左）と F6b（右）の最初の画面 390×844" loading="lazy"></a><figcaption>F6（左）と F6b（右） 390×844</figcaption></figure>
+</div>
+
+<h2>お出迎え（F5 の店先を層に分け、こてつが大きく迎える） — <a href="f10-omukae/index.html">開く</a>（<a href="f10-omukae/index.html?intro=0">オープニングなし</a>）</h2>
+<p>F5 を土台に、オープニングと店先だけを作り替えた案。奥（F5 の壁・日よけ・ガーランド・看板）→ こてつ（腰から上）→ ぼけた明かり → カウンターと伝票の層に分け、こてつだけが小さく揺れる（「動きを止める」で止まる）。丸い看板の中は素材のコーヒーの絵（同じ絵が重ならないよう、カウンターのカップは置かない）。neko-hp 02 と yejji.net のトップを参考にした。設計は <code>tools/ux-omukae.md</code>。</p>
+<div class="row">
+<figure><a href="f10-omukae/index.html"><img src="renders/fv1920/omukae-1920.jpg" alt="お出迎え 1920×1080 の最初の画面" loading="lazy"></a><figcaption>1920×1080</figcaption></figure>
+<figure><a href="f10-omukae/index.html"><img src="renders/fv1920/omukae-1440.jpg" alt="お出迎え 1440×900 の最初の画面" loading="lazy"></a><figcaption>1440×900</figcaption></figure>
+<figure class="sp"><a href="f10-omukae/index.html"><img src="renders/fv1920/omukae-390.jpg" alt="お出迎え 390×844 の最初の画面" loading="lazy"></a><figcaption>390×844</figcaption></figure>
+</div>
+
+<h2>最初の画面の比べ（1920×1080、オープニングなし）</h2>
+<p>画像を押すと、その案を開く。</p>
+<div class="row">
+<figure><a href="f10-omukae3/index.html"><img src="renders/fv1920/omukae3-1920.jpg" alt="お出迎え3" loading="lazy"></a><figcaption>お出迎え3 奥に台所の絵</figcaption></figure>
+<figure><a href="f6b-wanko/index.html"><img src="renders/fv1920/F6b-1920.jpg" alt="F6b 窓の中を素材の台所の絵に" loading="lazy"></a><figcaption>F6b 窓の中を素材の台所の絵に</figcaption></figure>
+<figure><a href="f6-wanko/index.html"><img src="renders/fv1920/F6-1920.jpg" alt="F6 F5 の磨き直し" loading="lazy"></a><figcaption>F6 F5 の磨き直し</figcaption></figure>
+<figure><a href="f10-omukae/index.html"><img src="renders/fv1920/omukae-1920.jpg" alt="お出迎え" loading="lazy"></a><figcaption>お出迎え</figcaption></figure>
+<figure><a href="f5-wanko/index.html"><img src="renders/fv1920/base-f5-wanko.jpg" alt="F5 看板娘の窓" loading="lazy"></a><figcaption>F5 看板娘の窓</figcaption></figure>
+<figure><a href="f5b-wanko/index.html"><img src="renders/fv1920/base-f5b-wanko.jpg" alt="F5b 一枚絵" loading="lazy"></a><figcaption>F5b 一枚絵</figcaption></figure>
+<figure><a href="f4-wanko/index.html"><img src="renders/fv1920/base-f4-wanko.jpg" alt="F4" loading="lazy"></a><figcaption>F4</figcaption></figure>
+<figure><a href="f10-madobe/index.html"><img src="renders/fv1920/01-madobe.jpg" alt="窓ぎわの一日" loading="lazy"></a><figcaption>1 窓ぎわの一日</figcaption></figure>
+<figure><a href="f10-ichimai/index.html"><img src="renders/fv1920/02-ichimai.jpg" alt="壁の一枚絵" loading="lazy"></a><figcaption>2 壁の一枚絵</figcaption></figure>
+<figure><a href="f10-menubook/index.html"><img src="renders/fv1920/03-menubook.jpg" alt="メニューブック" loading="lazy"></a><figcaption>3 メニューブック</figcaption></figure>
+<figure><a href="f10-zine/index.html"><img src="renders/fv1920/04-zine.jpg" alt="折り本 ZINE" loading="lazy"></a><figcaption>4 折り本 ZINE</figcaption></figure>
+<figure><a href="f10-scrap/index.html"><img src="renders/fv1920/05-scrap.jpg" alt="スクラップ帳" loading="lazy"></a><figcaption>5 スクラップ帳</figcaption></figure>
+<figure><a href="f10-counter/index.html"><img src="renders/fv1920/06-counter.jpg" alt="カウンター席" loading="lazy"></a><figcaption>6 カウンター席</figcaption></figure>
+<figure><a href="f10-tray/index.html"><img src="renders/fv1920/07-tray.jpg" alt="卓上のトレー" loading="lazy"></a><figcaption>7 卓上のトレー</figcaption></figure>
+<figure><a href="f10-card/index.html"><img src="renders/fv1920/08-card.jpg" alt="スタンプカード" loading="lazy"></a><figcaption>8 スタンプカード</figcaption></figure>
+<figure><a href="f10-shimei/index.html"><img src="renders/fv1920/09-shimei.jpg" alt="本日の指名" loading="lazy"></a><figcaption>9 本日の指名</figcaption></figure>
+<figure><a href="f10-sanpo/index.html"><img src="renders/fv1920/10-sanpo.jpg" alt="店内さんぽ" loading="lazy"></a><figcaption>10 店内さんぽ</figcaption></figure>
+</div>
+
+<h2>F10 同じ「わんこカフェ」で、構成と見せ方の違う 10 案 — 案 1 窓ぎわの一日 <a href="f10-madobe/index.html">開く</a>（<a href="f10-madobe/index.html?intro=0">オープニングなし</a>）</h2>
+<p>4 場面（オープニング・店先・こてつについて・お仕事のご依頼）だけを案ごとに作り、PICK UP・作品アーカイブ・フッター・メニューは F5 と共通。設計は <code>tools/ux-10.md</code>、素材は <code>tools/assets-10.md</code>、参考サイトは <code>tools/references-10.md</code>、残り 9 案の実装ブリーフは <code>tools/brief-10/</code>（ichimai 壁の一枚絵／menubook メニューブック／zine 折り本 ZINE／scrap スクラップ帳／counter カウンター席／tray 卓上のトレー／card スタンプカード／shimei 本日の指名／sanpo 店内さんぽ）。作り方は <code>node artifacts/v24-illust/f10/build-all.mjs [id]</code>。</p>
+<h2>F5 わんこのおみせ（来店の 1 本の流れ） — <a href="f5-wanko/index.html">開く</a>／別案 F5b（店先に一枚絵） — <a href="f5b-wanko/index.html">開く</a></h2>
+<p>オープニングから見るときは <a href="f5-wanko/index.html?intro=1">F5 ?intro=1</a>・<a href="f5b-wanko/index.html?intro=1">F5b ?intro=1</a>。設計は <code>tools/ux-f5.md</code>。全ページの画像は <code>renders/F5-full-1440.jpg</code>・<code>F5-full-390.jpg</code>・<code>F5b-full-*.jpg</code>、オープニングのコマ撮りは <code>renders/F5-intro-1440.jpg</code>。</p>
+<h2>F4 わんこのおみせ（リンクの合図・改行・間引き） — <a href="f4-wanko/index.html">開く</a></h2>
+<p>F3 のまま、外へ出るリンクの ↗ をやめて「おでかけシール」に替え、文を文節で折り、場面ごとの飾りを間引いた。世界観・店先の配置・ロゴ・タッチの規則・余白の段とカードの文法・副ラベルなし・「子犬系」の表記は変えていない。場面ごとの設計は <a href="tools/ux-f4.md">tools/ux-f4.md</a>、参考にしたサイトは <a href="tools/references-f4.md">tools/references-f4.md</a>。</p>
+<div class="row"><figure><img src="renders/F4-compare-fv.jpg" alt="" loading="lazy"><figcaption>店先（左から F3 1440／F4 1440／F3 390／F4 390）</figcaption></figure><figure><img src="renders/F4-compare-pick.jpg" alt="" loading="lazy"><figcaption>PICK UP（同じ並び）</figcaption></figure></div>
+<div class="row"><figure><img src="renders/F4-compare-archive.jpg" alt="" loading="lazy"><figcaption>アーカイブ（同じ並び）</figcaption></figure><figure><img src="renders/F4-compare-profile.jpg" alt="" loading="lazy"><figcaption>こてつについて（同じ並び）</figcaption></figure></div>
+<div class="row"><figure><img src="renders/F4-compare-contact.jpg" alt="" loading="lazy"><figcaption>お仕事のご依頼とフッター（同じ並び）</figcaption></figure></div>
+<h3>リンクの文法「おでかけシール」</h3>
+<table>
+<tr><th>決めたこと</th><th>内容</th></tr>
+<tr><td>印</td><td>外へ出るリンク（92 本）には、丸いシールを 1 つ。中の絵が行き先：▶＝YouTube（動画）／肉球＝そのほかのサイト（X・リンク集）。中で動くリンク（目次・絞り込み・拡大の ＋・「活動・案件実績を見る」）には付けない</td></tr>
+<tr><td>場所</td><td>文字のあるリンクは文字の頭。題と説明だけの動画の行は、サムネイルの右下</td></tr>
+<tr><td>強さ</td><td>強＝塗りのボタンの中（Xでフォローする・XのDMで連絡する）／中＝文字リンクとカード（YouTubeで見る・YouTubeですべて見る・リンクのカード・レシート・イラル様）。シール＋下線／弱＝アーカイブの 57 行。サムネイルの上の小さなシールだけ</td></tr>
+<tr><td>字</td><td>札の字（おでかけ など）は足さない。字はリンクの文言だけ（F3 の副ラベルなし）</td></tr>
+<tr><td>手触り</td><td>近づく・フォーカスで、シールの色が反転して少し起き、下線が太くなる。押すと沈む。拡大はしない。reduced-motion では色だけ。タッチ端末では、シールと下線が最初から見えている</td></tr>
+<tr><td>読み上げ</td><td>名前の末尾に「（新しいタブで開く）」。YouTube 行きは名前に「YouTube」。シールの絵は読み上げない</td></tr>
+<tr><td>やめた案</td><td>X の字形（丸の中だと「閉じる」の × に見えた）、ドアの絵（小さいと人の形に見えた）、足あとが 2 歩出る動き（右寄せのリンクで置き場所がなく、カーソルの足あとと重なる）</td></tr>
+</table>
+<h3>場面ごとの役目と順路</h3>
+<table>
+<tr><th>場面</th><th>役目</th><th>視線の順路</th><th>主な行動</th><th>間引いたもの</th></tr>
+<tr><td>1 ヘッダーとメニュー</td><td>行きたい節へ 1 回で行く</td><td>ロゴ → メニュー → 行</td><td>メニューの行を押す</td><td>なし（F3 のまま）</td></tr>
+<tr><td>2 店先</td><td>だれの店かが分かり、作品への入口が見える</td><td>窓の立ち絵 → ロゴとキャッチ → 黒板の 6 行</td><td>黒板の行を押す</td><td>リボンの下の散らし 6 個、390 の看板まわりの 3 個</td></tr>
+<tr><td>3 PICK UP</td><td>代表作 4 本から 1 本を見てもらう</td><td>見出し → サムネイル → 題 → YouTubeで見る</td><td>カードを押す</td><td>見出しの脇のスタンプ。題 3 行・紹介 4 行まで見せて途中で切らない</td></tr>
+<tr><td>4 アーカイブ</td><td>さがして、YouTube で見る</td><td>見出し → 目次と検索 → 行 → YouTubeですべて見る</td><td>行を押す</td><td>右上の SD、行の右端の ↗、行の色帯（指した行だけに）、YouTube の印＋↗ の重複</td></tr>
+<tr><td>5 イラスト</td><td>絵を見て、大きく見る</td><td>面の見出し → 絵 → ＋ → 拡大表示</td><td>絵を押す（中で開く。シールなし）</td><td>カード 10 枚のテープ。制作者名を題より弱く</td></tr>
+<tr><td>6 こてつについて</td><td>どんな子かを知って、フォローする</td><td>額 → プロフィール → 歩み → ハッシュタグ → 目標 → リンク → ボタン</td><td>Xでフォローする</td><td>スタンプ、右に浮く SD、カップの輪 2、下の散らし 4、リンクのカードの小物 4（シールに）</td></tr>
+<tr><td>7 お仕事のご依頼</td><td>依頼したい人が DM へ行く</td><td>見出し → 1 文 → ボタン → 実績へのリンク</td><td>XのDMで連絡する</td><td>スタンプ・骨・肉球・苺（SD 1 体とコースターだけに）</td></tr>
+<tr><td>8 フッター</td><td>出口（X・YouTube・リンク集・制作者）</td><td>レシートの 4 行 → 肉球の判</td><td>行を押して外へ出る</td><td>スタンプ・肉球・豆 2・苺、レシートの上下の空き</td></tr>
+<tr><td>9 シャッター演出</td><td>店が開く期待を作る（スキップできる）</td><td>黒板の挨拶 → シャッター → 窓の立ち絵</td><td>待つか、スキップ</td><td>なし（演出は変えていない）</td></tr>
+</table>
+<h3>改行</h3>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>手段</td><td><code>line-break:strict</code>・<code>word-break:keep-all</code>・<code>overflow-wrap:anywhere</code> を全体に。組み立てのときに、文節の切れ目へ <code>&lt;wbr&gt;</code> を入れる（Node の <code>Intl.Segmenter</code> で語に分け、助詞・送り仮名・句読点を前の語に付ける）。閉じかっこや記号の後で折れないよう U+2060 を入れる。読点までの句は <code>.cl</code>（inline-block）で 1 行に保つ。仕上げに <code>text-wrap:balance</code>／<code>pretty</code>。<code>word-break:auto-phrase</code>（Chrome だけ）には頼らない。確かめたのは Chrome だけで、Safari と Firefox での見え方（<code>keep-all</code>・<code>&lt;wbr&gt;</code>・U+2060・<code>@container</code>）は未確認</td></tr>
+<tr><td>検査</td><td><code>tools/f4-linebreak.mjs</code>。8 幅（320・360・375・390・768・1024・1280・1440）× 10 状態（5 つの面・絞り込み・検索中・0 件・メニュー・拡大表示）× 2 回（そのまま／<code>text-wrap</code> を切った状態）。1〜2 字だけの最終行、助詞・句読点で始まる行、語の途中の折れ、<code>.nw</code>・<code>.kw</code> の割れ、はみ出しを数える</td></tr>
+<tr><td>結果</td><td>F3：134 件（語の途中 65・最終行 50・行の頭 19）→ F4：0 件（同じ検査、同じ 8 幅）。見逃してよいとしたのは 2 種類（「にっこにこ」の前で折れる所、「絶望／ぶっ壊しに」）。理由はツールの <code>ALLOW</code> に書いた</td></tr>
+<tr><td>390 未満</td><td>アーカイブの行は、サムネイルを 80px・題を 15px・3 行までにして、いちばん長い文節（11 字）が入るようにした</td></tr>
+</table>
+<h3>確認</h3>
+<table>
+<tr><th>コマンド</th><th>結果</th></tr>
+<tr><td><code>tools/e-check.mjs</code>・<code>lightbox-check.mjs</code>・<code>f-contrast.mjs f4-wanko</code>・<code>f2-rhythm.mjs f4-wanko</code>・<code>f3-search-check.mjs f4-wanko</code></td><td>すべて OK</td></tr>
+<tr><td><code>tools/f4-check.mjs</code></td><td>↗ の残り 0（文字・SVG・擬似要素。8 つの状態）、外へ出るリンク 92 本すべてにシールと「新しいタブで開く」、44px 未満 0、見出しの段の飛び 0、Tab ですべてたどれて輪郭が出る、最初の画面の素材の絵 1440 で 79KB・390（DPR2）で 74KB、eager 2 枚、Web フォントは F3 と同じ</td></tr>
+<tr><td><code>tools/f4-linebreak.mjs</code></td><td>0 件</td></tr>
+<tr><td><code>tools/f4-scenes.mjs</code></td><td>6 幅 × 9 場面を撮影（<code>renders/F4-s&lt;幅&gt;-&lt;場面&gt;.jpg</code>）。横スクロールと JS エラーは 6 幅とも 0</td></tr>
+</table>
+<h3>参考にしたサイト（39 件。2026-11-22 に 1440 と 390 で開いて見た。写したのは考え方だけ）</h3>
+<table>
+<tr><th>#</th><th>サイト</th><th>取った部品</th><th>F4 で使った所／使わなかった理由</th></tr>
+<tr><td>1</td><td><a href="https://yejji.net/" rel="noopener noreferrer">yejji.net</a>（イラストレーター）</td><td>外へ出る告知だけに「別の窓」の小さな印＋下線。中の移動には印を付けない。390 では絵を上、目次を下に入れ替える</td><td>リンクの文法「外へ出るものだけに印」（全場面）。目次は元の配置のまま</td></tr>
+<tr><td>2</td><td><a href="https://kirbycafe.jp/" rel="noopener noreferrer">kirbycafe.jp</a>（カフェ）</td><td>最初の画面は ロゴ・1 文・キャラ 1 体・SCROLL だけ。390 では 1 文を文節で 2 行に割る（<code>&lt;br&gt;</code>）</td><td>2：店先の散らしを外す根拠。改行：キャッチは文節で割る</td></tr>
+<tr><td>3</td><td><a href="https://www.san-x.co.jp/sumikko/" rel="noopener noreferrer">san-x.co.jp/sumikko</a></td><td>見出しの下に「選ぶと、くわしい紹介が見られるよ」の 1 文で、押すと何が起きるかを言う。カードの右下に小さな →。枚数は「01 / 70」</td><td>使わない：F3 の「副ラベルなし」で説明文を足さない。押すと何が起きるかは、印の形（▶）で伝える</td></tr>
+<tr><td>4</td><td><a href="https://www.san-x.co.jp/rilakkuma/" rel="noopener noreferrer">san-x.co.jp/rilakkuma</a></td><td>3 と同じ型。色だけをキャラの色に替えて、型は 1 つ</td><td>文法は 1 つ、色だけ場所に合わせる（シールの紙色）</td></tr>
+<tr><td>5</td><td><a href="https://www.sanrio.co.jp/characters/cinnamon/" rel="noopener noreferrer">sanrio.co.jp/characters/cinnamon</a></td><td>丸薬形のボタンの右端に丸い矢印の玉。ギャラリーの絵の角に「＋」（大きく見る）。見出しは点線の中央に置く</td><td>5：イラストの「＋」はそのまま（中で開く印）。外へ出る印（丸いシール）と形を分ける</td></tr>
+<tr><td>6</td><td><a href="https://www.moomin.co.jp/" rel="noopener noreferrer">moomin.co.jp</a></td><td>記事カードは 日付→題（3 行まで）。カードに矢印なし（同意の窓が重なり、見えたのは一部）</td><td>4：行は題と説明だけにし、右端の矢印を外す</td></tr>
+<tr><td>7</td><td><a href="https://hololive.hololivepro.com/" rel="noopener noreferrer">hololive.hololivepro.com</a></td><td>「view all ▶」を一覧の後ろではなく見出しの帯の右に置く。カードは サムネイル＋題 で、カード自体がリンク（矢印なし）</td><td>4：行の矢印を外す。「すべて見る」の位置は変えない（小カテゴリーごとに行き先が違うため、一覧の直後のほうが対応が分かる）</td></tr>
+<tr><td>8</td><td><a href="https://www.nijisanji.jp/" rel="noopener noreferrer">nijisanji.jp</a></td><td>予定の行は 日付｜種別の色文字｜題。行に矢印なし。出口は一覧の下に丸薬 1 つ</td><td>4：1 つの一覧に出口は 1 つ（YouTubeですべて見る）</td></tr>
+<tr><td>9</td><td><a href="https://www.pokemon-cafe.jp/" rel="noopener noreferrer">pokemon-cafe.jp</a></td><td>白い面に 見出し→線→3 枚→枠だけの丸薬 1 つ。2 行のボタンは「小さい行＋大きい行」で文節ごとに割る。見出しはリボン</td><td>3・4：面の中の順路（見出し→中身→出口 1 つ）。7：ボタンは 1 行に収める</td></tr>
+<tr><td>10</td><td><a href="https://www.peanutscafe.jp/" rel="noopener noreferrer">peanutscafe.jp</a></td><td>予約だけを判子のような札にして右下に固定。390 では丸い判に縮む。見出しの右に小さく VIEW ALL</td><td>使わない：固定の札は、上へもどる丸と場所が重なる。判子の形はシールの元にした</td></tr>
+<tr><td>11</td><td><a href="https://www.dickbruna.jp/" rel="noopener noreferrer">dickbruna.jp</a></td><td>最初の画面はキャラ 1 体と広い余白。カードは 分類の小札→題→日付、矢印なし。節の印は左の色帯 1 本。<code>line-break:strict</code> を全体に指定</td><td>改行：<code>line-break:strict</code> を全体に。4：行の左の色帯は「いま指している行」の印に絞る</td></tr>
+<tr><td>12</td><td><a href="https://www.kanahei.com/" rel="noopener noreferrer">kanahei.com</a></td><td>作品のタイルは 絵＋下に 1 行の名前だけ。飾りなし、2 列で大きく</td><td>5：イラストのカードからテープを外し、絵を主役にする</td></tr>
+<tr><td>13</td><td><a href="https://www.ghibli-museum.jp/" rel="noopener noreferrer">ghibli-museum.jp</a></td><td>案内の箱：1 文を読点で割る（「入場チケットは、／日時指定の予約制」）、主ボタン 1＋副ボタン 1</td><td>7：お仕事のご依頼の 主ボタン 1＋下線リンク 1。改行：読点の後で割る</td></tr>
+<tr><td>14</td><td><a href="https://vspo.jp/" rel="noopener noreferrer">vspo.jp</a></td><td>カードの下の辺を全幅の帯（CHECK）にして、カード全体が押せると示す。分類の小札は上</td><td>3：PICK UP の下の辺を「シール＋行き先の文字」の帯にそろえる（色の帯にはしない。4 色の紙色と競うため）</td></tr>
+<tr><td>15</td><td><a href="https://mr-cheesecake.com/" rel="noopener noreferrer">mr-cheesecake.com</a></td><td>見出しを読点で 2 行に割る。本文は 1 文ごとに改行。「VIEW MORE」は文字より長い下線だけ（矢印なし）</td><td>改行：見出しは読点で割る。リンク：文字リンクは下線を主にする</td></tr>
+<tr><td>16</td><td><a href="https://buttersand.com/" rel="noopener noreferrer">buttersand.com</a></td><td>ヘッダーの 3 つの出口だけ枠付き＋小さな印。ほかは文字だけ</td><td>外へ出るものだけ形を変える、の裏付け</td></tr>
+<tr><td>17</td><td><a href="https://www.tupera-tupera.com/" rel="noopener noreferrer">tupera-tupera.com</a></td><td>目次は 絵＋英字＋小さな和文。「VIEW MORE」は矢印なしの丸薬</td><td>使わない：副ラベルを足す型は F3 の決定に反する</td></tr>
+<tr><td>18</td><td><a href="https://www.bornelund.co.jp/" rel="noopener noreferrer">bornelund.co.jp</a></td><td>キャッチを 2 行で割る（「あそびから／未来をかえる」）。390 では出口を丸い色紙 4 つにまとめ、名前は語で 2 行に割る</td><td>6：リンクのカードは、語の切れ目でだけ割る（YouTube／こてつちゃんねる）</td></tr>
+<tr><td>19</td><td><a href="https://kumamon-official.jp/" rel="noopener noreferrer">kumamon-official.jp</a></td><td>お知らせの行：日付・分類・下線の題。出口は「一覧を見る」＋赤い丸の玉。動画はサムネイルに再生ボタンが乗っていて、動画だと分かる。破線の内枠の札</td><td>4：動画の行はサムネイルに ▶ のシール。「すべて見る」は 文字＋丸いシール</td></tr>
+<tr><td>20</td><td><a href="https://www.snoopy.co.jp/" rel="noopener noreferrer">snoopy.co.jp</a></td><td>「VIEW ALL」＋黒い丸の ▶。ステッカーは余白の端にだけ置き、中身の上には重ねない</td><td>全場面：散らしは余白の端だけ、1 場面に主役 1 つ。リンク：丸い玉＋文字</td></tr>
+<tr><td>21</td><td><a href="https://www.toraya-group.co.jp/" rel="noopener noreferrer">toraya-group.co.jp</a></td><td>文字リンクは頭に「›」。<code>word-break:keep-all</code>＋<code>overflow-wrap:anywhere</code> で語の途中を割らない（390 では まとまりの span が 29）</td><td>改行：<code>keep-all</code>＋<code>anywhere</code>＋文節の <code>&lt;wbr&gt;</code> を主な手段にした</td></tr>
+<tr><td>22</td><td><a href="https://www.afternoon-tea.net/" rel="noopener noreferrer">afternoon-tea.net</a></td><td>外の店（Online Store）へのボタンだけ、文字の前に「窓」の小さな印。お知らせは 日付＋題 を点線で区切る</td><td>リンク：印は文字の前（行き先が先に見える）</td></tr>
+<tr><td>23</td><td><a href="https://www.misterdonut.jp/" rel="noopener noreferrer">misterdonut.jp</a></td><td>「上へもどる」がドーナツの形（世界観の形の道具）。絞り込みの丸薬は選んだものだけ塗る。行は 日付・赤い小札・題</td><td>シールを「店の丸いシール」の形にする根拠。絞り込みは元のまま</td></tr>
+<tr><td>24</td><td><a href="https://www.papabubble.jp/" rel="noopener noreferrer">papabubble.jp</a></td><td>SNS は 印＋下線の文字。商品のタイルは名前を絵の上に 1 つだけ</td><td>8：レシートの行は 印＋名前＋下線</td></tr>
+<tr><td>25</td><td><a href="https://sankoudesign.com/" rel="noopener noreferrer">sankoudesign.com</a>（ギャラリー）</td><td>カードの下に小さな道具（拡大・端末・お気に入り）を 1 列。ここから 1・38 を辿った</td><td>使わない：行に道具を並べると、ごちゃつきを作り直す</td></tr>
+<tr><td>26</td><td><a href="https://muuuuu.org/" rel="noopener noreferrer">muuuuu.org</a>（ギャラリー）</td><td>「サイトを見る」＝外へ出る印の四角いボタン、「詳細ページを見る」＝別の印。行き先で印を分ける。<code>line-break:strict</code>＋<code>overflow-wrap:anywhere</code>。ここから 39 を辿った</td><td>リンク：行き先で印の絵を替える（▶ YouTube／肉球 そのほか）</td></tr>
+<tr><td>27</td><td><a href="https://81-web.com/" rel="noopener noreferrer">81-web.com</a>（ギャラリー）</td><td>絞り込みを 1 行の丸薬に集め、件数を 1 つだけ出す</td><td>使わない：件数は F3 で外してある</td></tr>
+<tr><td>28</td><td><a href="https://www.tamagotchi-official.com/jp/" rel="noopener noreferrer">tamagotchi-official.com/jp</a></td><td>見出しの両脇のキャラは、地と同じ色相で薄く沈める。カードの右下に丸い →、角に丸い NEW</td><td>3・4：見出しの脇の飾りは小さく、中身より弱く</td></tr>
+<tr><td>29</td><td><a href="https://www.1101.com/" rel="noopener noreferrer">1101.com</a>（ほぼ日）</td><td>見出しを読点で割る。読み物は文節ごとに改行（<code>&lt;br&gt;</code> 59 か所）。<code>line-break:strict</code>。余白が広く、見出しの上に小さな印 1 つ</td><td>改行：長い文は文節でだけ割れるようにする</td></tr>
+<tr><td>30</td><td><a href="https://www.774.ai/" rel="noopener noreferrer">774.ai</a>（VTuber）</td><td>最初の画面は 1 文・ロゴ・YouTube と X の印 2 つだけ。行き先はその会社の印で示す。出口のボタンは世界観の枠＋「›」</td><td>リンク：YouTube は ▶ で示す（X の字形は、丸の中だと × に見えたので使わなかった）</td></tr>
+<tr><td>31</td><td><a href="https://rilakkumasabo.jp/" rel="noopener noreferrer">rilakkumasabo.jp</a></td><td>柄は左右の余白だけ、読む柱は無地。紹介文は中央ぞろえで文節ごとに 5 行。飾りは文の脇に花 2 つ。「TOP」がクマの形</td><td>6・7：カードの中の飾り（カップの輪）を外し、読む所を無地にする</td></tr>
+<tr><td>32</td><td><a href="https://www.tokyobanana.jp/" rel="noopener noreferrer">tokyobanana.jp</a></td><td>お知らせは 日付＋題＋丸い小さな › を 1 つの丸薬に入れる</td><td>使わない：場所が 1 つだけの型</td></tr>
+<tr><td>33</td><td><a href="https://www.shiroikoibitopark.jp/" rel="noopener noreferrer">shiroikoibitopark.jp</a></td><td>下に固定の近道。各ボタンの角に丸い玉。お知らせは下線の文字</td><td>使わない：固定の近道は 390 で中身を隠す</td></tr>
+<tr><td>34</td><td><a href="https://sukeracko.com/" rel="noopener noreferrer">sukeracko.com</a>（イラストレーター）</td><td>お知らせは 題＋日付 を細い線で区切るだけ。矢印も飾りもない</td><td>4：行の線を減らす（左の色帯は指したときだけ）</td></tr>
+<tr><td>35</td><td><a href="https://www.kaiseisha.co.jp/" rel="noopener noreferrer">kaiseisha.co.jp</a>（児童書）</td><td>白い面ごとに、上の辺に小さなキャラが 1 体だけ乗る（1 面に飾り 1 つ）。「一覧を見る」は淡い丸薬</td><td>全場面：1 場面に主役の飾り 1 つ。4：黒板の上からのぞく SD を主役に残す</td></tr>
+<tr><td>36</td><td><a href="https://www.morozoff.co.jp/" rel="noopener noreferrer">morozoff.co.jp</a></td><td>外の店へは、右下の丸い金のコイン（かごの印＋ONLINE SHOP）。<code>line-break:strict</code>、まとまりの span が 44</td><td>リンク：丸い玉に行き先の印を入れる</td></tr>
+<tr><td>37</td><td><a href="https://www.ishiya.co.jp/" rel="noopener noreferrer">ishiya.co.jp</a></td><td>商品名は語の切れ目で 2 行（チョコレート／タブレット）。SNS は会社の印を縦に並べる</td><td>改行：名前は語の切れ目で割る</td></tr>
+<tr><td>38</td><td><a href="https://gran-burger.com/" rel="noopener noreferrer">gran-burger.com</a>（25 から）</td><td>最初にロゴだけの画面→写真が散らばる画面。道具（案内・メニュー・SNS）は右下の小さな四角 1 つにまとめる</td><td>9：シャッター→店先のつながりは元のまま（ロゴだけ→中身、の順は同じ）</td></tr>
+<tr><td>39</td><td><a href="https://mabataki.jp/" rel="noopener noreferrer">mabataki.jp</a>（26 から）</td><td>「Play Video」の頭に 丸で囲んだ ▷。動画だと 1 目で分かる。「Read More」は丸で囲んだ ›</td><td>リンク：丸の中の ▶＝動画、を文法の中心にした</td></tr>
+</table>
+
+<h2>F3 わんこのおみせ（副ラベルなし） — <a href="f3-wanko/index.html">開く</a></h2>
+<p>F2 の見た目の規則（間隔の段、紙と箔）はそのまま。主な名前の脇に添えていた副ラベル（種別の札・小カテゴリー・ハッシュタグ・名札・2 つ目の呼び名）を外し、同じことを置き場所・まとまり・紙の色・アイコンで伝える。画面の文言は、操作と結果が分かる言い方にそろえた。F2 は比べるために残してある。Web フォントと画像の追加はなし。</p>
+<div class="row"><figure><img src="renders/F3-compare-pick.jpg" alt="" loading="lazy"><figcaption>PICK UP（左から F2 1440／F3 1440／F2 390／F3 390）</figcaption></figure><figure><img src="renders/F3-compare-archive.jpg" alt="" loading="lazy"><figcaption>アーカイブ（同じ並び）</figcaption></figure><figure><img src="renders/F3-compare-profile.jpg" alt="" loading="lazy"><figcaption>こてつについて（同じ並び）</figcaption></figure><figure><img src="renders/F3-compare-footer.jpg" alt="" loading="lazy"><figcaption>フッター（同じ並び。変えていない）</figcaption></figure></div>
+<div class="row"><figure><img src="renders/F3-w1440-search.jpg" alt="" loading="lazy"><figcaption>検索中（1440、「歌ってみた」）。行の札はなく、面の見出しと小見出しの下に並ぶ</figcaption></figure><figure class="sp"><img src="renders/F3-w390-search.jpg" alt="" loading="lazy"><figcaption>検索中（390）</figcaption></figure><figure><img src="renders/F3-w1440-menu.jpg" alt="" loading="lazy"><figcaption>メニュー（1440）。作品アーカイブの 5 つは字下げとアイコンでまとめた</figcaption></figure><figure class="sp"><img src="renders/F3-w390-menu.jpg" alt="" loading="lazy"><figcaption>メニュー（390）</figcaption></figure></div>
+
+<h3>副ラベルの規則</h3>
+<ul>
+<li>1 つの項目に付く名前は 1 つ（題）。種別・小カテゴリー・ハッシュタグ・札は付けない。</li>
+<li>見出しの下に並ぶこと自体が分類。見出しと同じ種別名を、行やリンクでくり返さない。</li>
+<li>カテゴリーが混ざって並ぶ所（PICK UP）は、紙の色＋カードの角のアイコンで伝える。色だけにしない。アイコンは 1 カテゴリーに 1 つの絵で、黒板・おしながき・面の見出し・メニュー・PICK UP で同じ絵を使う。</li>
+<li>カテゴリーの呼び名は 1 つ（音楽・音声／配信アーカイブ／動画／イラスト／活動・案件実績）。</li>
+<li>見た目で外した副ラベルを、読み上げでくり返さない。リンクの行き先が分からなくなる所だけ補う。</li>
+<li>検索の対象（<code>data-q</code>）は変えない。画面から外したタグ・小カテゴリー・前の呼び名でも、検索では出る。</li>
+</ul>
+
+<h3>消した副ラベルと、代わりに何で伝えたか</h3>
+<table class="tx"><tr><th>場所</th><th>消した副ラベル</th><th>代わりに伝えるもの</th></tr>
+<tr><td>PICK UP のカード</td><td>カテゴリーの札（「音楽・音声」など）と小カテゴリー（「シチュエーションボイス」「歌枠」「朗読」「企業案件」）</td><td>紙の色＋カードの左上の角に貼ったアイコンのシール（面の見出しと同じ丸・同じ絵）。読み上げはカードの名前に入れた（「題（音楽・音声、YouTubeで見る）」）。ラベルを足さなかったのは、紹介文で種類が読めることと、同じ絵がすぐ下のおしながき（スマホではタブ）に名前つきで並ぶため</td></tr>
+<tr><td>PICK UP の 1 枚目</td><td>「おすすめ」の判（星のスタンプ）</td><td>全部がおすすめの段なので、PICK UP の見出しの下に並ぶことで足りる</td></tr>
+<tr><td>伝票の行（57 行）</td><td>カテゴリーのチップ・小カテゴリー（検索中だけ出ていた）、ハッシュタグ（75 個。768 以上で出ていた）</td><td>面の見出し（アイコン＋名前）と小見出しの下に並ぶこと。検索中も同じ見出しの下にまとまる。行は 題＋説明 だけ</td></tr>
+<tr><td>アーカイブの上</td><td>今いる場所の行（「音楽・音声作品」「音楽・音声作品・歌ってみた」「「検索語」」）</td><td>面の見出し（h3）を常に出す。絞り込みは おしながき／チップの選択中の表示、検索語は入力欄そのもの。見出しの段も h2 → h3 → h4 と飛ばなくなった</td></tr>
+<tr><td>おしながき（黒板）</td><td>板の題「おしながき」、カテゴリーの 2 つ目の呼び名（「音楽・音声作品」「動画コンテンツ」「イラストギャラリー」）</td><td>「作品アーカイブ」の見出しの横という置き場所と、選択中の行の地の色。呼び名は 1 つにした</td></tr>
+<tr><td>「すべて見る」（14 か所）</td><td>リンクの中の種別名（「歌ってみたをすべて見る」）</td><td>その小見出しのリストの右下という置き場所。文言は行き先（YouTubeですべて見る）。読み上げにだけ種別名を残した（同じ名前のリンクが並ぶため）</td></tr>
+<tr><td>こてつについて</td><td>額の下の金の名札「こてつ」</td><td>「こてつについて」の見出しの下の額であること</td></tr>
+<tr><td>黒板（TOP）</td><td>アーカイブと違う絵のアイコン（動画＝星、活動・案件実績＝本 など）</td><td>アーカイブと同じ絵に統一（星はどこでも 活動・案件実績）。アイコンだけで種類を伝える PICK UP の前提</td></tr>
+<tr><td>メニュー</td><td>（副ラベルではないが）8 項目が同じ大きさで並び、どれが作品の分類か分からなかった</td><td>「作品アーカイブ」の下に 5 つを字下げ・小さめの字・アイコンでまとめた</td></tr>
+<tr><td>読み上げ</td><td>PICK UP のリストの「PICK UP（おすすめ作品）」、小カテゴリーの nav の「◯◯の小カテゴリー」</td><td>見出しと同じ名前（PICK UP）、操作の名前（◯◯をしぼりこむ）</td></tr>
+</table>
+
+<h3>文言の書き直し</h3>
+<table class="tx"><tr><th>場所</th><th>前</th><th>後</th><th>理由</th></tr>
+<tr><td>おしながき・面の見出し</td><td>音楽・音声作品／動画コンテンツ／イラストギャラリー</td><td>音楽・音声／動画／イラスト</td><td>黒板・メニュー・スマホのタブと同じ名前にする</td></tr>
+<tr><td>小見出しの下のリンク</td><td>歌ってみたをすべて見る</td><td>YouTubeですべて見る</td><td>押すとどこへ行くかを言う。種別名は見出しにある</td></tr>
+<tr><td>面の下のリンク</td><td>こてつちゃんねるでもっと見る</td><td>「こてつちゃんねる」をYouTubeで見る</td><td>「YouTubeで見る」に言い方をそろえる</td></tr>
+<tr><td>行の読み上げ</td><td>題（YouTubeで開く）</td><td>題（YouTubeで見る）</td><td>画面の「YouTubeで見る」と同じ言い方にする</td></tr>
+<tr><td>PICK UP のカードの読み上げ</td><td>題（YouTubeで開く）</td><td>題（音楽・音声、YouTubeで見る）</td><td>アイコンで伝えた種類を、読み上げでも伝える</td></tr>
+<tr><td>検索の結果の読み上げ</td><td>「DECO*27」 1件</td><td>「DECO*27」で1件見つかりました</td><td>何が起きたかを文で言う</td></tr>
+<tr><td>0 件の読み上げ</td><td>「zzzz」 0件</td><td>「zzzz」は、このページには見つかりませんでした</td><td>画面の文言と同じ言い方にする</td></tr>
+<tr><td>絞り込み中の読み上げ</td><td>音楽・音声作品・歌ってみた</td><td>音楽・音声の歌ってみた</td><td>呼び名が短くなり、「・」でつなぐと区切りが分からない</td></tr>
+<tr><td>黒板の nav の読み上げ</td><td>本日のメニュー</td><td>作品とこてつの紹介</td><td>ヘッダーの「メニュー」と別の物なので、同じ名前で呼ばない</td></tr>
+<tr><td>小カテゴリーの nav の読み上げ</td><td>音楽・音声作品の小カテゴリー</td><td>音楽・音声をしぼりこむ</td><td>内部の呼び名をやめ、操作を言う</td></tr>
+<tr><td>拡大表示の読み上げ</td><td>イラストを大きく見る</td><td>イラストの拡大表示</td><td>ボタンの「◯◯を大きく見る」（操作）と、開いた画面の名前を分ける</td></tr>
+<tr><td>絵の代わりの文</td><td>窓から笑顔で迎える立ち絵／立ち絵の胸から上</td><td>窓から笑顔で迎えるこてつ／こてつ（胸から上）</td><td>制作の用語（立ち絵）をやめ、何が写っているかを言う</td></tr>
+<tr><td>メニュー</td><td>（なし）</td><td>作品アーカイブ</td><td>5 つのまとまりの親。節の見出しと同じ名前で、押すとその節へ行く</td></tr>
+</table>
+<p>変えていない文言：キャッチ、PICK UP の紹介文、行の説明、プロフィール、目標、お仕事のご依頼の文、検索欄（「曲名・ゲーム名・企業名などでさがす」）、0 件の表示（「このページには見つかりませんでした。」「YouTubeのチャンネル内でさがす」「検索をやめる」）、ボタン（「Xでフォローする」「XのDMで連絡する」「活動・案件実績を見る」「メニュー」「閉じる」「スキップ」）。どれも操作と結果が分かり、事実を足さずに直せる所がなかった。</p>
+
+<h3>残したラベルと理由</h3>
+<table class="tx"><tr><th>場所</th><th>残したもの</th><th>理由</th></tr>
+<tr><td>プロフィールの紙</td><td>しゅるい／たんじょうび／ファンネーム／すきなもの／ママ＆パパ</td><td>項目名がないと値の意味が分からない（情報）</td></tr>
+<tr><td>イラストのカード</td><td>題（仮題）と「イラスト 制作者名（確認中）」</td><td>クレジット。中身は変えていない</td></tr>
+<tr><td>リンクのカード・レシート</td><td>「X @kotetsu_399」「YouTube こてつちゃんねる」「リンク集 lit.link」「イラスト イラル様 @iRaruuuu」</td><td>項目名と値の組。カードの小物の絵（豆・苺）は行き先を示さないので、サービス名が唯一の手がかり</td></tr>
+<tr><td>年表の札</td><td>「2020年1月／Xをはじめる」など</td><td>日付と出来事の組（どちらも情報）</td></tr>
+<tr><td>ハッシュタグの黒板</td><td>「#こてつ朝活／朝活配信」など</td><td>ここではタグそのものが中身で、下の行は使いみちの説明</td></tr>
+<tr><td>アーカイブ</td><td>面の見出し（h3）、小見出し（h4）、絞り込みのチップ（すべて／歌ってみた…）</td><td>分類を伝える見出しと、押せる物</td></tr>
+<tr><td>TOP</td><td>看板「わんこカフェ」、ひさしの「いらっしゃいませ！」、見出し「PICK UP」</td><td>店先の絵の一部。PICK UP は v23 で決めた見出しの名前</td></tr>
+</table>
+
+<h3>棚卸し（F2 の画面の文字と判定）</h3>
+<details><summary>表を開く</summary>
+<table class="tx"><tr><th>場所</th><th>F2 の文言</th><th>役割</th><th>判定</th></tr>
+<tr><td>開店の演出</td><td>いらっしゃいませ！／カラン コロン／スキップ</td><td>あいさつ・音・ボタン</td><td>残す</td></tr>
+<tr><td>ヘッダー</td><td>こてつ／メニュー</td><td>ロゴ・ボタン</td><td>残す</td></tr>
+<tr><td>店先</td><td>いらっしゃいませ！／わんこカフェ（看板の絵の中）</td><td>あいさつ・看板</td><td>残す</td></tr>
+<tr><td>店先</td><td>元気でちょっぴり甘えん坊！ おはようからおやすみまで寄り添う子犬系VTuber</td><td>キャッチ</td><td>残す（変えない）</td></tr>
+<tr><td>店先</td><td>Xでフォローする</td><td>ボタン</td><td>残す</td></tr>
+<tr><td>店先</td><td>こてつ（ロゴの絵の代わりの文）／窓から笑顔で迎える立ち絵</td><td>絵の代わりの文</td><td>立ち絵の方を書き直す</td></tr>
+<tr><td>黒板</td><td>音楽・音声／配信アーカイブ／動画／イラスト／活動・案件実績／こてつについて</td><td>リンク（6 行）</td><td>残す。アイコンをアーカイブと同じ絵に</td></tr>
+<tr><td>黒板</td><td>本日のメニュー（読み上げ）</td><td>nav の名前</td><td>書き直す</td></tr>
+<tr><td>PICK UP</td><td>PICK UP</td><td>見出し</td><td>残す</td></tr>
+<tr><td>PICK UP</td><td>PICK UP（おすすめ作品）（読み上げ）</td><td>リストの名前</td><td>書き直す（PICK UP）</td></tr>
+<tr><td>PICK UP のカード</td><td>音楽・音声／配信アーカイブ／活動・案件実績（札）</td><td>カテゴリー</td><td>消して、紙の色＋アイコンで伝える</td></tr>
+<tr><td>PICK UP のカード</td><td>シチュエーションボイス／歌枠／朗読／企業案件</td><td>小カテゴリー</td><td>消す（紹介文で分かる）</td></tr>
+<tr><td>PICK UP のカード</td><td>題（4 つ）、紹介文（4 つ）</td><td>題・説明</td><td>残す（変えない）</td></tr>
+<tr><td>PICK UP のカード</td><td>YouTubeで見る</td><td>行き先</td><td>残す</td></tr>
+<tr><td>PICK UP のカード</td><td>題（YouTubeで開く）（読み上げ）</td><td>リンクの名前</td><td>書き直す</td></tr>
+<tr><td>PICK UP の 1 枚目</td><td>星のスタンプ（字はない）</td><td>「おすすめ」の判</td><td>消す</td></tr>
+<tr><td>アーカイブ</td><td>作品アーカイブ</td><td>見出し</td><td>残す</td></tr>
+<tr><td>おしながき</td><td>おしながき</td><td>板の題（飾り）</td><td>消す（1023 以下では元から出ていない）</td></tr>
+<tr><td>おしながき</td><td>音楽・音声作品／動画コンテンツ／イラストギャラリー（1024 以上）と、音楽・音声／動画／イラスト（1023 以下）</td><td>カテゴリーの名前が 2 つ</td><td>短い方 1 つにする</td></tr>
+<tr><td>おしながき</td><td>歌ってみた…コラボ実績（18 個）／作品のカテゴリー（読み上げ）</td><td>リンク・nav の名前</td><td>残す</td></tr>
+<tr><td>検索</td><td>作品をさがす（読み上げ）／曲名・ゲーム名・企業名などでさがす／検索をやめる</td><td>入力欄の名前・例・ボタン</td><td>残す</td></tr>
+<tr><td>今いる場所</td><td>音楽・音声作品／音楽・音声作品・歌ってみた／「検索語」</td><td>状態の行</td><td>消して、面の見出しで伝える</td></tr>
+<tr><td>面の見出し</td><td>音楽・音声作品 など（検索中だけ出ていた）</td><td>見出し（h3）</td><td>常に出す。名前は短い方</td></tr>
+<tr><td>絞り込みのチップ</td><td>すべて／歌ってみた…／◯◯の小カテゴリー（読み上げ）</td><td>リンク・nav の名前</td><td>リンクは残す。nav の名前は書き直す</td></tr>
+<tr><td>小見出し</td><td>歌ってみた など（18 個）</td><td>見出し（h4）</td><td>残す</td></tr>
+<tr><td>行</td><td>カテゴリーのチップ／小カテゴリー／ハッシュタグ</td><td>副ラベル</td><td>消す（検索では出る）</td></tr>
+<tr><td>行</td><td>題、説明</td><td>題・説明</td><td>残す（変えない）</td></tr>
+<tr><td>行</td><td>題（YouTubeで開く）（読み上げ）</td><td>リンクの名前</td><td>書き直す</td></tr>
+<tr><td>小見出しの下</td><td>◯◯をすべて見る</td><td>リンク</td><td>書き直す</td></tr>
+<tr><td>面の下</td><td>こてつぼいすでもっと見る／こてつちゃんねるでもっと見る</td><td>リンク</td><td>書き直す</td></tr>
+<tr><td>件数</td><td>「検索語」 5件（読み上げだけ。画面には出していない）</td><td>結果の知らせ</td><td>書き直す</td></tr>
+<tr><td>0 件</td><td>このページには見つかりませんでした。／YouTubeのチャンネル内でさがす／検索をやめる</td><td>状態・次の操作</td><td>残す</td></tr>
+<tr><td>イラスト</td><td>一枚絵／SDイラスト／季節・イベントイラスト</td><td>小見出し</td><td>残す</td></tr>
+<tr><td>イラスト</td><td>題（仮題）／イラスト 制作者名（確認中）／◯◯を大きく見る（読み上げ）／＋（飾り）</td><td>題・クレジット・ボタン</td><td>残す（変えない）</td></tr>
+<tr><td>拡大表示</td><td>イラストを大きく見る（読み上げ）／閉じる（×）／題</td><td>画面の名前・ボタン・題</td><td>画面の名前を書き直す</td></tr>
+<tr><td>こてつについて</td><td>こてつについて</td><td>見出し</td><td>残す</td></tr>
+<tr><td>こてつについて</td><td>こてつ（金の名札）</td><td>額の名札</td><td>消す</td></tr>
+<tr><td>こてつについて</td><td>立ち絵の胸から上（絵の代わりの文）</td><td>絵の代わりの文</td><td>書き直す</td></tr>
+<tr><td>こてつについて</td><td>プロフィール 5 行、年表 3 枚、ハッシュタグ 7 つ、目標、切り抜き・ファンアート大歓迎！</td><td>情報</td><td>残す（変えない）</td></tr>
+<tr><td>こてつについて</td><td>X @kotetsu_399／YouTube こてつちゃんねる／リンク集／イラスト イラル様／Xでフォローする</td><td>リンク・ボタン</td><td>残す</td></tr>
+<tr><td>お仕事のご依頼</td><td>お仕事のご依頼／企業案件・コラボ・イベント出演のご依頼は、XのDMからお願いします。／XのDMで連絡する／活動・案件実績を見る</td><td>見出し・本文・ボタン・リンク</td><td>残す</td></tr>
+<tr><td>フッター</td><td>X @kotetsu_399／YouTube こてつちゃんねる／リンク集 lit.link／イラスト イラル様 @iRaruuuu</td><td>リンク（項目名と値）</td><td>残す</td></tr>
+<tr><td>ページの右下</td><td>ページの上へもどる（読み上げ）</td><td>ボタン</td><td>残す</td></tr>
+<tr><td>メニュー</td><td>メニュー（読み上げ）／閉じる／PICK UP…お仕事のご依頼（8 項目）</td><td>画面の名前・ボタン・リンク</td><td>残す。5 つを「作品アーカイブ」の下にまとめる</td></tr>
+<tr><td>title 属性</td><td>（使っていない）</td><td></td><td></td></tr>
+</table>
+</details>
+
+<h3>画面から消えた情報（題にも説明にも出てこないタグ）</h3>
+<p>タグ 75 個のうち、題にも説明にも同じ言葉がないものは 15 か所（9 語）。検索では出るが、その行からは読めなくなった。本番で見せたいものは、説明文に書き足すのがよい（見本では事実を足さないため、説明文は変えていない）。</p>
+<ul>
+<li>DECO*27（おじゃま虫）</li>
+<li>こてつぼいす（シチュエーションボイス 3 本、朗読 2 本）</li>
+<li>シチュエーションボイス（セリフ枠 2 本、「筋トレを頑張る君に、ポンコツ彼女…」）</li>
+<li>応援ボイス、振り返り、Scritchy Scratchy、記念配信、おはようVtuber、ルイボス豆乳ラテ（各 1 本）</li>
+</ul>
+
+<h3>確認</h3>
+<ul>
+<li><code>tools/f3-texts.mjs</code>：見えている文字を、幅（1440・390）と状態（通常・絞り込み・検索・0 件・メニュー）ごとに書き出す。棚卸しの元。</li>
+<li><code>tools/f3-search-check.mjs</code>：外したタグ・小カテゴリー・前の呼び名（DECO*27、シチュエーションボイス、企業案件、こてつぼいす、一発撮り、音楽・音声作品、動画コンテンツ、イラストギャラリー など 10 語）で検索して、該当の作品が出ること。幅は 1440・768・390。見出しの段が通常・絞り込み・検索中で飛ばないことと、そのとき出ている面の見出し。ハッシュでの切り替え、メニューから面への移動、副ラベルが残っていないこと。</li>
+<li><code>tools/e-check.mjs</code>・<code>lightbox-check.mjs</code>・<code>f-contrast.mjs f3-wanko</code>・<code>f2-rhythm.mjs f3-wanko</code>：F2 と同じ基準（横スクロールなし、h1 は 1 つ、eager 2 枚、コントラスト、44px、動き、余白の段）。</li>
+</ul>
+
+<h2>F2 わんこのおみせ（余白とカード） — <a href="f2-wanko/index.html">開く</a></h2>
+<p>F の方向・世界観・タッチの規則はそのまま。F で浅かった 2 点、余白のリズムとカードの質感を詰めた。F は比べるために残してある。Web フォントと画像の追加はなし（紙の繊維とテープは CSS に埋めた小さな SVG）。</p>
+<div class="row"><figure><img src="renders/F2-compare-pick.jpg" alt="" loading="lazy"><figcaption>PICK UP（左から F 1440／F2 1440／F 390／F2 390）</figcaption></figure><figure><img src="renders/F2-compare-archive.jpg" alt="" loading="lazy"><figcaption>アーカイブ（同じ並び）</figcaption></figure><figure><img src="renders/F2-compare-profile.jpg" alt="" loading="lazy"><figcaption>こてつについて（同じ並び）</figcaption></figure></div>
+
+<h3>間隔の段と、節ごとの密度</h3>
+<p>段は 4・8・12・16・24・32・48・64・96（<code>--sp-*</code>）。行間は 4 の倍数。v23・E2・F にあった段から外れた値（F で 256 件）は F2 の CSS で上書きした。<code>tools/f2-rhythm.mjs</code> が 7 幅（320・390・640・768・1024・1280・1440）で計算後の値を測り、外れは 0 件。</p>
+<table><tr><th>密度</th><th>節</th><th>節の上下</th><th>見出しの下</th><th>カードの内側</th><th>カード同士</th><th>本文の行間</th></tr>
+<tr><td>ゆったり</td><td>こてつについて（TOP はキャッチだけ）</td><td>96</td><td>64</td><td>32</td><td>48</td><td>28〜32</td></tr>
+<tr><td>中間</td><td>PICK UP・お仕事のご依頼・フッター</td><td>64</td><td>48</td><td>24</td><td>24</td><td>28</td></tr>
+<tr><td>詰める</td><td>アーカイブの一覧</td><td>48</td><td>32</td><td>16</td><td>16（イラストは 24）</td><td>24</td></tr>
+<tr><td>479px 以下</td><td>320・390</td><td colspan="4">どれも 1 段下げる（96→64、64→48、48→32、32→24、24→16、16→12）。左右の余白も 24→16</td><td>同じ</td></tr></table>
+<ul>
+<li>F では、節の上下がアーカイブ 96／112、こてつについて 64／72 と、ねらいと逆だった。入れ替えた。</li>
+<li>散らした絵は、節を詰めた分だけ置き直し、中身（カード・見出し・検索欄）まで 24px 以上（479px 以下は 16px 以上）あける。重なる幅では出さない。</li>
+<li>段に乗せていないもの：店先の場面（窓・看板・黒板・テーブル）と額・金のプレート。絵の中の位置は絵の幅に比例する単位で決まる。TOP の節の上の余白はヘッダーとひさしの高さ。</li>
+</ul>
+
+<h3>カードの文法（紙と箔）</h3>
+<ul>
+<li>紙：地にごく薄い繊維（短い線）。色は大カテゴリーの紙色のまま。F の「質感のノイズは使わない」は小物の絵の規則として残し、カードの紙の地だけを例外にした。</li>
+<li>線：外のふちは 3px ココア（レシートだけは F の SVG の線のまま＝2px・茶。地がココアなので見えない）。中の小片（サムネイル・絵・札）は 2px。内側の線は 箔（1.5px・金）か 縫い目（2px の破線）のどちらか 1 つ。</li>
+<li>角：厚紙・板 20／色紙 12／中の小片 6。</li>
+<li>影：ずらした影 1 段。静止 4px 5px／hover 6px 8px＋左上へ 2px 3px／押下 1px 1px＋右下へ 3px 4px。小片は 2px 3px／3px 4px／0。拡大はしない。</li>
+<li>留め具：テープ＝貼ったもの／はと目とひも＝吊るしたもの／縫い目＝綴じたもの・切り取るもの。1 枚に 1 種。</li>
+</ul>
+<table><tr><th>カード</th><th>紙</th><th>角</th><th>内側の線</th><th>留め具</th><th>影</th></tr>
+<tr><td>PICK UP</td><td>大カテゴリーの色紙</td><td>12（サムネ 6）</td><td>箔</td><td>テープ（赤と黄を交互）</td><td>3 態（黒板の上なので黒）</td></tr>
+<tr><td>アーカイブの伝票</td><td>白の厚紙</td><td>20（サムネ 6）</td><td>—</td><td>縫い目（行の区切り）</td><td>伝票は静止。行のサムネが 3 態</td></tr>
+<tr><td>イラスト</td><td>白の厚紙</td><td>20（絵 6）</td><td>—</td><td>テープ（絵を台紙に留める）</td><td>3 態</td></tr>
+<tr><td>プロフィールの紙</td><td>クリームの厚紙（SVG をやめ CSS に）</td><td>20</td><td>罫線</td><td>テープ</td><td>静止</td></tr>
+<tr><td>クラフト紙・掲示板</td><td>クラフト</td><td>20</td><td>縫い目</td><td>テープ</td><td>静止</td></tr>
+<tr><td>お仕事のご依頼</td><td>白の厚紙</td><td>20</td><td>箔</td><td>はと目とひも</td><td>静止（ボタンが 3 態）</td></tr>
+<tr><td>リンクのカード</td><td>白の厚紙</td><td>20</td><td>—</td><td>—</td><td>3 態</td></tr>
+<tr><td>レシート</td><td>白（ギザギザの切り口）</td><td>—</td><td>縫い目（切り取り線）</td><td>—</td><td>静止</td></tr>
+<tr><td>拡大表示</td><td>白の厚紙の台紙に絵を載せる</td><td>20（絵 6）</td><td>箔</td><td>—（手に取った 1 枚）</td><td>静止（浮いた段）</td></tr></table>
+
+<h3>描き直した小物</h3>
+<ul>
+<li>苺・肉球・コーヒー豆：F では色と線だけ寄せていたものを、ぼかし＋影 1 段＋ハイライト＋色トレスの線で描き直した（豆は線が塗りより明るかったのを直した）。フッターの散らしにも白ふちと影を付けた。</li>
+<li>電球のガーランド：電球を同じ規則で描き直し、ひもの両端を同じ高さ・同じ向きにして、並べたときの継ぎ目をなくした（電球は 80 おきに 8 個）。</li>
+<li>散らしの絵に近づいたときの反応は、1.08 倍の拡大をやめて 3px の持ち上げにした。</li>
+</ul>
+
+<h3>軽さ</h3>
+<table><tr><th>案</th><th>幅</th><th>素材の絵</th><th>YouTube サムネ</th><th>HTML</th></tr>
+<tr><td>F</td><td>1440</td><td>129 KB</td><td>634 KB</td><td>397 KB</td></tr><tr><td>F</td><td>390（DPR2）</td><td>125 KB</td><td>335 KB</td><td>397 KB</td></tr>
+<tr><td>F2</td><td>1440</td><td>129 KB</td><td>641 KB</td><td>427 KB</td></tr><tr><td>F2</td><td>390（DPR2）</td><td>125 KB</td><td>335 KB</td><td>427 KB</td></tr></table>
+<p>目安は 1440 で 250KB 以内、390（DPR2）で 200KB 以内。先に読む絵（eager）は 2 枚のまま。HTML が増えた分は、F2 の CSS（繊維とテープの SVG を含む）と、描き直した小物の symbol。</p>
+
+<h2>F わんこのおみせ（タッチ統一） — <a href="f-wanko/index.html">開く</a></h2>
+<p>E2 の配置・ロゴ・ギンガムと水玉・白ふちのシール・SD とスタンプの散らし・肉球カーソル・足あと・はじける肉球と骨はそのまま。変えたのは、最初から置いてあったベクターの小物（花・植木鉢・椅子・ランプ・棚・看板・窓・黒板の枠・額縁など）の絵のタッチで、素材の絵（SD・スタンプ・バッジ）を測って決めた規則に合わせて描き直した。Web フォントの追加はなし。</p>
+<div class="row"><figure><img src="renders/F-compare-fv-1440.jpg" alt="" loading="lazy"><figcaption>ファーストビュー（左 E2／右 F）</figcaption></figure><figure><img src="renders/F-compare-profile-1440.jpg" alt="" loading="lazy"><figcaption>こてつについて（左 E2／右 F）</figcaption></figure><figure class="sp"><img src="renders/F-compare-fv-390.jpg" alt="" loading="lazy"><figcaption>スマホ 390（左 E2／右 F）</figcaption></figure></div>
+
+<h3>デザイン契約（F の決まり）</h3>
+<ul>
+<li>線：色トレス。塗りと同じ色相で明るさ約 0.55 倍にし、少し茶へ寄せる（素材の実測：緑の皿の線 #527a44、赤い皿 #993a45、骨 #8e7a78。どれも塗りの明るさの 0.55〜0.57 倍）。一律のココア #5a3a2c は文字と UI の枠だけ。</li>
+<li>線の太さ：絵の幅の約 2%（素材の実測 1.8〜2.3%）。画面で 1.5〜2.5px。端と角は丸める。</li>
+<li>塗り：3 段。上が明るい縦のぼかし＋くっきりした影 1 段（同じ色相で濃く。灰茶を重ねない）＋白いハイライト。光は左上から。</li>
+<li>形：角を残さず、ふっくら。木目や紙のノイズ（feTurbulence）は使わない。木目は短い線を数本だけ。</li>
+<li>白ふち：独立した小物は白ふち 2〜2.5px＋ずらした影（E2 が素材の絵に掛けている値と同じ）。窓・黒板・ひさしなど大きな面には掛けない。</li>
+<li>色：クリームの地／いちご赤／ミルク白／キャラメルの木／バター黄／若葉／そら色（花だけ）。白い文字が乗る赤だけ濃い赤（#cb3c55→#bf344d）にする。</li>
+<li>動き：ばね 1 種（近づく・押す）と減衰 1 種（影）。カードは拡大せず、影の長さと位置で浮き沈みを伝える。くり返す動きは置かない。</li>
+<li>吊り物：看板・ランプ・見出しの札の小物・ひもは振り子。きっかけは「画面に入った」「スクロールの勢い」「マウスが触れた（看板と見出しの小物だけ）」の 3 つで、あとは減衰して止まる。振れ幅は上限で打ち切る。<code>prefers-reduced-motion</code> では計算しない。</li>
+<li>足あと：地の上だけに出す（文字・絵・押せるものの上には出さない）。</li>
+</ul>
+
+<h3>sashimi-hp（16-swatch-v2-fix）から取った手法（絵柄・文言・ブランドは写していない）</h3>
+<ul>
+<li>飾りを絵と同じ画材にする：あちらは小物がすべて作家のドット絵。こちらは小物を素材の絵と同じ線・塗り・白ふちに描き直した。</li>
+<li>箱の文法を 1 つにする：あちらは線 3px・段々の角・ずらした影が、見出し・ボタン・カードで同じ。こちらは木の色と線（4 色の変数）を、SVG の小物・CSS のテーブル・黒板の枠・写真の額で共通にした。</li>
+<li>見出しを「物」にする：札に綴じ穴があり、そこから小物がぶら下がる。こちらは丸い札にはと目を付け、節ごとの小物（苺・骨・肉球）を下げた。</li>
+<li>吊り物は振り子：hang.js の考え方（支点まわりの振り子を固定の刻み 1/120 秒で計算、画面の外と reduced-motion では止める、スクロールで勢いが付く）を、こちらの絵柄用に作り直した。</li>
+<li>止まっている時間と動く瞬間を分ける：常に動く飾りを置かず、きっかけがあったときだけ動く。</li>
+<li>カードやボタンは hover で拡大しない：枠・影・位置の変化で伝える。</li>
+<li>動きの曲線：ばねは CSS の <code>linear()</code>、使えないブラウザでは cubic-bezier に落とす。</li>
+<li>足あとは地の上だけ：文字・絵・押せるものの上には出さない。</li>
+<li>絵の上に UI を重ねない／字に飾りを重ねない：プロフィールの紙で 1 行目の末尾に重なっていた肉球を、上の帯へ移した。</li>
+<li>画像：最初の 1 画面で読む絵を増やさない（先に読むのは立ち絵とロゴだけ、ほかは lazy と srcset）。描き直した小物はすべてインライン SVG で、画像の追加は 0 枚。</li>
+</ul>
+
+<h3>描き直した・置き換えた小物</h3>
+<ul>
+<li>形から描き直した（symbol 6 個）：花と植木鉢（デイジー・チューリップ・そら色の 5 弁、鉢は赤・白＋肉球・バター）、観葉植物、ペンダントランプ（灯りのにじみ付き）、椅子、棚（マグ 2 つ・クッキーの瓶・小鉢）、つり看板（木の輪・カップ・ひも）。</li>
+<li>描き足した（3）：窓・黒板・額縁の木枠に、ハイライトと短い木目の線。</li>
+<li>色と線を規則に寄せた（使っている symbol すべて）：ひさし、レール、電球のガーランド、玄関マット、苺・肉球・骨・コーヒー豆、リボン、マスキングテープ、金のプレート、コースター、プロフィールの紙、レシートなど。木目と紙のノイズは外した。</li>
+<li>素材の絵に置き換えた（3）：「こてつについて」の写真 3 枚（骨 S035-00・ケーキ S035-05・紅茶 S044-09）。テーブルの上・足元の皿・看板の下の骨は E2 のときから素材の絵。</li>
+<li>CSS の部品：テーブル、PICK UP の黒板の木枠、おしながきの枠、写真の額を、小物と同じ木の色と線に。</li>
+</ul>
+
+<h3>F の軽さ（開いた直後に読む画像、スクロールなし。renders/weight.json の値）</h3>
+<table><tr><th>案</th><th>幅</th><th>素材の絵</th><th>YouTube サムネ</th></tr>
+<tr><td>E2 わんこのおみせ</td><td>1440</td><td>129 KB</td><td>634 KB</td></tr><tr><td>E2 わんこのおみせ</td><td>390（DPR2）</td><td>125 KB</td><td>335 KB</td></tr><tr><td>F タッチ統一</td><td>1440</td><td>129 KB</td><td>634 KB</td></tr><tr><td>F タッチ統一</td><td>390（DPR2）</td><td>125 KB</td><td>335 KB</td></tr></table>
+<p>E2 と同じ（目安は 1440 で 250KB 以内、390 で 200KB 以内）。追加した Web フォントは 0（0 KB）。HTML は 373 KB → 406 KB（描き直した SVG と CSS・振り子のスクリプトの分。gzip 前）。</p>
+<p>確かめた幅：320・390・768・1024・1280・1440（<code>tools/f-shots.mjs</code>。各幅で横スクロールなし）。絵の上の文字のコントラストは <code>tools/f-contrast.mjs</code> で背景を実際に撮って測った（ひさしの帯・リボン・黒板・PICK UP・見出しの札・おしながき・プロフィールの紙・レシートなど 13 か所、1440 と 390）。</p>
+<div class="row"><figure><img src="renders/F-1440-fv.jpg" alt="" loading="lazy"><figcaption>PC 1440 ファーストビュー</figcaption></figure><figure><img src="renders/F-1440-archive.jpg" alt="" loading="lazy"><figcaption>作品アーカイブ</figcaption></figure><figure class="sp"><img src="renders/F-390-fv.jpg" alt="" loading="lazy"><figcaption>スマホ 390</figcaption></figure><figure class="sp"><img src="renders/F-390-contact.jpg" alt="" loading="lazy"><figcaption>スマホ お仕事のご依頼・フッター</figcaption></figure></div>
+
+<h2>E リブランディング 3 案（TOP は A 看板娘の配置のまま）</h2>
+<p>3 案とも共通：TOP の土台（店先・日よけ・吊り看板・窓・黒板メニュー・植木鉢・テーブル・床）と窓の立ち絵は A のまま。ロゴは現在ロゴ「こてつちゃんねる」をそのまま使い、「ロゴは仮」の札は外した。イラストギャラリーは C の石垣並べと拡大表示。違うのは、色・文字・線・影・角丸の整え方と、散らしと動きの強さ。</p>
+<p>共通の散らし：テーブルの上のカップとケーキ、看板の下の骨、足元のごはん皿を素材の絵に替えた。窓台、PICK UP の見出しの脇、おしながきの黒板の上（のぞく顔）、こてつについての下、お仕事のご依頼、レシートの上（のぞく顔）、右下の「上へもどる」に SD がいる。散らしの絵はすべて飾り（<code>alt=""</code>・<code>aria-hidden</code>・押せない・<code>loading="lazy"</code>）。</p>
+<p>共通の動き：マウスのとき（<code>(hover:hover) and (pointer:fine)</code>）だけ、カーソルが 32px の絵になり、押すと模様が出て 1 秒弱で消える。散らしの絵に近づくと少し動く。<code>prefers-reduced-motion: reduce</code> では模様・追従・反応を止め、カーソルの絵だけ残す。タッチ端末では何も出さない。ライブラリは使っていない。</p>
+
+<h3>E1 ふんわり喫茶 — <a href="e1-fuwari/index.html">開く</a></h3>
+<p>絵の柔らかさに合わせる案。線を約 2 割細くして色を少し明るい茶（#7b5546）に、影はくっきりした段からぼかした影に、角丸を大きく、本文を丸ゴシック（Zen Maru Gothic）に。背景は淡い縞と同系色の肉球柄。見出しの下に波線。散らしは少なめ（11 枚）。カーソルは苺色の肉球、押すと肉球が 1 つ浮かんで消える。</p>
+<div class="row"><figure><img src="renders/E1-1440-fv.jpg" alt="" loading="lazy"><figcaption>PC 1440 ファーストビュー</figcaption></figure><figure><img src="renders/E1-1440-archive.jpg" alt="" loading="lazy"><figcaption>作品アーカイブ</figcaption></figure><figure class="sp"><img src="renders/E1-390-fv.jpg" alt="" loading="lazy"><figcaption>スマホ 390</figcaption></figure><figure class="sp"><img src="renders/E1-390-contact.jpg" alt="" loading="lazy"><figcaption>スマホ お仕事のご依頼・フッター</figcaption></figure></div>
+
+<h3>E2 わんこのおみせ — <a href="e2-wanko/index.html">開く</a></h3>
+<p>ロゴのにぎやかさに合わせる案。線を 3px に太く、影はずらした濃い段、白ふちのシール風。見出しは丸い札に入れてポップ体（Mochiy Pop One）に。背景はギンガムチェックと水玉。散らしは多め（18 枚）：窓台に寝そべる SD、テーブルにコーヒーの SD、スタンプのシール、フォークの SD、手を振る SD など。カーソルはココア色の肉球（リンクの上はケーキ）、動かすと足あとが付いてきて、押すと肉球と骨がはじける。</p>
+<div class="row"><figure><img src="renders/E2-1440-fv.jpg" alt="" loading="lazy"><figcaption>PC 1440 ファーストビュー</figcaption></figure><figure><img src="renders/E2-1440-contact.jpg" alt="" loading="lazy"><figcaption>お仕事のご依頼・フッター</figcaption></figure><figure class="sp"><img src="renders/E2-390-fv.jpg" alt="" loading="lazy"><figcaption>スマホ 390</figcaption></figure><figure class="sp"><img src="renders/E2-390-archive.jpg" alt="" loading="lazy"><figcaption>スマホ 作品アーカイブ</figcaption></figure></div>
+
+<h3>E3 夜カフェ — <a href="e3-yoru/index.html">開く</a></h3>
+<p>絵の発色を引き立てる案。地を夜空の紺（#221a2e）と深いココア（#2a1b1e）にし、窓・紙・カードだけが灯りで明るく見える。線は細い金、影は灯りのにじみ。見出しは飾り明朝（Kaisei Decol）と金の波線。TOP は素材の星空（S044-11）と小さな星。散らしは 11 枚（窓台で眠る SD など）。カーソルは白い肉球（リンクの上は金）、カーソルのまわりがほんのり明るくなり、押すと星がはじける。</p>
+<div class="row"><figure><img src="renders/E3-1440-fv.jpg" alt="" loading="lazy"><figcaption>PC 1440 ファーストビュー</figcaption></figure><figure><img src="renders/E3-1440-profile.jpg" alt="" loading="lazy"><figcaption>こてつについて</figcaption></figure><figure class="sp"><img src="renders/E3-390-fv.jpg" alt="" loading="lazy"><figcaption>スマホ 390</figcaption></figure><figure class="sp"><img src="renders/E3-390-archive.jpg" alt="" loading="lazy"><figcaption>スマホ 作品アーカイブ</figcaption></figure></div>
+
+<h3>E の軽さ（開いた直後に読む画像、スクロールなし。renders/weight.json の値）</h3>
+<table><tr><th>案</th><th>幅</th><th>素材の絵</th><th>YouTube サムネ</th></tr>
+<tr><td>（比較）A 看板娘</td><td>1440</td><td>48 KB</td><td>641 KB</td></tr><tr><td>（比較）A 看板娘</td><td>390（DPR2）</td><td>64 KB</td><td>335 KB</td></tr><tr><td>E1 ふんわり喫茶</td><td>1440</td><td>85 KB</td><td>634 KB</td></tr><tr><td>E1 ふんわり喫茶</td><td>390（DPR2）</td><td>102 KB</td><td>335 KB</td></tr><tr><td>E2 わんこのおみせ</td><td>1440</td><td>129 KB</td><td>634 KB</td></tr><tr><td>E2 わんこのおみせ</td><td>390（DPR2）</td><td>125 KB</td><td>335 KB</td></tr><tr><td>E3 夜カフェ</td><td>1440</td><td>116 KB</td><td>634 KB</td></tr><tr><td>E3 夜カフェ</td><td>390（DPR2）</td><td>117 KB</td><td>335 KB</td></tr></table>
+<p>目安は 1440 で 250KB 以内、390（DPR2）で 200KB 以内。先に読むのは立ち絵とロゴの 2 枚だけで、散らしは 120〜320px の縮小版。カーソルの PNG（約 2KB）と E3 の星空（1600px で約 13KB）も「素材の絵」に入っている。</p>
+
+<h3>参考にしたもの（見た目を確かめたサイトと、部品取りした考え方）</h3>
+<p>文・画像・コードは写していない。どのサイトも、開いた時点ではカーソルの絵の指定は見つからなかった。カーソルと押したときの模様は参考サイト由来ではなく、この見本で考えたもの。</p>
+<ul>
+<li><a href="https://yejji.net/works">ye_jji Works</a>：絵を縦横比のまま並べ、文字は小さく添えるだけ → 3 案ともイラストギャラリーは石垣並べと拡大表示のまま。軽さの考え方（縮小版を先に作る）も同じ。</li>
+<li><a href="https://kirbycafe.jp/">カービィカフェ</a>：地は 1 色、線の細いロゴ、小さなキャラが 1 体だけ。余白で見せる → E1 の「散らしは少なく、線は細く」。</li>
+<li><a href="https://www.san-x.co.jp/sumikko/">すみっコぐらし</a>：淡い地に同系色のごく薄い柄。画面の右下のすみにキャラがいて、上へ戻れる → 3 案の同系色の柄と、右下の「上へもどる」。</li>
+<li><a href="https://www.san-x.co.jp/rilakkuma/">リラックマ</a>：同じ骨組みのまま、地の色と柄だけでキャラごとの世界に変える → 配置は A のまま、色・線・影の変数だけで 3 案を作り分ける進め方。</li>
+<li><a href="https://www.sanrio.co.jp/characters/cinnamon/">シナモロール（サンリオ）</a>：見出しまわりのやわらかい曲線と、節の間に小さなキャラが並ぶ → E1・E3 の見出しの波線と、節の下に置いた SD。</li>
+<li><a href="https://www.moomin.co.jp/">ムーミン公式サイト</a>：夜の紺に、絵と星だけが明るい。濃い地で絵の色が立つ → E3 の夜空と、紙だけ明るく残すやり方。</li>
+<li><a href="https://hololive.hololivepro.com/">hololive</a>：はっきりした色の面と、太く大きい見出し → E2 の太い線・濃い影・札に入れた見出し。</li>
+<li><a href="https://www.nijisanji.jp/">にじさんじ</a>：白いカードを同じ間隔で並べ、絵を主役にする → 作品カードとギャラリーの枠は 3 案とも白いまま（E3 でも紙は明るく残す）。</li>
+</ul>
+
+<h3>E で使った素材（番号は素材一覧シート）</h3>
+<ul>
+<li>SD：S011-09（ケーキ）・S011-16（看板を持つ）・S011-23（手を振る）・S011-26（寝そべる）・S011-39（スーツ）・S012-09（ジャンプ）・S012-13（眠る）・S012-15（着物）・S012-26（コーヒー）・S012-41（クッション）・S012-42（フォーク）・S012-46／47／45（顔）</li>
+<li>スタンプ・バッジ：S032-01・S032-06・S032-08（文字無し）、S034-02、S035-00・01（骨）・S035-03・04（ごはん皿）・S035-05（ケーキ）</li>
+<li>背景・小物：S044-05（コーヒー）・S044-09（紅茶）・S044-11（星空）</li>
+<li>カーソル：肉球は描いたもの、ケーキは S035-05 を 32px に縮めたもの</li>
+</ul>
+
+<h2>A 看板娘 — <a href="a-kanban/index.html">開く</a></h2>
+<p>見本の人物を Live2D 立ち絵（ニコニコ）に、手書きの「こてつ」をロゴ（仮。どのロゴにするか要相談）に、額縁を同じ立ち絵の胸から上に（「ママ＆パパ イラル様」の表記と合う）、イラスト一覧を本物の絵に。ベクターのカフェ小物はそのまま。いちばん軽く、絵柄のぶつかりも少ない。</p>
+<div class="row"><figure><img src="renders/A-1440-top.jpg" alt=""><figcaption>PC トップ</figcaption></figure><figure><img src="renders/A-1440-illust.jpg" alt=""><figcaption>イラスト（伝票の行）</figcaption></figure><figure><img src="renders/A-1440-profile.jpg" alt=""><figcaption>こてつについて</figcaption></figure><figure><img src="renders/A-390-top.jpg" alt=""><figcaption>スマホ</figcaption></figure></div>
+
+<h2>B SD店員 — <a href="b-staff/index.html">開く</a></h2>
+<p>A に加えて、SD とスタンプが店員として各節に立つ：テーブルのコーヒー（パッケージ絵）、足元の「いらっしゃい」、PICK UP のケーキ SD、おしながきの紅茶 SD、お仕事のご依頼のスーツ SD、レシート横の「おつこて」。にぎやかで「こてつのお店」感が強い。</p>
+<div class="row"><figure><img src="renders/B-1440-top.jpg" alt=""><figcaption>PC トップ</figcaption></figure><figure><img src="renders/B-1440-pick.jpg" alt=""><figcaption>PICK UP</figcaption></figure><figure><img src="renders/B-1440-illust.jpg" alt=""><figcaption>おしながき＋イラスト</figcaption></figure><figure><img src="renders/B-1440-contact.jpg" alt=""><figcaption>お仕事のご依頼・フッター</figcaption></figure><figure><img src="renders/B-1440-profile.jpg" alt=""><figcaption>こてつについて</figcaption></figure></div>
+
+<h2>C ギャラリー — <a href="c-gallery/index.html">開く</a></h2>
+<p>A に加えて、イラストギャラリーだけを yejji.net の works と同じ考え方に：縦横比をそのまま保つ石垣並べ、押すとその時だけ大きい絵（1600px）を読んで拡大。一覧は 320〜640px の縮小版だけ。</p>
+<div class="row"><figure><img src="renders/C-1440-illust.jpg" alt=""><figcaption>PC ギャラリー</figcaption></figure><figure><img src="renders/C-390-illust.jpg" alt=""><figcaption>スマホ（2 列）</figcaption></figure></div>
+
+<h2>D TOP 2 案（C ギャラリーの上で、ファーストビューだけ作り替え）</h2>
+<p>どちらも「こてつが主役として大きく見える」ことを第一にし、日よけ・吊り看板・黒板メニュー・木の枠・苺とココアの色は残した。主な CTA は「Xでフォローする」1 つ。先に読む絵は主役の絵とロゴの 2 枚だけ。スクショは開いた直後に見える範囲そのまま（1440×900、390×844）。</p>
+<h3>D-1 看板娘 — <a href="d-hero1/index.html">開く</a></h3>
+<p>等身の立ち絵（アクスタ用等身イラスト、S045-43）が窓から大きくはみ出し、振った手が日よけに掛かる。PC は足が床のガーランドまで届く。スマホは窓の前に全身を立たせ、足元にロゴと CTA を重ねた（窓の中の「いらっしゃいませ！」と植木鉢は立ち絵に隠れるので外した）。</p>
+<div class="row"><figure><img src="renders/D1-1440-fv.jpg" alt=""><figcaption>PC 1440</figcaption></figure><figure class="sp"><img src="renders/D1-390-fv.jpg" alt=""><figcaption>スマホ 390</figcaption></figure></div>
+<h3>D-2 本日のスペシャル — <a href="d-hero2/index.html">開く</a></h3>
+<p>カフェ制服の一枚絵（cafe_illustration、S038-03）を木枠の大窓にして真ん中に置き、左に吊り看板とロゴ・CTA の札、右に黒板メニューを重ねた。店先のベクター（窓・棚・植木鉢・テーブル）は外している。スマホは人物を中心に縦に切った別の絵を <code>&lt;picture&gt;</code> で出す（PC の縮小版ではない）。</p>
+<div class="row"><figure><img src="renders/D2-1440-fv.jpg" alt=""><figcaption>PC 1440</figcaption></figure><figure class="sp"><img src="renders/D2-390-fv.jpg" alt=""><figcaption>スマホ 390</figcaption></figure></div>
+
+<h2>軽さ（開いた直後に読む画像、スクロールなし）</h2>
+<table><tr><th>案</th><th>幅</th><th>素材の絵</th><th>YouTube サムネ</th></tr>
+<tr><td>今の C</td><td>1440</td><td>0 KB</td><td>641 KB</td></tr><tr><td>今の C</td><td>390（DPR2）</td><td>0 KB</td><td>335 KB</td></tr><tr><td>A / C</td><td>1440</td><td>48 KB</td><td>641 KB</td></tr><tr><td>A / C</td><td>390（DPR2）</td><td>64 KB</td><td>335 KB</td></tr><tr><td>B</td><td>1440</td><td>79 KB</td><td>634 KB</td></tr><tr><td>B</td><td>390（DPR2）</td><td>137 KB</td><td>335 KB</td></tr><tr><td>D-1 看板娘</td><td>1440</td><td>75 KB</td><td>641 KB</td></tr><tr><td>D-1 看板娘</td><td>390（DPR2）</td><td>117 KB</td><td>335 KB</td></tr><tr><td>D-2 本日のスペシャル</td><td>1440</td><td>64 KB</td><td>641 KB</td></tr><tr><td>D-2 本日のスペシャル</td><td>390（DPR2）</td><td>65 KB</td><td>335 KB</td></tr></table>
+<p>D の目安は 1440 で 250KB 以内、390（DPR2）で 200KB 以内。</p>
+<ul>
+<li>yejji.net と同じやり方：表示の大きさごとに縮小版を作り <code>srcset</code>／<code>sizes</code> で選ばせる。<code>width</code>／<code>height</code> で場所を先に取る（ずれない）。最初に見える立ち絵とロゴだけ先に読み、ほかは <code>loading="lazy"</code>。</li>
+<li>透過の立ち絵は透明な余白を切ってから縮める（4000×8800 の書き出し → 240〜720px、14〜53KB）。縮小版は全サイズ合わせて約 2.3MB（make-images.py の出力）。</li>
+<li>（差し替えとは別の発見）いちばん重いのは素材ではなく、PICK UP の YouTube サムネ（1280×720 の maxresdefault を 4 枚、PC で約 640KB）。小さいサイズに替えればかなり減る見込み（未計測）。</li>
+</ul>
+
+<h2>使わなかった素材</h2>
+<ul>
+<li>夜宵こた名義・別キャラ（銀髪／紫髪の猫耳、kota_* の差分パーツ）</li>
+<li>コラボ相手が写るナース絵の差分 約 270 枚（gigafile-1026）</li>
+<li>露出の多い絵（水着・下着・ビキニ、ハロウィン魔女など）と、R18 寄りのシチュボのサムネ</li>
+<li>銀髪の猫耳 SD が写り込む wanwan2.jpg</li>
+<li>SAMPLE の透かし入り 1 点、ChatGPT 生成と思われる 1 点</li>
+<li>動画（3.1GB）・音声・Twitch バッジの小サイズ・印刷用 CMYK</li>
+</ul>
+</main></body></html>

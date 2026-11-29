@@ -1,0 +1,97 @@
+.mk{position:relative;height:calc(100svh - 180px);min-height:600px;overflow:hidden;color:var(--cocoa)}
+.mk *{box-sizing:border-box}
+.mk .mk-fig{display:block;max-width:none;height:auto}
+.mk .mk-pop{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 26px 30px;border:3px solid var(--cocoa);border-radius:24px;background:#fffaf0;box-shadow:5px 6px 0 rgba(90,58,44,.2);text-align:center}
+.mk .mk-str{position:absolute;top:-70px;left:18%;width:3px;height:70px;background:var(--cocoa);opacity:.75}
+.mk .mk-str2{left:auto;right:18%}
+.mk .mk-pop .h1wrap{position:static;width:100%;margin:0;translate:none;rotate:none;transform:none}
+.mk .mk-pop .h1wrap>svg{display:none}
+.mk .mk-pop .h1-logo{margin:0;width:100%}
+.mk .mk-pop .h1-logo img{display:block;width:100%;height:auto}
+.mk .mk-pop .catch{position:static;margin:0;font-size:clamp(15px,1.15vw,22px);line-height:1.6;font-weight:700;width:auto;text-align:center}
+.mk .mk-pop .ribbon{position:relative;inset:auto;margin:4px 0 0}
+.mk .mk-nav{position:absolute;z-index:3}
+.mk .mk-nav a{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;font-weight:700;font-size:17px;text-decoration:none;color:inherit}
+.mk .mk-nav a svg{flex:none;width:22px;height:22px;color:inherit;opacity:1}
+.mk .mk-nav a span{font-family:inherit;color:inherit;opacity:1;text-shadow:none;letter-spacing:.02em}
+.mk button{font:inherit;color:inherit;cursor:pointer}
+.mk .mk-stop{position:absolute;z-index:4;right:8.4vw;bottom:22px;min-height:44px;padding:0 18px;border:2px solid var(--cocoa);border-radius:22px;background:#fffaf0;font-size:14px;font-weight:700}
+
+/* ===== A なでなで：顔のどアップ。右の壁に看板犬の札 ===== */
+.mk-a .mk-fig{position:absolute;z-index:2;left:7vw;top:14px;width:60vw}
+.mk-a .mk-col{position:absolute;z-index:3;left:62vw;top:7.5%;width:29.6vw;display:flex;flex-direction:column;gap:20px}
+.mk-a .mk-pop{position:relative;left:auto;top:auto;width:auto}
+.mk-a .mk-nav{position:relative;left:auto;top:auto;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.mk-a .mk-nav a{border:2px solid var(--cocoa);border-radius:14px;background:linear-gradient(var(--wood-a),var(--wood-b));box-shadow:2px 3px 0 rgba(90,58,44,.18)}
+.mk-a .mk-pat{position:absolute;z-index:4;left:51vw;top:120px;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border:2px solid var(--cocoa);border-radius:24px;background:#fff;font-weight:700;font-size:16px;box-shadow:2px 3px 0 rgba(90,58,44,.18)}
+.mk-a .mk-pat i{display:grid;place-items:center;font-size:22px;color:#d8445b}
+.mk-a .mk-treat{position:absolute;z-index:4;left:8.4vw;bottom:22px;display:flex;align-items:center;gap:6px;min-height:64px;padding:6px 20px 6px 10px;border:2px solid var(--cocoa);border-radius:32px;background:#fff;font-weight:700;font-size:15px;box-shadow:2px 3px 0 rgba(90,58,44,.18)}
+.mk-a .mk-treat img{width:52px;height:52px;rotate:-18deg}
+
+/* ===== B とびつき：両手を広げたこてつが中央。左右の札を腕で抱える ===== */
+.mk-b .mk-floor{position:absolute;left:0;right:0;bottom:0;height:27%;background:repeating-linear-gradient(90deg,rgba(90,58,44,.07) 0 2px,transparent 2px 160px),linear-gradient(#f3d9b0,#e9c592);border-top:3px solid var(--cocoa)}
+.mk-b .mk-door{position:absolute;left:50%;top:22px;bottom:27%;width:30vw;translate:-50% 0;border:3px solid var(--cocoa);border-bottom:0;border-radius:14vw 14vw 0 0;background:radial-gradient(120% 90% at 50% 100%,#fff7e0,#ffe2b0 70%,#f6c98a);box-shadow:inset 0 0 0 10px #fffaf0,inset 0 0 0 13px var(--cocoa)}
+.mk-b .mk-figw{position:absolute;z-index:4;left:50%;top:10px;width:66vw;translate:-50% 0;pointer-events:none}
+.mk-b .mk-figw button{pointer-events:auto}
+.mk-b .mk-fig{width:100%}
+.mk-b .mk-pop{left:8.4vw;top:58px;width:23.5vw}
+.mk-b .mk-nav{right:8.4vw;top:58px;width:20.5vw;padding:14px 10px;border:9px solid #d9ab6e;outline:3px solid var(--cocoa);border-radius:14px;background:#2f4a3f;color:#fff6e2;box-shadow:5px 6px 0 rgba(90,58,44,.2)}
+.mk-b .mk-nav a{min-height:50px;border-bottom:1px dashed rgba(255,246,226,.28)}
+.mk-b .mk-nav a:last-child{border-bottom:0}
+.mk-b .mk-hi{position:absolute;z-index:3;width:92px;height:92px;margin:-46px 0 0 -46px;border:2px dashed rgba(216,68,91,.55);border-radius:50%;background:rgba(255,255,255,.32);display:grid;place-items:center}
+.mk-b .mk-hi i{display:grid;font-size:40px;color:rgba(216,68,91,.85)}
+.mk-b .mk-hi-l{left:19%;top:78%}
+.mk-b .mk-hi-r{left:82%;top:68%}
+.mk-b .mk-hint{position:absolute;z-index:4;left:50%;bottom:20px;translate:-50% 0;margin:0;padding:8px 18px;border:2px solid var(--cocoa);border-radius:20px;background:#fffaf0;font-weight:700;font-size:15px}
+
+@media (max-width:899px){
+.mk .mk-stop{right:auto}
+.mk{height:auto;min-height:0;padding-bottom:18px}
+.mk .mk-pop{position:relative;left:auto;top:auto;width:auto;margin:0 16px;padding:16px 16px 20px;gap:10px;border-radius:20px}
+.mk .mk-pop .h1wrap{width:min(264px,68vw)}
+.mk .mk-pop .catch{font-size:14px}
+.mk .mk-str{display:none}
+.mk .mk-nav{position:relative;left:auto;right:auto;top:auto;width:auto;margin:14px 16px 0}
+.mk .mk-nav a{font-size:15px;min-height:48px;padding:0 12px}
+.mk .mk-stop{position:relative;right:auto;bottom:auto;display:block;margin:14px 16px 0 auto}
+.mk-a .mk-fig{position:relative;left:auto;top:auto;width:132vw;margin:4px 0 0 -16vw;height:104vw;object-fit:cover;object-position:50% 0}
+.mk-a .mk-pop{margin-top:-15vw}
+.mk-a .mk-nav{grid-template-columns:1fr 1fr;gap:8px 10px}
+.mk-a .mk-pat{left:auto;right:12px;top:14px;min-height:44px;font-size:14px}
+.mk-a .mk-treat{left:12px;bottom:auto;top:calc(104vw - 15vw - 66px);min-height:56px;font-size:13px;padding:4px 14px 4px 8px}
+.mk-a .mk-treat img{width:44px;height:44px}
+.mk-b .mk-floor{top:calc(84vw);bottom:auto;height:20vw}
+.mk-b .mk-door{top:10px;bottom:auto;height:calc(84vw - 10px);width:70vw;border-radius:35vw 35vw 0 0}
+.mk-b .mk-figw{position:relative;left:auto;bottom:auto;translate:none;width:150vw;margin:22px 0 0 -25vw}
+.mk-b .mk-pop{margin-top:-7vw;z-index:5}
+.mk-b .mk-nav{padding-bottom:8px !important}
+.mk-b .mk-nav{padding:8px 8px;border-width:7px;display:grid;grid-template-columns:1fr 1fr}
+.mk-b .mk-hi{width:64px;height:64px;margin:-32px 0 0 -32px}
+.mk-b .mk-hi i{font-size:30px}
+.mk-b .mk-hi-l{left:21%;top:76%}
+.mk-b .mk-hi-r{left:79%;top:66%}
+.mk-b .mk-hint{display:none}
+}
+.mk .mk-nav a span,.mk .mk-nav a svg{-webkit-mask:none !important;mask:none !important;filter:none !important;background:none !important;-webkit-text-fill-color:currentColor;stroke-dasharray:none !important;opacity:1 !important}
+.mk .mk-nav a svg *{stroke-dasharray:none !important;opacity:1 !important}
+.mk-a .mk-nav a{color:#5a3a2c}
+
+@media (min-width:900px){.mk-a .mk-stop{right:auto;left:calc(8.4vw + 236px);bottom:30px}}
+@media (max-width:899px){.mk-a .mk-col{position:relative;left:auto;top:auto;width:auto;gap:0;margin-top:-15vw}.mk-a .mk-pop{margin-top:0}}
+
+/* B（採用）：頭の後ろを通る横長の札 1 枚に、ロゴと行き先を入れる。札 2 枚版は b0 */
+@media (min-width:900px){
+.mk-b2 .mk-one{position:absolute;z-index:1;left:8.4vw;right:8.4vw;top:44px;height:41%;display:flex;justify-content:space-between;align-items:center;padding:0 2.4vw;border:3px solid var(--cocoa);border-radius:24px;background:#fffaf0;box-shadow:5px 6px 0 rgba(90,58,44,.2)}
+.mk-b2 .mk-one>.mk-str{top:-60px;height:60px;left:8%}
+.mk-b2 .mk-one>.mk-str2{left:auto;right:8%}
+.mk-b2 .mk-one .mk-pop{position:static;width:21.5vw;padding:0;border:0;box-shadow:none;background:none}
+.mk-b2 .mk-one .mk-nav{position:static;width:22.5vw;padding:0;border:0;outline:0;box-shadow:none;background:none;color:var(--cocoa);display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.mk-b2 .mk-one .mk-nav a{min-height:52px;padding:0 12px;border:2px solid var(--cocoa);border-radius:14px;background:linear-gradient(var(--wood-a),var(--wood-b));box-shadow:2px 3px 0 rgba(90,58,44,.18);font-size:16px}
+.mk-b2 .mk-door{display:none}
+}
+@media (max-width:899px){
+.mk-b2 .mk-one{position:relative;z-index:5;margin-top:-7vw}
+.mk-b2 .mk-one .mk-pop{margin-top:0}
+.mk-b2 .mk-one .mk-nav{padding:0 !important;border:0;outline:0;background:none;color:var(--cocoa);box-shadow:none;gap:8px 10px}
+.mk-b2 .mk-one .mk-nav a{border:2px solid var(--cocoa);border-radius:14px;background:linear-gradient(var(--wood-a),var(--wood-b))}
+}

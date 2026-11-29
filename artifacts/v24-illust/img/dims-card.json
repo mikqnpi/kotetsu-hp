@@ -1,0 +1,200 @@
+{
+ "card-f1": {
+  "ratio": 1.2335,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 97,
+    "file": "card-f1-120.webp",
+    "kb": 5.2
+   },
+   {
+    "w": 240,
+    "h": 195,
+    "file": "card-f1-240.webp",
+    "kb": 12.7
+   }
+  ]
+ },
+ "card-f2": {
+  "ratio": 1.2335,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 97,
+    "file": "card-f2-120.webp",
+    "kb": 4.9
+   },
+   {
+    "w": 240,
+    "h": 195,
+    "file": "card-f2-240.webp",
+    "kb": 11.8
+   }
+  ]
+ },
+ "card-f3": {
+  "ratio": 1.2335,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 97,
+    "file": "card-f3-120.webp",
+    "kb": 5.0
+   },
+   {
+    "w": 240,
+    "h": 195,
+    "file": "card-f3-240.webp",
+    "kb": 12.1
+   }
+  ]
+ },
+ "card-f4": {
+  "ratio": 1.2335,
+  "alpha": true,
+  "files": [
+   {
+    "w": 120,
+    "h": 97,
+    "file": "card-f4-120.webp",
+    "kb": 5.2
+   },
+   {
+    "w": 240,
+    "h": 195,
+    "file": "card-f4-240.webp",
+    "kb": 12.5
+   }
+  ]
+ },
+ "card-b1": {
+  "ratio": 0.94,
+  "alpha": true,
+  "files": [
+   {
+    "w": 64,
+    "h": 68,
+    "file": "card-b1-64.webp",
+    "kb": 1.7
+   },
+   {
+    "w": 128,
+    "h": 136,
+    "file": "card-b1-128.webp",
+    "kb": 3.3
+   }
+  ]
+ },
+ "card-b2": {
+  "ratio": 1.1786,
+  "alpha": true,
+  "files": [
+   {
+    "w": 64,
+    "h": 54,
+    "file": "card-b2-64.webp",
+    "kb": 2.1
+   },
+   {
+    "w": 128,
+    "h": 109,
+    "file": "card-b2-128.webp",
+    "kb": 4.5
+   }
+  ]
+ },
+ "card-b3": {
+  "ratio": 0.9679,
+  "alpha": true,
+  "files": [
+   {
+    "w": 64,
+    "h": 66,
+    "file": "card-b3-64.webp",
+    "kb": 2.9
+   },
+   {
+    "w": 128,
+    "h": 132,
+    "file": "card-b3-128.webp",
+    "kb": 6.0
+   }
+  ]
+ },
+ "card-b4": {
+  "ratio": 1.1557,
+  "alpha": true,
+  "files": [
+   {
+    "w": 64,
+    "h": 55,
+    "file": "card-b4-64.webp",
+    "kb": 2.0
+   },
+   {
+    "w": 128,
+    "h": 111,
+    "file": "card-b4-128.webp",
+    "kb": 4.3
+   }
+  ]
+ },
+ "card-b5": {
+  "ratio": 1.2191,
+  "alpha": true,
+  "files": [
+   {
+    "w": 64,
+    "h": 52,
+    "file": "card-b5-64.webp",
+    "kb": 1.8
+   },
+   {
+    "w": 128,
+    "h": 105,
+    "file": "card-b5-128.webp",
+    "kb": 3.9
+   }
+  ]
+ },
+ "card-b6": {
+  "ratio": 1.039,
+  "alpha": true,
+  "files": [
+   {
+    "w": 64,
+    "h": 62,
+    "file": "card-b6-64.webp",
+    "kb": 2.6
+   },
+   {
+    "w": 128,
+    "h": 123,
+    "file": "card-b6-128.webp",
+    "kb": 5.6
+   }
+  ]
+ },
+ "card-staff": {
+  "ratio": 0.7115,
+  "alpha": true,
+  "files": [
+   {
+    "w": 200,
+    "h": 281,
+    "file": "card-staff-200.webp",
+    "kb": 18.7
+   },
+   {
+    "w": 400,
+    "h": 562,
+    "file": "card-staff-400.webp",
+    "kb": 43.7
+   }
+  ]
+ }
+}
