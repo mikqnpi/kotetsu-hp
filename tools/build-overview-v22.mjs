@@ -1,4 +1,4 @@
-// Overview in the side-by-side card format, v23 first (three archive patterns from C), then v22 (three café showcase patterns), the six v21 designs below.
+// Overview in the side-by-side card format, v24 first (two illustration picks: F7b and お出迎え3), then v23 (three archive patterns from C), then v22 (three café showcase patterns), the six v21 designs below.
 // v22 patterns are ONE page each (index.html: TOP + #song #voice #drama); each card links only to HTML and 全ページ (the whole page).
 // Writes side-by-side.html / index.html / roughs.html (repo root, links into artifacts/), artifacts/pages-v22.html
 // (全ページ), and site-overview.html (links into v22/ and v21/ for tools/build-site.mjs).
@@ -20,6 +20,13 @@ const V23 = [
   {id: 'case-b', no: 'B', ja: '作品アーカイブ　ショーケース'},
   {id: 'order-c', no: 'C', ja: '作品アーカイブ　オーダー票'},
 ].filter(d => has(`artifacts/v23/${d.id}/index.html`));
+// v24 sources live in artifacts/v24-illust/<id>/ and are published as site/v24/<id>/ (see tools/build-site.mjs).
+const V24 = [
+  {id: 'f7b-wanko', no: 'A', ja: 'イラスト入れA'},
+  {id: 'f10-omukae3', no: 'B', ja: 'イラスト入れB'},
+];
+for (const d of V24) if (!has(`artifacts/v24-illust/${d.id}/index.html`)) throw new Error(`missing artifacts/v24-illust/${d.id}/index.html`);
+const vdir = (ver, local) => ver === 'v24' && local ? 'v24-illust' : ver;
 const V21 = [
   {id: 'romantic', no: '01', ja: 'サテンとレースの手紙'}, {id: 'y2k', no: '02', ja: 'プリクラとデコ'},
   {id: 'doghouse', no: '03', ja: 'こてつの犬小屋'}, {id: 'gameroom', no: '04', ja: '犬小屋ゲーム部屋'},
@@ -72,9 +79,9 @@ const prepareShots = async b => {
     await page.close();
     SHOTS[d.id] = {top: await shrink(b, top), works: await shrink(b, works)};
   }
-  // v23: left = TOP (first screen), right = the 作品アーカイブ block (#archive)
-  for (const d of V23) {
-    const html = `artifacts/v23/${d.id}/index.html`;
+  // v23 / v24: left = TOP (first screen), right = the 作品アーカイブ block (#archive)
+  for (const d of [...V23.map(x => ({...x, ver: 'v23'})), ...V24.map(x => ({...x, ver: 'v24-illust'}))]) {
+    const html = `artifacts/${d.ver}/${d.id}/index.html`;
     const page = await b.newPage({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'});
     await page.goto(pathToFileURL(path.resolve(html)).href + '?intro=0', {waitUntil: 'networkidle'});
     await settle(page, html, 'top');
@@ -88,10 +95,10 @@ const prepareShots = async b => {
   }
 };
 const card = (d, ver, base, pagesHref) => {
-  const dir = `${base}${ver}/${d.id}/`;
+  const dir = `${base}${vdir(ver, base)}/${d.id}/`;
   // v22 card: this pattern's real TOP (left) and its works block (right), each tagged with the pattern letter so the pair reads as one proposal.
-  const show = ver === 'v22' || ver === 'v23' ? showcaseShot(d.id) : '';
-  const right = ver === 'v23' ? 'アーカイブ' : '作品欄';
+  const show = ver === 'v22' || ver === 'v23' || ver === 'v24' ? showcaseShot(d.id) : '';
+  const right = ver === 'v23' || ver === 'v24' ? 'アーカイブ' : '作品欄';
   // Every card offers only HTML and 全ページ.
   const L = [['HTML', `${dir}index.html`], ['全ページ', `${pagesHref}#${d.id}`]];
   return `<article class="card"><a class="shot${show ? ' pair' : ''}" href="${dir}index.html" aria-label="${d.ja}">${show ? `<span class="ph"><img src="${topShot(d.id)}" alt="${d.ja} トップ"><b>${d.no}　トップ</b></span><span class="ph"><img src="${show}" alt="${d.ja} ${right}"><b>${d.no}　${right}</b></span>` : `<img src="${jpg64(`artifacts/${ver}/${d.id}/review/1440-hero.jpg`)}" alt="${d.ja}">`}</a>
@@ -119,6 +126,7 @@ a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 </style></head><body>
 <header><h1>Directions</h1></header>
 <main>
+<h3>Café × Illust</h3><div class="grid">${V24.map(d => card(d, 'v24', base, pagesHref)).join('\n')}</div>
 <h3>Café × Archive</h3><div class="grid">${V23.map(d => card(d, 'v23', base, pagesHref)).join('\n')}</div>
 <h3>Café × Showcase</h3><div class="grid">${V22.map(d => card(d, 'v22', base, pagesHref)).join('\n')}</div>
 <h3>Six Directions</h3><div class="grid">${V21.map(d => card(d, 'v21', base, pagesHref)).join('\n')}</div>
@@ -130,7 +138,8 @@ const pagesHtml = rel => `<!doctype html><html lang="ja"><head><meta charset="ut
 nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;z-index:2}nav a{border:1px solid var(--rose);padding:6px 10px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:700}
 section{padding:32px 0;border-bottom:1px solid var(--line)}h2{color:var(--deep);margin:0 0 16px}.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}figure{margin:0 0 24px}figcaption{font-weight:700;margin-bottom:6px}img{width:100%;display:block;border:1px solid var(--line);background:#fff}
 a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}@media(max-width:800px){.row{grid-template-columns:1fr}}</style></head><body>
-<h1>全ページ</h1><nav>${[...V23, ...V22, ...V21].map(d => `<a href="#${d.id}">${d.no} ${d.ja}</a>`).join('')}<a href="${rel}index.html">← 一覧へ</a></nav>
+<h1>全ページ</h1><nav>${[...V24, ...V23, ...V22, ...V21].map(d => `<a href="#${d.id}">${d.no} ${d.ja}</a>`).join('')}<a href="${rel}index.html">← 一覧へ</a></nav>
+${V24.map(d => `<section id="${d.id}"><h2>${d.no}　${d.ja}</h2><div class="row">${fig(`${vdir('v24', rel)}/${d.id}/renders/1440-full.jpg`, 'ページ全体（PC）', d.ja)}${fig(`${vdir('v24', rel)}/${d.id}/renders/390-full.jpg`, 'ページ全体（SP）', d.ja)}</div>${fig(`${vdir('v24', rel)}/${d.id}/renders/intro.jpg`, 'OPENING', d.ja + ' OPENING')}</section>`).join('\n')}
 ${V23.map(d => `<section id="${d.id}"><h2>${d.no}　${d.ja}</h2><div class="row">${fig(`v23/${d.id}/renders/1440-full.jpg`, 'ページ全体（PC）', d.ja)}${fig(`v23/${d.id}/renders/390-full.jpg`, 'ページ全体（SP）', d.ja)}</div>${fig(`v23/${d.id}/renders/intro.jpg`, 'OPENING', d.ja + ' OPENING')}</section>`).join('\n')}
 ${V22.map(d => `<section id="${d.id}"><h2>${d.no}　${d.ja}</h2>${has(`artifacts/v22/${d.id}/renders/1440-full.jpg`) ? `<div class="row">${fig(`v22/${d.id}/renders/1440-full.jpg`, 'ページ全体（PC）', d.ja)}${fig(`v22/${d.id}/renders/390-full.jpg`, 'ページ全体（SP）', d.ja)}</div>` : ''}${has(`artifacts/v22/${d.id}/renders/intro.jpg`) ? fig(`v22/${d.id}/renders/intro.jpg`, 'OPENING', d.ja + ' OPENING') : ''}</section>`).join('\n')}
 ${V21.map(d => `<section id="${d.id}"><h2>${d.no}　${d.ja}</h2><div class="row">${fig(`v21/${d.id}/renders/1440-full.jpg`, 'PC', d.ja)}${fig(`v21/${d.id}/renders/390-full.jpg`, 'SP', d.ja)}</div>${has(`artifacts/v21/${d.id}/renders/intro.jpg`) ? fig(`v21/${d.id}/renders/intro.jpg`, 'OPENING', d.ja + ' OPENING') : ''}</section>`).join('\n')}
@@ -142,6 +151,6 @@ for (const f of ['side-by-side.html', 'index.html', 'roughs.html']) fs.writeFile
 fs.writeFileSync('artifacts/pages.html', pagesHtml('../'));
 fs.writeFileSync('site-overview.html', overview('', 'pages.html'));
 fs.writeFileSync('site-pages.html', pagesHtml(''));
-console.log(`WROTE overview (${V23.length} v23 + ${V22.length} v22 + ${V21.length} v21), artifacts/pages.html, site-overview.html, site-pages.html`);
+console.log(`WROTE overview (${V24.length} v24 + ${V23.length} v23 + ${V22.length} v22 + ${V21.length} v21), artifacts/pages.html, site-overview.html, site-pages.html`);
 const b = await chromium.launch({channel: 'chrome'});
 try { const p = await b.newPage({viewport: {width: 1600, height: 1000}}); await p.goto(pathToFileURL(path.resolve('side-by-side.html')).href, {waitUntil: 'networkidle'}); await p.evaluate(() => document.fonts.ready); await p.screenshot({path: 'renders/overview-sidebyside.png', fullPage: true}); console.log('PASS renders/overview-sidebyside.png'); } finally { await b.close(); }

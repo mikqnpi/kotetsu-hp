@@ -1,4 +1,5 @@
 // Build site/ = the static site that gets deployed to Cloudflare Pages (https://kotetsu-hp.pages.dev/).
+// v24 (2026-11-29): + two illustration picks (site/v24/<id>/index.html from artifacts/v24-illust/<id>/; the shared ../img/ files they reference go to site/v24/img/).
 // v23 (2026-11-01): + three archive patterns (site/v23/<pattern>/index.html, one page each: #pick #archive).
 // v22 (2026-10-29): overview = three café showcase patterns (v22) + the six v21 one-page designs.
 //   site/index.html, site/roughs.html  <- site-overview.html   (node tools/build-overview-v22.mjs)
@@ -14,7 +15,7 @@ import path from 'node:path';
 const out = 'site';
 const PUBLISH = ['index.html'];
 // Inputs (site-*.html, artifacts/v21, artifacts/v22, renders/art) are tracked in git and kept in sync when the overview is regenerated; if any is missing, fail loudly instead of publishing a partial site.
-const missingInputs = ['site-overview.html', 'site-pages.html', 'artifacts/v21', 'artifacts/v22', 'artifacts/v23'].filter(f => !fs.existsSync(f));
+const missingInputs = ['site-overview.html', 'site-pages.html', 'artifacts/v21', 'artifacts/v22', 'artifacts/v23', 'artifacts/v24-illust'].filter(f => !fs.existsSync(f));
 if (missingInputs.length) { console.error('FAIL: missing build input(s): ' + missingInputs.join(', ') + '\n(see README "公開サイトのビルド入力")'); process.exit(1); }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
@@ -31,6 +32,16 @@ for (const ver of ['v23', 'v22', 'v21']) {
     if (fs.existsSync(`${SRC}/${d}/art`)) fs.cpSync(`${SRC}/${d}/art`, `${out}/${ver}/${d}/art`, {recursive: true});
     for (const f of ['1440-full.jpg', '390-full.jpg', 'intro.jpg']) copy(`${SRC}/${d}/renders/${f}`, `${out}/${ver}/${d}/renders/${f}`);
   }
+}
+// v24: only the two picks are published. Each page uses the shared artifacts/v24-illust/img/ folder through ../img/, so copy just the files it references.
+const V24 = ['f7b-wanko', 'f10-omukae3'];
+for (const d of V24) {
+  const SRC = `artifacts/v24-illust/${d}`;
+  designs++;
+  const html = fs.readFileSync(`${SRC}/index.html`, 'utf8');
+  copy(`${SRC}/index.html`, `${out}/v24/${d}/index.html`);
+  for (const m of html.matchAll(/\.\.\/img\/[^"'\s),]+/g)) copy(`artifacts/v24-illust/img/${m[0].slice(7)}`, `${out}/v24/img/${m[0].slice(7)}`);
+  for (const f of ['1440-full.jpg', '390-full.jpg', 'intro.jpg']) copy(`${SRC}/renders/${f}`, `${out}/v24/${d}/renders/${f}`);
 }
 // Guards: v22 patterns hold the work sections inside index.html, and nothing else of a design is published as HTML.
 const problems = [];
@@ -50,6 +61,12 @@ for (const ver of ['v23', 'v22', 'v21']) {
       for (const id of ['pick', 'archive', 'music', 'stream', 'video', 'illust', 'career']) if (!html.includes(`id="${id}"`)) problems.push(`${base}/${d}/index.html: #${id} missing`);
     }
   }
+}
+// Guard: v24 pages keep every section, and every ../img/ file they reference is in the output.
+for (const d of V24) {
+  const html = fs.readFileSync(`${out}/v24/${d}/index.html`, 'utf8');
+  for (const id of ['top', 'pick', 'archive', 'profile', 'contact']) if (!html.includes(`id="${id}"`)) problems.push(`${out}/v24/${d}/index.html: #${id} missing`);
+  for (const m of html.matchAll(/\.\.\/img\/[^"'\s),]+/g)) if (!fs.existsSync(`${out}/v24/img/${m[0].slice(7)}`)) problems.push(`${out}/v24/${d}/index.html: missing ${m[0]}`);
 }
 // Guard: every local href/src in the two overview pages must exist in the output (a missing render/design must not ship as "success").
 for (const page of ['index.html', 'pages.html']) {
