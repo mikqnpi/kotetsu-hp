@@ -8,6 +8,7 @@
 import { f5Plan } from '../f5-wanko.mjs';
 // 丸い看板の中のカップは、素材のコーヒーの絵（o-coffee）にする。手前のカウンターには同じ絵を置かない（看板と重なるので）。F6b と同じ部品（看板の SVG からカップを抜く signFinish・絵を重ねる signCup）
 import { signCup, signCupCSS, signFinish } from '../f6-wanko.mjs';
+import { opOmukae3 } from '../op-omukae3.mjs';
 import { wallLayers, lightCSS, awnShadow, bulbFinish, woodSheen, woodGrain, contactShadow } from '../light.mjs';
 
 // ---- F5 の場面を借りる：殻（shell.mjs）は F5 のクラス（p5-・c5-）と .f5 から始まる CSS を受け付けないので、名前だけを omukae3- に付け替える。中身は F5 が正本
@@ -17,15 +18,12 @@ if (f5At < 0) throw new Error('omukae3: F5 の「こてつについて」の CSS
 const f5CSS = f5Plan.css.slice(f5At).replace(/\.f5 /g, '.p-omukae3 ').replace(/\.(p5|c5)(?![\w])/g, '.omukae3-$1');
 if (/\.f5[ .{]|\.(?:o5|s5b?)-|@keyframes/.test(f5CSS)) throw new Error('omukae3: F5 の CSS の付け替えもれ（借りる範囲に、店先・オープニングの規則か @keyframes が入った）');
 
-const scenes = {
-  // オープニング：店のドア（すりガラスの向こうに本物の店先がぼんやり見える）→ 札が「準備中」から「OPEN」に返る → ドアが左右に開く → 手をふるこてつ（本物の店先）
-  intro: () => {
-    const face = (cls, word) => `<span class="omukae3-op-f ${cls}"><small>わんこカフェ</small><b>${word}</b></span>`;
-    return `<div class="omukae3-op"><div class="omukae3-op-d omukae3-op-l"><i class="omukae3-op-g"></i><i class="omukae3-op-h"></i><div class="omukae3-op-tag"><div class="omukae3-op-flip">${face('omukae3-op-a', '準備中')}${face('omukae3-op-b', 'OPEN')}</div></div></div><div class="omukae3-op-d omukae3-op-r"><i class="omukae3-op-g"></i><i class="omukae3-op-h"></i></div></div>`;
-  },
+// オープニング「おやすみ → おはよう」（../op-omukae3.mjs。設計は Fable 5.2。絵は omukae3-op-*）
+const OP = opOmukae3;
 
-  // 店先：層を分けた 1 枚の絵。いちばん奥＝台所の絵／奥＝F5 の壁と日よけ・ガーランド／中＝こてつ（腰から上を大きく。腰はカウンターの後ろ）／手前＝カウンターと、その上のカップ・伝票
-  // 見る順路は こてつ（右）→ ロゴとひとこと（左）→ Xでフォローする → カウンターの黒板（行き先 6 つ。脇役）
+const scenes = {
+  intro: (D) => OP.html(D),
+
   top: (D) => {
     const T = D.top;
     const h1 = T.h1.replace(/sizes="[^"]*"/, 'sizes="(max-width:899px) min(264px,68vw), min(562px,33vw)"');
@@ -55,44 +53,7 @@ const scenes = {
 };
 
 const css = `
-/* ===== オープニング：店のドア。すりガラスの向こうに本物の店先が見え、札が OPEN に返り、ドアが左右に開く（2.3 秒）。ドアに載る物はドアと一緒に去り、最後のコマは店先と同じ ===== */
-.p-omukae3 #intro{background:none;animation-name:omukae3-out;animation-delay:2.3s}
-.p-omukae3 .omukae3-op{position:absolute;left:0;right:0;top:63px;bottom:0;overflow:hidden}
-.p-omukae3 .omukae3-op-d{position:absolute;top:0;bottom:0;width:50.1%;overflow:hidden;will-change:translate}
-.p-omukae3 .omukae3-op-d::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10%;background:linear-gradient(#e2c08f,#d3ad78);border-top:3px solid var(--cocoa)}
-.p-omukae3 .omukae3-op-l{left:0;border-right:2px solid var(--cocoa);animation:omukae3-l 800ms cubic-bezier(.6,.02,.2,1) 1.4s both}
-.p-omukae3 .omukae3-op-r{right:0;border-left:2px solid var(--cocoa);animation:omukae3-r 800ms cubic-bezier(.6,.02,.2,1) 1.4s both}
-/* ガラス：自分の外側を大きな影（木の色）で塗って、ドアの板にする。ガラスの所だけ、下の本物の店先がぼけて透ける */
-.p-omukae3 .omukae3-op-g{position:absolute;inset:7% 11% 17%;border:4px solid var(--cocoa);border-radius:240px 240px 14px 14px;background:rgba(255,248,238,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 0 0 7px #fff6e4,0 0 0 10px var(--cocoa),0 0 0 200vmax #f0d5a6}
-.p-omukae3 .omukae3-op-h{position:absolute;top:calc(45% - 60px);z-index:1;width:16px;height:120px;border:3px solid var(--cocoa);border-radius:9px;background:linear-gradient(90deg,#e3c078,#c9a15a)}
-.p-omukae3 .omukae3-op-l .omukae3-op-h{right:28px}
-.p-omukae3 .omukae3-op-r .omukae3-op-h{left:28px}
-.p-omukae3 .omukae3-op-tag{position:absolute;left:50%;top:30%;z-index:2;width:232px;margin-left:-116px;perspective:900px;transform-origin:50% -56px;animation:omukae3-sway 760ms var(--spring) 80ms both}
-.p-omukae3 .omukae3-op-tag::before{content:"";position:absolute;left:50%;bottom:100%;width:112px;height:56px;margin-left:-56px;border:3px solid #a26f4b;border-bottom:0;border-radius:56px 56px 0 0}
-.p-omukae3 .omukae3-op-flip{position:relative;height:148px;transform-style:preserve-3d;animation:omukae3-flip 600ms var(--spring) 660ms both}
-.p-omukae3 .omukae3-op-f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backface-visibility:hidden;border:3px solid var(--wood-l);border-radius:20px;background:linear-gradient(var(--wood-a),var(--wood-b));color:var(--cocoa);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),inset 0 -7px 0 var(--wood-s),0 0 0 3px #fff,5px 8px 0 3px rgba(90,58,44,.28)}
-.p-omukae3 .omukae3-op-f small{font:500 15px/20px var(--f-body);letter-spacing:.22em}
-.p-omukae3 .omukae3-op-f b{font:400 44px/56px var(--f-pop);letter-spacing:.06em}
-.p-omukae3 .omukae3-op-b{transform:rotateX(180deg);border-color:#8e2337;background:linear-gradient(#e2566c,#d8445b);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),inset 0 -7px 0 #b8334b,0 0 0 3px #fff,5px 8px 0 3px rgba(90,58,44,.28)}
-@keyframes omukae3-sway{from{rotate:-6deg}to{rotate:0deg}}
-@keyframes omukae3-flip{from{transform:rotateX(0)}to{transform:rotateX(180deg)}}
-@keyframes omukae3-l{from{translate:0 0}to{translate:-102% 0}}
-@keyframes omukae3-r{from{translate:0 0}to{translate:102% 0}}
-/* 消すのは visibility で（opacity の動きを #intro に付けると、すりガラスの backdrop-filter が下の本物の店先を拾えなくなる） */
-@keyframes omukae3-out{from{visibility:visible}to{visibility:hidden}}
-@media (max-width:699px){
-.p-omukae3 .omukae3-op-l .omukae3-op-g{inset:7% 36px 22% 12px}
-.p-omukae3 .omukae3-op-r .omukae3-op-g{inset:7% 12px 22% 36px}
-.p-omukae3 .omukae3-op-h{width:12px;height:88px}
-.p-omukae3 .omukae3-op-l .omukae3-op-h{right:9px}
-.p-omukae3 .omukae3-op-r .omukae3-op-h{left:9px}
-.p-omukae3 .omukae3-op-tag{width:136px;margin-left:-68px;top:28%}
-.p-omukae3 .omukae3-op-flip{height:104px}
-.p-omukae3 .omukae3-op-f b{font-size:28px;line-height:36px}
-.p-omukae3 .omukae3-op-f small{font-size:11px;line-height:16px;letter-spacing:.12em}
-}
-@media (prefers-reduced-motion:reduce){.p-omukae3 .omukae3-op-d,.p-omukae3 .omukae3-op-tag,.p-omukae3 .omukae3-op-flip{animation:none}}
-
+${OP.css}
 /* ===== 店先：層を分けた 1 枚の絵（画面の高さいっぱい）。奥＝壁・日よけ・ガーランド／中＝こてつ／手前＝カウンターとその上の物／いちばん手前＝ぼけた明かり ===== */
 .p-omukae3 #top{isolation:isolate;padding-bottom:0}
 .p-omukae3 .omukae3-kv{--ch:150px;--mx:0;--my:0;position:relative;z-index:5;height:clamp(460px,calc(100vh - var(--hd) - 104px),900px)}
@@ -313,4 +274,4 @@ const commonCSS = `
 const withCommon = (h) => { const at = h.indexOf('</head>'); if (at < 0) throw new Error('omukae3: </head> が見つからない'); return h.slice(0, at) + '<style>' + commonCSS + '</style>' + h.slice(at); };
 
 // finish：組み上がった HTML に build.mjs が掛ける（看板のシンボルから SVG のカップを抜く／ガーランドの電球のにじみを強める）
-export const plan = { id: 'omukae3', name: 'お出迎え3（奥に台所）', scenes, css: css + signCupCSS('.p-omukae3 .omukae3-sign') + lightBlock + brushBlock, js, finish: (h) => withCommon(bulbFinish(signFinish(h))) };
+export const plan = { id: 'omukae3', name: 'お出迎え3（奥に台所）', scenes, css: css + signCupCSS('.p-omukae3 .omukae3-sign') + lightBlock + brushBlock, js: OP.js + '\n' + js /* オープニングの JS を先に（ページの JS が止まっても、オープニングの待ちは外れる） */, finish: (h) => withCommon(bulbFinish(signFinish(h))) };

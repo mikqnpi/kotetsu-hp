@@ -142,7 +142,12 @@ def main():
         im = Image.open(path)
         im.load()
         im = im.convert('RGBA') if im.mode in ('RGBA', 'LA', 'P') else im.convert('RGB')
-        if 'trim_as' in s:  # 表情差分：基準の絵と同じ範囲で切る（差し替えたときに位置がずれないように）
+        if 'trim_box' in s:  # 表情差分：元絵の画素で範囲を直接決めて切る（基準の絵より頭が高い差分を、頭まで入れて同じ位置で切るため）
+            bx = s['trim_box']
+            if not (0 <= bx[0] < bx[2] <= im.size[0] and 0 <= bx[1] < bx[3] <= im.size[1]):  # 箱が絵からはみ出すと、黙って余白が足されて表情の位置がずれる
+                raise RuntimeError(f"{key}: trim_box {bx} が絵 {im.size} からはみ出す")
+            im = im.crop(tuple(bx))
+        elif 'trim_as' in s:  # 表情差分：基準の絵と同じ範囲で切る（差し替えたときに位置がずれないように）
             if s['trim_as'] not in boxes:
                 ref = Image.open(os.path.join(SRC, s['trim_as'])).convert('RGBA')
                 boxes[s['trim_as']] = ref.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
@@ -150,7 +155,7 @@ def main():
             if im.size != ref_sizes[s['trim_as']]:  # 大きさが違う絵を同じ範囲で切ると、差し替えたときに位置がずれる
                 raise RuntimeError(f"{key}: trim_as の基準 {s['trim_as']} {ref_sizes[s['trim_as']]} と大きさが違う {im.size}")
             im = im.crop(boxes[s['trim_as']])
-        else:
+        elif s.get('trim', True):  # "trim": false＝余白を切らない（背景・一枚絵のように、元の画面の比のまま使う絵）
             im = trim(im)
         if 'crop' in s:
             im = crop_frac(im, s['crop'])

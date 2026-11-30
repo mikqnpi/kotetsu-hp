@@ -82,5 +82,59 @@
     "kb": 22.1
    }
   ]
+ },
+ "omukae3-op-am": {
+  "ratio": 1.7778,
+  "alpha": false,
+  "files": [
+   {
+    "w": 960,
+    "h": 540,
+    "file": "omukae3-op-am-960.webp",
+    "kb": 3.4
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "omukae3-op-am-1600.webp",
+    "kb": 6.9
+   }
+  ]
+ },
+ "omukae3-op-sleep": {
+  "ratio": 1.5297,
+  "alpha": true,
+  "files": [
+   {
+    "w": 640,
+    "h": 418,
+    "file": "omukae3-op-sleep-640.webp",
+    "kb": 30.8
+   },
+   {
+    "w": 1100,
+    "h": 719,
+    "file": "omukae3-op-sleep-1100.webp",
+    "kb": 58.9
+   }
+  ]
+ },
+ "omukae3-op-jump": {
+  "ratio": 0.535,
+  "alpha": true,
+  "files": [
+   {
+    "w": 560,
+    "h": 1047,
+    "file": "omukae3-op-jump-560.webp",
+    "kb": 59.7
+   },
+   {
+    "w": 900,
+    "h": 1682,
+    "file": "omukae3-op-jump-900.webp",
+    "kb": 104.8
+   }
+  ]
  }
 }

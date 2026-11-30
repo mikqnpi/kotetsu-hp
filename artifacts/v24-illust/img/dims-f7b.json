@@ -46,5 +46,179 @@
     "kb": 34.9
    }
   ]
+ },
+ "f7b-op-cafe": {
+  "ratio": 1.7778,
+  "alpha": true,
+  "files": [
+   {
+    "w": 800,
+    "h": 450,
+    "file": "f7b-op-cafe-800.webp",
+    "kb": 5.4
+   },
+   {
+    "w": 1440,
+    "h": 810,
+    "file": "f7b-op-cafe-1440.webp",
+    "kb": 11.0
+   }
+  ]
+ },
+ "f7b-op-open": {
+  "ratio": 1.778,
+  "alpha": true,
+  "files": [
+   {
+    "w": 900,
+    "h": 506,
+    "file": "f7b-op-open-900.webp",
+    "kb": 45.4
+   },
+   {
+    "w": 1500,
+    "h": 844,
+    "file": "f7b-op-open-1500.webp",
+    "kb": 84.6
+   }
+  ]
+ },
+ "f7b-op-kira": {
+  "ratio": 1.5194,
+  "alpha": true,
+  "files": [
+   {
+    "w": 520,
+    "h": 342,
+    "file": "f7b-op-kira-520.webp",
+    "kb": 18.7
+   },
+   {
+    "w": 900,
+    "h": 592,
+    "file": "f7b-op-kira-900.webp",
+    "kb": 36.5
+   }
+  ]
+ },
+ "f7b-op-wink": {
+  "ratio": 1.5194,
+  "alpha": true,
+  "files": [
+   {
+    "w": 520,
+    "h": 342,
+    "file": "f7b-op-wink-520.webp",
+    "kb": 16.1
+   },
+   {
+    "w": 900,
+    "h": 592,
+    "file": "f7b-op-wink-900.webp",
+    "kb": 30.6
+   }
+  ]
+ },
+ "f7b-op-doya": {
+  "ratio": 1.5194,
+  "alpha": true,
+  "files": [
+   {
+    "w": 520,
+    "h": 342,
+    "file": "f7b-op-doya-520.webp",
+    "kb": 18.9
+   },
+   {
+    "w": 900,
+    "h": 592,
+    "file": "f7b-op-doya-900.webp",
+    "kb": 36.3
+   }
+  ]
+ },
+ "f7b-op-coffee": {
+  "ratio": 1.1304,
+  "alpha": true,
+  "files": [
+   {
+    "w": 320,
+    "h": 283,
+    "file": "f7b-op-coffee-320.webp",
+    "kb": 17.3
+   },
+   {
+    "w": 640,
+    "h": 566,
+    "file": "f7b-op-coffee-640.webp",
+    "kb": 37.5
+   }
+  ]
+ },
+ "f7b-op-tea": {
+  "ratio": 0.9778,
+  "alpha": true,
+  "files": [
+   {
+    "w": 320,
+    "h": 327,
+    "file": "f7b-op-tea-320.webp",
+    "kb": 20.0
+   },
+   {
+    "w": 640,
+    "h": 655,
+    "file": "f7b-op-tea-640.webp",
+    "kb": 43.2
+   }
+  ]
+ },
+ "f7b-op-cake": {
+  "ratio": 1.039,
+  "alpha": true,
+  "files": [
+   {
+    "w": 320,
+    "h": 308,
+    "file": "f7b-op-cake-320.webp",
+    "kb": 16.4
+   },
+   {
+    "w": 453,
+    "h": 436,
+    "file": "f7b-op-cake-453.webp",
+    "kb": 19.0
+   }
+  ]
+ },
+ "f7b-op-logo": {
+  "ratio": 2.3794,
+  "alpha": true,
+  "files": [
+   {
+    "w": 420,
+    "h": 177,
+    "file": "f7b-op-logo-420.webp",
+    "kb": 14.8
+   },
+   {
+    "w": 840,
+    "h": 353,
+    "file": "f7b-op-logo-840.webp",
+    "kb": 31.7
+   }
+  ]
+ },
+ "f7b-op-kitchen": {
+  "ratio": 1.4143,
+  "alpha": false,
+  "files": [
+   {
+    "w": 480,
+    "h": 339,
+    "file": "f7b-op-kitchen-480.webp",
+    "kb": 3.2
+   }
+  ]
  }
 }

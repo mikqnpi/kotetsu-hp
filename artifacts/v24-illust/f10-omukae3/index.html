@@ -1689,43 +1689,128 @@ a.oc-a:hover .oc-t{color:#b8334b}
 .f5 .r5-c{margin:0;font:500 13px/20px var(--f-body);letter-spacing:.08em;color:var(--cream)}
 @media (max-width:479px){.f5 .r5-bye{font-size:16px;line-height:24px}.f5 .r5-sd{width:64px}}
 
-/* ===== オープニング：店のドア。すりガラスの向こうに本物の店先が見え、札が OPEN に返り、ドアが左右に開く（2.3 秒）。ドアに載る物はドアと一緒に去り、最後のコマは店先と同じ ===== */
-.p-omukae3 #intro{background:none;animation-name:omukae3-out;animation-delay:2.3s}
-.p-omukae3 .omukae3-op{position:absolute;left:0;right:0;top:63px;bottom:0;overflow:hidden}
-.p-omukae3 .omukae3-op-d{position:absolute;top:0;bottom:0;width:50.1%;overflow:hidden;will-change:translate}
-.p-omukae3 .omukae3-op-d::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10%;background:linear-gradient(#e2c08f,#d3ad78);border-top:3px solid var(--cocoa)}
-.p-omukae3 .omukae3-op-l{left:0;border-right:2px solid var(--cocoa);animation:omukae3-l 800ms cubic-bezier(.6,.02,.2,1) 1.4s both}
-.p-omukae3 .omukae3-op-r{right:0;border-left:2px solid var(--cocoa);animation:omukae3-r 800ms cubic-bezier(.6,.02,.2,1) 1.4s both}
-/* ガラス：自分の外側を大きな影（木の色）で塗って、ドアの板にする。ガラスの所だけ、下の本物の店先がぼけて透ける */
-.p-omukae3 .omukae3-op-g{position:absolute;inset:7% 11% 17%;border:4px solid var(--cocoa);border-radius:240px 240px 14px 14px;background:rgba(255,248,238,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 0 0 7px #fff6e4,0 0 0 10px var(--cocoa),0 0 0 200vmax #f0d5a6}
-.p-omukae3 .omukae3-op-h{position:absolute;top:calc(45% - 60px);z-index:1;width:16px;height:120px;border:3px solid var(--cocoa);border-radius:9px;background:linear-gradient(90deg,#e3c078,#c9a15a)}
-.p-omukae3 .omukae3-op-l .omukae3-op-h{right:28px}
-.p-omukae3 .omukae3-op-r .omukae3-op-h{left:28px}
-.p-omukae3 .omukae3-op-tag{position:absolute;left:50%;top:30%;z-index:2;width:232px;margin-left:-116px;perspective:900px;transform-origin:50% -56px;animation:omukae3-sway 760ms var(--spring) 80ms both}
-.p-omukae3 .omukae3-op-tag::before{content:"";position:absolute;left:50%;bottom:100%;width:112px;height:56px;margin-left:-56px;border:3px solid #a26f4b;border-bottom:0;border-radius:56px 56px 0 0}
-.p-omukae3 .omukae3-op-flip{position:relative;height:148px;transform-style:preserve-3d;animation:omukae3-flip 600ms var(--spring) 660ms both}
-.p-omukae3 .omukae3-op-f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backface-visibility:hidden;border:3px solid var(--wood-l);border-radius:20px;background:linear-gradient(var(--wood-a),var(--wood-b));color:var(--cocoa);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),inset 0 -7px 0 var(--wood-s),0 0 0 3px #fff,5px 8px 0 3px rgba(90,58,44,.28)}
-.p-omukae3 .omukae3-op-f small{font:500 15px/20px var(--f-body);letter-spacing:.22em}
-.p-omukae3 .omukae3-op-f b{font:400 44px/56px var(--f-pop);letter-spacing:.06em}
-.p-omukae3 .omukae3-op-b{transform:rotateX(180deg);border-color:#8e2337;background:linear-gradient(#e2566c,#d8445b);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),inset 0 -7px 0 #b8334b,0 0 0 3px #fff,5px 8px 0 3px rgba(90,58,44,.28)}
-@keyframes omukae3-sway{from{rotate:-6deg}to{rotate:0deg}}
-@keyframes omukae3-flip{from{transform:rotateX(0)}to{transform:rotateX(180deg)}}
-@keyframes omukae3-l{from{translate:0 0}to{translate:-102% 0}}
-@keyframes omukae3-r{from{translate:0 0}to{translate:102% 0}}
-/* 消すのは visibility で（opacity の動きを #intro に付けると、すりガラスの backdrop-filter が下の本物の店先を拾えなくなる） */
-@keyframes omukae3-out{from{visibility:visible}to{visibility:hidden}}
-@media (max-width:699px){
-.p-omukae3 .omukae3-op-l .omukae3-op-g{inset:7% 36px 22% 12px}
-.p-omukae3 .omukae3-op-r .omukae3-op-g{inset:7% 12px 22% 36px}
-.p-omukae3 .omukae3-op-h{width:12px;height:88px}
-.p-omukae3 .omukae3-op-l .omukae3-op-h{right:9px}
-.p-omukae3 .omukae3-op-r .omukae3-op-h{left:9px}
-.p-omukae3 .omukae3-op-tag{width:136px;margin-left:-68px;top:28%}
-.p-omukae3 .omukae3-op-flip{height:104px}
-.p-omukae3 .omukae3-op-f b{font-size:28px;line-height:36px}
-.p-omukae3 .omukae3-op-f small{font-size:11px;line-height:16px;letter-spacing:.12em}
+
+/* ===== オープニングの土台（op-common.mjs） ===== */
+/* #intro 自身は殻の既定の退場（2.3〜2.62 秒）を上書きするだけ（すぐ終わる）。消すのは殻。退場の動きは舞台の中の箱に付ける（待ちで止まるように） */
+.p-omukae3 #intro{background:none;animation-name:omukae3-op-end;animation-duration:40ms;animation-timing-function:linear;animation-delay:0s}
+.p-omukae3 .omukae3-op{--sh:calc(100vh - 0px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);position:absolute;left:0;right:0;top:0px;bottom:0;overflow:hidden}
+/* スマホはツールバーの出入りで 100vh が画面より高くなるので、使えるときは実際に見えている高さ（dvh）を使う */
+@supports (height:100dvh){.p-omukae3 .omukae3-op{--sh:calc(100dvh - 0px)}}
+.p-omukae3 .omukae3-op img{display:block;max-width:none}
+/* 絵と文字が届くまで（最大 1.2 秒）、全部止めて待つ。殻の JS は止まったアニメーションも数えて、終わりを待つ */
+.p-omukae3 .omukae3-op-wait,.p-omukae3 .omukae3-op-wait *,.p-omukae3 .omukae3-op-wait *::before,.p-omukae3 .omukae3-op-wait *::after{animation-play-state:paused!important}
+@keyframes omukae3-op-end{from{opacity:1}to{opacity:1}}
+
+/* ===== お出迎え3 のオープニング「おやすみ → おはよう！」（op-omukae3.mjs） ===== */
+.p-omukae3 .omukae3-op-r{--night:#12103a;--moon:#fff1c4;--dawn:#ff8a4c;--aqua:#3fd2de;--berry:#e23d5e;--cream:#fff7e8;--ma:calc(var(--sh) * .02);color:var(--moon);font-family:'Zen Kaku Gothic New',sans-serif;background:var(--night);animation:omukae3-op-fade 250ms linear 4550ms forwards}
+.p-omukae3 .omukae3-op-sc{position:absolute;inset:0;overflow:hidden}
+.p-omukae3 .omukae3-op-sc img{position:absolute;height:auto}
+.p-omukae3 .omukae3-op-sc p,.p-omukae3 .omukae3-op-sc i{margin:0}
+.p-omukae3 .omukae3-op-sc p,.p-omukae3 .omukae3-op-sc i,.p-omukae3 .omukae3-op-sc div{position:absolute}
+.p-omukae3 .omukae3-op-min,.p-omukae3 .omukae3-op-lab{font-family:'Shippori Mincho B1',serif;font-weight:800}
+.p-omukae3 .omukae3-op-pop{font-family:'Mochiy Pop One',sans-serif;font-weight:400}
+.p-omukae3 .omukae3-op-grain{inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;z-index:20;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.p-omukae3 .omukae3-op-vig{inset:0;pointer-events:none;z-index:19}
+.p-omukae3 .omukae3-op-lab{z-index:21;right:4%;top:5%;font-style:normal;font-size:calc(var(--sh) * .02);letter-spacing:.5em;color:var(--moon)}
+.p-omukae3 .omukae3-op-full{left:50%;top:50%;width:max(100vw,calc(var(--sh) * 1.78));transform:translate(-50%,-50%)}
+/* 場面の出入り：始まる時刻に 1 コマで現れ、終わる時刻に消える（最初の場面は初めから見え、最後の場面は消えない） */
+.p-omukae3 .omukae3-op-s1{z-index:1;animation:omukae3-op-hide 1ms steps(1,start) 1540ms forwards}
+.p-omukae3 .omukae3-op-s4{z-index:2;opacity:0;background:var(--aqua);animation:omukae3-op-show 1ms steps(1,start) 1540ms forwards}
+.p-omukae3 .omukae3-op-s5{z-index:3;opacity:0;background:var(--aqua);animation:omukae3-op-show 1ms steps(1,start) 3800ms forwards}
+/* ---------- B1 おやすみ（寄り） ---------- */
+.p-omukae3 .omukae3-op-z{inset:0;transform-origin:62% 46%;animation:omukae3-op-z1 1500ms linear forwards}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-sky{transform:translate(-50%,-50%) scale(1.25)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-fw{inset:0;animation:omukae3-op-bob 1500ms var(--io) forwards}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-face{right:-4%;top:6%;width:calc(var(--sh) * 1.32);transform:rotate(3deg);-webkit-mask:linear-gradient(180deg,#000 70%,transparent 97%),linear-gradient(90deg,#000 78%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 70%,transparent 97%),linear-gradient(90deg,#000 78%,transparent 98%);mask-composite:intersect;filter:brightness(.9) saturate(.82) contrast(1.04)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-blue{inset:0;background:linear-gradient(200deg,rgba(60,70,190,.22),rgba(20,16,80,.7) 70%);mix-blend-mode:multiply;z-index:3}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-rim{z-index:4;right:-12%;top:-45%;width:calc(var(--sh) * 1.5);height:calc(var(--sh) * 1.5);border-radius:50%;background:radial-gradient(circle,rgba(255,241,196,.42),rgba(160,170,255,.14) 42%,transparent 66%);mix-blend-mode:screen}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-bar{z-index:5;background:#07061c;filter:blur(calc(var(--sh) * .012));opacity:.92}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-bv{left:31%;top:-5%;bottom:-5%;width:calc(var(--sh) * .045)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-bh{left:-5%;right:-5%;top:86%;height:calc(var(--sh) * .05)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-ty{z-index:6;left:7%;top:7%;writing-mode:vertical-rl;font-size:calc(var(--sh) * .2);line-height:1;letter-spacing:.02em;color:var(--moon);text-shadow:0 0 calc(var(--sh) * .04) rgba(255,241,196,.5)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-ty span{opacity:0;animation:omukae3-op-fi 500ms linear var(--ct) forwards}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-moon{z-index:6;left:21%;top:9%;width:calc(var(--sh) * .12);height:calc(var(--sh) * .12);border-radius:50%;box-shadow:inset calc(var(--sh) * -.03) calc(var(--sh) * .012) 0 0 var(--moon);transform:rotate(-20deg)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-con{z-index:2;left:36%;top:4%;width:calc(var(--sh) * .9);clip-path:inset(0 100% 0 0);animation:omukae3-op-draw 700ms linear 300ms forwards}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-vig{background:radial-gradient(ellipse at 62% 46%,transparent 40%,rgba(5,4,26,.78) 100%)}
+/* 黒いまぶた：1.3 秒に上下から閉じ（200ms）、1.5〜1.58 秒は黒、1.58〜1.88 秒に開く。黒の間（1.54 秒）に B4 へ替わる */
+.p-omukae3 .omukae3-op-lids{position:absolute;inset:0;z-index:5;pointer-events:none;animation:omukae3-op-hide 1ms steps(1,start) 1880ms forwards}
+.p-omukae3 .omukae3-op-lids i{position:absolute;left:0;right:0;height:51%;background:#04030f;scale:1 0}
+.p-omukae3 .omukae3-op-lt{top:0;transform-origin:50% 0;animation:omukae3-op-lid 200ms var(--out) 1300ms forwards,omukae3-op-lidr 300ms var(--io) 1580ms forwards}
+.p-omukae3 .omukae3-op-lb{bottom:0;transform-origin:50% 100%;animation:omukae3-op-lid 200ms var(--out) 1300ms forwards,omukae3-op-lidr 300ms var(--io) 1580ms forwards}
+/* ---------- B4 おはよう！（山場） ---------- */
+.p-omukae3 .omukae3-op-s4 .omukae3-op-sky{transform:translate(-50%,-50%) scale(1.1)}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-ray{left:calc(78% - 150vmax);top:calc(8% - 150vmax);width:300vmax;height:300vmax;background:repeating-conic-gradient(from 4deg,rgba(255,255,255,.3) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);animation:omukae3-op-rot 2100ms linear 1580ms forwards}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-sun{left:78%;top:8%;width:calc(var(--sh) * 1.3);height:calc(var(--sh) * 1.3);margin:calc(var(--sh) * -.65) 0 0 calc(var(--sh) * -.65);border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,246,190,.95) 16%,rgba(255,226,120,.4) 36%,transparent 62%)}
+.p-omukae3 .omukae3-op-cl{background:#fff;border-radius:50%;filter:blur(calc(var(--sh) * .02))}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-ty{z-index:3;left:5%;top:6%;font-size:calc(var(--sh) * .26);line-height:1.02;color:#fff;letter-spacing:-.03em;transform:rotate(-6deg);text-shadow:calc(var(--sh) * .012) calc(var(--sh) * .012) 0 var(--berry),calc(var(--sh) * .026) calc(var(--sh) * .026) 0 #1b6f8f;white-space:nowrap}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-rw{position:static;display:block}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-rw + .omukae3-op-rw{margin-left:-.04em;color:#fff3a8}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-rw span{display:inline-block;opacity:0;scale:.6;animation:omukae3-op-pc 500ms var(--out) var(--ct) forwards}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-jump{--jr:7deg;z-index:4;right:-1%;top:3%;width:calc(var(--sh) * .98);translate:-14% 22%;filter:drop-shadow(calc(var(--sh) * -.012) calc(var(--sh) * .02) 0 rgba(255,255,255,.95)) drop-shadow(0 calc(var(--sh) * .04) calc(var(--sh) * .05) rgba(20,90,130,.35));animation:omukae3-op-jp 850ms var(--out) 1620ms forwards,omukae3-op-jz 2100ms linear 1620ms forwards}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-sub{z-index:7;left:7.5%;bottom:5%;font-size:calc(var(--sh) * .046);background:var(--berry);color:#fff;padding:.25em .9em;border-radius:99px;transform:rotate(-6deg);letter-spacing:.12em;white-space:nowrap;opacity:0;animation:omukae3-op-pp 450ms var(--out) 2300ms forwards}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-fgc{z-index:6;opacity:.92}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-big{z-index:2;left:-1%;right:0;bottom:-7%;font-size:calc(var(--sh) * .3);white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.75);letter-spacing:.02em;animation:omukae3-op-flow 2100ms linear 1580ms forwards}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-vig{background:radial-gradient(ellipse at 60% 40%,transparent 55%,rgba(10,100,150,.38) 100%)}
+/* ---------- B5 台所へ（着地） ---------- */
+.p-omukae3 .omukae3-op-s5{--cx:67%;--cy:50%;--pr:calc(var(--sh) * .52)}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-sky{transform:translate(-50%,-50%) scale(1.1)}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-ray{left:calc(var(--cx) - 150vmax);top:calc(var(--cy) - 150vmax);width:300vmax;height:300vmax;background:repeating-conic-gradient(from 4deg,rgba(255,255,255,.34) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 46%);mask:radial-gradient(circle,#000 0,transparent 46%)}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-port{inset:0;clip-path:circle(0 at var(--cx) var(--cy));background:#fbeedd;animation:omukae3-op-pin 450ms var(--out) 3800ms forwards,omukae3-op-pout 500ms var(--io) 4300ms forwards}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-kit{left:var(--cx);top:50%;width:max(140vw,calc(var(--sh) * 1.42));transform:translate(-50%,-50%)}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-glow{inset:0;background:radial-gradient(circle at 67% 40%,rgba(255,255,255,.7),transparent 40%);mix-blend-mode:screen}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-ring{left:var(--cx);top:var(--cy);width:calc(var(--pr) * 2);height:calc(var(--pr) * 2);margin:calc(var(--pr) * -1) 0 0 calc(var(--pr) * -1);border-radius:50%;box-shadow:0 0 0 calc(var(--sh) * .014) #fff,0 0 0 calc(var(--sh) * .022) var(--berry),0 0 calc(var(--sh) * .12) calc(var(--sh) * .03) rgba(255,255,255,.8);z-index:3;scale:0;animation:omukae3-op-rin 450ms var(--out) 3800ms forwards,omukae3-op-rout 500ms var(--io) 4300ms forwards}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-kote{z-index:4;left:var(--cx);bottom:-3%;width:calc(var(--sh) * 1.16);transform:translateX(-46%);filter:drop-shadow(0 calc(var(--sh) * .03) calc(var(--sh) * .04) rgba(60,40,30,.3));opacity:0;translate:0 12%;animation:omukae3-op-ki 450ms var(--out) 3880ms forwards,omukae3-op-kfly 450ms var(--io) 4300ms forwards}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-big{z-index:1;left:2.5%;top:16%;font-size:calc(var(--sh) * .2);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.8);letter-spacing:.02em}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-logo{z-index:5;left:5%;top:30%;width:calc(var(--sh) * .72);rotate:-4deg;filter:drop-shadow(0 calc(var(--sh) * .02) calc(var(--sh) * .03) rgba(20,90,130,.35));opacity:0;scale:1.15;animation:omukae3-op-lg 450ms var(--out) 3900ms forwards,omukae3-op-lfly 450ms var(--io) 4300ms forwards}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-cp{z-index:5;left:6%;top:71%;font-size:calc(var(--sh) * .036);line-height:1.7;color:#fff;letter-spacing:.14em;text-shadow:0 2px 0 #1b8fae;white-space:nowrap;opacity:0;animation:omukae3-op-fi 300ms linear 4050ms forwards}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-cp b{display:inline-block;font-weight:400;background:#fff;color:var(--berry);padding:0 .6em;border-radius:99px;text-shadow:none}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-vig{background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(10,100,150,.34) 100%)}
+@keyframes omukae3-op-fade{from{opacity:1}to{opacity:0}}
+@keyframes omukae3-op-show{from{opacity:0}to{opacity:1}}
+@keyframes omukae3-op-hide{from{opacity:1}to{opacity:0}}
+@keyframes omukae3-op-fi{from{opacity:0}to{opacity:1}}
+@keyframes omukae3-op-z1{from{scale:1}to{scale:1.08}}
+@keyframes omukae3-op-bob{0%,100%{translate:0 -.6%}50%{translate:0 .6%}}
+@keyframes omukae3-op-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes omukae3-op-lid{from{scale:1 0}to{scale:1 1}}
+@keyframes omukae3-op-lidr{from{scale:1 1}to{scale:1 0}}
+@keyframes omukae3-op-jz{from{scale:1}to{scale:1.07}}
+@keyframes omukae3-op-rot{from{rotate:0deg}to{rotate:6deg}}
+@keyframes omukae3-op-pc{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes omukae3-op-jp{from{translate:-14% 22%;rotate:0deg}to{translate:0 0;rotate:var(--jr)}}
+@keyframes omukae3-op-pp{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+@keyframes omukae3-op-flow{from{translate:0 0}to{translate:-12% 0}}
+@keyframes omukae3-op-pin{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(var(--pr) at var(--cx) var(--cy))}}
+@keyframes omukae3-op-pout{from{clip-path:circle(var(--pr) at var(--cx) var(--cy))}to{clip-path:circle(calc(var(--pr) * 3.4) at var(--cx) var(--cy))}}
+@keyframes omukae3-op-rin{from{scale:0}to{scale:1}}
+@keyframes omukae3-op-rout{from{scale:1}to{scale:3.4}}
+@keyframes omukae3-op-ki{from{opacity:0;translate:0 12%}to{opacity:1;translate:0 0}}
+@keyframes omukae3-op-kfly{from{translate:0 0;scale:1}to{translate:var(--kdx,0px) var(--kdy,0px);scale:var(--ks,1)}}
+@keyframes omukae3-op-lfly{from{translate:0 0;scale:1;rotate:-4deg}to{translate:var(--ldx,0px) var(--ldy,0px);scale:var(--ls,1);rotate:var(--lr,0deg)}}
+@keyframes omukae3-op-lg{from{opacity:0;scale:1.15}to{opacity:1;scale:1}}
+@media (max-width:699px),(max-aspect-ratio:3/4){
+.p-omukae3 .omukae3-op-lab{font-size:calc(var(--sh) * .014)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-face{width:calc(var(--sh) * .86);right:-58%;top:29%;transform:rotate(-6deg)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-ty{font-size:calc(var(--sh) * .085);left:7%;top:6%}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-moon{left:62%;top:9%;width:calc(var(--sh) * .09);height:calc(var(--sh) * .09)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-bv{left:84%}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-bh{top:92%}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-con{left:30%;top:20%;width:calc(var(--sh) * .34)}
+.p-omukae3 .omukae3-op-s1 .omukae3-op-vig{background:radial-gradient(ellipse at 60% 62%,transparent 36%,rgba(5,4,26,.8) 100%)}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-ty{font-size:calc(var(--sh) * .165);left:5%;top:4%}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-rw + .omukae3-op-rw{margin-left:.1em}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-jump{--jr:5deg;width:calc(var(--sh) * .66);right:-14%;top:38%}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-sub{font-size:calc(var(--sh) * .022);left:5%;bottom:5%}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-big{font-size:calc(var(--sh) * .12);bottom:-2%}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-ray{left:calc(84% - 150vmax);top:calc(30% - 150vmax)}
+.p-omukae3 .omukae3-op-s4 .omukae3-op-sun{left:84%;top:30%}
+.p-omukae3 .omukae3-op-s5{--cx:50%;--cy:46%;--pr:min(46vw,calc(var(--sh) * .3));--kw:max(148vw,calc(var(--sh) * .68))}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-glow{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.7),transparent 40%)}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-kote{width:var(--kw);bottom:auto;top:calc(var(--cy) - var(--kw) * .286);transform:translateX(-39.5%);-webkit-mask:linear-gradient(180deg,#000 82%,transparent);mask:linear-gradient(180deg,#000 82%,transparent)}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-big{font-size:calc(var(--sh) * .12);top:18%}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-logo{left:10%;top:calc(var(--cy) + var(--pr) + 1vh);width:80vw}
+.p-omukae3 .omukae3-op-s5 .omukae3-op-cp{left:6%;top:auto;bottom:78px;font-size:calc(var(--sh) * .021);text-shadow:0 0 6px #1b8fae,0 2px 0 #1b8fae}
 }
-@media (prefers-reduced-motion:reduce){.p-omukae3 .omukae3-op-d,.p-omukae3 .omukae3-op-tag,.p-omukae3 .omukae3-op-flip{animation:none}}
 
 /* ===== 店先：層を分けた 1 枚の絵（画面の高さいっぱい）。奥＝壁・日よけ・ガーランド／中＝こてつ／手前＝カウンターとその上の物／いちばん手前＝ぼけた明かり ===== */
 .p-omukae3 #top{isolation:isolate;padding-bottom:0}
@@ -2049,7 +2134,30 @@ a.oc-a:hover .oc-t{color:#b8334b}
 .p-omukae3 footer::before{content:"KOTETSU";content:"KOTETSU" / "";position:absolute;z-index:-1;left:0;right:0;bottom:calc(28px - .3em);text-align:center;font:400 min(14.4vw,260px)/1 'Mochiy Pop One',sans-serif;letter-spacing:.03em;white-space:nowrap;color:rgba(255,246,234,.1);pointer-events:none}
 </style></head>
 <body class="e e2 f f2 f3 f4 f5 f10 p-omukae3" data-fx='{"burst":6,"kinds":["fx-paw","fx-bone"],"life":760,"trail":true,"ground":true,"step":84}'>
-<div id="intro" aria-hidden="true"><div class="omukae3-op"><div class="omukae3-op-d omukae3-op-l"><i class="omukae3-op-g"></i><i class="omukae3-op-h"></i><div class="omukae3-op-tag"><div class="omukae3-op-flip"><span class="omukae3-op-f omukae3-op-a"><small>わんこカフェ</small><b>準備中</b></span><span class="omukae3-op-f omukae3-op-b"><small>わんこカフェ</small><b>OPEN</b></span></div></div></div><div class="omukae3-op-d omukae3-op-r"><i class="omukae3-op-g"></i><i class="omukae3-op-h"></i></div></div></div>
+<div id="intro" aria-hidden="true"><div class="omukae3-op omukae3-op-wait omukae3-op-r">
+<div class="omukae3-op-sc omukae3-op-s1"><div class="omukae3-op-z"><img class="omukae3-op-full omukae3-op-sky" src="../img/bg-stars-1600.webp" srcset="../img/bg-stars-800.webp 800w, ../img/bg-stars-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+ <svg class="omukae3-op-con" viewBox="0 0 300 120" focusable="false"><polyline points="8,90 70,40 150,62 214,18 290,44" fill="none" stroke="rgba(255,241,196,.5)" stroke-width=".7"/><g fill="#fff1c4"><circle cx="8" cy="90" r="2"/><circle cx="70" cy="40" r="2.6"/><circle cx="150" cy="62" r="1.8"/><circle cx="214" cy="18" r="3"/><circle cx="290" cy="44" r="2"/></g></svg>
+ <div class="omukae3-op-fw"><img class="omukae3-op-face" src="../img/omukae3-op-sleep-1100.webp" srcset="../img/omukae3-op-sleep-640.webp 640w, ../img/omukae3-op-sleep-1100.webp 1100w" sizes="(max-width:699px) 90vh, (max-aspect-ratio:3/4) 90vh, calc(100vh * 1.32)" width="1100" height="719" alt="" loading="lazy" decoding="async"></div><i class="omukae3-op-blue"></i><i class="omukae3-op-rim"></i>
+ <i class="omukae3-op-bar omukae3-op-bv"></i><i class="omukae3-op-bar omukae3-op-bh"></i><i class="omukae3-op-moon"></i>
+ <p class="omukae3-op-ty omukae3-op-min"><span style="--ct:150ms">お</span><span style="--ct:380ms">や</span><span style="--ct:610ms">す</span><span style="--ct:840ms">み</span></p>
+ <i class="omukae3-op-vig"></i><i class="omukae3-op-grain"></i><i class="omukae3-op-lab omukae3-op-min">KOTETSU</i></div></div>
+<div class="omukae3-op-lids"><i class="omukae3-op-lt"></i><i class="omukae3-op-lb"></i></div>
+<div class="omukae3-op-sc omukae3-op-s4"><img class="omukae3-op-full omukae3-op-sky" src="../img/omukae3-op-am-1600.webp" srcset="../img/omukae3-op-am-960.webp 960w, ../img/omukae3-op-am-1600.webp 1600w" sizes="(max-width:699px) 140vh, (max-aspect-ratio:3/4) 140vh, max(100vw, calc(100vh * 1.78))" width="1600" height="900" alt="" loading="lazy" decoding="async"><i class="omukae3-op-sun"></i><i class="omukae3-op-ray"></i>
+ <i class="omukae3-op-cl" style="left:-6%;top:58%;width:52vh;height:15vh"></i><i class="omukae3-op-cl" style="left:22%;top:66%;width:40vh;height:12vh;opacity:.8"></i>
+ <p class="omukae3-op-big omukae3-op-pop">KOTETSU KOTETSU</p>
+ <p class="omukae3-op-ty omukae3-op-pop"><span class="omukae3-op-rw"><span style="--ct:1700ms">お</span><span style="--ct:1830ms">は</span></span><span class="omukae3-op-rw"><span style="--ct:1960ms">よ</span><span style="--ct:2090ms">う</span></span></p>
+ <img class="omukae3-op-jump" src="../img/omukae3-op-jump-900.webp" srcset="../img/omukae3-op-jump-560.webp 560w, ../img/omukae3-op-jump-900.webp 900w" sizes="(max-width:699px) 66vh, (max-aspect-ratio:3/4) 66vh, calc(100vh * .98)" width="900" height="1682" alt="" loading="lazy" decoding="async">
+ <p class="omukae3-op-sub omukae3-op-pop">おはようから おやすみまで</p>
+ <i class="omukae3-op-cl omukae3-op-fgc" style="right:-12%;bottom:-12%;width:70vh;height:30vh"></i><i class="omukae3-op-cl omukae3-op-fgc" style="left:-14%;bottom:-16%;width:60vh;height:28vh"></i>
+ <i class="omukae3-op-vig"></i><i class="omukae3-op-grain"></i></div>
+<div class="omukae3-op-sc omukae3-op-s5"><img class="omukae3-op-full omukae3-op-sky" src="../img/omukae3-op-am-1600.webp" srcset="../img/omukae3-op-am-960.webp 960w, ../img/omukae3-op-am-1600.webp 1600w" sizes="(max-width:699px) 140vh, (max-aspect-ratio:3/4) 140vh, max(100vw, calc(100vh * 1.78))" width="1600" height="900" alt="" loading="lazy" decoding="async"><i class="omukae3-op-ray"></i><p class="omukae3-op-big omukae3-op-pop">KOTETSU</p>
+ <div class="omukae3-op-port"><img class="omukae3-op-kit" src="../img/omukae3-kitchen-1280.webp" srcset="../img/omukae3-kitchen-960.webp 960w, ../img/omukae3-kitchen-1280.webp 1280w" sizes="(max-width:699px) max(100vw, calc(100vh * 1.42)), (max-aspect-ratio:3/4) max(100vw, calc(100vh * 1.42)), max(140vw, calc(100vh * 1.42))" width="1280" height="905" alt="" loading="lazy" decoding="async"><i class="omukae3-op-glow"></i></div><i class="omukae3-op-ring"></i>
+ <img class="omukae3-op-kote" src="../img/omukae3-kote-860.webp" srcset="../img/omukae3-kote-520.webp 520w, ../img/omukae3-kote-860.webp 860w, ../img/omukae3-kote-1200.webp 1200w" sizes="(max-width:699px) min(110vw, 80vh), (max-aspect-ratio:3/4) min(110vw, 80vh), calc(100vh * 1.16)" width="1200" height="1010" alt="" loading="lazy" decoding="async">
+ <img class="omukae3-op-logo" src="../img/logo-840.webp" srcset="../img/logo-420.webp 420w, ../img/logo-840.webp 840w" sizes="(max-width:699px) 52vw, (max-aspect-ratio:3/4) 52vw, calc(100vh * .72)" width="840" height="353" alt="" loading="lazy" decoding="async">
+ <p class="omukae3-op-cp omukae3-op-pop">おはようから おやすみまで<br><b>寄り添う子犬系VTuber</b></p>
+ <i class="omukae3-op-vig"></i><i class="omukae3-op-grain"></i></div>
+
+</div></div>
 <button id="intro-skip" type="button" >スキップ</button>
 <svg class="assets" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <!-- チョーク：線と文字の縁を少し欠かす（displacement 1.2）＋かすれ -->
@@ -3238,7 +3346,24 @@ try{calm.addEventListener('change',function(){if(calm.matches)an.forEach(stop)})
 b.addEventListener('click',function(){if(!list)list=[img.currentSrc||img.src].concat(b.dataset.faces.split(','));var n=(k+1)%list.length,u=list[n],t=new Image(),my=++seq;
 t.onload=function(){if(my!==seq)return;k=n;img.removeAttribute('srcset');img.src=u;if(!calm.matches){img.classList.remove('x5-pop');void img.offsetWidth;img.classList.add('x5-pop')}};t.onerror=function(){};t.src=u})});
 })();</script>
-<script>(()=>{var kv=document.querySelector('.omukae3-kv');if(!kv)return;
+<script>(()=>{const root=document.documentElement,op=document.querySelector('.omukae3-op');if(!op||!root.classList.contains('intro-on'))return;
+const cl=["https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E3%81%8A%E3%82%84%E3%81%99%E3%81%BFKOTETSU"].map(u=>new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=u;l.onload=l.onerror=r;document.head.append(l)}));
+// 閉じた帯や円（clip-path）の中の絵は、lazy のままだと見えるまで読まれない。OP を流すときだけ loading を外して、すぐ読ませる（?intro=0 では読まない）
+// 待つのは最初の場面（.omukae3-op-s1）の絵だけ。あとの場面の絵は、出るまでの 1 秒あまりで届く（全部を待つと、上限の 1.2 秒まで止まった絵が続く）
+const ims=[...op.querySelectorAll('img')].map(i=>{i.removeAttribute('loading');return i.closest('.omukae3-op-s1')&&i.decode?i.decode().catch(()=>0):0});
+const fl=Promise.all(cl).then(()=>document.fonts&&document.fonts.load?Promise.all([["800 1em \"Shippori Mincho B1\"","おやすみKOTETSU"],["400 1em \"Mochiy Pop One\"","おはようからおやすみまで寄り添う子犬系VTuberKOTETSU"]].map(([f,t])=>document.fonts.load(f,t).catch(()=>0))):0);
+const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>op.classList.remove('omukae3-op-wait')));
+Promise.race([Promise.all([...ims,fl]),new Promise(r=>setTimeout(r,1200))]).then(go)})();
+// 最後の飛び込み先：店先のこてつ・ロゴの位置と大きさを測り、B5 の同じ絵がそこへ動く量（中心の移動と拡大率）を --kdx など（px）で渡す。測るのは OP の中の絵の配置（offset*＝動きを含まない）と店先の見た目の矩形
+(()=>{const op=document.querySelector('.omukae3-op');if(!op||!document.documentElement.classList.contains('intro-on'))return;
+const put=(cls,tgt,k)=>{const e=op.querySelector('.omukae3-op-'+cls),t=document.querySelector(tgt);if(!e||!t)return;const r=t.getBoundingClientRect();if(!r.width)return;const W=e.offsetWidth,s=t.offsetWidth/W,tr=getComputedStyle(e).transform,tx=tr==='none'?0:new DOMMatrix(tr).m41;
+op.style.setProperty('--'+k+'dx',(r.x+r.width/2-(e.offsetLeft+W/2+s*tx))+'px');op.style.setProperty('--'+k+'dy',(r.y+r.height/2-(e.offsetTop+e.offsetHeight/2))+'px');op.style.setProperty('--'+k+'s',s);
+// 店先のロゴは親ごと傾いている（幅 900 以上の .h1wrap は rotate:-3deg）。傾きの和を --lr で渡す。拡大率も傾いた外接矩形ではなく、元の幅（offsetWidth）で取る
+let a=0;for(let n=t;n&&n!==document.body;n=n.parentElement){const v=parseFloat(getComputedStyle(n).rotate);if(v)a+=v}op.style.setProperty('--'+k+'r',a+'deg')};
+const fit=()=>{put('kote','.omukae3-who img','k');put('logo','h1 img','l')};fit();addEventListener('load',fit);addEventListener('resize',fit);
+// load が飛ぶ途中より遅れても行き先が跳ばないよう、飛び始め（translate:0 の時点）でも測り直す
+op.addEventListener('animationstart',e=>{if(e.animationName==='omukae3-op-kfly')fit()})})();
+(()=>{var kv=document.querySelector('.omukae3-kv');if(!kv)return;
 var b=kv.querySelector('.omukae3-stop'),calm=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)'),root=document.documentElement,ready=document.readyState==='complete',first=!root.classList.contains('intro-on'),off=false,vis=true,raf=0;
 function rest(){kv.style.removeProperty('--mx');kv.style.removeProperty('--my')}
 function sync(){var on=ready&&!off&&!calm.matches&&vis&&!document.hidden&&!root.classList.contains('intro-on');if(on&&!kv.classList.contains('omukae3-on')){if(first)kv.style.setProperty('--wait','4.5s');else kv.style.removeProperty('--wait');first=false}kv.classList.toggle('omukae3-on',on);if(!on)rest()}

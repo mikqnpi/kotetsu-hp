@@ -130,7 +130,8 @@ for (const [W, H, dpr, max] of [[1440, 900, 1, 250], [390, 844, 2, 200]]) {
   say(kb <= max && r.eager === 2 && local.length === r.fv.length, `${W}（DPR${dpr}）：最初の画面の素材の絵 ${local.length} 枚 ${kb.toFixed(0)}KB（上限 ${max}KB）、eager ${r.eager} 枚、外から読む絵 ${r.fv.length - local.length} 枚`);
   await p.close();
 }
-const fonts = (d) => { const h = fs.readFileSync(path.join(root, d, 'index.html'), 'utf8'); return [(h.match(/@font-face/g) || []).length, (h.match(/fonts\.(googleapis|gstatic)[^"')]*/g) || []).sort().join(' ')]; };
+// オープニングだけで使う書体（使う文字だけに絞った &text= の読み込み）は数えない。#intro が出ないときは文字を描かないので書体ファイルを取りに行かず、最初の画面の重さに入らないため（2026-11-30、F7b・お出迎え3 の新しいオープニング）
+const fonts = (d) => { const h = fs.readFileSync(path.join(root, d, 'index.html'), 'utf8'); return [(h.match(/@font-face/g) || []).length, (h.match(/fonts\.(googleapis|gstatic)[^"')]*/g) || []).filter((u) => !/[?&]text=/.test(u)).sort().join(' ')]; };
 const f3 = fonts('f3-wanko'), f4 = fonts(dir);
 say(f3[0] === f4[0] && f3[1] === f4[1], `Web フォント：F3 と同じ（@font-face ${f4[0]}、読み込み先 ${f4[1] ? f4[1].split(' ').length : 0} か所）`);
 await b.close();
