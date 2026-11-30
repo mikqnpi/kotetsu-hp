@@ -42,7 +42,7 @@ ${H(`<div class="sc s1"><div class="bgw">${img('f7b-op-cafe', sizes('430vw', '11
 ${H(`<div class="sc s4"><div class="bgw4">${img('f7b-op-cafe', sizes('430vw', '115vw'), 'im bg4')}</div><i class="warm"></i><i class="halo"></i><i class="shaft"></i>
  <div class="side sl">WANKO</div><div class="side sr">CAFE</div>
  <div class="back">${img('f7b-op-cake', sizes('45vh', '70vh'), 'im dr cake4')}${img('f7b-op-tea', sizes('90vw', '60vh'), 'im dr tea4')}${img('f7b-op-coffee', sizes('90vw', '60vh'), 'im dr cof4')}${img('o-bowl', '30vh', 'im dr bowl4')}${img('o-bone', '20vh', 'im dr bone4')}${img('s-welcome', '40vh', 'im dr sd4')}
- ${bub('f7b-op-kira', 'q1')}${bub('f7b-op-wink', 'q2')}${bub('f7b-op-doya', 'q3')}</div>
+ ${bub('f7b-op-kira', 'q1')}${bub('f7b-op-wink', 'q2')}</div>
  <div class="kw"><div class="ke"><div class="ks">${img('f7b-op-open', sizes('130vh', '150vh'), 'im ko')}</div></div></div>
  <div class="g4"><div class="ty ty1">${chars('いらっしゃい', T.tx, 100)}<b class="y">${chars('ませ！', T.tx + 6 * 100 + 100, 100)}</b></div></div>
  <div class="kw kh"><div class="ke"><div class="ks">${img('f7b-op-open', sizes('130vh', '150vh'), 'im hl')}${img('f7b-op-open', sizes('130vh', '150vh'), 'im hr')}</div></div></div>
@@ -140,10 +140,10 @@ $ .s4 .bowl4{left:25%;bottom:3%;width:calc(var(--sh)*.12);rotate:8deg;--d:2300ms
 $ .s4 .bone4{right:17%;top:40%;width:calc(var(--sh)*.08);rotate:-25deg;--d:2400ms;--dx:-1vh;--dy:1.4vh}
 $ .s4 .sd4{right:3%;top:44%;width:calc(var(--sh)*.14);rotate:6deg;--d:2500ms;--dx:-.8vh;--dy:-1.2vh}
 $ .s4 .bub{position:absolute;width:calc(var(--sh)*.15);height:calc(var(--sh)*.15);border-radius:50%;overflow:hidden;background:var(--berry);box-shadow:0 0 0 calc(var(--sh)*.006) var(--cream);--dx:1vh;--dy:-1vh}
-$ .s4 .bub .bf{left:50%;margin-left:calc(var(--sh)*-.15);top:-6%;width:calc(var(--sh)*.3);filter:none}
-$ .s4 .q1.bub{left:20%;top:9%;--d:2050ms}
-$ .s4 .q2.bub{right:22%;top:12%;--d:2150ms;--dx:-1vh}
-$ .s4 .q3.bub{right:20%;bottom:6%;--d:2250ms}
+/* ワイプの中は顔を真ん中に：--fx・--fy は表情の絵（900×592）の中の顔の中心（目と口のあいだ）。絵の幅は顔が丸の半分強になり、絵の下端が丸の中に入らない大きさ */
+$ .s4 .bub .bf{--bw:calc(var(--sh)*.32);left:calc(50% - var(--fx)*var(--bw));top:calc(50% - var(--fy)*var(--bw)*.6578);width:var(--bw);filter:none}
+$ .s4 .q1.bub{left:20%;top:9%;--d:2050ms;--fx:.51;--fy:.6}
+$ .s4 .q2.bub{right:22%;top:12%;--d:2150ms;--dx:-1vh;--fx:.56;--fy:.64}
 $ .s4 .fgc{left:-9%;bottom:-30%;width:calc(var(--sh)*.62);filter:blur(calc(var(--sh)*.014));--d:1900ms;--dx:1vh;--dy:-1.2vh}
 $ .s4 .fgk{right:-9%;bottom:-27%;width:calc(var(--sh)*.56);filter:blur(calc(var(--sh)*.018));rotate:14deg;--d:1900ms;--dx:-1vh;--dy:-1vh}
 $ .s4 .fb{right:-8%;top:-20%;width:calc(var(--sh)*.4);filter:blur(calc(var(--sh)*.022));rotate:-24deg;--d:2050ms;--dx:-1vh;--dy:1vh}
@@ -163,11 +163,7 @@ $ .s4 .fb{right:-8%;top:-20%;width:calc(var(--sh)*.4);filter:blur(calc(var(--sh)
  $ .s4 .cake4{width:calc(var(--sh)*.2);left:2%;bottom:6%}
  $ .s4 .tea4{width:calc(var(--sh)*.2);right:2%;bottom:7%}
  $ .s4 .cof4,$ .s4 .bowl4,$ .s4 .bone4,$ .s4 .sd4{display:none}
- $ .s4 .bub{width:calc(var(--sh)*.1);height:calc(var(--sh)*.1)}
- $ .s4 .bub .bf{margin-left:calc(var(--sh)*-.1);width:calc(var(--sh)*.2)}
- $ .s4 .q1.bub{left:4%;top:64%}
- $ .s4 .q2.bub{right:4%;top:68%}
- $ .s4 .q3.bub{display:none}
+ $ .s4 .bub{display:none}
  $ .lab{font-size:calc(var(--sh)*.016)}
 }
 `;
