@@ -1,21 +1,23 @@
-// F7b のオープニング「灯がともって、いらっしゃいませ！」（5.3 秒・2 拍と退場）。設計は Fable 5.2（2026-11-30）。参考の分析は tools/references-op.md。5 場面版（6.2 秒）は _bak/op-5scene-20261130/ に退避。
+// F7b のオープニング「灯がともって、いらっしゃいませ！」（6.3 秒・2 拍と退場）。設計は Fable 5.2（2026-11-30）。参考の分析は tools/references-op.md。5 場面版（6.2 秒）は _bak/op-5scene-20261130/ に退避。
 // 手本 nata の組み方に合わせ、全画面の切り替えは 1 回だけ。登場の動きは 0.65〜1.2 秒、主役は最後まで linear でゆっくり寄る。文字は 1 字 0.65 秒で 100ms ずつずらす（利用者の「まだ速い」を受けて、4.6 秒版から全体をゆっくりにした）。
-// 筋（秒）：A1 看板 0〜1.4（暗い店。チョーク体の WANKO CAFE が 1.1 秒かけて左から書かれ、灯が 2 つともる）
-//   → 1.4〜2.5 切り替え：コーヒーの液面からココア色の円で閉じ（0.5 秒）、1.7 から同じ中心の円が 0.8 秒で開く
-//   → A4 山場 1.9〜4.5：両手を広げたこてつが 1.2 秒の ease-out で入り、4.5 まで linear で 1.04 倍へ寄る。縦 1 柱「いらっしゃいませ！」（右端に 1 列。2 列に分けると読む順が崩れる）は 2.2 から 1 字 0.65 秒・100ms ずつ。3.0 に帯「元気でちょっぴり甘えん坊！」
+// 筋（秒）：A1 看板 0〜2.4（暗い店。チョーク体の WANKO CAFE が 1.1 秒かけて左から書かれ、灯が 2 つともる。1.4〜2.4 は止めて読ませる）
+//   → 2.4〜3.5 切り替え：コーヒーの液面からココア色の円で閉じ（0.5 秒）、2.7 から同じ中心の円が 0.8 秒で開く
+//   → A4 山場 2.9〜5.5：両手を広げたこてつが 1.2 秒の ease-out で入り、5.5 まで linear で 1.04 倍へ寄る。縦 1 柱「いらっしゃいませ！」（右端に 1 列。2 列に分けると読む順が崩れる）は 3.2 から 1 字 0.65 秒・100ms ずつ。4.0 に帯「元気でちょっぴり甘えん坊！」
 //     ケーキ・カップ・SD・表情は奥と手前の層で、小さく漂う（移動は小さく、ぼかしで奥行き）
-//   → 退場 4.5〜5.3：文字と帯が消え、OP のこてつが 0.25 秒で消えながら、こてつの顔（広い画面 50% 33%・390 は 50% 40%）から円が 0.8 秒で開いてページが見える。イラストに看板を重ねない（利用者の指示）
-// 明暗の切り替えは 1.4 の 1 回だけ。粒状・暗がり・隅のラベルは動かさない。動かすのは transform（translate・rotate・scale の個別プロパティ含む）・opacity・clip-path だけ。
-// 大きさはすべて舞台の高さ（--sh）基準。幅 699 以下と縦長の画面（縦横比 3:4 より縦長）は 390 の組み方。infinite は使わない（全部 5.3 秒以内に終わる）。
+//   → 退場 5.5〜6.3：文字と帯が消え、OP のこてつが 0.25 秒で消えながら、こてつの顔（広い画面 50% 33%・390 は 50% 40%）から円が 0.8 秒で開いてページが見える。イラストに看板を重ねない（利用者の指示）
+// 明暗の切り替えは 2.4 の 1 回だけ。粒状・暗がり・隅のラベルは動かさない。動かすのは transform（translate・rotate・scale の個別プロパティ含む）・opacity・clip-path だけ。
+// 大きさはすべて舞台の高さ（--sh）基準。幅 699 以下と縦長の画面（縦横比 3:4 より縦長）は 390 の組み方。infinite は使わない（全部 6.3 秒以内に終わる）。
+// イラスト入れA（F7b＝f7-wanko.mjs）と B（お出迎え3＝f10/omukae3.mjs）の両方が使う（利用者の指示 2026-12-01）。クラスの頭 p と規則の頭 S はページごとに渡す（B の殻は omukae3- と .p-omukae3 を求める）。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { opBase, opWait, sizes, chars } from './op-common.mjs';
 
-const p = 'f7b-op';
-const S = '.f5.f7b';
-const c = (n) => `${p}-${n}`;
 const NARROW = '(max-width:699px),(max-aspect-ratio:3/4)';
 
 // 時刻（ms）。場面の切り替えはここに集める
-const T = { disc: 1400, open4: 1700, in4: 1900, tx: 2200, cp: 3000, hole: 4500, end: 5300 };
+// 1.4〜2.4 は WANKO CAFE が書き終わって止まり、読む時間（利用者の「切り替えが早い。もう 1 秒ゆっくり読ませて」2026-12-01。5.3 秒 → 6.3 秒）
+const T = { disc: 2400, open4: 2700, in4: 2900, tx: 3200, cp: 4000, hole: 5500, end: 6300 };
 
 // Dela Gothic One は、使う文字だけを読む。OP を流すときだけ opWait が読む（?intro=0 では取りに行かない）
 const DELA = [...new Set('元気でちょっぴり甘えん坊！いらっしゃいませ！')].join('');
@@ -29,9 +31,18 @@ const hole = (r, x, y) => {
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
-const html = (D) => {
+// オープニングの絵（f7b-op-*）は img/dims-f7b.json にある（build.mjs は --only で組む案の dims しか読まないので、ここで読む）。../img/ は両方の出力の場所から届く
+const opImg = (key, { sizes }) => {
+  const d = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'img', 'dims-f7b.json'), 'utf8'))[key];
+  if (!d) throw new Error(`オープニングの絵（${key}）が img/dims-f7b.json にない`);
+  const big = d.files[d.files.length - 1], mid = d.files[Math.min(1, d.files.length - 1)];
+  return `<img src="../img/${mid.file}" srcset="${d.files.map((f) => `../img/${f.file} ${f.w}w`).join(', ')}" sizes="${sizes}" width="${big.w}" height="${big.h}" alt="" loading="lazy" decoding="async">`;
+};
+
+const html = (p) => (D) => {
+  const c = (n) => `${p}-${n}`;
   const cls = (s) => s.split(' ').map((x) => (x.startsWith(`${p}-`) ? x : c(x))).join(' ');
-  const img = (key, sz, k, style = '') => D.img(key, { sizes: sz }).replace('<img', `<img class="${cls(k)}"${style ? ` style="${style}"` : ''}`);
+  const img = (key, sz, k, style = '') => (key.startsWith('f7b-op-') ? opImg(key, { sizes: sz }) : D.img(key, { sizes: sz })).replace('<img', `<img class="${cls(k)}"${style ? ` style="${style}"` : ''}`);
   const H = (s) => s.replace(/class="([^"]+)"/g, (_, v) => `class="${cls(v)}"`);
   const bub = (key, k) => `<div class="bub ${k} dr">${img(key, sizes('30vh', '30vh'), 'im bf')}</div>`;
   return `<div class="${p} ${c('wait')}"><div class="${c('cl')}">
@@ -133,20 +144,20 @@ $ .s4 .front{z-index:6}
 $ .s4 .dr{animation:kf-fade 800ms linear var(--d) both,kf-dr calc(${T.hole}ms - var(--d)) linear var(--d) both}
 @keyframes kf-dr{from{translate:0 0}to{translate:var(--dx) var(--dy)}}
 $ .s4 .back .im{filter:blur(calc(var(--sh)*.005)) drop-shadow(0 calc(var(--sh)*.02) calc(var(--sh)*.03) rgba(60,15,20,.35))}
-$ .s4 .cake4{left:1%;bottom:4%;width:calc(var(--sh)*.3);rotate:-10deg;--d:2000ms;--dx:1.4vh;--dy:-1.6vh}
-$ .s4 .tea4{right:1%;bottom:5%;width:calc(var(--sh)*.26);rotate:12deg;--d:2100ms;--dx:-1.2vh;--dy:-1.4vh}
-$ .s4 .cof4{left:14%;top:46%;width:calc(var(--sh)*.16);rotate:-14deg;--d:2200ms;--dx:1vh;--dy:1.2vh}
-$ .s4 .bowl4{left:25%;bottom:3%;width:calc(var(--sh)*.12);rotate:8deg;--d:2300ms;--dx:1.2vh;--dy:-1vh}
-$ .s4 .bone4{right:17%;top:40%;width:calc(var(--sh)*.08);rotate:-25deg;--d:2400ms;--dx:-1vh;--dy:1.4vh}
-$ .s4 .sd4{right:3%;top:44%;width:calc(var(--sh)*.14);rotate:6deg;--d:2500ms;--dx:-.8vh;--dy:-1.2vh}
+$ .s4 .cake4{left:1%;bottom:4%;width:calc(var(--sh)*.3);rotate:-10deg;--d:${T.in4 + 100}ms;--dx:1.4vh;--dy:-1.6vh}
+$ .s4 .tea4{right:1%;bottom:5%;width:calc(var(--sh)*.26);rotate:12deg;--d:${T.in4 + 200}ms;--dx:-1.2vh;--dy:-1.4vh}
+$ .s4 .cof4{left:14%;top:46%;width:calc(var(--sh)*.16);rotate:-14deg;--d:${T.in4 + 300}ms;--dx:1vh;--dy:1.2vh}
+$ .s4 .bowl4{left:25%;bottom:3%;width:calc(var(--sh)*.12);rotate:8deg;--d:${T.in4 + 400}ms;--dx:1.2vh;--dy:-1vh}
+$ .s4 .bone4{right:17%;top:40%;width:calc(var(--sh)*.08);rotate:-25deg;--d:${T.in4 + 500}ms;--dx:-1vh;--dy:1.4vh}
+$ .s4 .sd4{right:3%;top:44%;width:calc(var(--sh)*.14);rotate:6deg;--d:${T.in4 + 600}ms;--dx:-.8vh;--dy:-1.2vh}
 $ .s4 .bub{position:absolute;width:calc(var(--sh)*.15);height:calc(var(--sh)*.15);border-radius:50%;overflow:hidden;background:var(--berry);box-shadow:0 0 0 calc(var(--sh)*.006) var(--cream);--dx:1vh;--dy:-1vh}
 /* ワイプの中は顔を真ん中に：--fx・--fy は表情の絵（900×592）の中の顔の中心（目と口のあいだ）。絵の幅は顔が丸の半分強になり、絵の下端が丸の中に入らない大きさ */
 $ .s4 .bub .bf{--bw:calc(var(--sh)*.32);left:calc(50% - var(--fx)*var(--bw));top:calc(50% - var(--fy)*var(--bw)*.6578);width:var(--bw);filter:none}
-$ .s4 .q1.bub{left:20%;top:9%;--d:2050ms;--fx:.51;--fy:.6}
-$ .s4 .q2.bub{right:22%;top:12%;--d:2150ms;--dx:-1vh;--fx:.56;--fy:.64}
-$ .s4 .fgc{left:-9%;bottom:-30%;width:calc(var(--sh)*.62);filter:blur(calc(var(--sh)*.014));--d:1900ms;--dx:1vh;--dy:-1.2vh}
-$ .s4 .fgk{right:-9%;bottom:-27%;width:calc(var(--sh)*.56);filter:blur(calc(var(--sh)*.018));rotate:14deg;--d:1900ms;--dx:-1vh;--dy:-1vh}
-$ .s4 .fb{right:-8%;top:-20%;width:calc(var(--sh)*.4);filter:blur(calc(var(--sh)*.022));rotate:-24deg;--d:2050ms;--dx:-1vh;--dy:1vh}
+$ .s4 .q1.bub{left:20%;top:9%;--d:${T.in4 + 150}ms;--fx:.51;--fy:.6}
+$ .s4 .q2.bub{right:22%;top:12%;--d:${T.in4 + 250}ms;--dx:-1vh;--fx:.56;--fy:.64}
+$ .s4 .fgc{left:-9%;bottom:-30%;width:calc(var(--sh)*.62);filter:blur(calc(var(--sh)*.014));--d:${T.in4}ms;--dx:1vh;--dy:-1.2vh}
+$ .s4 .fgk{right:-9%;bottom:-27%;width:calc(var(--sh)*.56);filter:blur(calc(var(--sh)*.018));rotate:14deg;--d:${T.in4}ms;--dx:-1vh;--dy:-1vh}
+$ .s4 .fb{right:-8%;top:-20%;width:calc(var(--sh)*.4);filter:blur(calc(var(--sh)*.022));rotate:-24deg;--d:${T.in4 + 150}ms;--dx:-1vh;--dy:1vh}
 
 /* ---------- 390（縦長）：組み替え ---------- */
 @media ${NARROW}{
@@ -168,25 +179,21 @@ $ .s4 .fb{right:-8%;top:-20%;width:calc(var(--sh)*.4);filter:blur(calc(var(--sh)
 }
 `;
 
-const cssBody = raw
-  .replace(/\.(?=[a-z])/g, '.f7b-op-')
-  .replace(/\bkf-/g, `${p}-`)
-  .replace(/\$/g, `${S} .${p}`)
-  .replace('@GRAIN@', GRAIN)
-  .replace('@HOLE0@', hole(0, 50, 33))
-  .replace('@HOLE1@', hole(90, 50, 33))
-  .replace('@HOLE0N@', hole(0, 50, 40))
-  .replace('@HOLE1N@', hole(90, 50, 40));
-
-// OP の間はヘッダーの上まで全画面にする（neko・nata と同じ。Fable の判定 2026-11-30）
-const css = opBase({ p, S, top: '0px' }) + `
-/* ===== F7b のオープニング「灯がともって、いらっしゃいませ！」（op-f7b.mjs） ===== */
-${cssBody}
-/* 店先：オープニングの間、こてつは窓の中で下がって待ち、紅茶は隠しておく（巻き上がった後に既存の f7b-peek・f7b-set で出る） */
-html.intro-on ${S} .real-fig.in-win img:not(.x5-pop){transform:translateY(12%)}
-html.intro-on ${S} .s7b-tea{opacity:0}
-`;
-
-const js = opWait({ p, css: [DELA_CSS], fonts: [['1em "Dela Gothic One"', DELA], ['1em "Fredericka the Great"', 'WANKO CAFE MENU PICK UP'], ['500 1em "Kiwi Maru"', 'わんこカフェ']] });
-
-export const opF7b = { html, css, js };
+/** p＝クラスと @keyframes の頭、S＝規則の頭（ページのクラス） */
+export function opWanko({ p, S }) {
+  const cssBody = raw
+    .replace(/\.(?=[a-z])/g, `.${p}-`)
+    .replace(/\bkf-/g, `${p}-`)
+    .replace(/\$/g, `${S} .${p}`)
+    .replace('@GRAIN@', GRAIN)
+    .replace('@HOLE0@', hole(0, 50, 33))
+    .replace('@HOLE1@', hole(90, 50, 33))
+    .replace('@HOLE0N@', hole(0, 50, 40))
+    .replace('@HOLE1N@', hole(90, 50, 40));
+  // OP の間はヘッダーの上まで全画面にする（neko・nata と同じ。Fable の判定 2026-11-30）
+  const css = opBase({ p, S, top: '0px' }) + `
+/* ===== わんこカフェのオープニング「灯がともって、いらっしゃいませ！」（op-f7b.mjs） ===== */
+${cssBody}`;
+  const js = opWait({ p, css: [DELA_CSS], fonts: [['1em "Dela Gothic One"', DELA], ['1em "Fredericka the Great"', 'WANKO CAFE MENU PICK UP'], ['500 1em "Kiwi Maru"', 'わんこカフェ']] });
+  return { html: html(p), css, js };
+}

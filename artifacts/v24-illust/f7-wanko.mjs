@@ -6,10 +6,7 @@
 //   大きさ … 窓を手前で最大。黒板の立て看板は窓と釣り合う大きさ（1600 以上で 320 幅・字 25px。左右の重さ 55:45〜60:40 が目安）。1200 以上は場面だけ --ax より広げる（下の節の幅 --ax は変えない）
 //   F7b … 窓の中の台所を、絵を作る段で少しぼかした版（f7b-kitchen）に替え、こてつを手前に出す
 // CSS はすべて .f5.f7 から始める（.f5.f6 と同じ強さで後に置く）。配置を変える規則は @media (min-width:1200px) に入れ、F6 の幅別の規則を壊さない。
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { opF7b } from './op-f7b.mjs';
+import { opWanko } from './op-f7b.mjs';
 import { f6Plan, f6bPlan, f6bFinish } from './f6-wanko.mjs';
 import { wallLayers, lightCSS, bulbFinish, contactShadow } from './light.mjs';
 import { brushTop, f7bCSS } from './f7b-brush.mjs';
@@ -96,15 +93,14 @@ const f7CSS = lightCSS('.f5.f7 #top', 's7-lt', { sign: '.s5-sign > svg', bulb: '
 `;
 
 export const f7Plan = { ...f6Plan, scenes: { ...f6Plan.scenes, top: topScene }, css: f6Plan.css + f7CSS };
-// F7b のオープニングは「いらっしゃいませ！」（op-f7b.mjs。設計は Fable 5.2）。店先の登場（f7b-peek・f7b-set）は、オープニングの間は最初の姿で待たせる（op-f7b.mjs の CSS）。
-// オープニングの絵（f7b-op-*）は img/dims-f7b.json にある（F7b を組むときは build.mjs がその dims を読まないので、ここで読む）
-const otherImg = (file, key, { sizes }) => {
-  const d = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'img', file), 'utf8'))[key];
-  if (!d) throw new Error(`f7b: オープニングの絵（${key}）が img/${file} にない`);
-  const big = d.files[d.files.length - 1], mid = d.files[Math.min(1, d.files.length - 1)];
-  return `<img src="../img/${mid.file}" srcset="${d.files.map((f) => `../img/${f.file} ${f.w}w`).join(', ')}" sizes="${sizes}" width="${big.w}" height="${big.h}" alt="" loading="lazy" decoding="async">`;
-};
-export const f7bPlan = { ...f6bPlan, scenes: { ...f6bPlan.scenes, intro: (D) => opF7b.html({ ...D, img: (key, o) => (key.startsWith('f7b-op-') ? otherImg('dims-f7b.json', key, o) : D.img(key, o)) }), top: topSceneB }, css: f6bPlan.css + f7CSS + f7bCSS + opF7b.css, js: [f6bPlan.js, opF7b.js].filter(Boolean).join('\n') };
+// F7b のオープニングは「いらっしゃいませ！」（op-f7b.mjs。設計は Fable 5.2。お出迎え3 も同じものを使う）。店先の登場（f7b-peek・f7b-set）は、オープニングの間は最初の姿で待たせる（下の opF7bWait）。
+const opF7b = opWanko({ p: 'f7b-op', S: '.f5.f7b' });
+const opF7bWait = `
+/* 店先：オープニングの間、こてつは窓の中で下がって待ち、紅茶は隠しておく（巻き上がった後に既存の f7b-peek・f7b-set で出る） */
+html.intro-on .f5.f7b .real-fig.in-win img:not(.x5-pop){transform:translateY(12%)}
+html.intro-on .f5.f7b .s7b-tea{opacity:0}
+`;
+export const f7bPlan = { ...f6bPlan, scenes: { ...f6bPlan.scenes, intro: opF7b.html, top: topSceneB }, css: f6bPlan.css + f7CSS + f7bCSS + opF7b.css + opF7bWait, js: [f6bPlan.js, opF7b.js].filter(Boolean).join('\n') };
 /** 仕上げ（build.mjs が、組み上がった HTML に掛ける）。電球のにじみ／F7b は看板のカップも */
 export const f7Finish = bulbFinish;
 export const f7bFinish = (h) => bulbFinish(f6bFinish(h));

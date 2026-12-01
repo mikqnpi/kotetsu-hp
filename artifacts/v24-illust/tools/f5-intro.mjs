@@ -1,5 +1,5 @@
 // オープニングを、時刻を指定してコマ撮りする（動きを止めて currentTime を入れる）。node artifacts/v24-illust/tools/f5-intro.mjs [幅…] [--dir f5-wanko --tag F5] [--max 2500] [--free]
-//   --free：店先に合わせない独立したオープニング（採用 2 案の op-f7b.mjs・op-omukae3.mjs）。最後のコマと店先の差は見ず、閉じること（intro-on が外れる）と長さの上限（--max）だけを見る。コマは 0〜上限を 9 等分。
+//   --free：店先に合わせない独立したオープニング（採用 2 案が使う op-f7b.mjs）。最後のコマと店先の差は見ず、閉じること（intro-on が外れる）と長さの上限（--max）だけを見る。コマは 0〜上限を 9 等分。
 //   F5 の既定（上限 2500ms・最後のコマ＝店先）は変えない。
 //   出力 renders/_s/<tag>-<幅>-op-N.png。あわせて (1) intro-on が外れるまでの実時間 (2) 最後のコマ（幕が上がりきった所）と ?intro=0 の店先の画素の差 を出す。
 import { chromium } from 'playwright';

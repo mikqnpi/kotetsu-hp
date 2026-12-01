@@ -8,7 +8,7 @@
 import { f5Plan } from '../f5-wanko.mjs';
 // 丸い看板の中のカップは、素材のコーヒーの絵（o-coffee）にする。手前のカウンターには同じ絵を置かない（看板と重なるので）。F6b と同じ部品（看板の SVG からカップを抜く signFinish・絵を重ねる signCup）
 import { signCup, signCupCSS, signFinish } from '../f6-wanko.mjs';
-import { opOmukae3 } from '../op-omukae3.mjs';
+import { opWanko } from '../op-f7b.mjs';
 import { wallLayers, lightCSS, awnShadow, bulbFinish, woodSheen, woodGrain, contactShadow } from '../light.mjs';
 
 // ---- F5 の場面を借りる：殻（shell.mjs）は F5 のクラス（p5-・c5-）と .f5 から始まる CSS を受け付けないので、名前だけを omukae3- に付け替える。中身は F5 が正本
@@ -18,8 +18,8 @@ if (f5At < 0) throw new Error('omukae3: F5 の「こてつについて」の CSS
 const f5CSS = f5Plan.css.slice(f5At).replace(/\.f5 /g, '.p-omukae3 ').replace(/\.(p5|c5)(?![\w])/g, '.omukae3-$1');
 if (/\.f5[ .{]|\.(?:o5|s5b?)-|@keyframes/.test(f5CSS)) throw new Error('omukae3: F5 の CSS の付け替えもれ（借りる範囲に、店先・オープニングの規則か @keyframes が入った）');
 
-// オープニング「おやすみ → おはよう」（../op-omukae3.mjs。設計は Fable 5.2。絵は omukae3-op-*）
-const OP = opOmukae3;
+// オープニングは F7b と同じ「灯がともって、いらっしゃいませ！」（../op-f7b.mjs。利用者の指示 2026-12-01）。前の「おやすみ → おはよう」（op-omukae3.mjs）は _bak/op-omukae3-20261201/ に退避
+const OP = opWanko({ p: 'omukae3-op', S: '.p-omukae3' });
 
 const scenes = {
   intro: (D) => OP.html(D),

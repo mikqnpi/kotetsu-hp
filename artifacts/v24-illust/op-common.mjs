@@ -1,4 +1,4 @@
-// オープニング（#intro）の共通の土台。採用 2 案（F7b＝op-f7b.mjs、お出迎え3＝op-omukae3.mjs）が使う。
+// オープニング（#intro）の共通の土台。op-f7b.mjs（採用 2 案の F7b・お出迎え3 が同じものを使う）が使う。
 // 設計は Fable 5.2（2026-11-30）。参考の分析は tools/references-op.md。
 // 殻との約束：殻の JS は #intro の全アニメーションが終わったら intro-on を外して閉じる（infinite は使わない）。スキップ・Esc・クリックでも閉じる。
 //   ?intro=hold はコマ送り用、?intro=0・# 付き・動きを減らす設定では #intro を出さない（殻のまま）。

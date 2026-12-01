@@ -1701,115 +1701,119 @@ a.oc-a:hover .oc-t{color:#b8334b}
 .p-omukae3 .omukae3-op-wait,.p-omukae3 .omukae3-op-wait *,.p-omukae3 .omukae3-op-wait *::before,.p-omukae3 .omukae3-op-wait *::after{animation-play-state:paused!important}
 @keyframes omukae3-op-end{from{opacity:1}to{opacity:1}}
 
-/* ===== お出迎え3 のオープニング「おやすみ → おはよう！」（op-omukae3.mjs） ===== */
-.p-omukae3 .omukae3-op-r{--night:#12103a;--moon:#fff1c4;--dawn:#ff8a4c;--aqua:#3fd2de;--berry:#e23d5e;--cream:#fff7e8;--ma:calc(var(--sh) * .02);color:var(--moon);font-family:'Zen Kaku Gothic New',sans-serif;background:var(--night);animation:omukae3-op-fade 250ms linear 4550ms forwards}
-.p-omukae3 .omukae3-op-sc{position:absolute;inset:0;overflow:hidden}
-.p-omukae3 .omukae3-op-sc img{position:absolute;height:auto}
-.p-omukae3 .omukae3-op-sc p,.p-omukae3 .omukae3-op-sc i{margin:0}
-.p-omukae3 .omukae3-op-sc p,.p-omukae3 .omukae3-op-sc i,.p-omukae3 .omukae3-op-sc div{position:absolute}
-.p-omukae3 .omukae3-op-min,.p-omukae3 .omukae3-op-lab{font-family:'Shippori Mincho B1',serif;font-weight:800}
-.p-omukae3 .omukae3-op-pop{font-family:'Mochiy Pop One',sans-serif;font-weight:400}
-.p-omukae3 .omukae3-op-grain{inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;z-index:20;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
-.p-omukae3 .omukae3-op-vig{inset:0;pointer-events:none;z-index:19}
-.p-omukae3 .omukae3-op-lab{z-index:21;right:4%;top:5%;font-style:normal;font-size:calc(var(--sh) * .02);letter-spacing:.5em;color:var(--moon)}
-.p-omukae3 .omukae3-op-full{left:50%;top:50%;width:max(100vw,calc(var(--sh) * 1.78));transform:translate(-50%,-50%)}
-/* 場面の出入り：始まる時刻に 1 コマで現れ、終わる時刻に消える（最初の場面は初めから見え、最後の場面は消えない） */
-.p-omukae3 .omukae3-op-s1{z-index:1;animation:omukae3-op-hide 1ms steps(1,start) 1540ms forwards}
-.p-omukae3 .omukae3-op-s4{z-index:2;opacity:0;background:var(--aqua);animation:omukae3-op-show 1ms steps(1,start) 1540ms forwards}
-.p-omukae3 .omukae3-op-s5{z-index:3;opacity:0;background:var(--aqua);animation:omukae3-op-show 1ms steps(1,start) 3800ms forwards}
-/* ---------- B1 おやすみ（寄り） ---------- */
-.p-omukae3 .omukae3-op-z{inset:0;transform-origin:62% 46%;animation:omukae3-op-z1 1500ms linear forwards}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-sky{transform:translate(-50%,-50%) scale(1.25)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-fw{inset:0;animation:omukae3-op-bob 1500ms var(--io) forwards}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-face{right:-4%;top:6%;width:calc(var(--sh) * 1.32);transform:rotate(3deg);-webkit-mask:linear-gradient(180deg,#000 70%,transparent 97%),linear-gradient(90deg,#000 78%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 70%,transparent 97%),linear-gradient(90deg,#000 78%,transparent 98%);mask-composite:intersect;filter:brightness(.9) saturate(.82) contrast(1.04)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-blue{inset:0;background:linear-gradient(200deg,rgba(60,70,190,.22),rgba(20,16,80,.7) 70%);mix-blend-mode:multiply;z-index:3}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-rim{z-index:4;right:-12%;top:-45%;width:calc(var(--sh) * 1.5);height:calc(var(--sh) * 1.5);border-radius:50%;background:radial-gradient(circle,rgba(255,241,196,.42),rgba(160,170,255,.14) 42%,transparent 66%);mix-blend-mode:screen}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-bar{z-index:5;background:#07061c;filter:blur(calc(var(--sh) * .012));opacity:.92}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-bv{left:31%;top:-5%;bottom:-5%;width:calc(var(--sh) * .045)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-bh{left:-5%;right:-5%;top:86%;height:calc(var(--sh) * .05)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-ty{z-index:6;left:7%;top:7%;writing-mode:vertical-rl;font-size:calc(var(--sh) * .2);line-height:1;letter-spacing:.02em;color:var(--moon);text-shadow:0 0 calc(var(--sh) * .04) rgba(255,241,196,.5)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-ty span{opacity:0;animation:omukae3-op-fi 500ms linear var(--ct) forwards}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-moon{z-index:6;left:21%;top:9%;width:calc(var(--sh) * .12);height:calc(var(--sh) * .12);border-radius:50%;box-shadow:inset calc(var(--sh) * -.03) calc(var(--sh) * .012) 0 0 var(--moon);transform:rotate(-20deg)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-con{z-index:2;left:36%;top:4%;width:calc(var(--sh) * .9);clip-path:inset(0 100% 0 0);animation:omukae3-op-draw 700ms linear 300ms forwards}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-vig{background:radial-gradient(ellipse at 62% 46%,transparent 40%,rgba(5,4,26,.78) 100%)}
-/* 黒いまぶた：1.3 秒に上下から閉じ（200ms）、1.5〜1.58 秒は黒、1.58〜1.88 秒に開く。黒の間（1.54 秒）に B4 へ替わる */
-.p-omukae3 .omukae3-op-lids{position:absolute;inset:0;z-index:5;pointer-events:none;animation:omukae3-op-hide 1ms steps(1,start) 1880ms forwards}
-.p-omukae3 .omukae3-op-lids i{position:absolute;left:0;right:0;height:51%;background:#04030f;scale:1 0}
-.p-omukae3 .omukae3-op-lt{top:0;transform-origin:50% 0;animation:omukae3-op-lid 200ms var(--out) 1300ms forwards,omukae3-op-lidr 300ms var(--io) 1580ms forwards}
-.p-omukae3 .omukae3-op-lb{bottom:0;transform-origin:50% 100%;animation:omukae3-op-lid 200ms var(--out) 1300ms forwards,omukae3-op-lidr 300ms var(--io) 1580ms forwards}
-/* ---------- B4 おはよう！（山場） ---------- */
-.p-omukae3 .omukae3-op-s4 .omukae3-op-sky{transform:translate(-50%,-50%) scale(1.1)}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-ray{left:calc(78% - 150vmax);top:calc(8% - 150vmax);width:300vmax;height:300vmax;background:repeating-conic-gradient(from 4deg,rgba(255,255,255,.3) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);animation:omukae3-op-rot 2100ms linear 1580ms forwards}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-sun{left:78%;top:8%;width:calc(var(--sh) * 1.3);height:calc(var(--sh) * 1.3);margin:calc(var(--sh) * -.65) 0 0 calc(var(--sh) * -.65);border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,246,190,.95) 16%,rgba(255,226,120,.4) 36%,transparent 62%)}
-.p-omukae3 .omukae3-op-cl{background:#fff;border-radius:50%;filter:blur(calc(var(--sh) * .02))}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-ty{z-index:3;left:5%;top:6%;font-size:calc(var(--sh) * .26);line-height:1.02;color:#fff;letter-spacing:-.03em;transform:rotate(-6deg);text-shadow:calc(var(--sh) * .012) calc(var(--sh) * .012) 0 var(--berry),calc(var(--sh) * .026) calc(var(--sh) * .026) 0 #1b6f8f;white-space:nowrap}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-rw{position:static;display:block}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-rw + .omukae3-op-rw{margin-left:-.04em;color:#fff3a8}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-rw span{display:inline-block;opacity:0;scale:.6;animation:omukae3-op-pc 500ms var(--out) var(--ct) forwards}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-jump{--jr:7deg;z-index:4;right:-1%;top:3%;width:calc(var(--sh) * .98);translate:-14% 22%;filter:drop-shadow(calc(var(--sh) * -.012) calc(var(--sh) * .02) 0 rgba(255,255,255,.95)) drop-shadow(0 calc(var(--sh) * .04) calc(var(--sh) * .05) rgba(20,90,130,.35));animation:omukae3-op-jp 850ms var(--out) 1620ms forwards,omukae3-op-jz 2100ms linear 1620ms forwards}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-sub{z-index:7;left:7.5%;bottom:5%;font-size:calc(var(--sh) * .046);background:var(--berry);color:#fff;padding:.25em .9em;border-radius:99px;transform:rotate(-6deg);letter-spacing:.12em;white-space:nowrap;opacity:0;animation:omukae3-op-pp 450ms var(--out) 2300ms forwards}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-fgc{z-index:6;opacity:.92}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-big{z-index:2;left:-1%;right:0;bottom:-7%;font-size:calc(var(--sh) * .3);white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.75);letter-spacing:.02em;animation:omukae3-op-flow 2100ms linear 1580ms forwards}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-vig{background:radial-gradient(ellipse at 60% 40%,transparent 55%,rgba(10,100,150,.38) 100%)}
-/* ---------- B5 台所へ（着地） ---------- */
-.p-omukae3 .omukae3-op-s5{--cx:67%;--cy:50%;--pr:calc(var(--sh) * .52)}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-sky{transform:translate(-50%,-50%) scale(1.1)}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-ray{left:calc(var(--cx) - 150vmax);top:calc(var(--cy) - 150vmax);width:300vmax;height:300vmax;background:repeating-conic-gradient(from 4deg,rgba(255,255,255,.34) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 46%);mask:radial-gradient(circle,#000 0,transparent 46%)}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-port{inset:0;clip-path:circle(0 at var(--cx) var(--cy));background:#fbeedd;animation:omukae3-op-pin 450ms var(--out) 3800ms forwards,omukae3-op-pout 500ms var(--io) 4300ms forwards}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-kit{left:var(--cx);top:50%;width:max(140vw,calc(var(--sh) * 1.42));transform:translate(-50%,-50%)}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-glow{inset:0;background:radial-gradient(circle at 67% 40%,rgba(255,255,255,.7),transparent 40%);mix-blend-mode:screen}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-ring{left:var(--cx);top:var(--cy);width:calc(var(--pr) * 2);height:calc(var(--pr) * 2);margin:calc(var(--pr) * -1) 0 0 calc(var(--pr) * -1);border-radius:50%;box-shadow:0 0 0 calc(var(--sh) * .014) #fff,0 0 0 calc(var(--sh) * .022) var(--berry),0 0 calc(var(--sh) * .12) calc(var(--sh) * .03) rgba(255,255,255,.8);z-index:3;scale:0;animation:omukae3-op-rin 450ms var(--out) 3800ms forwards,omukae3-op-rout 500ms var(--io) 4300ms forwards}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-kote{z-index:4;left:var(--cx);bottom:-3%;width:calc(var(--sh) * 1.16);transform:translateX(-46%);filter:drop-shadow(0 calc(var(--sh) * .03) calc(var(--sh) * .04) rgba(60,40,30,.3));opacity:0;translate:0 12%;animation:omukae3-op-ki 450ms var(--out) 3880ms forwards,omukae3-op-kfly 450ms var(--io) 4300ms forwards}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-big{z-index:1;left:2.5%;top:16%;font-size:calc(var(--sh) * .2);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.8);letter-spacing:.02em}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-logo{z-index:5;left:5%;top:30%;width:calc(var(--sh) * .72);rotate:-4deg;filter:drop-shadow(0 calc(var(--sh) * .02) calc(var(--sh) * .03) rgba(20,90,130,.35));opacity:0;scale:1.15;animation:omukae3-op-lg 450ms var(--out) 3900ms forwards,omukae3-op-lfly 450ms var(--io) 4300ms forwards}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-cp{z-index:5;left:6%;top:71%;font-size:calc(var(--sh) * .036);line-height:1.7;color:#fff;letter-spacing:.14em;text-shadow:0 2px 0 #1b8fae;white-space:nowrap;opacity:0;animation:omukae3-op-fi 300ms linear 4050ms forwards}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-cp b{display:inline-block;font-weight:400;background:#fff;color:var(--berry);padding:0 .6em;border-radius:99px;text-shadow:none}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-vig{background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(10,100,150,.34) 100%)}
-@keyframes omukae3-op-fade{from{opacity:1}to{opacity:0}}
-@keyframes omukae3-op-show{from{opacity:0}to{opacity:1}}
-@keyframes omukae3-op-hide{from{opacity:1}to{opacity:0}}
-@keyframes omukae3-op-fi{from{opacity:0}to{opacity:1}}
-@keyframes omukae3-op-z1{from{scale:1}to{scale:1.08}}
-@keyframes omukae3-op-bob{0%,100%{translate:0 -.6%}50%{translate:0 .6%}}
-@keyframes omukae3-op-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes omukae3-op-lid{from{scale:1 0}to{scale:1 1}}
-@keyframes omukae3-op-lidr{from{scale:1 1}to{scale:1 0}}
-@keyframes omukae3-op-jz{from{scale:1}to{scale:1.07}}
-@keyframes omukae3-op-rot{from{rotate:0deg}to{rotate:6deg}}
-@keyframes omukae3-op-pc{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
-@keyframes omukae3-op-jp{from{translate:-14% 22%;rotate:0deg}to{translate:0 0;rotate:var(--jr)}}
-@keyframes omukae3-op-pp{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
-@keyframes omukae3-op-flow{from{translate:0 0}to{translate:-12% 0}}
-@keyframes omukae3-op-pin{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(var(--pr) at var(--cx) var(--cy))}}
-@keyframes omukae3-op-pout{from{clip-path:circle(var(--pr) at var(--cx) var(--cy))}to{clip-path:circle(calc(var(--pr) * 3.4) at var(--cx) var(--cy))}}
-@keyframes omukae3-op-rin{from{scale:0}to{scale:1}}
-@keyframes omukae3-op-rout{from{scale:1}to{scale:3.4}}
-@keyframes omukae3-op-ki{from{opacity:0;translate:0 12%}to{opacity:1;translate:0 0}}
-@keyframes omukae3-op-kfly{from{translate:0 0;scale:1}to{translate:var(--kdx,0px) var(--kdy,0px);scale:var(--ks,1)}}
-@keyframes omukae3-op-lfly{from{translate:0 0;scale:1;rotate:-4deg}to{translate:var(--ldx,0px) var(--ldy,0px);scale:var(--ls,1);rotate:var(--lr,0deg)}}
-@keyframes omukae3-op-lg{from{opacity:0;scale:1.15}to{opacity:1;scale:1}}
+/* ===== わんこカフェのオープニング「灯がともって、いらっしゃいませ！」（op-f7b.mjs） ===== */
+
+.p-omukae3 .omukae3-op {--berry:#de3355;--cream:#fff4df;--cocoa:#24100f;--butter:#ffd166;--amber:#ffb057;--cx:14%;--cy:86%;font-family:"Kiwi Maru",serif;color:var(--cream)}
+.p-omukae3 .omukae3-op .omukae3-op-cl{position:absolute;inset:0;overflow:hidden;background:var(--cocoa);animation:omukae3-op-hole 800ms cubic-bezier(.3,.15,.7,.85) 5500ms both}
+.p-omukae3 .omukae3-op .omukae3-op-sc{position:absolute;inset:0;overflow:hidden}
+.p-omukae3 .omukae3-op .omukae3-op-im{position:absolute;display:block;max-width:none;height:auto}
+.p-omukae3 .omukae3-op .omukae3-op-lab{position:absolute;font-family:"Fredericka the Great",serif;letter-spacing:.14em;font-size:calc(var(--sh)*.024);color:var(--cream)}
+.p-omukae3 .omukae3-op .omukae3-op-jp{font-family:"Kiwi Maru",serif}
+.p-omukae3 .omukae3-op .omukae3-op-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(20,4,6,.62) 100%)}
+.p-omukae3 .omukae3-op .omukae3-op-grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes omukae3-op-fade{from{opacity:0}to{opacity:1}}
+@keyframes omukae3-op-fade8{from{opacity:0}to{opacity:.8}}
+@keyframes omukae3-op-out{from{opacity:1}to{opacity:0}}
+@keyframes omukae3-op-hole{from{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),calc(50% + 0.00vmax) calc(33% + 0.00vmax),0 0)}to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(50% + 90.00vmax) calc(33% + 0.00vmax),calc(50% + 89.23vmax) calc(33% + 11.75vmax),calc(50% + 86.93vmax) calc(33% + 23.29vmax),calc(50% + 83.15vmax) calc(33% + 34.44vmax),calc(50% + 77.94vmax) calc(33% + 45.00vmax),calc(50% + 71.40vmax) calc(33% + 54.79vmax),calc(50% + 63.64vmax) calc(33% + 63.64vmax),calc(50% + 54.79vmax) calc(33% + 71.40vmax),calc(50% + 45.00vmax) calc(33% + 77.94vmax),calc(50% + 34.44vmax) calc(33% + 83.15vmax),calc(50% + 23.29vmax) calc(33% + 86.93vmax),calc(50% + 11.75vmax) calc(33% + 89.23vmax),calc(50% + 0.00vmax) calc(33% + 90.00vmax),calc(50% + -11.75vmax) calc(33% + 89.23vmax),calc(50% + -23.29vmax) calc(33% + 86.93vmax),calc(50% + -34.44vmax) calc(33% + 83.15vmax),calc(50% + -45.00vmax) calc(33% + 77.94vmax),calc(50% + -54.79vmax) calc(33% + 71.40vmax),calc(50% + -63.64vmax) calc(33% + 63.64vmax),calc(50% + -71.40vmax) calc(33% + 54.79vmax),calc(50% + -77.94vmax) calc(33% + 45.00vmax),calc(50% + -83.15vmax) calc(33% + 34.44vmax),calc(50% + -86.93vmax) calc(33% + 23.29vmax),calc(50% + -89.23vmax) calc(33% + 11.75vmax),calc(50% + -90.00vmax) calc(33% + 0.00vmax),calc(50% + -89.23vmax) calc(33% + -11.75vmax),calc(50% + -86.93vmax) calc(33% + -23.29vmax),calc(50% + -83.15vmax) calc(33% + -34.44vmax),calc(50% + -77.94vmax) calc(33% + -45.00vmax),calc(50% + -71.40vmax) calc(33% + -54.79vmax),calc(50% + -63.64vmax) calc(33% + -63.64vmax),calc(50% + -54.79vmax) calc(33% + -71.40vmax),calc(50% + -45.00vmax) calc(33% + -77.94vmax),calc(50% + -34.44vmax) calc(33% + -83.15vmax),calc(50% + -23.29vmax) calc(33% + -86.93vmax),calc(50% + -11.75vmax) calc(33% + -89.23vmax),calc(50% + -0.00vmax) calc(33% + -90.00vmax),calc(50% + 11.75vmax) calc(33% + -89.23vmax),calc(50% + 23.29vmax) calc(33% + -86.93vmax),calc(50% + 34.44vmax) calc(33% + -83.15vmax),calc(50% + 45.00vmax) calc(33% + -77.94vmax),calc(50% + 54.79vmax) calc(33% + -71.40vmax),calc(50% + 63.64vmax) calc(33% + -63.64vmax),calc(50% + 71.40vmax) calc(33% + -54.79vmax),calc(50% + 77.94vmax) calc(33% + -45.00vmax),calc(50% + 83.15vmax) calc(33% + -34.44vmax),calc(50% + 86.93vmax) calc(33% + -23.29vmax),calc(50% + 89.23vmax) calc(33% + -11.75vmax),calc(50% + 90.00vmax) calc(33% + -0.00vmax),0 0)}}
+@keyframes omukae3-op-holen{from{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),calc(50% + 0.00vmax) calc(40% + 0.00vmax),0 0)}to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(50% + 90.00vmax) calc(40% + 0.00vmax),calc(50% + 89.23vmax) calc(40% + 11.75vmax),calc(50% + 86.93vmax) calc(40% + 23.29vmax),calc(50% + 83.15vmax) calc(40% + 34.44vmax),calc(50% + 77.94vmax) calc(40% + 45.00vmax),calc(50% + 71.40vmax) calc(40% + 54.79vmax),calc(50% + 63.64vmax) calc(40% + 63.64vmax),calc(50% + 54.79vmax) calc(40% + 71.40vmax),calc(50% + 45.00vmax) calc(40% + 77.94vmax),calc(50% + 34.44vmax) calc(40% + 83.15vmax),calc(50% + 23.29vmax) calc(40% + 86.93vmax),calc(50% + 11.75vmax) calc(40% + 89.23vmax),calc(50% + 0.00vmax) calc(40% + 90.00vmax),calc(50% + -11.75vmax) calc(40% + 89.23vmax),calc(50% + -23.29vmax) calc(40% + 86.93vmax),calc(50% + -34.44vmax) calc(40% + 83.15vmax),calc(50% + -45.00vmax) calc(40% + 77.94vmax),calc(50% + -54.79vmax) calc(40% + 71.40vmax),calc(50% + -63.64vmax) calc(40% + 63.64vmax),calc(50% + -71.40vmax) calc(40% + 54.79vmax),calc(50% + -77.94vmax) calc(40% + 45.00vmax),calc(50% + -83.15vmax) calc(40% + 34.44vmax),calc(50% + -86.93vmax) calc(40% + 23.29vmax),calc(50% + -89.23vmax) calc(40% + 11.75vmax),calc(50% + -90.00vmax) calc(40% + 0.00vmax),calc(50% + -89.23vmax) calc(40% + -11.75vmax),calc(50% + -86.93vmax) calc(40% + -23.29vmax),calc(50% + -83.15vmax) calc(40% + -34.44vmax),calc(50% + -77.94vmax) calc(40% + -45.00vmax),calc(50% + -71.40vmax) calc(40% + -54.79vmax),calc(50% + -63.64vmax) calc(40% + -63.64vmax),calc(50% + -54.79vmax) calc(40% + -71.40vmax),calc(50% + -45.00vmax) calc(40% + -77.94vmax),calc(50% + -34.44vmax) calc(40% + -83.15vmax),calc(50% + -23.29vmax) calc(40% + -86.93vmax),calc(50% + -11.75vmax) calc(40% + -89.23vmax),calc(50% + -0.00vmax) calc(40% + -90.00vmax),calc(50% + 11.75vmax) calc(40% + -89.23vmax),calc(50% + 23.29vmax) calc(40% + -86.93vmax),calc(50% + 34.44vmax) calc(40% + -83.15vmax),calc(50% + 45.00vmax) calc(40% + -77.94vmax),calc(50% + 54.79vmax) calc(40% + -71.40vmax),calc(50% + 63.64vmax) calc(40% + -63.64vmax),calc(50% + 71.40vmax) calc(40% + -54.79vmax),calc(50% + 77.94vmax) calc(40% + -45.00vmax),calc(50% + 83.15vmax) calc(40% + -34.44vmax),calc(50% + 86.93vmax) calc(40% + -23.29vmax),calc(50% + 89.23vmax) calc(40% + -11.75vmax),calc(50% + 90.00vmax) calc(40% + -0.00vmax),0 0)}}
+
+/* ---------- A1 看板：灯のともる前の店 ---------- */
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-bgw{position:absolute;inset:0;animation:omukae3-op-z1 2400ms linear both}
+@keyframes omukae3-op-z1{from{scale:1.08}to{scale:1.04}}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-bg{left:50%;top:50%;width:max(100vw,calc(var(--sh)*1.78));transform:translate(-50%,-50%);filter:saturate(.8) brightness(.55)}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,30,.55),rgba(36,16,15,.2) 50%,rgba(36,16,15,.75));mix-blend-mode:multiply}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-lamp{position:absolute;width:calc(var(--sh)*.9);height:calc(var(--sh)*.9);border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.75),rgba(255,160,80,.18) 38%,transparent 66%);mix-blend-mode:screen}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-l1{left:58%;top:-38%;animation:omukae3-op-fade 650ms linear 650ms both}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-l2{left:80%;top:-40%;animation:omukae3-op-fade8 650ms linear 900ms both}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-big{position:absolute;left:0;right:0;top:27%;text-align:center;font-family:"Fredericka the Great",serif;font-size:calc(var(--sh)*.3);line-height:.86;color:var(--cream);letter-spacing:.01em;text-shadow:0 0 calc(var(--sh)*.05) rgba(255,176,87,.45)}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-big span{display:block;animation:omukae3-op-wipe 1100ms var(--io) 0ms both}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-big .omukae3-op-b2{color:transparent;-webkit-text-stroke:2px var(--cream);opacity:.9;animation-delay:300ms}
+@keyframes omukae3-op-wipe{from{clip-path:inset(-20% 100% -20% -10%)}to{clip-path:inset(-20% -10% -20% -10%)}}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-sub{position:absolute;left:0;right:0;top:83%;text-align:center;font-size:calc(var(--sh)*.034);letter-spacing:.6em;color:var(--butter);animation:omukae3-op-fade 600ms linear 900ms both}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-rule{position:absolute;left:28%;right:28%;top:80.5%;height:2px;background:linear-gradient(90deg,transparent,var(--butter) 20%,var(--butter) 80%,transparent);animation:omukae3-op-rule 700ms var(--io) 750ms both}
+@keyframes omukae3-op-rule{from{scale:0 1}to{scale:1 1}}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-fg1{left:-9%;bottom:-30%;width:calc(var(--sh)*.62);filter:blur(calc(var(--sh)*.014)) brightness(.5)}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-fg2{right:-9%;bottom:-27%;width:calc(var(--sh)*.56);filter:blur(calc(var(--sh)*.018)) brightness(.45);transform:rotate(14deg)}
+.p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-dc{position:absolute;inset:0;background:var(--cocoa);animation:omukae3-op-dc 500ms var(--io) 2400ms both}
+@keyframes omukae3-op-dc{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(150% at var(--cx) var(--cy))}}
+
+/* ---------- A4 いらっしゃいませ！（山場）と退場 ---------- */
+.p-omukae3 .omukae3-op .omukae3-op-s4{animation:omukae3-op-open4 800ms cubic-bezier(.2,.55,.3,1) 2700ms both}
+@keyframes omukae3-op-open4{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(150% at var(--cx) var(--cy))}}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bgw4{position:absolute;inset:0;animation:omukae3-op-z4 2800ms linear 2700ms both}
+@keyframes omukae3-op-z4{from{scale:1.12}to{scale:1}}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bg4{left:50%;top:50%;width:max(112vw,calc(var(--sh)*2));transform:translate(-50%,-50%);filter:saturate(1.15) brightness(.92)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-warm{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,140,90,.28),rgba(222,51,85,.35));mix-blend-mode:soft-light}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-halo{position:absolute;left:50%;top:34%;width:calc(var(--sh)*1.5);height:calc(var(--sh)*1.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,170,.95),rgba(255,176,87,.5) 30%,rgba(255,150,80,0) 64%);mix-blend-mode:screen}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-shaft{position:absolute;left:-20%;top:-40%;width:90%;height:200%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,236,190,.34) 30%,rgba(255,236,190,.1) 55%,transparent 70%);mix-blend-mode:screen;animation:omukae3-op-shaft 1300ms linear 3400ms both}
+@keyframes omukae3-op-shaft{from{opacity:0;translate:-30% 0}30%{opacity:1}to{opacity:0;translate:70% 0}}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-kw{--kw:1.8;position:absolute;z-index:3;left:50%;bottom:-7%;width:calc(var(--sh)*var(--kw));margin-left:calc(var(--sh)*var(--kw)*-.5);aspect-ratio:3780/2126;transform-origin:50% 100%;animation:omukae3-op-push 2600ms linear 2900ms both,omukae3-op-out 250ms linear 5500ms forwards}
+@keyframes omukae3-op-push{from{scale:1}to{scale:1.04}}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-kh{z-index:5}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ke,.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ks{position:absolute;inset:0;transform-origin:50% 100%}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ke{animation:omukae3-op-ke 1200ms var(--out) 2900ms both}
+@keyframes omukae3-op-ke{from{scale:.9;translate:0 6%}to{scale:1;translate:0 0}}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-im.omukae3-op-ko,.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-im.omukae3-op-hl,.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-im.omukae3-op-hr{left:0;top:0;width:100%;height:100%}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ko{filter:drop-shadow(0 0 calc(var(--sh)*.03) rgba(255,190,120,.55))}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-hl{clip-path:inset(52% 57% 0 20%)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-hr{clip-path:inset(50% 5% 0 66%)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-g4{position:absolute;inset:0;z-index:7;animation:omukae3-op-out 300ms linear 5500ms forwards}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-g4b{position:absolute;inset:0;z-index:6;animation:omukae3-op-out 300ms linear 5500ms forwards}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ty{position:absolute;white-space:nowrap;font-family:"Dela Gothic One",sans-serif;writing-mode:vertical-rl;line-height:1;color:var(--cream);transform:rotate(-5deg);text-shadow:calc(var(--sh)*.012) calc(var(--sh)*.012) 0 var(--berry),calc(var(--sh)*.024) calc(var(--sh)*.024) 0 var(--cocoa)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ty span{display:inline-block;animation:omukae3-op-ch 650ms var(--out) var(--ct) both}
+@keyframes omukae3-op-ch{from{opacity:0;translate:0 -60%}to{opacity:1;translate:0 0}}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ty1{top:3%;right:8%;font-size:calc(var(--sh)*.088);letter-spacing:-.02em}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ty1 .omukae3-op-y{font-weight:inherit;color:var(--butter)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,160,.85),rgba(255,190,110,.35) 60%,transparent 72%);mix-blend-mode:screen;filter:blur(calc(var(--sh)*.008))}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-b1{left:8%;top:16%;width:calc(var(--sh)*.11);height:calc(var(--sh)*.11)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-b2{left:17%;top:58%;width:calc(var(--sh)*.06);height:calc(var(--sh)*.06)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-b3{right:14%;top:48%;width:calc(var(--sh)*.15);height:calc(var(--sh)*.15);opacity:.7}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-b4{right:26%;top:9%;width:calc(var(--sh)*.05);height:calc(var(--sh)*.05)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-lab2{position:absolute;left:3%;bottom:5%;letter-spacing:.5em;font-size:calc(var(--sh)*.026);color:var(--butter)}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-side{position:absolute;z-index:2;top:22%;font-family:"Fredericka the Great",serif;font-size:calc(var(--sh)*.15);writing-mode:vertical-rl;color:transparent;-webkit-text-stroke:1.5px rgba(255,244,223,.6);line-height:1;animation:omukae3-op-fade 700ms linear 3300ms both,omukae3-op-out 300ms linear 5500ms forwards}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-sl{left:2.5%}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-sr{right:2.5%}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-cp{position:absolute;z-index:7;left:-2%;right:-2%;bottom:5%;height:calc(var(--sh)*.085);display:flex;align-items:center;justify-content:center;background:var(--berry);font-family:"Dela Gothic One",sans-serif;font-size:min(calc(var(--sh)*.046),6.6vw);color:var(--cream);transform:rotate(-2deg);box-shadow:0 calc(var(--sh)*.012) calc(var(--sh)*.03) rgba(40,8,14,.4);animation:omukae3-op-cp 700ms var(--out) 4000ms both,omukae3-op-out 300ms linear 5500ms forwards}
+@keyframes omukae3-op-cp{from{translate:0 260%}to{translate:0 0}}
+/* 奥と手前の層：ゆっくり漂う（移動は小さく、ぼかしと大きさで奥行き）。出るのは 0.6 秒かけて、動きは円が開く手前まで */
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-back,.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-front{position:absolute;inset:0;pointer-events:none}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-back{z-index:2}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-front{z-index:6}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-dr{animation:omukae3-op-fade 800ms linear var(--d) both,omukae3-op-dr calc(5500ms - var(--d)) linear var(--d) both}
+@keyframes omukae3-op-dr{from{translate:0 0}to{translate:var(--dx) var(--dy)}}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-back .omukae3-op-im{filter:blur(calc(var(--sh)*.005)) drop-shadow(0 calc(var(--sh)*.02) calc(var(--sh)*.03) rgba(60,15,20,.35))}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-cake4{left:1%;bottom:4%;width:calc(var(--sh)*.3);rotate:-10deg;--d:3000ms;--dx:1.4vh;--dy:-1.6vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-tea4{right:1%;bottom:5%;width:calc(var(--sh)*.26);rotate:12deg;--d:3100ms;--dx:-1.2vh;--dy:-1.4vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-cof4{left:14%;top:46%;width:calc(var(--sh)*.16);rotate:-14deg;--d:3200ms;--dx:1vh;--dy:1.2vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bowl4{left:25%;bottom:3%;width:calc(var(--sh)*.12);rotate:8deg;--d:3300ms;--dx:1.2vh;--dy:-1vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bone4{right:17%;top:40%;width:calc(var(--sh)*.08);rotate:-25deg;--d:3400ms;--dx:-1vh;--dy:1.4vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-sd4{right:3%;top:44%;width:calc(var(--sh)*.14);rotate:6deg;--d:3500ms;--dx:-.8vh;--dy:-1.2vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bub{position:absolute;width:calc(var(--sh)*.15);height:calc(var(--sh)*.15);border-radius:50%;overflow:hidden;background:var(--berry);box-shadow:0 0 0 calc(var(--sh)*.006) var(--cream);--dx:1vh;--dy:-1vh}
+/* ワイプの中は顔を真ん中に：--fx・--fy は表情の絵（900×592）の中の顔の中心（目と口のあいだ）。絵の幅は顔が丸の半分強になり、絵の下端が丸の中に入らない大きさ */
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bub .omukae3-op-bf{--bw:calc(var(--sh)*.32);left:calc(50% - var(--fx)*var(--bw));top:calc(50% - var(--fy)*var(--bw)*.6578);width:var(--bw);filter:none}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-q1.omukae3-op-bub{left:20%;top:9%;--d:3050ms;--fx:.51;--fy:.6}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-q2.omukae3-op-bub{right:22%;top:12%;--d:3150ms;--dx:-1vh;--fx:.56;--fy:.64}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-fgc{left:-9%;bottom:-30%;width:calc(var(--sh)*.62);filter:blur(calc(var(--sh)*.014));--d:2900ms;--dx:1vh;--dy:-1.2vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-fgk{right:-9%;bottom:-27%;width:calc(var(--sh)*.56);filter:blur(calc(var(--sh)*.018));rotate:14deg;--d:2900ms;--dx:-1vh;--dy:-1vh}
+.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-fb{right:-8%;top:-20%;width:calc(var(--sh)*.4);filter:blur(calc(var(--sh)*.022));rotate:-24deg;--d:3050ms;--dx:-1vh;--dy:1vh}
+
+/* ---------- 390（縦長）：組み替え ---------- */
 @media (max-width:699px),(max-aspect-ratio:3/4){
-.p-omukae3 .omukae3-op-lab{font-size:calc(var(--sh) * .014)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-face{width:calc(var(--sh) * .86);right:-58%;top:29%;transform:rotate(-6deg)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-ty{font-size:calc(var(--sh) * .085);left:7%;top:6%}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-moon{left:62%;top:9%;width:calc(var(--sh) * .09);height:calc(var(--sh) * .09)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-bv{left:84%}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-bh{top:92%}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-con{left:30%;top:20%;width:calc(var(--sh) * .34)}
-.p-omukae3 .omukae3-op-s1 .omukae3-op-vig{background:radial-gradient(ellipse at 60% 62%,transparent 36%,rgba(5,4,26,.8) 100%)}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-ty{font-size:calc(var(--sh) * .165);left:5%;top:4%}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-rw + .omukae3-op-rw{margin-left:.1em}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-jump{--jr:5deg;width:calc(var(--sh) * .66);right:-14%;top:38%}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-sub{font-size:calc(var(--sh) * .022);left:5%;bottom:5%}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-big{font-size:calc(var(--sh) * .12);bottom:-2%}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-ray{left:calc(84% - 150vmax);top:calc(30% - 150vmax)}
-.p-omukae3 .omukae3-op-s4 .omukae3-op-sun{left:84%;top:30%}
-.p-omukae3 .omukae3-op-s5{--cx:50%;--cy:46%;--pr:min(46vw,calc(var(--sh) * .3));--kw:max(148vw,calc(var(--sh) * .68))}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-glow{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.7),transparent 40%)}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-kote{width:var(--kw);bottom:auto;top:calc(var(--cy) - var(--kw) * .286);transform:translateX(-39.5%);-webkit-mask:linear-gradient(180deg,#000 82%,transparent);mask:linear-gradient(180deg,#000 82%,transparent)}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-big{font-size:calc(var(--sh) * .12);top:18%}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-logo{left:10%;top:calc(var(--cy) + var(--pr) + 1vh);width:80vw}
-.p-omukae3 .omukae3-op-s5 .omukae3-op-cp{left:6%;top:auto;bottom:78px;font-size:calc(var(--sh) * .021);text-shadow:0 0 6px #1b8fae,0 2px 0 #1b8fae}
+ .p-omukae3 .omukae3-op {--cx:45%;--cy:88%}
+ .p-omukae3 .omukae3-op .omukae3-op-cl{animation-name:omukae3-op-holen}
+ .p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-big{font-size:min(calc(var(--sh)*.15),24vw);top:30%;white-space:nowrap}
+ .p-omukae3 .omukae3-op .omukae3-op-s1 .omukae3-op-rule{left:12%;right:12%}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-kw{--kw:1.45;bottom:-3%}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ty{writing-mode:horizontal-tb;transform:rotate(-6deg)}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-ty1{font-size:10.4vw;top:9%;left:3%;right:auto;letter-spacing:-.04em;text-shadow:.05em .05em 0 var(--berry),.1em .1em 0 var(--cocoa)}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-halo{top:46%}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-lab2{left:0;right:0;text-align:center;bottom:4%}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-side{display:none}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-cake4{width:calc(var(--sh)*.2);left:2%;bottom:6%}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-tea4{width:calc(var(--sh)*.2);right:2%;bottom:7%}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-cof4,.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bowl4,.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bone4,.p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-sd4{display:none}
+ .p-omukae3 .omukae3-op .omukae3-op-s4 .omukae3-op-bub{display:none}
+ .p-omukae3 .omukae3-op .omukae3-op-lab{font-size:calc(var(--sh)*.016)}
 }
 
 /* ===== 店先：層を分けた 1 枚の絵（画面の高さいっぱい）。奥＝壁・日よけ・ガーランド／中＝こてつ／手前＝カウンターとその上の物／いちばん手前＝ぼけた明かり ===== */
@@ -2134,30 +2138,23 @@ a.oc-a:hover .oc-t{color:#b8334b}
 .p-omukae3 footer::before{content:"KOTETSU";content:"KOTETSU" / "";position:absolute;z-index:-1;left:0;right:0;bottom:calc(28px - .3em);text-align:center;font:400 min(14.4vw,260px)/1 'Mochiy Pop One',sans-serif;letter-spacing:.03em;white-space:nowrap;color:rgba(255,246,234,.1);pointer-events:none}
 </style></head>
 <body class="e e2 f f2 f3 f4 f5 f10 p-omukae3" data-fx='{"burst":6,"kinds":["fx-paw","fx-bone"],"life":760,"trail":true,"ground":true,"step":84}'>
-<div id="intro" aria-hidden="true"><div class="omukae3-op omukae3-op-wait omukae3-op-r">
-<div class="omukae3-op-sc omukae3-op-s1"><div class="omukae3-op-z"><img class="omukae3-op-full omukae3-op-sky" src="../img/bg-stars-1600.webp" srcset="../img/bg-stars-800.webp 800w, ../img/bg-stars-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
- <svg class="omukae3-op-con" viewBox="0 0 300 120" focusable="false"><polyline points="8,90 70,40 150,62 214,18 290,44" fill="none" stroke="rgba(255,241,196,.5)" stroke-width=".7"/><g fill="#fff1c4"><circle cx="8" cy="90" r="2"/><circle cx="70" cy="40" r="2.6"/><circle cx="150" cy="62" r="1.8"/><circle cx="214" cy="18" r="3"/><circle cx="290" cy="44" r="2"/></g></svg>
- <div class="omukae3-op-fw"><img class="omukae3-op-face" src="../img/omukae3-op-sleep-1100.webp" srcset="../img/omukae3-op-sleep-640.webp 640w, ../img/omukae3-op-sleep-1100.webp 1100w" sizes="(max-width:699px) 90vh, (max-aspect-ratio:3/4) 90vh, calc(100vh * 1.32)" width="1100" height="719" alt="" loading="lazy" decoding="async"></div><i class="omukae3-op-blue"></i><i class="omukae3-op-rim"></i>
- <i class="omukae3-op-bar omukae3-op-bv"></i><i class="omukae3-op-bar omukae3-op-bh"></i><i class="omukae3-op-moon"></i>
- <p class="omukae3-op-ty omukae3-op-min"><span style="--ct:150ms">お</span><span style="--ct:380ms">や</span><span style="--ct:610ms">す</span><span style="--ct:840ms">み</span></p>
- <i class="omukae3-op-vig"></i><i class="omukae3-op-grain"></i><i class="omukae3-op-lab omukae3-op-min">KOTETSU</i></div></div>
-<div class="omukae3-op-lids"><i class="omukae3-op-lt"></i><i class="omukae3-op-lb"></i></div>
-<div class="omukae3-op-sc omukae3-op-s4"><img class="omukae3-op-full omukae3-op-sky" src="../img/omukae3-op-am-1600.webp" srcset="../img/omukae3-op-am-960.webp 960w, ../img/omukae3-op-am-1600.webp 1600w" sizes="(max-width:699px) 140vh, (max-aspect-ratio:3/4) 140vh, max(100vw, calc(100vh * 1.78))" width="1600" height="900" alt="" loading="lazy" decoding="async"><i class="omukae3-op-sun"></i><i class="omukae3-op-ray"></i>
- <i class="omukae3-op-cl" style="left:-6%;top:58%;width:52vh;height:15vh"></i><i class="omukae3-op-cl" style="left:22%;top:66%;width:40vh;height:12vh;opacity:.8"></i>
- <p class="omukae3-op-big omukae3-op-pop">KOTETSU KOTETSU</p>
- <p class="omukae3-op-ty omukae3-op-pop"><span class="omukae3-op-rw"><span style="--ct:1700ms">お</span><span style="--ct:1830ms">は</span></span><span class="omukae3-op-rw"><span style="--ct:1960ms">よ</span><span style="--ct:2090ms">う</span></span></p>
- <img class="omukae3-op-jump" src="../img/omukae3-op-jump-900.webp" srcset="../img/omukae3-op-jump-560.webp 560w, ../img/omukae3-op-jump-900.webp 900w" sizes="(max-width:699px) 66vh, (max-aspect-ratio:3/4) 66vh, calc(100vh * .98)" width="900" height="1682" alt="" loading="lazy" decoding="async">
- <p class="omukae3-op-sub omukae3-op-pop">おはようから おやすみまで</p>
- <i class="omukae3-op-cl omukae3-op-fgc" style="right:-12%;bottom:-12%;width:70vh;height:30vh"></i><i class="omukae3-op-cl omukae3-op-fgc" style="left:-14%;bottom:-16%;width:60vh;height:28vh"></i>
- <i class="omukae3-op-vig"></i><i class="omukae3-op-grain"></i></div>
-<div class="omukae3-op-sc omukae3-op-s5"><img class="omukae3-op-full omukae3-op-sky" src="../img/omukae3-op-am-1600.webp" srcset="../img/omukae3-op-am-960.webp 960w, ../img/omukae3-op-am-1600.webp 1600w" sizes="(max-width:699px) 140vh, (max-aspect-ratio:3/4) 140vh, max(100vw, calc(100vh * 1.78))" width="1600" height="900" alt="" loading="lazy" decoding="async"><i class="omukae3-op-ray"></i><p class="omukae3-op-big omukae3-op-pop">KOTETSU</p>
- <div class="omukae3-op-port"><img class="omukae3-op-kit" src="../img/omukae3-kitchen-1280.webp" srcset="../img/omukae3-kitchen-960.webp 960w, ../img/omukae3-kitchen-1280.webp 1280w" sizes="(max-width:699px) max(100vw, calc(100vh * 1.42)), (max-aspect-ratio:3/4) max(100vw, calc(100vh * 1.42)), max(140vw, calc(100vh * 1.42))" width="1280" height="905" alt="" loading="lazy" decoding="async"><i class="omukae3-op-glow"></i></div><i class="omukae3-op-ring"></i>
- <img class="omukae3-op-kote" src="../img/omukae3-kote-860.webp" srcset="../img/omukae3-kote-520.webp 520w, ../img/omukae3-kote-860.webp 860w, ../img/omukae3-kote-1200.webp 1200w" sizes="(max-width:699px) min(110vw, 80vh), (max-aspect-ratio:3/4) min(110vw, 80vh), calc(100vh * 1.16)" width="1200" height="1010" alt="" loading="lazy" decoding="async">
- <img class="omukae3-op-logo" src="../img/logo-840.webp" srcset="../img/logo-420.webp 420w, ../img/logo-840.webp 840w" sizes="(max-width:699px) 52vw, (max-aspect-ratio:3/4) 52vw, calc(100vh * .72)" width="840" height="353" alt="" loading="lazy" decoding="async">
- <p class="omukae3-op-cp omukae3-op-pop">おはようから おやすみまで<br><b>寄り添う子犬系VTuber</b></p>
- <i class="omukae3-op-vig"></i><i class="omukae3-op-grain"></i></div>
-
-</div></div>
+<div id="intro" aria-hidden="true"><div class="omukae3-op omukae3-op-wait"><div class="omukae3-op-cl">
+<div class="omukae3-op-sc omukae3-op-s1"><div class="omukae3-op-bgw"><img class="omukae3-op-im omukae3-op-bg" src="../img/f7b-op-cafe-1440.webp" srcset="../img/f7b-op-cafe-800.webp 800w, ../img/f7b-op-cafe-1440.webp 1440w" sizes="(max-width:699px) 430vw, (max-aspect-ratio:3/4) 430vw, 115vw" width="1440" height="810" alt="" loading="lazy" decoding="async"></div><i class="omukae3-op-tint"></i><i class="omukae3-op-lamp omukae3-op-l1"></i><i class="omukae3-op-lamp omukae3-op-l2"></i>
+ <div class="omukae3-op-big"><span>WANKO</span><span class="omukae3-op-b2">CAFE</span></div><i class="omukae3-op-rule"></i><div class="omukae3-op-sub omukae3-op-jp">わんこカフェ</div>
+ <img class="omukae3-op-im omukae3-op-fg1" src="../img/o-coffee-320.webp" srcset="../img/o-coffee-160.webp 160w, ../img/o-coffee-320.webp 320w" sizes="60vh" width="320" height="283" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-fg2" src="../img/o-cake-240.webp" srcset="../img/o-cake-120.webp 120w, ../img/o-cake-240.webp 240w" sizes="60vh" width="240" height="231" alt="" loading="lazy" decoding="async">
+ <div class="omukae3-op-lab" style="left:3%;top:5%">MENU</div><div class="omukae3-op-lab" style="right:3%;top:5%">PICK UP</div><i class="omukae3-op-dc"></i></div>
+<div class="omukae3-op-sc omukae3-op-s4"><div class="omukae3-op-bgw4"><img class="omukae3-op-im omukae3-op-bg4" src="../img/f7b-op-cafe-1440.webp" srcset="../img/f7b-op-cafe-800.webp 800w, ../img/f7b-op-cafe-1440.webp 1440w" sizes="(max-width:699px) 430vw, (max-aspect-ratio:3/4) 430vw, 115vw" width="1440" height="810" alt="" loading="lazy" decoding="async"></div><i class="omukae3-op-warm"></i><i class="omukae3-op-halo"></i><i class="omukae3-op-shaft"></i>
+ <div class="omukae3-op-side omukae3-op-sl">WANKO</div><div class="omukae3-op-side omukae3-op-sr">CAFE</div>
+ <div class="omukae3-op-back"><img class="omukae3-op-im omukae3-op-dr omukae3-op-cake4" src="../img/f7b-op-cake-453.webp" srcset="../img/f7b-op-cake-320.webp 320w, ../img/f7b-op-cake-453.webp 453w" sizes="(max-width:699px) 45vh, (max-aspect-ratio:3/4) 45vh, 70vh" width="453" height="436" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-dr omukae3-op-tea4" src="../img/f7b-op-tea-640.webp" srcset="../img/f7b-op-tea-320.webp 320w, ../img/f7b-op-tea-640.webp 640w" sizes="(max-width:699px) 90vw, (max-aspect-ratio:3/4) 90vw, 60vh" width="640" height="655" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-dr omukae3-op-cof4" src="../img/f7b-op-coffee-640.webp" srcset="../img/f7b-op-coffee-320.webp 320w, ../img/f7b-op-coffee-640.webp 640w" sizes="(max-width:699px) 90vw, (max-aspect-ratio:3/4) 90vw, 60vh" width="640" height="566" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-dr omukae3-op-bowl4" src="../img/o-bowl-240.webp" srcset="../img/o-bowl-120.webp 120w, ../img/o-bowl-240.webp 240w" sizes="30vh" width="240" height="208" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-dr omukae3-op-bone4" src="../img/o-bone-160.webp" srcset="../img/o-bone-80.webp 80w, ../img/o-bone-160.webp 160w" sizes="20vh" width="160" height="170" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-dr omukae3-op-sd4" src="../img/s-welcome-320.webp" srcset="../img/s-welcome-160.webp 160w, ../img/s-welcome-320.webp 320w" sizes="40vh" width="320" height="298" alt="" loading="lazy" decoding="async">
+ <div class="omukae3-op-bub omukae3-op-q1 omukae3-op-dr"><img class="omukae3-op-im omukae3-op-bf" src="../img/f7b-op-kira-900.webp" srcset="../img/f7b-op-kira-520.webp 520w, ../img/f7b-op-kira-900.webp 900w" sizes="(max-width:699px) 30vh, (max-aspect-ratio:3/4) 30vh, 30vh" width="900" height="592" alt="" loading="lazy" decoding="async"></div><div class="omukae3-op-bub omukae3-op-q2 omukae3-op-dr"><img class="omukae3-op-im omukae3-op-bf" src="../img/f7b-op-wink-900.webp" srcset="../img/f7b-op-wink-520.webp 520w, ../img/f7b-op-wink-900.webp 900w" sizes="(max-width:699px) 30vh, (max-aspect-ratio:3/4) 30vh, 30vh" width="900" height="592" alt="" loading="lazy" decoding="async"></div></div>
+ <div class="omukae3-op-kw"><div class="omukae3-op-ke"><div class="omukae3-op-ks"><img class="omukae3-op-im omukae3-op-ko" src="../img/f7b-op-open-1500.webp" srcset="../img/f7b-op-open-900.webp 900w, ../img/f7b-op-open-1500.webp 1500w" sizes="(max-width:699px) 130vh, (max-aspect-ratio:3/4) 130vh, 150vh" width="1500" height="844" alt="" loading="lazy" decoding="async"></div></div></div>
+ <div class="omukae3-op-g4"><div class="omukae3-op-ty omukae3-op-ty1"><span style="--ct:3200ms">い</span><span style="--ct:3300ms">ら</span><span style="--ct:3400ms">っ</span><span style="--ct:3500ms">し</span><span style="--ct:3600ms">ゃ</span><span style="--ct:3700ms">い</span><b class="omukae3-op-y"><span style="--ct:3900ms">ま</span><span style="--ct:4000ms">せ</span><span style="--ct:4100ms">！</span></b></div></div>
+ <div class="omukae3-op-kw omukae3-op-kh"><div class="omukae3-op-ke"><div class="omukae3-op-ks"><img class="omukae3-op-im omukae3-op-hl" src="../img/f7b-op-open-1500.webp" srcset="../img/f7b-op-open-900.webp 900w, ../img/f7b-op-open-1500.webp 1500w" sizes="(max-width:699px) 130vh, (max-aspect-ratio:3/4) 130vh, 150vh" width="1500" height="844" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-hr" src="../img/f7b-op-open-1500.webp" srcset="../img/f7b-op-open-900.webp 900w, ../img/f7b-op-open-1500.webp 1500w" sizes="(max-width:699px) 130vh, (max-aspect-ratio:3/4) 130vh, 150vh" width="1500" height="844" alt="" loading="lazy" decoding="async"></div></div></div>
+ <div class="omukae3-op-front"><img class="omukae3-op-im omukae3-op-dr omukae3-op-fgc" src="../img/o-coffee-320.webp" srcset="../img/o-coffee-160.webp 160w, ../img/o-coffee-320.webp 320w" sizes="60vh" width="320" height="283" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-dr omukae3-op-fgk" src="../img/o-cake-240.webp" srcset="../img/o-cake-120.webp 120w, ../img/o-cake-240.webp 240w" sizes="60vh" width="240" height="231" alt="" loading="lazy" decoding="async"><img class="omukae3-op-im omukae3-op-dr omukae3-op-fb" src="../img/o-bones-160.webp" srcset="../img/o-bones-80.webp 80w, ../img/o-bones-160.webp 160w" sizes="40vh" width="160" height="136" alt="" loading="lazy" decoding="async"></div>
+ <div class="omukae3-op-g4b"><i class="omukae3-op-bk omukae3-op-b1"></i><i class="omukae3-op-bk omukae3-op-b2"></i><i class="omukae3-op-bk omukae3-op-b3"></i><i class="omukae3-op-bk omukae3-op-b4"></i>
+ <div class="omukae3-op-lab2 omukae3-op-jp">わんこカフェ</div></div>
+ <div class="omukae3-op-cp">元気でちょっぴり甘えん坊！</div></div>
+<i class="omukae3-op-vig"></i><i class="omukae3-op-grain"></i></div></div></div>
 <button id="intro-skip" type="button" >スキップ</button>
 <svg class="assets" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <!-- チョーク：線と文字の縁を少し欠かす（displacement 1.2）＋かすれ -->
@@ -3347,22 +3344,13 @@ b.addEventListener('click',function(){if(!list)list=[img.currentSrc||img.src].co
 t.onload=function(){if(my!==seq)return;k=n;img.removeAttribute('srcset');img.src=u;if(!calm.matches){img.classList.remove('x5-pop');void img.offsetWidth;img.classList.add('x5-pop')}};t.onerror=function(){};t.src=u})});
 })();</script>
 <script>(()=>{const root=document.documentElement,op=document.querySelector('.omukae3-op');if(!op||!root.classList.contains('intro-on'))return;
-const cl=["https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E3%81%8A%E3%82%84%E3%81%99%E3%81%BFKOTETSU"].map(u=>new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=u;l.onload=l.onerror=r;document.head.append(l)}));
+const cl=["https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=%E5%85%83%E6%B0%97%E3%81%A7%E3%81%A1%E3%82%87%E3%81%A3%E3%81%B4%E3%82%8A%E7%94%98%E3%81%88%E3%82%93%E5%9D%8A%EF%BC%81%E3%81%84%E3%82%89%E3%81%97%E3%82%83%E3%81%BE%E3%81%9B"].map(u=>new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=u;l.onload=l.onerror=r;document.head.append(l)}));
 // 閉じた帯や円（clip-path）の中の絵は、lazy のままだと見えるまで読まれない。OP を流すときだけ loading を外して、すぐ読ませる（?intro=0 では読まない）
 // 待つのは最初の場面（.omukae3-op-s1）の絵だけ。あとの場面の絵は、出るまでの 1 秒あまりで届く（全部を待つと、上限の 1.2 秒まで止まった絵が続く）
 const ims=[...op.querySelectorAll('img')].map(i=>{i.removeAttribute('loading');return i.closest('.omukae3-op-s1')&&i.decode?i.decode().catch(()=>0):0});
-const fl=Promise.all(cl).then(()=>document.fonts&&document.fonts.load?Promise.all([["800 1em \"Shippori Mincho B1\"","おやすみKOTETSU"],["400 1em \"Mochiy Pop One\"","おはようからおやすみまで寄り添う子犬系VTuberKOTETSU"]].map(([f,t])=>document.fonts.load(f,t).catch(()=>0))):0);
+const fl=Promise.all(cl).then(()=>document.fonts&&document.fonts.load?Promise.all([["1em \"Dela Gothic One\"","元気でちょっぴり甘えん坊！いらしゃませ"],["1em \"Fredericka the Great\"","WANKO CAFE MENU PICK UP"],["500 1em \"Kiwi Maru\"","わんこカフェ"]].map(([f,t])=>document.fonts.load(f,t).catch(()=>0))):0);
 const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>op.classList.remove('omukae3-op-wait')));
 Promise.race([Promise.all([...ims,fl]),new Promise(r=>setTimeout(r,1200))]).then(go)})();
-// 最後の飛び込み先：店先のこてつ・ロゴの位置と大きさを測り、B5 の同じ絵がそこへ動く量（中心の移動と拡大率）を --kdx など（px）で渡す。測るのは OP の中の絵の配置（offset*＝動きを含まない）と店先の見た目の矩形
-(()=>{const op=document.querySelector('.omukae3-op');if(!op||!document.documentElement.classList.contains('intro-on'))return;
-const put=(cls,tgt,k)=>{const e=op.querySelector('.omukae3-op-'+cls),t=document.querySelector(tgt);if(!e||!t)return;const r=t.getBoundingClientRect();if(!r.width)return;const W=e.offsetWidth,s=t.offsetWidth/W,tr=getComputedStyle(e).transform,tx=tr==='none'?0:new DOMMatrix(tr).m41;
-op.style.setProperty('--'+k+'dx',(r.x+r.width/2-(e.offsetLeft+W/2+s*tx))+'px');op.style.setProperty('--'+k+'dy',(r.y+r.height/2-(e.offsetTop+e.offsetHeight/2))+'px');op.style.setProperty('--'+k+'s',s);
-// 店先のロゴは親ごと傾いている（幅 900 以上の .h1wrap は rotate:-3deg）。傾きの和を --lr で渡す。拡大率も傾いた外接矩形ではなく、元の幅（offsetWidth）で取る
-let a=0;for(let n=t;n&&n!==document.body;n=n.parentElement){const v=parseFloat(getComputedStyle(n).rotate);if(v)a+=v}op.style.setProperty('--'+k+'r',a+'deg')};
-const fit=()=>{put('kote','.omukae3-who img','k');put('logo','h1 img','l')};fit();addEventListener('load',fit);addEventListener('resize',fit);
-// load が飛ぶ途中より遅れても行き先が跳ばないよう、飛び始め（translate:0 の時点）でも測り直す
-op.addEventListener('animationstart',e=>{if(e.animationName==='omukae3-op-kfly')fit()})})();
 (()=>{var kv=document.querySelector('.omukae3-kv');if(!kv)return;
 var b=kv.querySelector('.omukae3-stop'),calm=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)'),root=document.documentElement,ready=document.readyState==='complete',first=!root.classList.contains('intro-on'),off=false,vis=true,raf=0;
 function rest(){kv.style.removeProperty('--mx');kv.style.removeProperty('--my')}

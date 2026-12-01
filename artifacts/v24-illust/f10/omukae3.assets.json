@@ -78,5 +78,5 @@
    "q": 80
   }
  },
- "_note_op": "omukae3-op-*＝オープニング「おやすみ → おはよう」（op-omukae3.mjs）の絵。omukae3-op-sleep＝寝顔の寄り、omukae3-op-jump＝「おはよう」の山場のこてつ、omukae3-op-am＝朝の空（晴天）。夜空は全案共通の bg-stars（背景(星空.png）を使う。5 場面版で使っていた dawn・room・表情 3 枚（noho・odoroki・niko）は、2 拍に組み直したときに外した（指定と絵は artifacts/_bak/op-5scene-20261130/ に退避）"
+ "_note_op": "いまは使っていない（2026-12-01 にお出迎え3 のオープニングを F7b と同じ op-f7b.mjs に替えた。前の OP は _bak/op-omukae3-20261201/）。omukae3-op-*＝前のオープニング「おやすみ → おはよう」の絵。omukae3-op-sleep＝寝顔の寄り、omukae3-op-jump＝「おはよう」の山場のこてつ、omukae3-op-am＝朝の空（晴天）。夜空は全案共通の bg-stars（背景(星空.png）を使う。5 場面版で使っていた dawn・room・表情 3 枚（noho・odoroki・niko）は、2 拍に組み直したときに外した（指定と絵は artifacts/_bak/op-5scene-20261130/ に退避）"
 }
