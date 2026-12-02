@@ -20,13 +20,13 @@ const V23 = [
   {id: 'case-b', no: 'B', ja: '作品アーカイブ　ショーケース'},
   {id: 'order-c', no: 'C', ja: '作品アーカイブ　オーダー票'},
 ].filter(d => has(`artifacts/v23/${d.id}/index.html`));
-// v24 sources live in artifacts/v24-illust/<id>/ and are published as site/v24/<id>/ (see tools/build-site.mjs).
+// v24 sources live in artifacts/v24-illust/<id>/ and are published as site/v24-illust/<id>/ (see tools/build-site.mjs).
 const V24 = [
   {id: 'f7b-wanko', no: 'A', ja: 'イラスト入れA'},
   {id: 'f10-omukae3', no: 'B', ja: 'イラスト入れB'},
 ];
 for (const d of V24) if (!has(`artifacts/v24-illust/${d.id}/index.html`)) throw new Error(`missing artifacts/v24-illust/${d.id}/index.html`);
-const vdir = (ver, local) => ver === 'v24' && local ? 'v24-illust' : ver;
+const vdir = (ver) => ver === 'v24' ? 'v24-illust' : ver;
 const V21 = [
   {id: 'romantic', no: '01', ja: 'サテンとレースの手紙'}, {id: 'y2k', no: '02', ja: 'プリクラとデコ'},
   {id: 'doghouse', no: '03', ja: 'こてつの犬小屋'}, {id: 'gameroom', no: '04', ja: '犬小屋ゲーム部屋'},
@@ -95,7 +95,7 @@ const prepareShots = async b => {
   }
 };
 const card = (d, ver, base, pagesHref) => {
-  const dir = `${base}${vdir(ver, base)}/${d.id}/`;
+  const dir = `${base}${vdir(ver)}/${d.id}/`;
   // v22 card: this pattern's real TOP (left) and its works block (right), each tagged with the pattern letter so the pair reads as one proposal.
   const show = ver === 'v22' || ver === 'v23' || ver === 'v24' ? showcaseShot(d.id) : '';
   const right = ver === 'v23' || ver === 'v24' ? 'アーカイブ' : '作品欄';
