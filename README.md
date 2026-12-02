@@ -49,7 +49,7 @@ npm run deploy                                           # 一覧（v22＋v21）
 ### MiqEdit で編集する（v24 の 2 案のイラスト）
 - A・B の「作品アーカイブ › イラスト」は、タグ（すべて・一枚絵・SDイラスト…）で絞り込める。MiqEdit で、カードのタグの選び直し・カードの複製と削除・絵の差し替え・題の書き換え・タグのボタンの複製（新しいタグ）ができる（宣言は `artifacts/v24-illust/illust-tags.mjs`）
 - MiqEdit は、公開中のページと**同じ中身のファイル**を repo から探して直し、絵の置き場は URL のパスから決める。公開の URL（`/v24-illust/…`）と repo のパス（`artifacts/v24-illust/…`）をそろえてあるのはこのため。ずらすと、差し替えた絵が別のフォルダーに入る
-- MiqEdit は `artifacts/v24-illust/<案>/index.html` を直接直す。`build.mjs` で作り直す前に `git pull` すること。作り直しでは、前の出力に MiqEdit の宣言があれば、イラストの段をそのまま引き継ぐ（`--reset-illust` で 10 件から作り直す。編集は消える）。イラスト以外の所を MiqEdit で直した分は、作り直すと消える
+- MiqEdit は `artifacts/v24-illust/<案>/index.html` を直接直す。`build.mjs` で作り直す前に `git pull` すること。作り直しでは、前の出力に MiqEdit の宣言があれば、イラストの段をそのまま引き継ぐ（`--reset-illust` で build.mjs の一覧から作り直す。編集は消える）。イラスト以外の所を MiqEdit で直した分は、作り直すと消える
 - A と B は別のページなので、片方で直したタグやカードは、もう片方には入らない
 
 公開は **Cloudflare Pages の Git 連携**が、main への push でビルドして自動で行います。

@@ -59,13 +59,25 @@ const works = [ // 題はすべて仮題（ファイル名から分かること�
   { key: 'g-cafe', sub: 'single', title: 'カフェ（仮題）' },
   { key: 'g-autumn', sub: 'single', title: '秋服（仮題）' },
   { key: 'g-park', sub: 'single', title: '一枚絵（仮題）' },
+  { key: 'g-hoodie', sub: 'single', title: 'パーカー（仮題）' },
+  { key: 'g-ferris', sub: 'single', title: '観覧車（仮題）' },
+  { key: 'g-dusk', sub: 'single', title: '夕暮れ（仮題）' },
+  { key: 'g-fluffy', sub: 'single', title: 'ふわもこ（仮題）' },
+  { key: 'g-sofa', sub: 'single', title: 'ソファ（仮題）' },
   { key: 'g-sd-stand', sub: 'sd', title: 'SDこてつ（仮題）' },
   { key: 'g-coaster', sub: 'sd', title: 'コースター（仮題）' },
   { key: 'g-sd-cake', sub: 'sd', title: 'SDこてつ ケーキ（仮題）' },
+  { key: 'g-sd-coffee', sub: 'sd', title: 'SDこてつ コーヒー（仮題）' },
+  { key: 'g-sd-book', sub: 'sd', title: 'SDこてつ 読書（仮題）' },
+  { key: 'g-sd-tea', sub: 'sd', title: 'SDこてつ 紅茶（仮題）' },
+  { key: 'g-sd-rest', sub: 'sd', title: 'SDこてつ ひと休み（仮題）' },
+  { key: 'g-sd-choco', sub: 'sd', title: 'SDこてつ 板チョコ（仮題）' },
   { key: 'g-xmas', sub: 'season', title: 'クリスマス（仮題）' },
   { key: 'g-newyear', sub: 'season', title: '新年 着物（仮題）' },
   { key: 'g-valentine', sub: 'season', title: 'バレンタイン（仮題）' },
   { key: 'g-easter', sub: 'season', title: 'イースター（仮題）' },
+  { key: 'g-yukata', sub: 'season', title: '浴衣（仮題）' },
+  { key: 'g-5th', sub: 'season', title: '5周年（仮題）' },
 ];
 const subs = [
   { key: 'single', label: '一枚絵' },
@@ -547,7 +559,7 @@ for (const f of fs.readdirSync(path.join(here, 'f10')).filter((n) => /^[a-z][a-z
 }
 // 採用 2 案：イラストをタグで絞り込み、MiqEdit で編集できるようにする（illust-tags.mjs）。前の出力に MiqEdit の宣言があれば、イラストの段はそれを引き継ぐ
 //   （MiqEdit は出力の index.html を直接直す。作り直す前に git pull して、その編集を手元に入れておく）
-//   --reset-illust：引き継がずに build.mjs の 10 件から作り直す（MiqEdit でのイラストの編集は消える）
+//   --reset-illust：引き継がずに build.mjs の works の一覧から作り直す（MiqEdit でのイラストの編集は消える）
 const resetIllust = process.argv.includes('--reset-illust');
 for (const id of ['f7b-wanko', 'f10-omukae3']) if (out[id]) {
   const f = out[id], prev = path.join(here, id, 'index.html');

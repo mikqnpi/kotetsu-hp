@@ -5,6 +5,7 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import fs from 'node:fs';
 const dir = process.argv[2] || 'f5-wanko';
 const url = pathToFileURL(path.resolve('artifacts/v24-illust', dir, 'index.html')).href + '?intro=0';
 const out = path.resolve('artifacts/v24-illust/renders/_s');
@@ -39,7 +40,10 @@ for (const [W, H] of [[1440, 900], [768, 1024], [390, 844]]) {
   await p.evaluate(() => { location.hash = '#illust'; }); await p.waitForTimeout(700);
   await p.evaluate(() => scrollTo(0, document.querySelector('#illust').getBoundingClientRect().top + scrollY - 70)); await p.waitForTimeout(600);
   await shot('illust');
-  say(await p.evaluate(() => !document.querySelector('#illust .acr') && document.querySelectorAll('#illust .gw-it').length === 10), 'イラスト：カード 10 枚、制作者名の行なし');
+  // カードの数は build.mjs の works の件数。MiqEdit で編集する採用 2 案（宣言 data-miq-fields がある）は、編集で増減するので 1 枚以上だけを見る
+  const nWorks = (fs.readFileSync(path.resolve('artifacts/v24-illust/build.mjs'), 'utf8').match(/^  \{ key: 'g-[\w-]+', sub: /gm) || []).length;
+  const ill = await p.evaluate(() => ({ acr: !!document.querySelector('#illust .acr'), n: document.querySelectorAll('#illust .gw-it').length, miq: !!document.querySelector('script[data-miq-fields]') }));
+  say(!ill.acr && (ill.miq ? ill.n >= 1 : ill.n === nWorks), `イラスト：カード ${ill.n} 枚（${ill.miq ? 'MiqEdit の案は 1 枚以上' : `build.mjs の ${nWorks} 件`}）、制作者名の行なし`);
   // 4) 0 件
   await p.evaluate(() => { location.hash = '#music'; }); await p.waitForTimeout(300);
   await p.fill('#oc-q', 'zzzz'); await p.waitForTimeout(900);
