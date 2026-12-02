@@ -101,7 +101,8 @@ ${OP.css}
 /* 手前：カウンター（天板＋面）。面に、行き先の黒板を 1 枚はめる（脇役） */
 .p-omukae3 .omukae3-counter{position:absolute;z-index:6;left:0;right:0;bottom:0;height:var(--ch);display:flex;align-items:center;justify-content:center;column-gap:var(--sp-16);box-sizing:border-box;padding:22px max(96px,var(--gut)) 0;border-top:3px solid var(--cocoa);background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(90,58,44,.14) 118px 120px),linear-gradient(#fbe6c6,#f1d5a8)}
 .p-omukae3 .omukae3-counter::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;box-sizing:border-box;background:linear-gradient(var(--wood-a),var(--wood-b));border-bottom:3px solid var(--cocoa);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 6px 0 rgba(90,58,44,.16)}
-.p-omukae3 .omukae3-nav{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));box-sizing:border-box;min-width:0;max-width:1120px;background:var(--chalk);border:3px solid var(--cocoa);border-radius:14px;outline:7px solid var(--wood-b);outline-offset:0;box-shadow:inset 0 0 0 4px var(--chalk),inset 0 0 0 6px rgba(244,241,234,.35),0 0 0 10px var(--cocoa),4px 6px 0 10px rgba(90,58,44,.25)}
+/* 横 1 列：同じ幅のマスに中央寄せだと、短い語（動画）の左右だけ広く見える。項目どうしの間を等しくする（space-evenly） */
+.p-omukae3 .omukae3-nav{flex:1;display:flex;justify-content:space-evenly;box-sizing:border-box;min-width:0;max-width:1120px;background:var(--chalk);border:3px solid var(--cocoa);border-radius:14px;outline:7px solid var(--wood-b);outline-offset:0;box-shadow:inset 0 0 0 4px var(--chalk),inset 0 0 0 6px rgba(244,241,234,.35),0 0 0 10px var(--cocoa),4px 6px 0 10px rgba(90,58,44,.25)}
 .p-omukae3 .omukae3-row{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 12px;color:var(--chalk-white);text-decoration:none;font:400 18px/28px var(--f-chalk)}
 .p-omukae3 .omukae3-lab{white-space:nowrap;filter:url(#caf-chalk)}
 .p-omukae3 .omukae3-i{position:static;display:block;flex:none;width:26px;height:26px}
@@ -147,7 +148,7 @@ ${OP.css}
 .p-omukae3 .omukae3-side .ribbon{margin:0 auto}
 .p-omukae3 .omukae3-counter{position:static;height:auto;padding:var(--sp-16) 26px var(--sp-32);border-top:0;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(90,58,44,.12) 78px 80px),#f5dcb4}
 .p-omukae3 .omukae3-counter::before{content:none}
-.p-omukae3 .omukae3-nav{grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px}
+.p-omukae3 .omukae3-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px}
 .p-omukae3 .omukae3-row{min-height:52px}
 .p-omukae3 .omukae3-i{display:block}
 }
