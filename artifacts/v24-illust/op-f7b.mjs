@@ -80,7 +80,10 @@ $ .grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mod
 @keyframes kf-holen{from{clip-path:@HOLE0N@}to{clip-path:@HOLE1N@}}
 
 /* ---------- A1 看板：灯のともる前の店 ---------- */
-$ .s1 .bgw{position:absolute;inset:0;animation:kf-z1 ${T.disc}ms linear both}
+/* 背景の絵を包む箱（.bgw・.bgw4）は overflow:hidden で画面の大きさに切る。絵は画面の 4 倍近い幅があり、切らないと拡大縮小の合成レイヤーが絵の幅ごと作られる。
+   スマホ（dpr 3）では 1 枚 50〜70MB の見込みで、GPU が抱えきれず一瞬抜けて後ろのページが透ける、の有力な原因として減らす（利用者の報告 2026-12-02。PC の Chrome では再現せず、原因は未確定）。
+   箱は 1 倍以上に拡大するので、見た目は同じ。円が開くまで .s4 を visibility:hidden にする案は、開く瞬間に描画が 60ms 止まったので見送り */
+$ .s1 .bgw{position:absolute;inset:0;overflow:hidden;animation:kf-z1 ${T.disc}ms linear both}
 @keyframes kf-z1{from{scale:1.08}to{scale:1.04}}
 $ .s1 .bg{left:50%;top:50%;width:max(100vw,calc(var(--sh)*1.78));transform:translate(-50%,-50%);filter:saturate(.8) brightness(.55)}
 $ .s1 .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,30,.55),rgba(36,16,15,.2) 50%,rgba(36,16,15,.75));mix-blend-mode:multiply}
@@ -102,7 +105,7 @@ $ .s1 .dc{position:absolute;inset:0;background:var(--cocoa);animation:kf-dc 500m
 /* ---------- A4 いらっしゃいませ！（山場）と退場 ---------- */
 $ .s4{animation:kf-open4 800ms cubic-bezier(.2,.55,.3,1) ${T.open4}ms both}
 @keyframes kf-open4{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(150% at var(--cx) var(--cy))}}
-$ .s4 .bgw4{position:absolute;inset:0;animation:kf-z4 ${T.hole - T.open4}ms linear ${T.open4}ms both}
+$ .s4 .bgw4{position:absolute;inset:0;overflow:hidden;animation:kf-z4 ${T.hole - T.open4}ms linear ${T.open4}ms both}
 @keyframes kf-z4{from{scale:1.12}to{scale:1}}
 $ .s4 .bg4{left:50%;top:50%;width:max(112vw,calc(var(--sh)*2));transform:translate(-50%,-50%);filter:saturate(1.15) brightness(.92)}
 $ .s4 .warm{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,140,90,.28),rgba(222,51,85,.35));mix-blend-mode:soft-light}

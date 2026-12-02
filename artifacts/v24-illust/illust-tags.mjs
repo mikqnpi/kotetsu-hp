@@ -2,9 +2,17 @@
 //   ・カードは全部 HTML に書いておき、表示だけを切り替える（sashimi-hp の works-filter.js と同じ考え）。「すべて」と、タグごとのボタン
 //   ・MiqEdit の宣言（<script type="application/json" data-miq-fields>。HP_edit_web/docs/design.md §5.5.1）で、カードのタグをボタンの中から選び直せる。
 //     ボタンを複製すれば新しいタグになる。カードを複製・削除し、絵を差し替え、題を書き換えられる
-//   ・MiqEdit が書き換えるのは、カードの data-tag と見えるタグの文字、絵（img の src・srcset・width・height）、題の文字だけ。
-//     ほかに題と絵を写していた所（大きく見る絵 data-full、data-title、読み上げの文、検索用の data-q、縦横比）は持たず、見るときにその場で読む
+//   ・絵は sashimi-hp と同じ置き方（利用者の指示 2026-12-02「画像関係のアップロードとかは sashimi の方式と全部一緒にして」。tools/works-seed.mjs）：
+//     カードは <a class="gw-b" href="../assets/works/hp-…webp" data-zoom><img src="../assets/works/hp-…-s.webp"></a>。押すとリンク先の絵を大きく見せる
+//     （sashimi の zoom.js と同じ。スクリプトが動かなくても絵は開く）。srcset は持たない（MiqEdit は、同じ絵へのリンクのある img を「小さい絵＋大きい絵」で差し替え、
+//     新しい絵は assets/works/ に hp-<16進>-s.webp と hp-<16進>.webp で入り、リンク先も一緒に書き換わる）
+//   ・MiqEdit が書き換えるのは、カードの data-tag と見えるタグの文字、絵（img の src・width・height と、リンク先 href）、題の文字だけ。
+//     ほかに題と絵を写していた所（data-title、読み上げの文、検索用の data-q、縦横比）は持たず、見るときにその場で読む
 //   ・MiqEdit で直したあとの index.html が正本になる。作り直し（build.mjs）では、前の出力に宣言があれば、そのイラストの段をそのまま引き継ぐ（keepIllust）
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const PANEL = /<div class="oc-panel" id="illust"[\s\S]*?(?=<div class="oc-panel" id="career")/;
 const DECL = /<script type="application\/json" data-miq-fields>[\s\S]*?<\/script>/;
 
@@ -18,12 +26,15 @@ function tagPanel(panel) {
   const groups = [...panel.matchAll(/<section class="oc-group" id="illust-([a-z]+)" data-group="illust-\1" data-label="([^"]+)">([\s\S]*?)<\/section>/g)];
   if (!groups.length) throw new Error('illust-tags: 小カテゴリーの段がない');
   const tags = groups.map((g) => ({ key: g[1], label: g[2] }));
+  const seed = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'tools', 'works-seed.json'), 'utf8'));
   const cards = groups.flatMap((g) => [...g[3].matchAll(/<li class="gw-it" data-item data-q="([^"]*)">([\s\S]*?)<\/li>/g)].map((m) => {
     let li = m[2];
-    // 大きく見る絵：data-full は、img がまだ同じ絵（ファイル名の頭が同じ）のときだけ使う。MiqEdit で差し替えたあとは srcset のいちばん大きい候補（lightbox）
-    if (!/<button type="button" class="gw-b" data-full="[^"]+-\d+\.\w+"/.test(li)) throw new Error('illust-tags: data-full（…-<幅>.webp）がない');
-    li = li.replace(/ data-title="[^"]+" style="aspect-ratio:[\d.]+"/, '');
-    if (/data-title|aspect-ratio/.test(li)) throw new Error('illust-tags: 写しの属性が残っている');
+    // ボタン（data-full と srcset の img）を、sashimi と同じリンク（大きい絵へ）と 1 つの img（小さい絵）にする。絵のキーは data-full のファイル名（<キー>-<幅>.webp）から読む
+    const b = /^\s*<button type="button" class="gw-b" data-full="\.\.\/img\/([\w-]+)-\d+\.webp" data-title="[^"]+" style="aspect-ratio:[\d.]+"( data-alpha)?><img [^>]*>/.exec(li);
+    if (!b || !seed[b[1]]) throw new Error('illust-tags: カードの絵が読めない（tools/works-seed.mjs を先に流す）');
+    const s = seed[b[1]];
+    li = li.replace(b[0], `\n  <a class="gw-b" href="../assets/works/${s.file}" data-zoom${b[2] || ''}><img src="../assets/works/${s.small}" width="${s.w}" height="${s.h}" alt="" loading="lazy" decoding="async">`).replace('</button>', '</a>');
+    if (/data-full|data-title|aspect-ratio|srcset|<\/?button/.test(li)) throw new Error('illust-tags: 前のカードの属性が残っている');
     // 読み上げの文は、題から見るときに作る（題を書き換えても合う）。最初の文はそのとき上書きされる
     li = li.replace(/<span class="sr">[\s\S]*?<\/span>/, '<span class="sr">大きく見る</span>');
     li = li.replace(/(<p class="gw-t">[\s\S]*?<\/p>)/, `$1<span class="gw-tag">${g[2]}</span>`); // data-label の値（エスケープ済み）をそのまま
@@ -54,7 +65,7 @@ const CSS = `
    絵は同じ大きさの正方形の枠に、切らずに収める（縦長の SD も横長の一枚絵も、カードの高さがそろう）。題が 2 行でも、タグの位置はカードの下にそろえる */
 #illust .gw{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
 #illust .gw-it{margin:0;display:flex;flex-direction:column}
-#illust .gw-b{aspect-ratio:1/1}
+#illust .gw-b{aspect-ratio:1/1;color:inherit;text-decoration:none}
 #illust .gw-b img{width:100%;height:100%;object-fit:contain}
 #illust .gw-b:not([data-alpha]){background:#f5efe8}
 #illust .gw-tag{align-self:flex-start;margin-top:auto}
@@ -88,7 +99,7 @@ if(nav)nav.setAttribute('aria-label','イラストのページ');
 const per=()=>sp.matches?12:24;
 // 先読みは、一覧が画面の近く（600px 以内）に来てから（開いた直後の読み込みを増やさない）
 let near=false;if(list&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near=true;io.disconnect();apply()}},{rootMargin:'600px'});io.observe(list)}
-const asked=new Set();function fetchAhead(cs){if(!near)return;const go=()=>cs.forEach(c=>{const i=c.querySelector('img');if(!i||i.complete&&i.naturalWidth||asked.has(i.getAttribute('src')))return;asked.add(i.getAttribute('src'));const x=new Image();x.sizes=i.sizes;x.srcset=i.getAttribute('srcset')||'';x.src=i.getAttribute('src')});
+const asked=new Set();function fetchAhead(cs){if(!near)return;const go=()=>cs.forEach(c=>{const i=c.querySelector('img');if(!i||i.complete&&i.naturalWidth||asked.has(i.getAttribute('src')))return;asked.add(i.getAttribute('src'));const x=new Image();x.src=i.getAttribute('src')});
 (window.requestIdleCallback||(f=>setTimeout(f,300)))(go,{timeout:2000})}
 function apply(){const cards=[...root.querySelectorAll('.gw-it[data-tag]')];
 if(tag!=='all'&&!root.querySelector('[data-tag-btn="'+CSS.escape(tag)+'"]'))tag='all';
@@ -111,13 +122,19 @@ if(live)live.textContent='イラスト '+page+' / '+r.pages+' ページ'});
 let lastPer=per();sp.addEventListener&&sp.addEventListener('change',()=>{const n=per();page=Math.floor((page-1)*lastPer/n)+1;lastPer=n;apply()});
 let queued=false;new MutationObserver(r=>{if(queued||!r.some(x=>!(nav&&nav.contains(x.target))&&(x.type==='attributes'||x.type==='characterData'||x.addedNodes.length||x.removedNodes.length)))return;queued=true;
 requestAnimationFrame(()=>{queued=false;apply()})}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-tag','data-tag-btn']});
+// 大きく見る（sashimi の zoom.js と同じ考え）：カードのリンク先がこのサイトの絵のファイルなら、その絵を開く。MiqEdit でリンク先が変われば、開く絵も変わる。
+//   押し方は 1 か所で受ける（MiqEdit で複製したカードにも効く）。新しいタブで開くなど、修飾キー付きの押し方はブラウザに任せる。題はカードの文字から読む
+const lb=document.querySelector('dialog.lb');
+root.addEventListener('click',e=>{const a=e.target.closest('a.gw-b');if(!a||!lb||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\\.(png|jpe?g|gif|webp|avif)$/i.test(u.pathname))return;e.preventDefault();
+const im=lb.querySelector('img'),t=((a.closest('.gw-it')||a).querySelector('.gw-t')||{}).textContent||'';im.removeAttribute('src');im.src=a.href;im.alt=t;lb.querySelector('p').textContent=t;lb.showModal()});
 apply()})();`;
 
-/** 大きく見る：絵は data-full（img がまだ同じ絵＝ファイル名の頭が同じときだけ）か、srcset のいちばん大きい候補。題はカードの文字から読む */
+/** 大きく見る：殻の、カードごとの押し方（data-full を開く）を外す。開くのは上の JS（リンク先の絵） */
 function lightbox(html) {
   const from = "b.addEventListener('click',()=>{im.removeAttribute('src');im.src=b.dataset.full;im.alt=b.dataset.title;p.textContent=b.dataset.title;d.showModal()})";
   if (html.split(from).length !== 2) throw new Error('illust-tags: 大きく見る処理が見つからない');
-  return html.replace(from, () => "b.addEventListener('click',()=>{const f=b.dataset.full||'',same=f&&(i.getAttribute('src')||'').split('/').pop().startsWith(f.split('/').pop().replace(/-\\d+\\.\\w+$/,'-'));const c=(i.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(/\\s+/)).filter(x=>x[0]).sort((a,z)=>parseInt(z[1])-parseInt(a[1]))[0];const t=((b.closest('.gw-it')||b).querySelector('.gw-t')||{}).textContent||'';im.removeAttribute('src');im.src=same?f:c?new URL(c[0],location.href).href:i.currentSrc||i.src;im.alt=t;p.textContent=t;d.showModal()})");
+  return html.replace(from, () => '');
 }
 
 /** 組み上がったページに、タグの絞り込みと MiqEdit の宣言を入れる。prev＝前の出力（宣言があれば、そのイラストの段を引き継ぐ） */
@@ -125,6 +142,8 @@ export function illustTags(html, { swap, addCSS, addJS }, prev) {
   if (DECL.test(html)) throw new Error('illust-tags: 宣言はページに 1 つ（もう入っている）');
   const kept = prev && DECL.test(prev) ? PANEL.exec(prev) : null;
   if (prev && DECL.test(prev) && !kept) throw new Error('illust-tags: 前の出力に宣言はあるのに、イラストの段が読めない（作り直すと MiqEdit の編集が消える）');
+  // 引き継ぐ段が、sashimi の形にする前（ボタンと data-full）のままだと、押しても開かない（開くのは a.gw-b だけ）
+  if (kept && /data-full|<button[^>]*class="gw-b"/.test(kept[0])) throw new Error('illust-tags: 前の出力のイラストの段が古い形（ボタン）。--reset-illust で作り直す');
   html = swap(html, PANEL, () => (kept ? kept[0] : tagPanel(PANEL.exec(html)[0])), 'illust panel（タグ）');
   // カテゴリーの一覧にある、イラストの小カテゴリーへのリンク（#illust-single など）は外す。小カテゴリーの段はもう無く、絞り込みは段の中のタグのボタンでする
   html = swap(html, /(data-go="illust">(?:<svg[^>]*>[\s\S]*?<\/svg>)?<span class="oc-cll">イラスト<\/span><\/a>)\s*<ul class="oc-subs">[\s\S]*?<\/ul>/, (m, a) => a, 'カテゴリー一覧のイラストの小カテゴリー');

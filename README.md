@@ -44,11 +44,12 @@ npm run deploy                                           # 一覧（v22＋v21）
 `node tools/build-site.mjs` は次の入力が**すべてあること**を前提にします。これらは**Git に含めます**（clean checkout でも揃う）。足りなければ失敗し、`site/index.html`・`site/pages.html` のローカル `href`/`src` が出力に無いときも失敗します（壊れたサイトを成功にしない）。25 MiB 超のファイルも失敗です。
 - `site-overview.html`・`site-pages.html`（`node tools/build-overview-v22.mjs` が生成。Git に含める。一覧に載る案や作品を更新したら、このコマンドで作り直して**同期**してから一緒にコミットする）
 - `artifacts/v21/<案>/`・`artifacts/v22/<パターン>/` の `index.html`＋`build.mjs`、`renders/{1440-full,390-full,intro}.jpg`（これらも Git に含める。案や renders を更新したら一覧 HTML と合わせて同期する）
-- v24 は採用した 2 案だけを公開する：`artifacts/v24-illust/<f7b-wanko|f10-omukae3>/` の `index.html` と `renders/{1440-full,390-full,intro}.jpg`（`node artifacts/v24-illust/render-full.mjs` で撮る）、それが参照する `artifacts/v24-illust/img/` の画像（`site/v24-illust/img/` に写す）。公開の URL は `/v24-illust/<案>/`（2026-12-02 に `/v24/` から移した。旧 URL は `site/_redirects` で転送）
+- v24 は採用した 2 案だけを公開する：`artifacts/v24-illust/<f7b-wanko|f10-omukae3>/` の `index.html` と `renders/{1440-full,390-full,intro}.jpg`（`node artifacts/v24-illust/render-full.mjs` で撮る）、それが参照する `artifacts/v24-illust/img/` と `artifacts/v24-illust/assets/works/` の画像（`site/v24-illust/` の同じ場所に写す）。公開の URL は `/v24-illust/<案>/`（2026-12-02 に `/v24/` から移した。旧 URL は `site/_redirects` で転送）
 
 ### MiqEdit で編集する（v24 の 2 案のイラスト）
 - A・B の「作品アーカイブ › イラスト」は、タグ（すべて・一枚絵・SDイラスト…）で絞り込める。MiqEdit で、カードのタグの選び直し・カードの複製と削除・絵の差し替え・題の書き換え・タグのボタンの複製（新しいタグ）ができる（宣言は `artifacts/v24-illust/illust-tags.mjs`）
 - MiqEdit は、公開中のページと**同じ中身のファイル**を repo から探して直し、絵の置き場は URL のパスから決める。公開の URL（`/v24-illust/…`）と repo のパス（`artifacts/v24-illust/…`）をそろえてあるのはこのため。ずらすと、差し替えた絵が別のフォルダーに入る
+- イラストの絵の置き方は sashimi-hp と同じ：カードは `<a href="大きい絵" data-zoom><img src="小さい絵"></a>`、絵は `artifacts/v24-illust/assets/works/`（ページからは `../assets/works/`）。押すとリンク先の絵を大きく見せる。MiqEdit で差し替えた絵も同じフォルダーに `hp-<16進>-s.webp`（表示）と `hp-<16進>.webp`（リンク先）の組で入り、リンク先も一緒に変わる。最初の 140 枚は `node artifacts/v24-illust/tools/works-seed.mjs` が `img/` の縮小版から同じ組の名前で写したもの
 - MiqEdit は `artifacts/v24-illust/<案>/index.html` を直接直す。`build.mjs` で作り直す前に `git pull` すること。作り直しでは、前の出力に MiqEdit の宣言があれば、イラストの段をそのまま引き継ぐ（`--reset-illust` で build.mjs の一覧から作り直す。編集は消える）。イラスト以外の所を MiqEdit で直した分は、作り直すと消える
 - A と B は別のページなので、片方で直したタグやカードは、もう片方には入らない
 

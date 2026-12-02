@@ -36,13 +36,15 @@ for (const ver of ['v23', 'v22', 'v21']) {
   }
 }
 // v24: only the two picks are published. Each page uses the shared artifacts/v24-illust/img/ folder through ../img/, so copy just the files it references.
+//   2026-12-02: the illustration gallery's pictures are in artifacts/v24-illust/assets/works/ (../assets/works/, as in sashimi-hp; MiqEdit uploads land there too).
+const SHARED = /\.\.\/((?:img|assets\/works)\/[^"'\s),]+)/g;
 const V24 = ['f7b-wanko', 'f10-omukae3'];
 for (const d of V24) {
   const SRC = `artifacts/v24-illust/${d}`;
   designs++;
   const html = fs.readFileSync(`${SRC}/index.html`, 'utf8');
   copy(`${SRC}/index.html`, `${out}/v24-illust/${d}/index.html`);
-  for (const m of html.matchAll(/\.\.\/img\/[^"'\s),]+/g)) copy(`artifacts/v24-illust/img/${m[0].slice(7)}`, `${out}/v24-illust/img/${m[0].slice(7)}`);
+  for (const m of html.matchAll(SHARED)) copy(`artifacts/v24-illust/${m[1]}`, `${out}/v24-illust/${m[1]}`);
   for (const f of ['1440-full.jpg', '390-full.jpg', 'intro.jpg']) copy(`${SRC}/renders/${f}`, `${out}/v24-illust/${d}/renders/${f}`);
 }
 // The old public path /v24/ (before 2026-12-02) redirects to /v24-illust/ (Cloudflare Pages _redirects).
@@ -66,11 +68,11 @@ for (const ver of ['v23', 'v22', 'v21']) {
     }
   }
 }
-// Guard: v24 pages keep every section, and every ../img/ file they reference is in the output.
+// Guard: v24 pages keep every section, and every ../img/ and ../assets/works/ file they reference is in the output.
 for (const d of V24) {
   const html = fs.readFileSync(`${out}/v24-illust/${d}/index.html`, 'utf8');
   for (const id of ['top', 'pick', 'archive', 'profile', 'contact']) if (!html.includes(`id="${id}"`)) problems.push(`${out}/v24-illust/${d}/index.html: #${id} missing`);
-  for (const m of html.matchAll(/\.\.\/img\/[^"'\s),]+/g)) if (!fs.existsSync(`${out}/v24-illust/img/${m[0].slice(7)}`)) problems.push(`${out}/v24-illust/${d}/index.html: missing ${m[0]}`);
+  for (const m of html.matchAll(SHARED)) if (!fs.existsSync(`${out}/v24-illust/${m[1]}`)) problems.push(`${out}/v24-illust/${d}/index.html: missing ${m[0]}`);
 }
 // Guard: every local href/src in the two overview pages must exist in the output (a missing render/design must not ship as "success").
 for (const page of ['index.html', 'pages.html']) {
