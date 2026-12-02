@@ -3,6 +3,7 @@
 //   2) 開く：aria-expanded、最初の項目にフォーカス、画面を覆っていない（品書きの外の点で elementFromPoint がページの要素）、背景が inert でない、スクロールできる、画面からはみ出さない
 //   3) 閉じる：Esc（札へフォーカスが戻る）／外側を押す／項目を選ぶ（その節へ動く）
 //   4) 再読み込みのたびにオープニングが出る（intro-on が 2 回とも付く）。?intro=0・#付き・reduced-motion では出ない
+//      （plan.opReduce の採用 2 案は reduced-motion でも出る。head の reduce 判定が残っているかで見分ける。閉じるのは 12 秒まで待つ）
 //   画像：renders/_s/<dir>-menu-<幅>.jpg
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
@@ -86,14 +87,15 @@ for (const [W, H] of [[1440, 900], [1280, 900], [1024, 900], [768, 1024], [390, 
   const p = await ctx.newPage();
   const on = () => p.evaluate(() => document.documentElement.classList.contains('intro-on'));
   await p.goto(url, { waitUntil: 'commit' }); await p.waitForTimeout(300); const a = await on();
-  await p.waitForTimeout(3200); const done = !(await on());
+  const done = await p.evaluate(() => new Promise((r) => { const id = setInterval(() => { if (!document.documentElement.classList.contains('intro-on')) { clearInterval(id); r(true); } }, 50); setTimeout(() => r(false), 12000); }));
   await p.reload({ waitUntil: 'commit' }); await p.waitForTimeout(300); const c = await on();
   await p.click('#intro-skip'); await p.waitForTimeout(150); const skipped = !(await on());
   await p.goto(url + '?intro=0', { waitUntil: 'commit' }); await p.waitForTimeout(300); const z = await on();
   await p.goto(url + '#pick', { waitUntil: 'commit' }); await p.waitForTimeout(300); const h = await on();
   await p.emulateMedia({ reducedMotion: 'reduce' }); await p.goto(url, { waitUntil: 'commit' }); await p.waitForTimeout(300); const r = await on();
   console.log(`== ${dir} オープニング`);
-  say(a && done && c && skipped && !z && !h && !r, `1 回目 ${a}・終わる ${done}・再読み込みでもう 1 回 ${c}・スキップ ${skipped}／?intro=0 ${z}・#pick ${h}・reduced-motion ${r}（後ろの 3 つは出ないのが正しい）`);
+  const opReduce = !(await p.content()).includes("prefers-reduced-motion: reduce)').matches))return");
+  say(a && done && c && skipped && !z && !h && r === opReduce, `1 回目 ${a}・終わる ${done}・再読み込みでもう 1 回 ${c}・スキップ ${skipped}／?intro=0 ${z}・#pick ${h}（この 2 つは出ないのが正しい）・reduced-motion ${r}（${opReduce ? '採用 2 案は出るのが正しい' : '出ないのが正しい'}）`);
   await ctx.close();
 }
 await b.close();

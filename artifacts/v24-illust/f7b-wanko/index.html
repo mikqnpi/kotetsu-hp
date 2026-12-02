@@ -4,7 +4,7 @@
 <meta name="description" content="子犬系VTuber こてつの、歌ってみた・シチュエーションボイス・配信アーカイブ・動画・イラスト・活動実績をジャンル別にまとめたアーカイブ。">
 <script>document.documentElement.classList.add('js')</script>
 <script>(function(){try{var d=document.documentElement,m=/[?&]intro=([^&#]*)/.exec(location.search),v=m?m[1]:'';
-if(v==='0'||location.hash||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+if(v==='0'||location.hash)return;
 d.classList.add('intro-on');if(v==='hold')d.classList.add('intro-hold')}catch(e){}})()</script>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -554,7 +554,7 @@ details:not([open])>:not(summary){display:none}
   .steam path{stroke-dasharray:1;animation:rise 1200ms ease-out 600ms 1 both}
   #menu-dialog{animation:book-open 450ms var(--ease) 1 both}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){:not(#intro,#intro *),:not(#intro,#intro *)::before,:not(#intro,#intro *)::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
 
 /* wide: extra props on the margins */
 @media (min-width:1240px){
@@ -1072,7 +1072,7 @@ a.oc-a:hover .oc-t{color:#b8334b}
 #intro-skip:hover{transform:translateY(-1px)}
 #intro-skip:active{transform:scale(.96)}
 #intro-skip:focus-visible{outline:3px solid #d8445b;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){#intro,#intro-skip{display:none!important}}
+
 
 /* ---- 上の帯（ヘッダーと同じ見た目）と日よけ。ヒーローの日よけと同じ座標 ---- */
 .i-strip{position:absolute;left:0;right:0;top:0;height:62px;background:#fff6ea;border-bottom:2.5px solid #5a3a2c;z-index:6}
@@ -2213,7 +2213,9 @@ html:not(.intro-on) .f5.f7b .s7b-tea{animation:f7b-set 420ms cubic-bezier(.22,1.
  .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-ty{writing-mode:horizontal-tb;transform:rotate(-6deg)}
  .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-ty1{font-size:10.4vw;top:9%;left:3%;right:auto;letter-spacing:-.04em;text-shadow:.05em .05em 0 var(--berry),.1em .1em 0 var(--cocoa)}
  .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-halo{top:46%}
- .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-lab2{left:0;right:0;text-align:center;bottom:4%}
+ /* 下の帯と小さな文字は、右下のスキップ（高さ 48px・下から max(16px, セーフエリア)）より上に出す */
+ .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-cp{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 60px)}
+ .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-lab2{left:0;right:0;text-align:center;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 68px + var(--sh)*.085)}
  .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-side{display:none}
  .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-cake4{width:calc(var(--sh)*.2);left:2%;bottom:6%}
  .f5.f7b .f7b-op .f7b-op-s4 .f7b-op-tea4{width:calc(var(--sh)*.2);right:2%;bottom:7%}

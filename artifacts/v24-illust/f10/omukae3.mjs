@@ -274,4 +274,4 @@ const commonCSS = `
 const withCommon = (h) => { const at = h.indexOf('</head>'); if (at < 0) throw new Error('omukae3: </head> が見つからない'); return h.slice(0, at) + '<style>' + commonCSS + '</style>' + h.slice(at); };
 
 // finish：組み上がった HTML に build.mjs が掛ける（看板のシンボルから SVG のカップを抜く／ガーランドの電球のにじみを強める）
-export const plan = { id: 'omukae3', name: 'お出迎え3（奥に台所）', scenes, css: css + signCupCSS('.p-omukae3 .omukae3-sign') + lightBlock + brushBlock, js: OP.js + '\n' + js /* オープニングの JS を先に（ページの JS が止まっても、オープニングの待ちは外れる） */, finish: (h) => withCommon(bulbFinish(signFinish(h))) };
+export const plan = { id: 'omukae3', name: 'お出迎え3（奥に台所）', opReduce: true, scenes, css: css + signCupCSS('.p-omukae3 .omukae3-sign') + lightBlock + brushBlock, js: OP.js + '\n' + js /* オープニングの JS を先に（ページの JS が止まっても、オープニングの待ちは外れる） */, finish: (h) => withCommon(bulbFinish(signFinish(h))) };

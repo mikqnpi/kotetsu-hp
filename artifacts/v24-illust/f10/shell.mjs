@@ -57,7 +57,7 @@ export function planBuild(f4html, H, plan) {
     if (old) throw new Error(`f10 ${id}: ${k} に F5 の場面のクラス ${old} がある（案のクラスは ${id}- で始める）`);
     return html;
   }]));
-  const html = f5Build(f4html, H, { scenes, css: plan.css, js: plan.js });
+  const html = f5Build(f4html, H, { scenes, css: plan.css, js: plan.js, opReduce: plan.opReduce });
   for (const k of ['top', 'profile', 'contact']) if (!new RegExp(`<section id="${k}" tabindex="-1">`).test(html)) throw new Error(`f10 ${id}: #${k} がない`);
   return html;
 }

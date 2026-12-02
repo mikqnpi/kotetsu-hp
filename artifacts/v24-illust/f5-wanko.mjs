@@ -493,9 +493,15 @@ export function f5Build(html, H, plan = f5Plan) {
   html = swap(html, /<section id="contact">[\s\S]*?<\/section>\s*(?=<\/main>)/, () => `<section id="contact" tabindex="-1">${out.contact}\n</section>\n`, 'contact');
   html = swap(html, /<div class="ft-in">[\s\S]*?<\/div>\s*(?=<svg class="fband bot")/, () => out.footer + '\n  ', 'footer');
 
-  // ---------------------------------------------------------- オープニングは読み込みのたびに流す（セッションで 1 回だけにしていた保存をやめる）。?intro=0・#付き・reduced-motion では出さない決まりはそのまま
+  // ---------------------------------------------------------- オープニングは読み込みのたびに流す（セッションで 1 回だけにしていた保存をやめる）。?intro=0・#付き・reduced-motion では出さない決まりはそのまま（plan.opReduce の案を除く）
   html = swap(html, /var k='kotetsu-intro-cafe',seen=false;[\s\S]*?try\{sessionStorage\.setItem\(k,'1'\)\}catch\(e\)\{\}\s*/, '', 'intro の保存');
   if (/sessionStorage/.test(html)) throw new Error('f5: sessionStorage が残っている');
+  // plan.opReduce（採用 2 案）：動きを減らす設定でもオープニングを流す（利用者の指示 2026-12-02）。スキップ・Esc・クリックで閉じられるのはそのまま
+  if (plan.opReduce) {
+    html = swap(html, /\|\|\(window\.matchMedia&&matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\)/, '', 'OP を出さない reduced-motion の判定');
+    html = swap(html, /@media \(prefers-reduced-motion:reduce\)\{#intro,#intro-skip\{display:none!important\}\}/, '', 'OP を隠す reduced-motion の規則');
+    html = swap(html, /(@media \(prefers-reduced-motion:reduce\)\{)\*,\*::before,\*::after\{/, (m, a) => `${a}:not(#intro,#intro *),:not(#intro,#intro *)::before,:not(#intro,#intro *)::after{`, '動きを全部止める規則（#intro を外す）');
+  }
 
   // ---------------------------------------------------------- アーカイブ：面の末尾の「「◯◯」をYouTubeで見る」を外す（出口は小カテゴリーごとの「YouTubeですべて見る」だけ）。数は入力から数える
   const amoreIn = (bodyOf(input).match(/<p class="oc-yt"><a class="amore"/g) || []).length;

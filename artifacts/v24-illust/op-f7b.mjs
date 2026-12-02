@@ -169,7 +169,9 @@ $ .s4 .fb{right:-8%;top:-20%;width:calc(var(--sh)*.4);filter:blur(calc(var(--sh)
  $ .s4 .ty{writing-mode:horizontal-tb;transform:rotate(-6deg)}
  $ .s4 .ty1{font-size:10.4vw;top:9%;left:3%;right:auto;letter-spacing:-.04em;text-shadow:.05em .05em 0 var(--berry),.1em .1em 0 var(--cocoa)}
  $ .s4 .halo{top:46%}
- $ .s4 .lab2{left:0;right:0;text-align:center;bottom:4%}
+ /* 下の帯と小さな文字は、右下のスキップ（高さ 48px・下から max(16px, セーフエリア)）より上に出す */
+ $ .s4 .cp{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 60px)}
+ $ .s4 .lab2{left:0;right:0;text-align:center;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 68px + var(--sh)*.085)}
  $ .s4 .side{display:none}
  $ .s4 .cake4{width:calc(var(--sh)*.2);left:2%;bottom:6%}
  $ .s4 .tea4{width:calc(var(--sh)*.2);right:2%;bottom:7%}
