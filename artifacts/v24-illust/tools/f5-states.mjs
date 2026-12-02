@@ -41,9 +41,33 @@ for (const [W, H] of [[1440, 900], [768, 1024], [390, 844]]) {
   await p.evaluate(() => scrollTo(0, document.querySelector('#illust').getBoundingClientRect().top + scrollY - 70)); await p.waitForTimeout(600);
   await shot('illust');
   // カードの数は build.mjs の works の件数。MiqEdit で編集する採用 2 案（宣言 data-miq-fields がある）は、編集で増減するので 1 枚以上だけを見る
-  const nWorks = (fs.readFileSync(path.resolve('artifacts/v24-illust/build.mjs'), 'utf8').match(/^  \{ key: 'g-[\w-]+', sub: /gm) || []).length;
+  const nWorks = (fs.readFileSync(path.resolve('artifacts/v24-illust/build.mjs'), 'utf8').match(/^  \{ key: '(?:g|gal)-[\w-]+', sub: /gm) || []).length;
   const ill = await p.evaluate(() => ({ acr: !!document.querySelector('#illust .acr'), n: document.querySelectorAll('#illust .gw-it').length, miq: !!document.querySelector('script[data-miq-fields]') }));
   say(!ill.acr && (ill.miq ? ill.n >= 1 : ill.n === nWorks), `イラスト：カード ${ill.n} 枚（${ill.miq ? 'MiqEdit の案は 1 枚以上' : `build.mjs の ${nWorks} 件`}）、制作者名の行なし`);
+  // 採用 2 案（タグとページ）：見えているカード（computed display）を数える。タグごとに「そのタグの枚数」と「1 ページの枚数（PC 24・スマホ 12）」の小さい方。
+  //   2 ページ目・検索中（絞り込みとページを効かせない）も見る。2026-12-02 に、並べ方の CSS が隠す規則に勝って、タグが効かなくなったのを見逃したので足した
+  if (ill.miq) {
+    const per = W <= 767 ? 12 : 24;
+    const vis = () => p.evaluate(() => [...document.querySelectorAll('#illust .gw-it')].filter((x) => x.getClientRects().length).length);
+    const tags = await p.evaluate(() => [...document.querySelectorAll('#illust [data-tag-btn]')].map((x) => x.dataset.tagBtn));
+    const bad0 = [];
+    for (const t of tags) {
+      await p.click(`#illust [data-tag-btn="${t}"]`); await p.waitForTimeout(150);
+      const n = await p.evaluate((t) => [...document.querySelectorAll('#illust .gw-it[data-tag]')].filter((c) => t === 'all' || c.dataset.tag === t).length, t);
+      const v = await vis(); if (v !== Math.min(n, per)) bad0.push(`${t} ${v}/${Math.min(n, per)}`);
+      if (n > per) {
+        await p.click('#illust .gw-pages [data-page-go="2"]'); await p.waitForTimeout(150);
+        const v2 = await vis(); if (v2 !== Math.min(n - per, per)) bad0.push(`${t} の 2 ページ目 ${v2}/${Math.min(n - per, per)}`);
+      }
+    }
+    await p.click('#illust [data-tag-btn="sd"]'); await p.waitForTimeout(150);
+    await p.fill('#oc-q', 'クリスマス'); await p.waitForTimeout(500);
+    const want = await p.evaluate(() => [...document.querySelectorAll('#illust .gw-it')].filter((c) => (c.dataset.q || '').includes('クリスマス')).length);
+    const vq = await vis(); if (vq !== want) bad0.push(`検索 ${vq}/${want}`);
+    await p.fill('#oc-q', ''); await p.waitForTimeout(400);
+    await p.click('#illust [data-tag-btn="all"]'); await p.waitForTimeout(150);
+    say(!bad0.length, `イラスト：タグ ${tags.length} 種・2 ページ目・検索で、見えるカードの数が合う ${bad0.join(' ／ ')}`);
+  }
   // 4) 0 件
   await p.evaluate(() => { location.hash = '#music'; }); await p.waitForTimeout(300);
   await p.fill('#oc-q', 'zzzz'); await p.waitForTimeout(900);

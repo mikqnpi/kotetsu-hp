@@ -37,6 +37,7 @@ function tagPanel(panel) {
   <ul class="gw">
 ${cards.join('\n')}
   </ul>
+  <nav class="gw-pages" hidden></nav>
   <p class="gw-none" data-tag-empty hidden>このタグのイラストは、まだありません。</p>
 </section>
 </div>
@@ -62,24 +63,53 @@ const CSS = `
 @media (max-width:767px){#illust .gw{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
 /* 隠す（タグ・ページ）。並べ方の #illust .gw-it{display:flex} より強くする（同じ強さだと、隠したカードが出たままになる。2026-12-02 に一度壊した） */
 .arc-on:not(.is-search) #illust .gw-it:is([data-tag-off],[data-page-off]){display:none}
-.is-search .gw-tags,.is-search .gw-none{display:none}
+.is-search .gw-tags,.is-search .gw-none,.is-search .gw-pages{display:none}
+/* ページの切り替え */
+.gw-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 8px}
+.gw-pages[hidden]{display:none}
+.gw-pg{min-width:44px;min-height:44px;padding:0 12px;border:2px solid var(--cocoa);border-radius:999px;background:#fff;color:var(--cocoa);font:700 16px/1 var(--f-body);cursor:pointer}
+.gw-pg[aria-current="page"]{background:var(--chip-bg);border-color:var(--chip-bg);color:var(--chip-fg)}
+.gw-pg:disabled{opacity:.35;cursor:default}
+.gw-pg-gap{align-self:center;color:var(--cocoa)}
+.gw-pg:focus-visible{outline:3px solid var(--strawberry);outline-offset:2px}
 .gw-none{margin:0;color:var(--cocoa)}`;
 
-// 絞り込み。押されたタグと違うカードに data-tag-off を付ける（検索は hidden を使うので、別のしるし。検索中は絞り込みを効かせない）
+// 絞り込みとページ分け。押されたタグと違うカードに data-tag-off、今のページの外のカードに data-page-off を付ける
+//   （検索は hidden を使うので、別のしるし。検索中は絞り込みもページ分けも効かせない。CSS の .arc-on:not(.is-search) と同じ）
+// ページの番号は、最初・最後・今のページとその前後だけ（間は …）。ページは、今のタグに合うカードから毎回数え直す（HTML にページ番号を書かない。MiqEdit でカードを足し引きしても合う）。1 ページは 24 枚（スマホは 12 枚。2・3・4 列のどれでも最後の段が埋まる）
+// 隠れたページの絵は loading="lazy" のまま読まれない。一覧が画面の近くに来たら、手が空いたときに次のページの絵を先に読む（押してから待たせない。開いた直後は読まない）
 // あわせて、題とタグから 読み上げの文・検索用の data-q を作り直す。カードとボタンの増減と、data-tag の書き換え（MiqEdit）にも追いつく
 const JS = `(()=>{const root=document.getElementById('illust');if(!root)return;
-const norm=s=>(s||'').normalize('NFKC').toLowerCase().trim();let tag='all';
-const empty=root.querySelector('[data-tag-empty]');
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().trim();let tag='all',page=1;
+const empty=root.querySelector('[data-tag-empty]'),list=root.querySelector('.gw'),sp=matchMedia('(max-width:767px)');
+const live=(root.closest('[data-arc]')||document).querySelector('[data-live]');
+let nav=root.querySelector('.gw-pages');if(!nav&&list){nav=document.createElement('nav');nav.className='gw-pages';list.after(nav)}
+if(nav)nav.setAttribute('aria-label','イラストのページ');
+const per=()=>sp.matches?12:24;
+// 先読みは、一覧が画面の近く（600px 以内）に来てから（開いた直後の読み込みを増やさない）
+let near=false;if(list&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near=true;io.disconnect();apply()}},{rootMargin:'600px'});io.observe(list)}
+const asked=new Set();function fetchAhead(cs){if(!near)return;const go=()=>cs.forEach(c=>{const i=c.querySelector('img');if(!i||i.complete&&i.naturalWidth||asked.has(i.getAttribute('src')))return;asked.add(i.getAttribute('src'));const x=new Image();x.sizes=i.sizes;x.srcset=i.getAttribute('srcset')||'';x.src=i.getAttribute('src')});
+(window.requestIdleCallback||(f=>setTimeout(f,300)))(go,{timeout:2000})}
 function apply(){const cards=[...root.querySelectorAll('.gw-it[data-tag]')];
 if(tag!=='all'&&!root.querySelector('[data-tag-btn="'+CSS.escape(tag)+'"]'))tag='all';
-let n=0;for(const c of cards){const on=tag==='all'||c.dataset.tag===tag;c.toggleAttribute('data-tag-off',!on);if(on)n++;
+const on=[];for(const c of cards){const ok=tag==='all'||c.dataset.tag===tag;c.toggleAttribute('data-tag-off',!ok);if(ok)on.push(c);
 const t=(c.querySelector('.gw-t')||{}).textContent||'',g=(c.querySelector('.gw-tag')||{}).textContent||'',sr=c.querySelector('.gw-b .sr');
 if(sr&&sr.textContent!==t+'を大きく見る')sr.textContent=t+'を大きく見る';const q=norm(t+' '+g+' イラスト イラストギャラリー');if(c.dataset.q!==q)c.dataset.q=q}
+const n=per(),pages=Math.max(1,Math.ceil(on.length/n));if(page>pages)page=pages;
+cards.forEach(c=>c.removeAttribute('data-page-off'));on.forEach((c,i)=>{if(i<(page-1)*n||i>=page*n)c.setAttribute('data-page-off','')});
 for(const b of root.querySelectorAll('[data-tag-btn]'))b.setAttribute('aria-pressed',String(b.dataset.tagBtn===tag));
-if(empty)empty.hidden=n>0}
-const live=(root.closest('[data-arc]')||document).querySelector('[data-live]');
-root.addEventListener('click',e=>{const b=e.target.closest('[data-tag-btn]');if(!b)return;tag=b.dataset.tagBtn;apply();if(live)live.textContent='イラスト・'+b.textContent.trim()+' '+root.querySelectorAll('.gw-it[data-tag]:not([data-tag-off])').length+'件'});
-let queued=false;new MutationObserver(r=>{if(queued||!r.some(x=>x.type==='attributes'||x.type==='characterData'||x.addedNodes.length||x.removedNodes.length))return;queued=true;
+if(empty)empty.hidden=on.length>0;
+if(nav){const key=pages+'/'+page;if(nav.dataset.k!==key){nav.dataset.k=key;nav.hidden=pages<2;nav.textContent='';
+const mk=(lab,p,cls,cur)=>{const b=document.createElement('button');b.type='button';b.className='gw-pg'+(cls?' '+cls:'');b.dataset.pageGo=p;b.textContent=lab;if(cur)b.setAttribute('aria-current','page');if(p<1||p>pages)b.disabled=true;return b};
+nav.append(mk('前へ',page-1,'gw-pg-step'));let last=0;for(let i=1;i<=pages;i++){if(i!==1&&i!==pages&&Math.abs(i-page)>1)continue;if(i-last>1){const e=document.createElement('span');e.className='gw-pg-gap';e.setAttribute('aria-hidden','true');e.textContent='…';nav.append(e)}const b=mk(String(i),i,'',i===page);b.setAttribute('aria-label',i+' ページ目');nav.append(b);last=i}nav.append(mk('次へ',page+1,'gw-pg-step'))}}
+fetchAhead(on.slice(page*n,(page+1)*n));return{on:on.length,pages}}
+root.addEventListener('click',e=>{const b=e.target.closest('[data-tag-btn]');if(b){tag=b.dataset.tagBtn;page=1;const r=apply();if(live)live.textContent='イラスト・'+b.textContent.trim()+' '+r.on+'件';return}
+const g=e.target.closest('[data-page-go]');if(!g||g.disabled||+g.dataset.pageGo===page)return;page=+g.dataset.pageGo;const r=apply();
+const top=root.querySelector('.gw-tags')||list;if(top)top.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const f=root.querySelector('.gw-it[data-tag]:not([data-tag-off]):not([data-page-off]) .gw-b');if(f)f.focus({preventScroll:true});
+if(live)live.textContent='イラスト '+page+' / '+r.pages+' ページ'});
+let lastPer=per();sp.addEventListener&&sp.addEventListener('change',()=>{const n=per();page=Math.floor((page-1)*lastPer/n)+1;lastPer=n;apply()});
+let queued=false;new MutationObserver(r=>{if(queued||!r.some(x=>!(nav&&nav.contains(x.target))&&(x.type==='attributes'||x.type==='characterData'||x.addedNodes.length||x.removedNodes.length)))return;queued=true;
 requestAnimationFrame(()=>{queued=false;apply()})}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-tag','data-tag-btn']});
 apply()})();`;
 
