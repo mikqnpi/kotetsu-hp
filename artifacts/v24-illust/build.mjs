@@ -16,6 +16,7 @@ import { f5Build, f5bPlan } from './f5-wanko.mjs';
 import { planBuild } from './f10/shell.mjs';
 import { f6Plan, f6bPlan, f6bFinish } from './f6-wanko.mjs';
 import { f7Plan, f7bPlan, f7Finish, f7bFinish } from './f7-wanko.mjs';
+import { illustTags } from './illust-tags.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const base = fs.readFileSync(path.join(here, '../v23/order-c/index.html'), 'utf8');
@@ -543,6 +544,14 @@ for (const f of fs.readdirSync(path.join(here, 'f10')).filter((n) => /^[a-z][a-z
   if (!plan || plan.id !== f.replace('.mjs', '')) throw new Error(`f10/${f}: export const plan = { id: '${f.replace('.mjs', '')}', … } が要る`);
   // plan.finish（あれば）：組み上がった HTML への仕上げ。共有のシンボルを、その案の出力の中だけで直すときに使う（お出迎えの看板のカップ）
   out['f10-' + plan.id] = (h) => (plan.finish || ((x) => x))(planBuild(f4(h, `e2 f f2 f3 f4 f5 f10 p-${plan.id}`, `v24 F10 ${plan.name}`), { swap, addCSS, addJS, img, dims, IMG }, plan));
+}
+// 採用 2 案：イラストをタグで絞り込み、MiqEdit で編集できるようにする（illust-tags.mjs）。前の出力に MiqEdit の宣言があれば、イラストの段はそれを引き継ぐ
+//   （MiqEdit は出力の index.html を直接直す。作り直す前に git pull して、その編集を手元に入れておく）
+//   --reset-illust：引き継がずに build.mjs の 10 件から作り直す（MiqEdit でのイラストの編集は消える）
+const resetIllust = process.argv.includes('--reset-illust');
+for (const id of ['f7b-wanko', 'f10-omukae3']) if (out[id]) {
+  const f = out[id], prev = path.join(here, id, 'index.html');
+  out[id] = (h) => illustTags(f(h), { swap, addCSS, addJS }, !resetIllust && fs.existsSync(prev) ? fs.readFileSync(prev, 'utf8') : null);
 }
 if (only) for (const d of only) if (!out[d]) throw new Error('そんな出力はない: ' + d);
 for (const [dir, f] of Object.entries(out)) {

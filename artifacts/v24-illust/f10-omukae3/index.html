@@ -2142,7 +2142,17 @@ a.oc-a:hover .oc-t{color:#b8334b}
 /* フッター：名前の欧文を大きく、下の縞に半分埋める */
 .p-omukae3 footer{isolation:isolate}
 .p-omukae3 footer::before{content:"KOTETSU";content:"KOTETSU" / "";position:absolute;z-index:-1;left:0;right:0;bottom:calc(28px - .3em);text-align:center;font:400 min(14.4vw,260px)/1 'Mochiy Pop One',sans-serif;letter-spacing:.03em;white-space:nowrap;color:rgba(255,246,234,.1);pointer-events:none}
-</style></head>
+
+.gw-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.gw-tb{cursor:pointer}
+.gw-tb[aria-pressed="true"]{background:var(--chip-bg);border-color:var(--chip-bg);color:var(--chip-fg)}
+.gw-tb[hidden]{display:none}
+.gw-tag{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--paper-2);color:var(--cocoa);font:500 12px/1.6 var(--f-body)}
+.gw-b img{height:auto}
+.arc-on:not(.is-search) .gw-it[data-tag-off]{display:none}
+.is-search .gw-tags,.is-search .gw-none{display:none}
+.gw-none{margin:0;color:var(--cocoa)}</style><script type="application/json" data-miq-fields>[{"item":"li.gw-it","label":"タグ","attr":"data-tag","text":".gw-tag","options":{"from":"button","attr":"data-tag-btn","except":["all"]}}]</script>
+</head>
 <body class="e e2 f f2 f3 f4 f5 f10 p-omukae3" data-fx='{"burst":6,"kinds":["fx-paw","fx-bone"],"life":760,"trail":true,"ground":true,"step":84}'>
 <div id="intro" aria-hidden="true"><div class="omukae3-op omukae3-op-wait"><div class="omukae3-op-cl">
 <div class="omukae3-op-sc omukae3-op-s1"><div class="omukae3-op-bgw"><img class="omukae3-op-im omukae3-op-bg" src="../img/f7b-op-cafe-1440.webp" srcset="../img/f7b-op-cafe-800.webp 800w, ../img/f7b-op-cafe-1440.webp 1440w" sizes="(max-width:699px) 430vw, (max-aspect-ratio:3/4) 430vw, 115vw" width="1440" height="810" alt="" loading="lazy" decoding="async"></div><i class="omukae3-op-tint"></i><i class="omukae3-op-lamp omukae3-op-l1"></i><i class="omukae3-op-lamp omukae3-op-l2"></i>
@@ -2653,8 +2663,7 @@ a.oc-a:hover .oc-t{color:#b8334b}
       <ul class="oc-subs"><li><a class="oc-sl" href="#stream-game" data-go="stream-game"><span>ゲーム実況</span></a></li><li><a class="oc-sl" href="#stream-utawaku" data-go="stream-utawaku"><span>歌枠</span></a></li><li><a class="oc-sl" href="#stream-serifu" data-go="stream-serifu"><span>セリフ枠</span></a></li><li><a class="oc-sl" href="#stream-talk" data-go="stream-talk"><span>雑談</span></a></li><li><a class="oc-sl" href="#stream-project" data-go="stream-project"><span>企画配信</span></a></li></ul></li>
 <li class="oc-c" data-flavor="custard"><a class="oc-cl" href="#video" data-go="video"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span class="oc-cll">動画</span></a>
       <ul class="oc-subs"><li><a class="oc-sl" href="#video-voiceclip" data-go="video-voiceclip"><span>ボイス動画</span></a></li><li><a class="oc-sl" href="#video-clip" data-go="video-clip"><span>切り抜き</span></a></li><li><a class="oc-sl" href="#video-vlog" data-go="video-vlog"><span>Vlog</span></a></li><li><a class="oc-sl" href="#video-planned" data-go="video-planned"><span>企画動画</span></a></li></ul></li>
-<li class="oc-c" data-flavor="blueberry"><a class="oc-cl" href="#illust" data-go="illust"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span class="oc-cll">イラスト</span></a>
-      <ul class="oc-subs"><li><a class="oc-sl" href="#illust-single" data-go="illust-single"><span>一枚絵</span></a></li><li><a class="oc-sl" href="#illust-sd" data-go="illust-sd"><span>SD<wbr>イラスト</span></a></li><li><a class="oc-sl" href="#illust-season" data-go="illust-season"><span>季節・<wbr>イベントイラスト</span></a></li></ul></li>
+<li class="oc-c" data-flavor="blueberry"><a class="oc-cl" href="#illust" data-go="illust"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span class="oc-cll">イラスト</span></a></li>
 <li class="oc-c" data-flavor="choco"><a class="oc-cl" href="#career" data-go="career"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.6l6-.7z"/></svg><span class="oc-cll">活動・<wbr>案件実績</span></a>
       <ul class="oc-subs"><li><a class="oc-sl" href="#career-pr" data-go="career-pr"><span>企業案件</span></a></li><li><a class="oc-sl" href="#career-event" data-go="career-event"><span>イベント出演</span></a></li><li><a class="oc-sl" href="#career-collab" data-go="career-collab"><span>コラボ実績</span></a></li></ul></li>
     </ul></nav>
@@ -2941,61 +2950,51 @@ a.oc-a:hover .oc-t{color:#b8334b}
 </div>
 <div class="oc-panel" id="illust" data-panel="illust" data-label="イラスト" data-flavor="blueberry">
   <h3 class="oc-ph"><svg class="arc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8l4.7 4.7-8.6 8.6-4.7-4.7z"/><path d="M5.9 13.4l-1.6 6.3 6.3-1.6"/><path d="M13 6.3l4.7 4.7"/></svg><span>イラスト</span></h3>
-  <nav class="oc-mchips" aria-label="イラストをしぼりこむ"><a class="oc-mc" href="#illust" data-go="illust">すべて</a><a class="oc-mc" href="#illust-single" data-go="illust-single">一枚絵</a><a class="oc-mc" href="#illust-sd" data-go="illust-sd">SDイラスト</a><a class="oc-mc" href="#illust-season" data-go="illust-season">季節・イベントイラスト</a></nav>
-<section class="oc-group" id="illust-single" data-group="illust-single" data-label="一枚絵">
-  <h4 class="oc-gh"><span>一枚絵</span></h4>
+  <div class="gw-tags" role="group" aria-label="タグでしぼりこむ"><button type="button" class="oc-mc gw-tb" data-tag-btn="all" aria-pressed="true">すべて</button><button type="button" class="oc-mc gw-tb" data-tag-btn="single" aria-pressed="false">一枚絵</button><button type="button" class="oc-mc gw-tb" data-tag-btn="sd" aria-pressed="false">SDイラスト</button><button type="button" class="oc-mc gw-tb" data-tag-btn="season" aria-pressed="false">季節・イベントイラスト</button></div>
+<section class="oc-group" id="illust-all" data-group="illust-all" data-label="すべて">
   <ul class="gw">
-<li class="gw-it" data-item data-q="カフェ(仮題) 一枚絵 イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-cafe-1600.webp" data-title="カフェ（仮題）" style="aspect-ratio:1.7778"><img src="../img/g-cafe-320.webp" srcset="../img/g-cafe-200.webp 200w, ../img/g-cafe-320.webp 320w, ../img/g-cafe-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">カフェ<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">カフェ<wbr>（仮題）</p>
+<li class="gw-it" data-item data-tag="single" data-q="カフェ(仮題) 一枚絵 イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-cafe-1600.webp"><img src="../img/g-cafe-320.webp" srcset="../img/g-cafe-200.webp 200w, ../img/g-cafe-320.webp 320w, ../img/g-cafe-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">カフェ<wbr>（仮題）</p><span class="gw-tag">一枚絵</span>
 </li>
-<li class="gw-it" data-item data-q="秋服(仮題) 一枚絵 イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-autumn-1600.webp" data-title="秋服（仮題）" style="aspect-ratio:1.3333"><img src="../img/g-autumn-320.webp" srcset="../img/g-autumn-200.webp 200w, ../img/g-autumn-320.webp 320w, ../img/g-autumn-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">秋服<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">秋服<wbr>（仮題）</p>
+<li class="gw-it" data-item data-tag="single" data-q="秋服(仮題) 一枚絵 イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-autumn-1600.webp"><img src="../img/g-autumn-320.webp" srcset="../img/g-autumn-200.webp 200w, ../img/g-autumn-320.webp 320w, ../img/g-autumn-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">秋服<wbr>（仮題）</p><span class="gw-tag">一枚絵</span>
 </li>
-<li class="gw-it" data-item data-q="一枚絵(仮題) 一枚絵 イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-park-1600.webp" data-title="一枚絵（仮題）" style="aspect-ratio:1.7778"><img src="../img/g-park-320.webp" srcset="../img/g-park-200.webp 200w, ../img/g-park-320.webp 320w, ../img/g-park-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">一枚絵<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">一枚絵<wbr>（仮題）</p>
+<li class="gw-it" data-item data-tag="single" data-q="一枚絵(仮題) 一枚絵 イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-park-1600.webp"><img src="../img/g-park-320.webp" srcset="../img/g-park-200.webp 200w, ../img/g-park-320.webp 320w, ../img/g-park-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">一枚絵<wbr>（仮題）</p><span class="gw-tag">一枚絵</span>
+</li>
+<li class="gw-it" data-item data-tag="sd" data-q="sdこてつ(仮題) sdイラスト イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-sd-stand-597.webp" data-alpha><img src="../img/g-sd-stand-320.webp" srcset="../img/g-sd-stand-200.webp 200w, ../img/g-sd-stand-320.webp 320w, ../img/g-sd-stand-597.webp 597w" sizes="(max-width:767px) 45vw, 240px" width="597" height="1014" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">SDこてつ<wbr>（仮題）</p><span class="gw-tag">SDイラスト</span>
+</li>
+<li class="gw-it" data-item data-tag="sd" data-q="コースター(仮題) sdイラスト イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-coaster-1600.webp" data-alpha><img src="../img/g-coaster-320.webp" srcset="../img/g-coaster-200.webp 200w, ../img/g-coaster-320.webp 320w, ../img/g-coaster-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="639" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">コースター<wbr>（仮題）</p><span class="gw-tag">SDイラスト</span>
+</li>
+<li class="gw-it" data-item data-tag="sd" data-q="sdこてつ ケーキ(仮題) sdイラスト イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-sd-cake-762.webp" data-alpha><img src="../img/g-sd-cake-320.webp" srcset="../img/g-sd-cake-200.webp 200w, ../img/g-sd-cake-320.webp 320w, ../img/g-sd-cake-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="836" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">SDこてつ ケーキ<wbr>（仮題）</p><span class="gw-tag">SDイラスト</span>
+</li>
+<li class="gw-it" data-item data-tag="season" data-q="クリスマス(仮題) 季節・イベントイラスト イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-xmas-1600.webp"><img src="../img/g-xmas-320.webp" srcset="../img/g-xmas-200.webp 200w, ../img/g-xmas-320.webp 320w, ../img/g-xmas-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">クリスマス<wbr>（仮題）</p><span class="gw-tag">季節・イベントイラスト</span>
+</li>
+<li class="gw-it" data-item data-tag="season" data-q="新年 着物(仮題) 季節・イベントイラスト イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-newyear-1600.webp"><img src="../img/g-newyear-320.webp" srcset="../img/g-newyear-200.webp 200w, ../img/g-newyear-320.webp 320w, ../img/g-newyear-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">新年 着物<wbr>（仮題）</p><span class="gw-tag">季節・イベントイラスト</span>
+</li>
+<li class="gw-it" data-item data-tag="season" data-q="バレンタイン(仮題) 季節・イベントイラスト イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-valentine-1600.webp"><img src="../img/g-valentine-320.webp" srcset="../img/g-valentine-200.webp 200w, ../img/g-valentine-320.webp 320w, ../img/g-valentine-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="453" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">バレンタイン<wbr>（仮題）</p><span class="gw-tag">季節・イベントイラスト</span>
+</li>
+<li class="gw-it" data-item data-tag="season" data-q="イースター(仮題) 季節・イベントイラスト イラストギャラリー">
+  <button type="button" class="gw-b" data-full="../img/g-easter-1600.webp"><img src="../img/g-easter-320.webp" srcset="../img/g-easter-200.webp 200w, ../img/g-easter-320.webp 320w, ../img/g-easter-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="960" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">大きく見る</span></button>
+  <p class="gw-t">イースター<wbr>（仮題）</p><span class="gw-tag">季節・イベントイラスト</span>
 </li>
   </ul>
-</section>
-<section class="oc-group" id="illust-sd" data-group="illust-sd" data-label="SDイラスト">
-  <h4 class="oc-gh"><span>SD<wbr>イラスト</span></h4>
-  <ul class="gw">
-<li class="gw-it" data-item data-q="sdこてつ(仮題) sdイラスト イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-sd-stand-597.webp" data-title="SDこてつ（仮題）" style="aspect-ratio:0.5888" data-alpha><img src="../img/g-sd-stand-320.webp" srcset="../img/g-sd-stand-200.webp 200w, ../img/g-sd-stand-320.webp 320w, ../img/g-sd-stand-597.webp 597w" sizes="(max-width:767px) 45vw, 240px" width="597" height="1014" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">SDこてつ<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">SDこてつ<wbr>（仮題）</p>
-</li>
-<li class="gw-it" data-item data-q="コースター(仮題) sdイラスト イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-coaster-1600.webp" data-title="コースター（仮題）" style="aspect-ratio:1.0023" data-alpha><img src="../img/g-coaster-320.webp" srcset="../img/g-coaster-200.webp 200w, ../img/g-coaster-320.webp 320w, ../img/g-coaster-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="639" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">コースター<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">コースター<wbr>（仮題）</p>
-</li>
-<li class="gw-it" data-item data-q="sdこてつ ケーキ(仮題) sdイラスト イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-sd-cake-762.webp" data-title="SDこてつ ケーキ（仮題）" style="aspect-ratio:0.7658" data-alpha><img src="../img/g-sd-cake-320.webp" srcset="../img/g-sd-cake-200.webp 200w, ../img/g-sd-cake-320.webp 320w, ../img/g-sd-cake-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="836" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">SDこてつ ケーキ<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">SDこてつ ケーキ<wbr>（仮題）</p>
-</li>
-  </ul>
-</section>
-<section class="oc-group" id="illust-season" data-group="illust-season" data-label="季節・イベントイラスト">
-  <h4 class="oc-gh"><span>季節・<wbr>イベントイラスト</span></h4>
-  <ul class="gw">
-<li class="gw-it" data-item data-q="クリスマス(仮題) 季節・イベントイラスト イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-xmas-1600.webp" data-title="クリスマス（仮題）" style="aspect-ratio:1.7778"><img src="../img/g-xmas-320.webp" srcset="../img/g-xmas-200.webp 200w, ../img/g-xmas-320.webp 320w, ../img/g-xmas-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">クリスマス<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">クリスマス<wbr>（仮題）</p>
-</li>
-<li class="gw-it" data-item data-q="新年 着物(仮題) 季節・イベントイラスト イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-newyear-1600.webp" data-title="新年 着物（仮題）" style="aspect-ratio:1.7778"><img src="../img/g-newyear-320.webp" srcset="../img/g-newyear-200.webp 200w, ../img/g-newyear-320.webp 320w, ../img/g-newyear-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">新年 着物<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">新年 着物<wbr>（仮題）</p>
-</li>
-<li class="gw-it" data-item data-q="バレンタイン(仮題) 季節・イベントイラスト イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-valentine-1600.webp" data-title="バレンタイン（仮題）" style="aspect-ratio:1.4143"><img src="../img/g-valentine-320.webp" srcset="../img/g-valentine-200.webp 200w, ../img/g-valentine-320.webp 320w, ../img/g-valentine-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="453" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">バレンタイン<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">バレンタイン<wbr>（仮題）</p>
-</li>
-<li class="gw-it" data-item data-q="イースター(仮題) 季節・イベントイラスト イラストギャラリー">
-  <button type="button" class="gw-b" data-full="../img/g-easter-1600.webp" data-title="イースター（仮題）" style="aspect-ratio:0.6667"><img src="../img/g-easter-320.webp" srcset="../img/g-easter-200.webp 200w, ../img/g-easter-320.webp 320w, ../img/g-easter-640.webp 640w" sizes="(max-width:767px) 45vw, 240px" width="640" height="960" alt="" loading="lazy" decoding="async"><span class="gw-z" aria-hidden="true">＋</span><span class="sr">イースター<wbr>（仮題）⁠を<wbr>大きく見る</span></button>
-  <p class="gw-t">イースター<wbr>（仮題）</p>
-</li>
-  </ul>
+  <p class="gw-none" data-tag-empty hidden>このタグのイラストは、まだありません。</p>
 </section>
 </div>
 <div class="oc-panel" id="career" data-panel="career" data-label="活動・案件実績" data-flavor="choco">
@@ -3304,7 +3303,7 @@ if(!hold){
 <script>(()=>{const d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','イラストの拡大表示');d.innerHTML='<button type="button" aria-label="閉じる">×</button><img alt=""><p></p>';document.body.append(d);
 const im=d.querySelector('img'),p=d.querySelector('p');d.querySelector('button').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
 document.querySelectorAll('.gw-b').forEach(b=>{const i=b.querySelector('img');const on=()=>i.classList.add('is-in');i.complete?on():(i.addEventListener('load',on),i.addEventListener('error',on));
-b.addEventListener('click',()=>{im.removeAttribute('src');im.src=b.dataset.full;im.alt=b.dataset.title;p.textContent=b.dataset.title;d.showModal()})});})();</script>
+b.addEventListener('click',()=>{const f=b.dataset.full||'',same=f&&(i.getAttribute('src')||'').split('/').pop().startsWith(f.split('/').pop().replace(/-\d+\.\w+$/,'-'));const c=(i.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(/\s+/)).filter(x=>x[0]).sort((a,z)=>parseInt(z[1])-parseInt(a[1]))[0];const t=((b.closest('.gw-it')||b).querySelector('.gw-t')||{}).textContent||'';im.removeAttribute('src');im.src=same?f:c?new URL(c[0],location.href).href:i.currentSrc||i.src;im.alt=t;p.textContent=t;d.showModal()})});})();</script>
 <script>(()=>{var fine=matchMedia('(hover:hover) and (pointer:fine)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 var cfg=JSON.parse(document.body.dataset.fx||'{}'),layer=null,glow=null;
 var ok=function(e){return fine.matches&&!calm.matches&&e.pointerType==='mouse'};
@@ -3373,4 +3372,19 @@ var px=0,py=0;
 kv.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;if(raf||!fine.matches||!kv.classList.contains('omukae3-on'))return;raf=requestAnimationFrame(function(){raf=0;if(!kv.classList.contains('omukae3-on'))return;var r=kv.getBoundingClientRect();kv.style.setProperty('--mx',((px-r.left)/r.width*2-1).toFixed(3));kv.style.setProperty('--my',((py-r.top)/r.height*2-1).toFixed(3))})});
 kv.addEventListener('pointerleave',rest);
 if(ready)sync();else addEventListener('load',function(){ready=true;sync()})})();</script>
+<script>(()=>{const root=document.getElementById('illust');if(!root)return;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().trim();let tag='all';
+const empty=root.querySelector('[data-tag-empty]');
+function apply(){const cards=[...root.querySelectorAll('.gw-it[data-tag]')];
+if(tag!=='all'&&!root.querySelector('[data-tag-btn="'+CSS.escape(tag)+'"]'))tag='all';
+let n=0;for(const c of cards){const on=tag==='all'||c.dataset.tag===tag;c.toggleAttribute('data-tag-off',!on);if(on)n++;
+const t=(c.querySelector('.gw-t')||{}).textContent||'',g=(c.querySelector('.gw-tag')||{}).textContent||'',sr=c.querySelector('.gw-b .sr');
+if(sr&&sr.textContent!==t+'を大きく見る')sr.textContent=t+'を大きく見る';const q=norm(t+' '+g+' イラスト イラストギャラリー');if(c.dataset.q!==q)c.dataset.q=q}
+for(const b of root.querySelectorAll('[data-tag-btn]'))b.setAttribute('aria-pressed',String(b.dataset.tagBtn===tag));
+if(empty)empty.hidden=n>0}
+const live=(root.closest('[data-arc]')||document).querySelector('[data-live]');
+root.addEventListener('click',e=>{const b=e.target.closest('[data-tag-btn]');if(!b)return;tag=b.dataset.tagBtn;apply();if(live)live.textContent='イラスト・'+b.textContent.trim()+' '+root.querySelectorAll('.gw-it[data-tag]:not([data-tag-off])').length+'件'});
+let queued=false;new MutationObserver(r=>{if(queued||!r.some(x=>x.type==='attributes'||x.type==='characterData'||x.addedNodes.length||x.removedNodes.length))return;queued=true;
+requestAnimationFrame(()=>{queued=false;apply()})}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-tag','data-tag-btn']});
+apply()})();</script>
 </body></html>

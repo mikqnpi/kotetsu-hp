@@ -98,8 +98,13 @@ for (const W of [1440, 768, 390]) {
   console.log('  メニュー:', m.map((x) => `${x[0]}(${x[1]})`).join(' / '));
   // F6（f6-wanko）は F5 の磨き直しで、メニューと検索用の語は F5 と同じ。期待値は F5 の枝を使う
   // F5 からは、メニューは画面の端の札から出る品書き（#menu-overlay はない）。「上へもどる」の丸を最後の行にまとめたので 10 項目
+  // 採用 2 案（plan.menuFold）：一番上に TOP（リンク）を足し、作品アーカイブはリンクから畳みのボタンになったので、リンクの数は同じ 10。
+  //   下の 5 項目は押すまで畳むので、畳みを開いてから高さを測る
+  const fold = await p.evaluate(() => !!document.querySelector('#menu-book .m5-fold'));
   const MENU_N = /^f(5|6|7|10)/.test(dir) ? 10 : 9;
-  if (m.length !== MENU_N || m.some((x) => x[1] < 44)) fail('メニューの項目');
+  if (fold) { await p.click('#menu-book .m5-fold'); await p.waitForTimeout(300); }
+  const mh = fold ? await p.evaluate(() => [...document.querySelectorAll('#menu-book nav a')].map((a) => Math.round(a.getBoundingClientRect().height))) : m.map((x) => x[1]);
+  if (m.length !== MENU_N || mh.some((h) => h < 44)) fail('メニューの項目');
   await p.screenshot({ path: path.join(outDir, `F3-w${W}-menu.jpg`), type: 'jpeg', quality: 78 });
   await p.click(':is(#menu-dialog,#menu-book) nav a[href="#video"]');
   await p.waitForTimeout(700);

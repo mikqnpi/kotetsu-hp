@@ -1,0 +1,94 @@
+// 採用 2 案（A＝f7b-wanko・B＝f10-omukae3）の「作品アーカイブ › イラスト」を、タグで絞り込む形にし、MiqEdit で編集できるようにする（利用者の指示 2026-12-02）。
+//   ・カードは全部 HTML に書いておき、表示だけを切り替える（sashimi-hp の works-filter.js と同じ考え）。「すべて」と、タグごとのボタン
+//   ・MiqEdit の宣言（<script type="application/json" data-miq-fields>。HP_edit_web/docs/design.md §5.5.1）で、カードのタグをボタンの中から選び直せる。
+//     ボタンを複製すれば新しいタグになる。カードを複製・削除し、絵を差し替え、題を書き換えられる
+//   ・MiqEdit が書き換えるのは、カードの data-tag と見えるタグの文字、絵（img の src・srcset・width・height）、題の文字だけ。
+//     ほかに題と絵を写していた所（大きく見る絵 data-full、data-title、読み上げの文、検索用の data-q、縦横比）は持たず、見るときにその場で読む
+//   ・MiqEdit で直したあとの index.html が正本になる。作り直し（build.mjs）では、前の出力に宣言があれば、そのイラストの段をそのまま引き継ぐ（keepIllust）
+const PANEL = /<div class="oc-panel" id="illust"[\s\S]*?(?=<div class="oc-panel" id="career")/;
+const DECL = /<script type="application\/json" data-miq-fields>[\s\S]*?<\/script>/;
+
+const FIELDS = [{ item: 'li.gw-it', label: 'タグ', attr: 'data-tag', text: '.gw-tag', options: { from: 'button', attr: 'data-tag-btn', except: ['all'] } }];
+const declaration = `<script type="application/json" data-miq-fields>${JSON.stringify(FIELDS)}</script>`;
+
+/** 作ったイラストの段（小カテゴリーごとの段）を、タグ付きの 1 つの並びにする */
+function tagPanel(panel) {
+  const head = /^<div class="oc-panel" id="illust"[^>]*>\s*<h3 class="oc-ph">[\s\S]*?<\/h3>/.exec(panel);
+  if (!head) throw new Error('illust-tags: イラストの段の見出しが読めない');
+  const groups = [...panel.matchAll(/<section class="oc-group" id="illust-([a-z]+)" data-group="illust-\1" data-label="([^"]+)">([\s\S]*?)<\/section>/g)];
+  if (!groups.length) throw new Error('illust-tags: 小カテゴリーの段がない');
+  const tags = groups.map((g) => ({ key: g[1], label: g[2] }));
+  const cards = groups.flatMap((g) => [...g[3].matchAll(/<li class="gw-it" data-item data-q="([^"]*)">([\s\S]*?)<\/li>/g)].map((m) => {
+    let li = m[2];
+    // 大きく見る絵：data-full は、img がまだ同じ絵（ファイル名の頭が同じ）のときだけ使う。MiqEdit で差し替えたあとは srcset のいちばん大きい候補（lightbox）
+    if (!/<button type="button" class="gw-b" data-full="[^"]+-\d+\.\w+"/.test(li)) throw new Error('illust-tags: data-full（…-<幅>.webp）がない');
+    li = li.replace(/ data-title="[^"]+" style="aspect-ratio:[\d.]+"/, '');
+    if (/data-title|aspect-ratio/.test(li)) throw new Error('illust-tags: 写しの属性が残っている');
+    // 読み上げの文は、題から見るときに作る（題を書き換えても合う）。最初の文はそのとき上書きされる
+    li = li.replace(/<span class="sr">[\s\S]*?<\/span>/, '<span class="sr">大きく見る</span>');
+    li = li.replace(/(<p class="gw-t">[\s\S]*?<\/p>)/, `$1<span class="gw-tag">${g[2]}</span>`); // data-label の値（エスケープ済み）をそのまま
+    return `<li class="gw-it" data-item data-tag="${g[1]}" data-q="${m[1]}">${li}</li>`;
+  }));
+  if (cards.length !== (panel.match(/<li class="gw-it"/g) || []).length) throw new Error('illust-tags: 読めなかったカードがある');
+  const btn = (v, t, on) => `<button type="button" class="oc-mc gw-tb" data-tag-btn="${v}" aria-pressed="${on}">${t}</button>`; // t は data-label の値（エスケープ済み）か固定の文字
+  return `${head[0]}
+  <div class="gw-tags" role="group" aria-label="タグでしぼりこむ">${btn('all', 'すべて', true)}${tags.map((t) => btn(t.key, t.label, false)).join('')}</div>
+<section class="oc-group" id="illust-all" data-group="illust-all" data-label="すべて">
+  <ul class="gw">
+${cards.join('\n')}
+  </ul>
+  <p class="gw-none" data-tag-empty hidden>このタグのイラストは、まだありません。</p>
+</section>
+</div>
+`;
+}
+
+const CSS = `
+.gw-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.gw-tb{cursor:pointer}
+.gw-tb[aria-pressed="true"]{background:var(--chip-bg);border-color:var(--chip-bg);color:var(--chip-fg)}
+.gw-tb[hidden]{display:none}
+.gw-tag{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--paper-2);color:var(--cocoa);font:500 12px/1.6 var(--f-body)}
+.gw-b img{height:auto}
+.arc-on:not(.is-search) .gw-it[data-tag-off]{display:none}
+.is-search .gw-tags,.is-search .gw-none{display:none}
+.gw-none{margin:0;color:var(--cocoa)}`;
+
+// 絞り込み。押されたタグと違うカードに data-tag-off を付ける（検索は hidden を使うので、別のしるし。検索中は絞り込みを効かせない）
+// あわせて、題とタグから 読み上げの文・検索用の data-q を作り直す。カードとボタンの増減と、data-tag の書き換え（MiqEdit）にも追いつく
+const JS = `(()=>{const root=document.getElementById('illust');if(!root)return;
+const norm=s=>(s||'').normalize('NFKC').toLowerCase().trim();let tag='all';
+const empty=root.querySelector('[data-tag-empty]');
+function apply(){const cards=[...root.querySelectorAll('.gw-it[data-tag]')];
+if(tag!=='all'&&!root.querySelector('[data-tag-btn="'+CSS.escape(tag)+'"]'))tag='all';
+let n=0;for(const c of cards){const on=tag==='all'||c.dataset.tag===tag;c.toggleAttribute('data-tag-off',!on);if(on)n++;
+const t=(c.querySelector('.gw-t')||{}).textContent||'',g=(c.querySelector('.gw-tag')||{}).textContent||'',sr=c.querySelector('.gw-b .sr');
+if(sr&&sr.textContent!==t+'を大きく見る')sr.textContent=t+'を大きく見る';const q=norm(t+' '+g+' イラスト イラストギャラリー');if(c.dataset.q!==q)c.dataset.q=q}
+for(const b of root.querySelectorAll('[data-tag-btn]'))b.setAttribute('aria-pressed',String(b.dataset.tagBtn===tag));
+if(empty)empty.hidden=n>0}
+const live=(root.closest('[data-arc]')||document).querySelector('[data-live]');
+root.addEventListener('click',e=>{const b=e.target.closest('[data-tag-btn]');if(!b)return;tag=b.dataset.tagBtn;apply();if(live)live.textContent='イラスト・'+b.textContent.trim()+' '+root.querySelectorAll('.gw-it[data-tag]:not([data-tag-off])').length+'件'});
+let queued=false;new MutationObserver(r=>{if(queued||!r.some(x=>x.type==='attributes'||x.type==='characterData'||x.addedNodes.length||x.removedNodes.length))return;queued=true;
+requestAnimationFrame(()=>{queued=false;apply()})}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-tag','data-tag-btn']});
+apply()})();`;
+
+/** 大きく見る：絵は data-full（img がまだ同じ絵＝ファイル名の頭が同じときだけ）か、srcset のいちばん大きい候補。題はカードの文字から読む */
+function lightbox(html) {
+  const from = "b.addEventListener('click',()=>{im.removeAttribute('src');im.src=b.dataset.full;im.alt=b.dataset.title;p.textContent=b.dataset.title;d.showModal()})";
+  if (html.split(from).length !== 2) throw new Error('illust-tags: 大きく見る処理が見つからない');
+  return html.replace(from, () => "b.addEventListener('click',()=>{const f=b.dataset.full||'',same=f&&(i.getAttribute('src')||'').split('/').pop().startsWith(f.split('/').pop().replace(/-\\d+\\.\\w+$/,'-'));const c=(i.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(/\\s+/)).filter(x=>x[0]).sort((a,z)=>parseInt(z[1])-parseInt(a[1]))[0];const t=((b.closest('.gw-it')||b).querySelector('.gw-t')||{}).textContent||'';im.removeAttribute('src');im.src=same?f:c?new URL(c[0],location.href).href:i.currentSrc||i.src;im.alt=t;p.textContent=t;d.showModal()})");
+}
+
+/** 組み上がったページに、タグの絞り込みと MiqEdit の宣言を入れる。prev＝前の出力（宣言があれば、そのイラストの段を引き継ぐ） */
+export function illustTags(html, { swap, addCSS, addJS }, prev) {
+  if (DECL.test(html)) throw new Error('illust-tags: 宣言はページに 1 つ（もう入っている）');
+  const kept = prev && DECL.test(prev) ? PANEL.exec(prev) : null;
+  if (prev && DECL.test(prev) && !kept) throw new Error('illust-tags: 前の出力に宣言はあるのに、イラストの段が読めない（作り直すと MiqEdit の編集が消える）');
+  html = swap(html, PANEL, () => (kept ? kept[0] : tagPanel(PANEL.exec(html)[0])), 'illust panel（タグ）');
+  // カテゴリーの一覧にある、イラストの小カテゴリーへのリンク（#illust-single など）は外す。小カテゴリーの段はもう無く、絞り込みは段の中のタグのボタンでする
+  html = swap(html, /(data-go="illust">(?:<svg[^>]*>[\s\S]*?<\/svg>)?<span class="oc-cll">イラスト<\/span><\/a>)\s*<ul class="oc-subs">[\s\S]*?<\/ul>/, (m, a) => a, 'カテゴリー一覧のイラストの小カテゴリー');
+  if (/#illust-(?!all")/.test(html)) throw new Error('illust-tags: 無くなった小カテゴリーへのリンクが残っている');
+  html = addJS(addCSS(lightbox(html), CSS), JS);
+  // 宣言は最後に入れる（addCSS は </style></head> の並びを目印にする）
+  return swap(html, /<\/head>/, () => `${declaration}\n</head>`, 'MiqEdit の宣言');
+}
