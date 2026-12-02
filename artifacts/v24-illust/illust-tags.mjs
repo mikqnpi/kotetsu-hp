@@ -60,7 +60,8 @@ const CSS = `
 #illust .gw-t{margin-bottom:6px}
 @media (min-width:1200px){#illust .gw{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:767px){#illust .gw{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
-.arc-on:not(.is-search) .gw-it[data-tag-off]{display:none}
+/* 隠す（タグ・ページ）。並べ方の #illust .gw-it{display:flex} より強くする（同じ強さだと、隠したカードが出たままになる。2026-12-02 に一度壊した） */
+.arc-on:not(.is-search) #illust .gw-it:is([data-tag-off],[data-page-off]){display:none}
 .is-search .gw-tags,.is-search .gw-none{display:none}
 .gw-none{margin:0;color:var(--cocoa)}`;
 
