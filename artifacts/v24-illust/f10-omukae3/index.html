@@ -2148,7 +2148,17 @@ a.oc-a:hover .oc-t{color:#b8334b}
 .gw-tb[aria-pressed="true"]{background:var(--chip-bg);border-color:var(--chip-bg);color:var(--chip-fg)}
 .gw-tb[hidden]{display:none}
 .gw-tag{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--paper-2);color:var(--cocoa);font:500 12px/1.6 var(--f-body)}
-.gw-b img{height:auto}
+/* 並べ方：左から右へ、上から下へ（HTML の順＝見える順。MiqEdit で複製・移動したカードが、思った所に出る）。段組み（columns）は縦に流れるので使わない。
+   絵は同じ大きさの正方形の枠に、切らずに収める（縦長の SD も横長の一枚絵も、カードの高さがそろう）。題が 2 行でも、タグの位置はカードの下にそろえる */
+#illust .gw{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+#illust .gw-it{margin:0;display:flex;flex-direction:column}
+#illust .gw-b{aspect-ratio:1/1}
+#illust .gw-b img{width:100%;height:100%;object-fit:contain}
+#illust .gw-b:not([data-alpha]){background:#f5efe8}
+#illust .gw-tag{align-self:flex-start;margin-top:auto}
+#illust .gw-t{margin-bottom:6px}
+@media (min-width:1200px){#illust .gw{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:767px){#illust .gw{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
 .arc-on:not(.is-search) .gw-it[data-tag-off]{display:none}
 .is-search .gw-tags,.is-search .gw-none{display:none}
 .gw-none{margin:0;color:var(--cocoa)}</style><script type="application/json" data-miq-fields>[{"item":"li.gw-it","label":"タグ","attr":"data-tag","text":".gw-tag","options":{"from":"button","attr":"data-tag-btn","except":["all"]}}]</script>
