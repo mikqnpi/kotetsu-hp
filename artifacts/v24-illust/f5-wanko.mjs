@@ -518,17 +518,30 @@ export function f5Build(html, H, plan = f5Plan) {
   const items = navIn.replace(/class="m-item m-s"/g, 'class="m5-i m5-s"').replace(/class="m-item"/g, 'class="m5-i"').replace(/class="m-sub"/g, 'class="m5-sub"').replace(/class="mi-l"/g, 'class="m5-l"');
   if (/class="m-|class="mi-/.test(items) || !(items.match(/<a class="m5-i/g) || []).length) throw new Error('f5: メニューに古いクラスが残っている／項目がない');
   for (const h of items.matchAll(/href="#([a-z-]+)"/g)) if (!new RegExp(`id="${h[1]}"`).test(html)) throw new Error('f5: メニューの行き先がない #' + h[1]);
+  // plan.menuFold（採用 2 案）：一番上に TOP を足し、作品アーカイブの中身は押すまで畳む（利用者の指示 2026-12-02）。畳む行はボタン（飛ばない）。品書きを閉じたら畳み直す
+  let nav = items;
+  if (plan.menuFold) {
+    nav = `<a class="m5-i" href="#top"><span class="m5-l">TOP</span></a>` + swap(items, /<a class="m5-i" href="#archive">(<span class="m5-l">[\s\S]*?<\/span>)<\/a><div class="m5-sub">/, (m, lab) => `<button class="m5-i m5-fold" type="button" aria-expanded="false" aria-controls="m5-arc">${lab}<span class="m5-chev" aria-hidden="true"></span></button><div class="m5-sub" id="m5-arc" hidden>`, 'メニューの作品アーカイブ');
+    html = addCSS(html, `.f5 .m5-sub[hidden]{display:none}
+.f5 .m5-fold{width:100%;margin:0;background:none;border-width:0 0 2px;border-style:dotted;border-color:rgba(90,58,44,.4);text-align:left;cursor:pointer}
+.f5 .m5-chev{margin-left:auto;width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s var(--out),translate .2s var(--out)}
+.f5 .m5-fold[aria-expanded="true"] .m5-chev{rotate:-135deg;translate:0 2px}
+@media (prefers-reduced-motion:reduce){.f5 .m5-chev{transition:none}}`);
+  }
   html = swap(html, /<div id="menu-overlay" hidden>[\s\S]*?<\/nav>\s*<svg[^>]*>[\s\S]*?<\/svg>\s*<\/div>\s*<\/div>/, '', '全画面のメニュー');
   html = swap(html, /\s*<a class="e-top" href="#top"[\s\S]*?<\/a>/, '', '上へもどる');
   html = swap(html, /<\/header>/, () => `</header>
 <div class="m5"><button id="menu-trigger" class="m5-tab" type="button" aria-expanded="false" aria-controls="menu-book">${cupIcon}<span>メニュー</span></button>
-<div id="menu-book" class="m5-book" hidden><p class="m5-t" aria-hidden="true">${cupIcon}<span>MENU</span></p><nav aria-label="メニュー">${items}<a class="m5-i m5-up" href="#top"><span class="m5-l">上へもどる</span></a></nav></div></div>`, 'メニューの置き場所');
+<div id="menu-book" class="m5-book" hidden><p class="m5-t" aria-hidden="true">${cupIcon}<span>MENU</span></p><nav aria-label="メニュー">${nav}<a class="m5-i m5-up" href="#top"><span class="m5-l">上へもどる</span></a></nav></div></div>`, 'メニューの置き場所');
   // モーダルではない：背景を inert にしない・スクロールを止めない。開いたら最初の項目へ、Esc・外側を押す・項目を選ぶ で閉じる。Esc と つまみで閉じたときは、つまみへフォーカスを戻す。項目を選んだら、飛び先の節（tabindex="-1"）へフォーカスを移す
   html = swap(html, /<script>\(\(\)=>\{\s*const trigger=document\.getElementById\('menu-trigger'\),overlay=[\s\S]*?<\/script>/, () => `<script>(()=>{
 const t=document.getElementById('menu-trigger'),d=document.getElementById('menu-book');
 if(!t||!d)return;
 function open(){if(!d.hidden)return;d.hidden=false;t.setAttribute('aria-expanded','true');const f=d.querySelector('a');if(f)f.focus({preventScroll:true})}
-function close(back){if(d.hidden)return;d.hidden=true;t.setAttribute('aria-expanded','false');if(back)t.focus({preventScroll:true})}
+const fb=d.querySelector('.m5-fold'),fs=fb&&document.getElementById(fb.getAttribute('aria-controls'));
+function fold(o){if(!fs)return;fb.setAttribute('aria-expanded',String(o));fs.hidden=!o}
+if(fs)fb.addEventListener('click',()=>fold(fs.hidden));
+function close(back){if(d.hidden)return;d.hidden=true;t.setAttribute('aria-expanded','false');fold(false);if(back)t.focus({preventScroll:true})}
 t.addEventListener('click',()=>{d.hidden?open():close(true)});
 d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{close(false);const id=a.hash&&a.hash.slice(1);if(id)requestAnimationFrame(()=>{const x=document.getElementById(id);if(x){if(!x.hasAttribute('tabindex'))x.setAttribute('tabindex','-1');x.focus({preventScroll:true})}})}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden){e.preventDefault();close(true)}});

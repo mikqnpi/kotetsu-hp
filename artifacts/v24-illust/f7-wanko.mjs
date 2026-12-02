@@ -100,7 +100,7 @@ const opF7bWait = `
 html.intro-on .f5.f7b .real-fig.in-win img:not(.x5-pop){transform:translateY(12%)}
 html.intro-on .f5.f7b .s7b-tea{opacity:0}
 `;
-export const f7bPlan = { ...f6bPlan, opReduce: true, scenes: { ...f6bPlan.scenes, intro: opF7b.html, top: topSceneB }, css: f6bPlan.css + f7CSS + f7bCSS + opF7b.css + opF7bWait, js: [f6bPlan.js, opF7b.js].filter(Boolean).join('\n') };
+export const f7bPlan = { ...f6bPlan, opReduce: true, menuFold: true, scenes: { ...f6bPlan.scenes, intro: opF7b.html, top: topSceneB }, css: f6bPlan.css + f7CSS + f7bCSS + opF7b.css + opF7bWait, js: [f6bPlan.js, opF7b.js].filter(Boolean).join('\n') };
 /** 仕上げ（build.mjs が、組み上がった HTML に掛ける）。電球のにじみ／F7b は看板のカップも */
 export const f7Finish = bulbFinish;
 export const f7bFinish = (h) => bulbFinish(f6bFinish(h));
