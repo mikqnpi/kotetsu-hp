@@ -1,0 +1,48 @@
+name: update-youtube
+
+# Every morning at 06:00 JST (cron is UTC; GitHub may start it a few minutes late) and on demand.
+# Fetches the latest YouTube data (tools/fetch-youtube.mjs) and commits the result to main.
+on:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-youtube
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configure git
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Fetch, commit and push
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          for attempt in 1 2 3; do
+            # A failed fetch only prints a warning and keeps the existing data (exit 0).
+            node tools/fetch-youtube.mjs
+            git add public/data public/index.html
+            if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+            git commit -m "YouTube の新着を更新（$(TZ=Asia/Tokyo date +%F)）"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "::warning::push rejected (attempt $attempt); refetching on latest main"
+            git fetch origin main || exit 1
+            git reset --hard origin/main
+          done
+          echo "::error::push failed 3 times"
+          exit 1

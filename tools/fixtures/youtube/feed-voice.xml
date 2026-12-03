@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCD11N42oSh7Sm_RsDH2Lf1w"/>
+ <id>yt:channel:D11N42oSh7Sm_RsDH2Lf1w</id>
+ <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+ <title>voice</title>
+ <published>2020-01-01T00:00:00+00:00</published>
+ <entry>
+  <id>yt:video:VoiceLive01</id>
+  <yt:videoId>VoiceLive01</yt:videoId>
+  <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+  <title>【ボイス】ささやき配信</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=VoiceLive01"/>
+  <published>2026-12-01T15:00:00+00:00</published>
+  <updated>2026-12-01T15:00:00+00:00</updated>
+  <media:group>
+   <media:title>【ボイス】ささやき配信</media:title>
+   <media:community><media:statistics views="650"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VoiceVid001</id>
+  <yt:videoId>VoiceVid001</yt:videoId>
+  <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+  <title>ボイス動画1</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=VoiceVid001"/>
+  <published>2026-11-30T15:00:00+00:00</published>
+  <updated>2026-11-30T15:00:00+00:00</updated>
+  <media:group>
+   <media:title>ボイス動画1</media:title>
+   <media:community><media:statistics views="420"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VxYoruWord1</id>
+  <yt:videoId>VxYoruWord1</yt:videoId>
+  <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+  <title>【囁き牢】だめな配信</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=VxYoruWord1"/>
+  <published>2026-11-30T20:00:00+00:00</published>
+  <updated>2026-11-30T20:00:00+00:00</updated>
+  <media:group>
+   <media:title>【囁き牢】だめな配信</media:title>
+   <media:community><media:statistics views="380"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VoiceShrt01</id>
+  <yt:videoId>VoiceShrt01</yt:videoId>
+  <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+  <title>ボイスショート1 #shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/VoiceShrt01"/>
+  <published>2026-11-29T15:00:00+00:00</published>
+  <updated>2026-11-29T15:00:00+00:00</updated>
+  <media:group>
+   <media:title>ボイスショート1 #shorts</media:title>
+   <media:community><media:statistics views="120"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VoiceVid002</id>
+  <yt:videoId>VoiceVid002</yt:videoId>
+  <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+  <title>ボイス動画2</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=VoiceVid002"/>
+  <published>2026-11-21T15:00:00+00:00</published>
+  <updated>2026-11-21T15:00:00+00:00</updated>
+  <media:group>
+   <media:title>ボイス動画2</media:title>
+   <media:community><media:statistics views="300"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VoiceLive02</id>
+  <yt:videoId>VoiceLive02</yt:videoId>
+  <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+  <title>【ボイス】古い配信</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=VoiceLive02"/>
+  <published>2026-11-20T15:00:00+00:00</published>
+  <updated>2026-11-20T15:00:00+00:00</updated>
+  <media:group>
+   <media:title>【ボイス】古い配信</media:title>
+   <media:community><media:statistics views="280"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VoiceShrt02</id>
+  <yt:videoId>VoiceShrt02</yt:videoId>
+  <yt:channelId>D11N42oSh7Sm_RsDH2Lf1w</yt:channelId>
+  <title>ボイスショート2</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/VoiceShrt02"/>
+  <published>2026-11-19T15:00:00+00:00</published>
+  <updated>2026-11-19T15:00:00+00:00</updated>
+  <media:group>
+   <media:title>ボイスショート2</media:title>
+   <media:community><media:statistics views="90"/></media:community>
+  </media:group>
+ </entry>
+</feed>

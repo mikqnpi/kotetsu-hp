@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCJQTNIuyS_7TRgxDt84FkRQ"/>
+ <id>yt:channel:JQTNIuyS_7TRgxDt84FkRQ</id>
+ <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+ <title>main</title>
+ <published>2020-01-01T00:00:00+00:00</published>
+ <entry>
+  <id>yt:video:MxTagOnly01</id>
+  <yt:videoId>MxTagOnly01</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>ふつうの動画 #夜宵こた #vtuber</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MxTagOnly01"/>
+  <published>2026-12-02T10:00:00+00:00</published>
+  <updated>2026-12-02T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>ふつうの動画 #夜宵こた #vtuber</media:title>
+   <media:community><media:statistics views="500"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainNow0001</id>
+  <yt:videoId>MainNow0001</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>【配信中】いま配信</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainNow0001"/>
+  <published>2026-12-02T15:00:00+00:00</published>
+  <updated>2026-12-02T15:00:00+00:00</updated>
+  <media:group>
+   <media:title>【配信中】いま配信</media:title>
+   <media:community><media:statistics views="0"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainUpcom01</id>
+  <yt:videoId>MainUpcom01</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>【予定】次の配信</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainUpcom01"/>
+  <published>2026-12-02T12:00:00+00:00</published>
+  <updated>2026-12-02T12:00:00+00:00</updated>
+  <media:group>
+   <media:title>【予定】次の配信</media:title>
+   <media:community><media:statistics views="0"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainVid0001</id>
+  <yt:videoId>MainVid0001</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>こたつで動画 #こてつ</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainVid0001"/>
+  <published>2026-12-01T10:00:00+00:00</published>
+  <updated>2026-12-01T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>こたつで動画 #こてつ</media:title>
+   <media:community><media:statistics views="900"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainLive001</id>
+  <yt:videoId>MainLive001</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>【雑談】朝の配信 &lt;b&gt;&amp;&quot;q&quot;&lt;/b&gt; #vtuber</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainLive001"/>
+  <published>2026-11-30T10:00:00+00:00</published>
+  <updated>2026-11-30T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>【雑談】朝の配信 &lt;b&gt;&amp;&quot;q&quot;&lt;/b&gt; #vtuber</media:title>
+   <media:community><media:statistics views="1200"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainShort01</id>
+  <yt:videoId>MainShort01</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>ショート1 #shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/MainShort01"/>
+  <published>2026-11-29T10:00:00+00:00</published>
+  <updated>2026-11-29T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>ショート1 #shorts</media:title>
+   <media:community><media:statistics views="300"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainVid0002</id>
+  <yt:videoId>MainVid0002</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>こたえ合わせ</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainVid0002"/>
+  <published>2026-11-28T10:00:00+00:00</published>
+  <updated>2026-11-28T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>こたえ合わせ</media:title>
+   <media:community><media:statistics views="800"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainLive002</id>
+  <yt:videoId>MainLive002</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>【ゲーム】夜の配信</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainLive002"/>
+  <published>2026-11-27T10:00:00+00:00</published>
+  <updated>2026-11-27T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>【ゲーム】夜の配信</media:title>
+   <media:community><media:statistics views="700"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainShort02</id>
+  <yt:videoId>MainShort02</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>ショート2 #shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/MainShort02"/>
+  <published>2026-11-26T10:00:00+00:00</published>
+  <updated>2026-11-26T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>ショート2 #shorts</media:title>
+   <media:community><media:statistics views="200"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainVid0003</id>
+  <yt:videoId>MainVid0003</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>動画3</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainVid0003"/>
+  <published>2026-11-25T10:00:00+00:00</published>
+  <updated>2026-11-25T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>動画3</media:title>
+   <media:community><media:statistics views="600"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainLive003</id>
+  <yt:videoId>MainLive003</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>【雑談】三つ目の配信</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MainLive003"/>
+  <published>2026-11-24T10:00:00+00:00</published>
+  <updated>2026-11-24T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>【雑談】三つ目の配信</media:title>
+   <media:community><media:statistics views="500"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MainShort03</id>
+  <yt:videoId>MainShort03</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>ショート3 #shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/MainShort03"/>
+  <published>2026-11-23T10:00:00+00:00</published>
+  <updated>2026-11-23T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>ショート3 #shorts</media:title>
+   <media:community><media:statistics views="150"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MxR18Word01</id>
+  <yt:videoId>MxR18Word01</yt:videoId>
+  <yt:channelId>JQTNIuyS_7TRgxDt84FkRQ</yt:channelId>
+  <title>【女性上位】だめな動画</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MxR18Word01"/>
+  <published>2026-11-22T10:00:00+00:00</published>
+  <updated>2026-11-22T10:00:00+00:00</updated>
+  <media:group>
+   <media:title>【女性上位】だめな動画</media:title>
+   <media:community><media:statistics views="400"/></media:community>
+  </media:group>
+ </entry>
+</feed>

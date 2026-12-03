@@ -1,5 +1,22 @@
 # こてつ 公式サイト — デザイン見本
 
+## 公式サイト（v25、2026-12-03〜）
+B 案（v24 F10 お出迎え3）を公式サイトにしました（[設計](<docs/v25-production-design.md>)）。
+
+| URL | ファイル | 中身 |
+|---|---|---|
+| `/` | [public/index.html](<public/index.html>) | TOP。お知らせ・PICK UP・最新の配信/動画/ショート（自動）・作品アーカイブ・こてつについて・お仕事のご依頼 |
+| `/work/` | [public/work/index.html](<public/work/index.html>) | お仕事のご依頼。依頼できること・料金の目安・これまでの実績・ご依頼の流れ |
+| `/samples/` | （`tools/build-site.mjs` が作る） | これまでのデザイン見本。旧 URL（`/v21/`〜`/v24-illust/`）はここへ転送 |
+
+- **`public/` の HTML がそのまま公開される**。`tools/build-site.mjs` は写すだけで書き換えない（MiqEdit は公開中のページと同じ中身のファイルを repo から探すため）。`build.mjs` などのジェネレーターで作り直さない。
+- **MiqEdit で直せるもの**：お知らせ（行の追加・削除・並べ替え）、PICK UP と作品アーカイブ（動画の差し替え・題・説明・カードの追加と削除）、イラスト（絵の差し替え・タグ・制作者名と X のリンク。タグに「サムネイル」を追加済み）、こてつについて、料金の目安、実績。実績は TOP と `/work/` で共有していて、どちらで直しても両方に入る（TOP は各 3 件）。
+- **自動更新**：毎朝 6:00 JST に GitHub Actions（`.github/workflows/update-youtube.yml`）が、こてつちゃんねる・こてつぼいすの新着を `public/index.html` の `<!-- yt:…:start -->`〜`<!-- yt:…:end -->` の間と `public/data/youtube.json` に書く。目印の中は毎朝上書きされるので手で直さない。夜宵こた名義・R18 寄りの題は `tools/youtube-exclude.json` で外す。
+  - 使う前に：GitHub の Settings → Actions → General で Workflow permissions を「Read and write」にする。`YT_API_KEY`（任意。neko-hp と同じ手順）を Secrets に入れると、配信アーカイブと動画の見分けが正確になる。
+  - **MiqEdit の編集は、始めたその日のうちに公開する**。朝 6 時より前に始めた下書きは、ボットが更新した日に公開を断られ、編集し直しになる。
+  - 確認：`node tools/check-youtube.mjs`（ネットワーク不要）。手で取り直す：`node tools/fetch-youtube.mjs`（`--dry-run` で書かずに表示）。
+- サンプルボイスは TOP の `#voice`（音声は `public/assets/voice/`、mp3）。題・説明・並びは MiqEdit で直せる。音声ファイルの差し替えは HP_edit_web の改修待ちで、それまではファイルを置いて `src` をコードで直す。
+
 ## 最新：v23 C「季節の特別メニュー」× 作品アーカイブ（3パターン）
 C案の採用と「過去作品・配信・イラスト・活動実績をジャンル別に探せるポートフォリオ兼アーカイブに」という要望で、C のトップ（カフェ）を保ったまま 3 パターン作りました（[設計](<docs/v23-archive-design.md>)、比較ページ [artifacts/v23/index.html](<artifacts/v23/index.html>)）。
 
@@ -44,12 +61,12 @@ npm run deploy                                           # 一覧（v22＋v21）
 `node tools/build-site.mjs` は次の入力が**すべてあること**を前提にします。これらは**Git に含めます**（clean checkout でも揃う）。足りなければ失敗し、`site/index.html`・`site/pages.html` のローカル `href`/`src` が出力に無いときも失敗します（壊れたサイトを成功にしない）。25 MiB 超のファイルも失敗です。
 - `site-overview.html`・`site-pages.html`（`node tools/build-overview-v22.mjs` が生成。Git に含める。一覧に載る案や作品を更新したら、このコマンドで作り直して**同期**してから一緒にコミットする）
 - `artifacts/v21/<案>/`・`artifacts/v22/<パターン>/` の `index.html`＋`build.mjs`、`renders/{1440-full,390-full,intro}.jpg`（これらも Git に含める。案や renders を更新したら一覧 HTML と合わせて同期する）
-- v24 は採用した 2 案だけを公開する：`artifacts/v24-illust/<f7b-wanko|f10-omukae3>/` の `index.html` と `renders/{1440-full,390-full,intro}.jpg`（`node artifacts/v24-illust/render-full.mjs` で撮る）、それが参照する `artifacts/v24-illust/img/` と `artifacts/v24-illust/assets/works/` の画像（`site/v24-illust/` の同じ場所に写す）。公開の URL は `/v24-illust/<案>/`（2026-12-02 に `/v24/` から移した。旧 URL は `site/_redirects` で転送）
+- v24 は採用した 2 案だけを公開する：`artifacts/v24-illust/<f7b-wanko|f10-omukae3>/` の `index.html` と `renders/{1440-full,390-full,intro}.jpg`（`node artifacts/v24-illust/render-full.mjs` で撮る）、それが参照する `artifacts/v24-illust/img/` と `public/assets/works/` の画像（`site/samples/v24-illust/` の同じ場所に写す）。公開の URL は `/samples/v24-illust/<案>/`（2026-12-03 に移した。`/v24/`・`/v24-illust/` は `site/_redirects` で転送）
 
 ### MiqEdit で編集する（v24 の 2 案のイラスト）
 - A・B の「作品アーカイブ › イラスト」は、タグ（すべて・一枚絵・SDイラスト…）で絞り込める。MiqEdit で、カードのタグの選び直し・カードの複製と削除・絵の差し替え・題の書き換え・タグのボタンの複製（新しいタグ）ができる（宣言は `artifacts/v24-illust/illust-tags.mjs`）
 - MiqEdit は、公開中のページと**同じ中身のファイル**を repo から探して直し、絵の置き場は URL のパスから決める。公開の URL（`/v24-illust/…`）と repo のパス（`artifacts/v24-illust/…`）をそろえてあるのはこのため。ずらすと、差し替えた絵が別のフォルダーに入る
-- イラストの絵の置き方は sashimi-hp と同じ：カードは `<a href="大きい絵" data-zoom><img src="小さい絵"></a>`、絵は `artifacts/v24-illust/assets/works/`（ページからは `../assets/works/`）。押すとリンク先の絵を大きく見せる。MiqEdit で差し替えた絵も同じフォルダーに `hp-<16進>-s.webp`（表示）と `hp-<16進>.webp`（リンク先）の組で入り、リンク先も一緒に変わる。最初の 140 枚は `node artifacts/v24-illust/tools/works-seed.mjs` が `img/` の縮小版から同じ組の名前で写したもの
+- イラストの絵の置き方は sashimi-hp と同じ：カードは `<a href="大きい絵" data-zoom><img src="小さい絵"></a>`、絵は `public/assets/works/`（v25 で `artifacts/v24-illust/assets/works/` から移した。見本のページからは `../assets/works/` で、`build-site.mjs` が公開時に写す）。押すとリンク先の絵を大きく見せる。MiqEdit で差し替えた絵も同じフォルダーに `hp-<16進>-s.webp`（表示）と `hp-<16進>.webp`（リンク先）の組で入り、リンク先も一緒に変わる。最初の 140 枚は `node artifacts/v24-illust/tools/works-seed.mjs` が `img/` の縮小版から同じ組の名前で写したもの
 - MiqEdit は `artifacts/v24-illust/<案>/index.html` を直接直す。`build.mjs` で作り直す前に `git pull` すること。作り直しでは、前の出力に MiqEdit の宣言があれば、イラストの段をそのまま引き継ぐ（`--reset-illust` で build.mjs の一覧から作り直す。編集は消える）。イラスト以外の所を MiqEdit で直した分は、作り直すと消える
 - A と B は別のページなので、片方で直したタグやカードは、もう片方には入らない
 

@@ -16,7 +16,7 @@ const HERE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dims = JSON.parse(fs.readFileSync(path.join(HERE, 'img', 'dims.json'), 'utf8'));
 const keys = [...fs.readFileSync(path.join(HERE, 'build.mjs'), 'utf8').matchAll(/^  \{ key: '((?:g|gal)-[\w-]+)', sub: /gm)].map((m) => m[1]);
 if (!keys.length) throw new Error('build.mjs の works が読めない');
-const out = path.join(HERE, 'assets', 'works');
+const out = path.join(HERE, '..', '..', 'public', 'assets', 'works'); // v25（2026-12-03）で公式サイトの public/ に移した
 fs.mkdirSync(out, { recursive: true });
 const seed = {};
 for (const key of keys) {

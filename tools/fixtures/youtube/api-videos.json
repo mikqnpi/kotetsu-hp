@@ -1,0 +1,194 @@
+{
+ "items": [
+  {
+   "id": "MxTagOnly01",
+   "snippet": {
+    "title": "ふつうの動画 #夜宵こた #vtuber",
+    "publishedAt": "2026-12-02T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "MainNow0001",
+   "snippet": {
+    "title": "【配信中】いま配信",
+    "publishedAt": "2026-12-02T15:00:00+00:00",
+    "liveBroadcastContent": "live"
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-12-02T15:00:00+00:00"
+   }
+  },
+  {
+   "id": "MainUpcom01",
+   "snippet": {
+    "title": "【予定】次の配信",
+    "publishedAt": "2026-12-02T12:00:00+00:00",
+    "liveBroadcastContent": "upcoming"
+   },
+   "liveStreamingDetails": {
+    "scheduledStartTime": "2026-12-05T10:00:00Z"
+   }
+  },
+  {
+   "id": "MainVid0001",
+   "snippet": {
+    "title": "こたつで動画 #こてつ",
+    "publishedAt": "2026-12-01T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "MainLive001",
+   "snippet": {
+    "title": "【雑談】朝の配信 <b>&\"q\"</b> #vtuber",
+    "publishedAt": "2026-11-30T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-11-30T10:00:00+00:00",
+    "actualEndTime": "2026-11-30T10:00:00+00:00"
+   }
+  },
+  {
+   "id": "MainShort01",
+   "snippet": {
+    "title": "ショート1 #shorts",
+    "publishedAt": "2026-11-29T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "MainVid0002",
+   "snippet": {
+    "title": "こたえ合わせ",
+    "publishedAt": "2026-11-28T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "MainLive002",
+   "snippet": {
+    "title": "【ゲーム】夜の配信",
+    "publishedAt": "2026-11-27T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-11-27T10:00:00+00:00",
+    "actualEndTime": "2026-11-27T10:00:00+00:00"
+   }
+  },
+  {
+   "id": "MainShort02",
+   "snippet": {
+    "title": "ショート2 #shorts",
+    "publishedAt": "2026-11-26T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "MainVid0003",
+   "snippet": {
+    "title": "動画3",
+    "publishedAt": "2026-11-25T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "MainLive003",
+   "snippet": {
+    "title": "【雑談】三つ目の配信",
+    "publishedAt": "2026-11-24T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-11-24T10:00:00+00:00",
+    "actualEndTime": "2026-11-24T10:00:00+00:00"
+   }
+  },
+  {
+   "id": "MainShort03",
+   "snippet": {
+    "title": "ショート3 #shorts",
+    "publishedAt": "2026-11-23T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "MxR18Word01",
+   "snippet": {
+    "title": "【女性上位】だめな動画",
+    "publishedAt": "2026-11-22T10:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "VoiceLive01",
+   "snippet": {
+    "title": "【ボイス】ささやき配信",
+    "publishedAt": "2026-12-01T15:00:00+00:00",
+    "liveBroadcastContent": "none"
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-12-01T15:00:00+00:00",
+    "actualEndTime": "2026-12-01T15:00:00+00:00"
+   }
+  },
+  {
+   "id": "VoiceVid001",
+   "snippet": {
+    "title": "ボイス動画1",
+    "publishedAt": "2026-11-30T15:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "VxYoruWord1",
+   "snippet": {
+    "title": "【囁き牢】だめな配信",
+    "publishedAt": "2026-11-30T20:00:00+00:00",
+    "liveBroadcastContent": "none"
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-11-30T20:00:00+00:00",
+    "actualEndTime": "2026-11-30T20:00:00+00:00"
+   }
+  },
+  {
+   "id": "VoiceShrt01",
+   "snippet": {
+    "title": "ボイスショート1 #shorts",
+    "publishedAt": "2026-11-29T15:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "VoiceVid002",
+   "snippet": {
+    "title": "ボイス動画2",
+    "publishedAt": "2026-11-21T15:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  },
+  {
+   "id": "VoiceLive02",
+   "snippet": {
+    "title": "【ボイス】古い配信",
+    "publishedAt": "2026-11-20T15:00:00+00:00",
+    "liveBroadcastContent": "none"
+   },
+   "liveStreamingDetails": {
+    "actualStartTime": "2026-11-20T15:00:00+00:00",
+    "actualEndTime": "2026-11-20T15:00:00+00:00"
+   }
+  },
+  {
+   "id": "VoiceShrt02",
+   "snippet": {
+    "title": "ボイスショート2",
+    "publishedAt": "2026-11-19T15:00:00+00:00",
+    "liveBroadcastContent": "none"
+   }
+  }
+ ]
+}
