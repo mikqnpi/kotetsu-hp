@@ -110,30 +110,53 @@
 .price__v{flex:none;margin-left:auto;font:700 18px/1.5 var(--f-body);color:#f6d57a;font-variant-numeric:tabular-nums}
 .price__d{flex-basis:100%;font:500 15px/1.8 var(--f-body);color:rgba(244,241,234,.85)}
 .wkp-note{margin:var(--sp-24) 0 0;font:500 15px/1.8 var(--f-body);color:rgba(244,241,234,.85);text-align:center}
-/* これまでの実績：分類ごとに木の札を掛け、紐に木のクリップで写真を留める（プロフィールのあゆみと同じ写真とクリップ）。
-   行の HTML は TOP と同期するので、飾りはすべてこのページの CSS で付ける */
+/* これまでの実績（2026-12-04 作り直し）：店の床に立つ焼き菓子のショーケース。見出しはケースの上に書き、分類ごとの区画で、
+   品物（実績）は段ごとの棚板に並ぶ。黒板（濃い木枠）と見分けるため、明るい木で作る。
+   行の HTML は TOP と同期する（data-miq-mirror）ので、見た目はすべてこのページの CSS で付ける */
 .wkc{scroll-margin-top:16px}
-.wkc .cw{max-width:1080px}
-.p-omukae3 .wkc .oc-group{padding-top:36px} /* 札を吊るす紐と釘のぶん */
-.p-omukae3 .wkc .oc-group+.oc-group{margin-top:var(--sp-64)}
-.p-omukae3 .wkc .oc-gh{position:relative;width:fit-content;margin:0 auto var(--sp-40,40px);padding:6px 24px;background:linear-gradient(var(--wood-a),var(--wood-b));border:2.5px solid var(--cocoa);border-radius:8px;box-shadow:3px 4px 0 rgba(90,58,44,.25);font:500 20px/1.4 var(--f-head)}
-/* 札も壁の釘から 2 本の紐で吊るす（黒板と同じ） */
-.p-omukae3 .wkc .oc-gh::before{content:"";position:absolute;left:50%;bottom:100%;width:96px;height:26px;translate:-50% 0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--cocoa) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 0 0/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),var(--cocoa) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 100% 0/50% 100% no-repeat}
-.p-omukae3 .wkc .oc-gh::after{content:"";position:absolute;left:50%;bottom:calc(100% + 22px);width:10px;height:10px;translate:-50% 0;border:0;border-radius:50%;background:var(--wood-b,#ecc596);box-shadow:0 0 0 2px var(--cocoa);transform:none;flex:none}
-.p-omukae3 .wkc .oc-list{--wkc-cols:4;--wkc-gx:32px;display:grid;grid-template-columns:repeat(var(--wkc-cols),minmax(0,1fr));gap:var(--sp-48) var(--wkc-gx);padding:0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
-.p-omukae3 .wkc .oc-row{padding-top:18px}
-/* 写真を留める紐（となりの写真の紐とつながる） */
-.p-omukae3 .wkc .oc-row::before,.p-omukae3 .wkc .oc-row+.oc-row::before{content:"";position:absolute;left:calc(var(--wkc-gx) / -2);right:calc(var(--wkc-gx) / -2);top:4px;border:0;border-top:2px solid rgba(90,58,44,.55)}
-.p-omukae3 .wkc .oc-a{grid-template-columns:minmax(0,1fr);gap:var(--sp-16);align-items:start;padding:0;background:none}
+.p-omukae3 .wkc.oc{--pad:var(--sp-32);--gx:var(--sp-24);padding:var(--sp-96) var(--gut) 64px;background:linear-gradient(transparent calc(100% - 64px),#c99a63 calc(100% - 64px) calc(100% - 50px),#a8743f calc(100% - 50px),#8e6037),#f6e6d1;border-top:2.5px solid var(--cocoa)}
+/* ケース：明るい木の枠、下は床に接する厚い台 */
+.p-omukae3 .wkc .cw{position:relative;width:auto;max-width:1080px;margin:0 auto;padding:var(--sp-24) var(--pad) 0;background:#fffaf2;border:10px solid #c99a63;border-bottom:18px solid #8e6037;border-radius:12px 12px 4px 4px;box-shadow:inset 0 0 0 2px var(--cocoa),0 0 0 2.5px var(--cocoa)}
+.p-omukae3 .wkc .wkc-h{margin:0 0 var(--sp-24);padding-bottom:var(--sp-16);border-bottom:2px dashed rgba(90,58,44,.35);text-align:center}
+.p-omukae3 .wkc .oc-group{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--sp-16);padding:0} /* 分類名と「YouTubeですべて見る」を同じ行に */
+.p-omukae3 .wkc .oc-group>.oc-list{grid-column:1/-1}
+.p-omukae3 .wkc .oc-group:last-child>.oc-list{padding-bottom:14px} /* 最後の棚板は台の上に載せる */
+.p-omukae3 .wkc .oc-group+.oc-group{margin-top:var(--sp-40,40px)}
+.p-omukae3 .wkc .oc-gh{display:block;width:auto;margin:0 0 var(--sp-16);padding:0;background:none;border:0;box-shadow:none;font:500 21px/1.4 var(--f-head);color:var(--cocoa)}
+.p-omukae3 .wkc .oc-gh::before,.p-omukae3 .wkc .oc-gh::after{content:none}
+.p-omukae3 .wkc .oc-list{--wkc-cols:4;display:grid;grid-template-columns:repeat(var(--wkc-cols),minmax(0,1fr));gap:var(--sp-48) var(--gx);padding:0 0 18px;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
+/* 品物：同じ段は高さをそろえ（grid の stretch）、下に棚板を引く。棚板は隣と継ぎ目なくつながり、段の端と最後の段はケースの内側の端まで通す */
+.p-omukae3 .wkc .oc-row{position:relative;padding:0 0 var(--sp-16);container-type:inline-size}
+.p-omukae3 .wkc .oc-row::before,.p-omukae3 .wkc .oc-row+.oc-row::before{content:none}
+.p-omukae3 .wkc .oc-row::after{content:"";position:absolute;z-index:0;left:calc(var(--gx) / -2);right:calc(var(--gx) / -2);bottom:-14px;height:14px;background:linear-gradient(#ecc596,#c99a63);border-top:2.5px solid var(--cocoa);border-bottom:2px solid #a8743f;box-shadow:0 4px 0 rgba(90,58,44,.15)}
+.p-omukae3 .wkc .oc-row:nth-child(4n+1)::after{left:calc(var(--pad) * -1)}
+.p-omukae3 .wkc .oc-row:nth-child(4n)::after{right:calc(var(--pad) * -1)}
+.p-omukae3 .wkc .oc-row:nth-child(4n+1):last-child::after{right:calc((100cqi + var(--gx)) * -3 - var(--pad))}
+.p-omukae3 .wkc .oc-row:nth-child(4n+2):last-child::after{right:calc((100cqi + var(--gx)) * -2 - var(--pad))}
+.p-omukae3 .wkc .oc-row:nth-child(4n+3):last-child::after{right:calc((100cqi + var(--gx)) * -1 - var(--pad))}
+.p-omukae3 .wkc .oc-a{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-12);align-items:start;padding:0;background:none;border-radius:8px}
 .p-omukae3 .wkc .oc-a::before{content:none}
 .p-omukae3 .wkc a.oc-a:hover{background:none}
-.p-omukae3 .wkc .oc-th{position:relative;overflow:visible;padding:8px 8px 12px;background:#fff;border:2px solid var(--cocoa);border-radius:var(--r-s);box-shadow:3px 5px 0 rgba(90,58,44,.25);rotate:-1.5deg;transition:rotate .2s,translate .2s,box-shadow .2s}
-.p-omukae3 .wkc .oc-row:nth-child(even) .oc-th{rotate:1.2deg}
-.p-omukae3 .wkc .oc-th::before{content:"";position:absolute;z-index:3;left:50%;top:-26px;width:14px;height:28px;margin-left:-7px;border:2px solid var(--wood-l);border-radius:4px;background:linear-gradient(var(--wood-a),var(--wood-b));box-shadow:2px 3px 0 rgba(90,58,44,.25)}
-.p-omukae3 .wkc a.oc-a:is(:hover,:focus-visible) .oc-th{rotate:0deg}
-.p-omukae3 .wkc .oc-t{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible} /* 列が細いので、題は切らずに全部見せる */
-.p-omukae3 .wkc .oc-tx{padding:0 var(--sp-8)}
-.p-omukae3 .wkc .oc-more-w{margin-top:var(--sp-24)}
+.p-omukae3 .wkc .oc-th{position:relative;display:block;padding:0;background:none;border:0;box-shadow:none;rotate:none;transition:translate .2s var(--ease,ease)}
+.p-omukae3 .wkc .oc-th::before{content:none}
+.p-omukae3 .wkc .oc-th .ath{border:2px solid var(--cocoa);border-radius:6px;box-shadow:3px 4px 0 rgba(90,58,44,.2)}
+.p-omukae3 .wkc a.oc-a:is(:hover,:focus-visible) .oc-th{translate:0 -3px}
+.p-omukae3 .wkc .oc-tx{display:flex;flex-direction:column;gap:4px;padding:0}
+.p-omukae3 .wkc .oc-t{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible;font:700 16px/1.5 var(--f-body);color:var(--cocoa)}
+.p-omukae3 .wkc .oc-n{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible;font:500 14px/1.6 var(--f-body);color:#6b4a3c}
+.p-omukae3 .wkc .oc-more-w{grid-row:1;grid-column:2;margin:0 0 var(--sp-16)}
+@media (prefers-reduced-motion:reduce){.p-omukae3 .wkc .oc-th{transition:none}}
+/* 題と説明は MiqEdit で書き換わり <wbr> が入らないことがあるので、お知らせと同じく文節で折り返す（殻の keep-all は ID を含んで強い） */
+.f4 #career.wkc :is(.oc-t,.oc-n){word-break:normal;word-break:auto-phrase}
+/* 4 列は 1208px 以上だけ（それより狭いと 4 列の列幅が 170px 前後になり、長い題の語が途中で折れる）。それより狭いと 3 列 */
+@media (max-width:1207px){
+  .p-omukae3 .wkc .oc-list{--wkc-cols:3}
+  .p-omukae3 .wkc .oc-row:nth-child(n)::after,.p-omukae3 .wkc .oc-row:nth-child(n):last-child::after{left:calc(var(--gx) / -2);right:calc(var(--gx) / -2)} /* 4 列の端の指定を外し、3 列で付け直す */
+  .p-omukae3 .wkc .oc-row:nth-child(3n+1)::after,.p-omukae3 .wkc .oc-row:nth-child(3n+1):last-child::after{left:calc(var(--pad) * -1)}
+  .p-omukae3 .wkc .oc-row:nth-child(3n)::after,.p-omukae3 .wkc .oc-row:nth-child(3n):last-child::after{right:calc(var(--pad) * -1)}
+  .p-omukae3 .wkc .oc-row:nth-child(3n+1):last-child::after{right:calc((100cqi + var(--gx)) * -2 - var(--pad))}
+  .p-omukae3 .wkc .oc-row:nth-child(3n+2):last-child::after{right:calc((100cqi + var(--gx)) * -1 - var(--pad))}
+}
 /* ご依頼の流れ：1 枚の長いレシート */
 .wkf{position:relative;isolation:isolate;padding:var(--sp-64) var(--gut) var(--sp-96);background:#f3e4d4;border-top:2.5px solid var(--cocoa);scroll-margin-top:16px;overflow-x:clip}
 /* 背景：マフィンを焼く厨房。レシートは厨房の伝票レールに留める */
@@ -164,7 +187,6 @@
   .wkp-cup{right:auto;left:var(--sp-24)} /* 右下はこてつが重なるので、チョークのカップは左下へ */
 }
 @media (max-width:1023px){
-  .p-omukae3 .wkc .oc-list{--wkc-cols:2;max-width:640px;margin-inline:auto} /* 写真が大きくなりすぎないように */
   .wkh-scene{grid-template-columns:200px minmax(0,1fr)}
   .wkh-scene .wkh-staff{width:200px}
   .wkh-win{left:calc(50% - 400px);width:330px;height:260px}
@@ -187,10 +209,21 @@
   .wkp-cup{width:40px;height:40px;left:var(--sp-12);bottom:var(--sp-8)}
   .wkp-tea{width:140px;margin-top:-24px}
   .price__n{font-size:21px}
-  .p-omukae3 .wkc .oc-list{--wkc-cols:2;--wkc-gx:20px;row-gap:var(--sp-40,40px)}
-  .p-omukae3 .wkc .oc-a{gap:var(--sp-12)}
-  .p-omukae3 .wkc .oc-th{padding:5px 5px 8px}
-  .p-omukae3 .wkc .oc-tx{padding:0 2px}
+  .p-omukae3 .wkc.oc{--pad:var(--sp-16);padding:var(--sp-64) 12px 48px;background:linear-gradient(transparent calc(100% - 48px),#c99a63 calc(100% - 48px) calc(100% - 36px),#a8743f calc(100% - 36px),#8e6037),#f6e6d1}
+  .p-omukae3 .wkc .cw{border-width:6px;border-bottom-width:14px}
+  .p-omukae3 .wkc .oc-list{--wkc-cols:1}
+  .p-omukae3 .wkc .oc-row:nth-child(n)::after,.p-omukae3 .wkc .oc-row:nth-child(n):last-child::after{content:none} /* スマホは段ごとの棚板をやめ、分類ごとに 1 本（リンクの下） */
+  .p-omukae3 .wkc .oc-list{row-gap:0;padding-bottom:0}
+  .p-omukae3 .wkc .oc-row{padding:var(--sp-16) 0}
+  .p-omukae3 .wkc .oc-row+.oc-row{border-top:1.5px dashed rgba(90,58,44,.35)}
+  .p-omukae3 .wkc .oc-group{position:relative;padding-bottom:calc(var(--sp-24) + 14px)}
+  .p-omukae3 .wkc .oc-group::after{content:"";position:absolute;left:calc(var(--pad) * -1);right:calc(var(--pad) * -1);bottom:0;height:14px;background:linear-gradient(#ecc596,#c99a63);border-top:2.5px solid var(--cocoa);border-bottom:2px solid #a8743f;box-shadow:0 4px 0 rgba(90,58,44,.15)}
+  .p-omukae3 .wkc .oc-group:last-child{padding-bottom:14px}
+  .p-omukae3 .wkc .oc-group:last-child>.oc-list{padding-bottom:var(--sp-8)}
+  .p-omukae3 .wkc .oc-more-w{grid-row:auto;grid-column:1/-1;justify-self:end;margin:var(--sp-8) 0 var(--sp-16)} /* 狭い画面は分類名を 1 行に保ち、棚板のすぐ上に置く */
+  .p-omukae3 .wkc .oc-a{grid-template-columns:136px minmax(0,1fr);gap:var(--sp-16)} /* スマホは横並び。説明も出す */
+  .p-omukae3 .wkc .oc-t{font-size:14px}
+  .p-omukae3 .wkc .oc-n{font-size:13px}
   .wkf{padding:var(--sp-48) 20px 200px}
   .wkf-bg img{object-position:22% 100%} /* レシートの下に、マフィンの天板が見える */
   .rcpt{padding:var(--sp-24) var(--sp-16) var(--sp-16);rotate:none}
@@ -283,4 +316,3 @@
 .vs__t,.tk-list a,.price__d,.rflow__t,.rflow__d{word-break:auto-phrase}
 /* お知らせの文は MiqEdit で書き足され、<wbr> が入らない。全体の keep-all のままだと長い行が「、」の前で切れるので、文節で折り返す（殻の .f4 :is(main,…,#menu-dialog) * は ID を含むので、ID で当てる） */
 .f4 #news .news__t,.f4 #news .news__t *{word-break:normal;word-break:auto-phrase} /* auto-phrase は Chrome 系だけ。ほかのブラウザーは normal（「、」を行頭に置かない）で折り返す */
-@media (prefers-reduced-motion:reduce){.p-omukae3 .wkc .oc-th{transition:none}}
