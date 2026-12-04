@@ -233,11 +233,11 @@
 .vs5:focus{outline:none}
 .vs5 .hd{position:relative;z-index:1}
 /* 場面：壁の前のカウンター。下の木の天板に、プレーヤーとジャケットが立つ */
-.rc{position:relative;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:end;gap:var(--sp-48);width:var(--cw);max-width:1080px;margin:var(--sp-32) auto 0;padding-bottom:104px}
+.rc{position:relative;display:grid;grid-template-columns:minmax(0,min(480px,43%)) minmax(0,1fr);align-items:end;gap:var(--sp-48);width:var(--cw);max-width:1080px;margin:var(--sp-32) auto 0;padding-bottom:72px}
 .rc::after{content:"";position:absolute;z-index:0;left:50%;bottom:0;width:100vw;height:72px;translate:-50% 0;background:linear-gradient(#c99a63 0 14px,#a8743f 14px 60%,#8e6037);border-top:3px solid var(--cocoa);box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
 .rc-deck,.vs{position:relative;z-index:1}
 /* プレーヤー */
-.rc-deck{margin-bottom:-32px} /* プレーヤーはカウンターの天板の上に立つ。ジャケットの欄は天板より上で終わる */
+/* プレーヤーとジャケットは、どちらもカウンターの天板（下の帯の上端）に立つ */
 .rc-plinth{position:relative;display:block;aspect-ratio:11/8;background:linear-gradient(160deg,#d9a978,#b57d47 60%,#a06a39);border:3px solid var(--cocoa);border-radius:18px;box-shadow:inset 0 0 0 7px rgba(255,255,255,.14),6px 8px 0 var(--cocoa)}
 .rc-plinth::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(90,58,44,.35);border-radius:10px;pointer-events:none}
 .rc-platter{position:absolute;left:7%;top:9%;width:66%;aspect-ratio:1;border-radius:50%;background:#3c2a22;box-shadow:0 0 0 6px #e9d6bb,0 0 0 9px var(--cocoa),3px 5px 0 9px rgba(90,58,44,.35)}
@@ -249,9 +249,10 @@
 .rc-knob.k1{right:24%}
 .rc-knob.k2{right:12%}
 .rc-lamp{position:absolute;right:7%;top:58%;width:12px;height:12px;border-radius:50%;background:#7d6a5d;border:2px solid var(--cocoa)}
-.rc-now{position:relative;display:none;gap:2px;margin:var(--sp-24) 0 0;padding:var(--sp-12) var(--sp-16);background:#2f3a33;border:3px solid #9a6a45;border-radius:10px;box-shadow:inset 0 0 0 2px var(--cocoa);color:var(--chalk-white)}
-.vs-js .rc-now{display:grid} /* 盤が動くのは JS のときだけなので、案内もそのときだけ */
-.rc-now-t{font:400 18px/1.5 var(--f-chalk)}
+/* 盤の題：カウンターの前板に留めた小さな黒板。プレーヤーの真下に置き、何がかかっているかを並びで示す */
+.rc-now{position:absolute;left:50%;top:calc(100% + 14px);display:none;width:max-content;max-width:100%;margin:0;padding:var(--sp-4) var(--sp-16);translate:-50% 0;background:#2f3a33;border:3px solid #9a6a45;border-radius:8px;box-shadow:inset 0 0 0 2px var(--cocoa),2px 3px 0 rgba(42,28,22,.45);color:var(--chalk-white);text-align:center}
+.vs-js .rc-now{display:block} /* 盤が動くのは JS のときだけなので、題もそのときだけ */
+.rc-now-t{display:block;font:400 18px/1.5 var(--f-chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 鳴っている間：針がのり、盤とラベルが回り、ランプがつく */
 .rc.is-on .rc-arm{rotate:24deg}
 .rc.is-on .rc-disc,.rc.is-on .rc-label{animation:rc-spin 1.8s linear infinite} /* 盤とラベルだけを回す（皿の影は回さない） */
@@ -259,7 +260,7 @@
 @keyframes rc-spin{to{rotate:360deg}}
 .rc-label{transform-origin:50% 50%}
 /* ジャケット：カウンターに立てかけた 2 枚 */
-.vs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--sp-32) var(--sp-24);align-items:end}
+.vs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-32) var(--sp-24);align-items:end}
 .vs__item{position:relative;display:grid;gap:var(--sp-12)}
 .vs__item:nth-child(odd) .vs__jk{rotate:-2.5deg}
 .vs__item:nth-child(even) .vs__jk{rotate:2deg}
@@ -287,10 +288,11 @@
 .is-error .vs__play{background:#b9a596;cursor:not-allowed}
 .vs__time{flex:none;min-width:3.2em;font:700 14px/1 var(--f-body);color:var(--cocoa);font-variant-numeric:tabular-nums;text-align:right}
 @media (prefers-reduced-motion:reduce){.rc-arm,.vs__jk,.vs__play{transition:none}.rc.is-on .rc-disc,.rc.is-on .rc-label{animation:none}}
-@media (max-width:1023px){
+@media (max-width:1399px){ /* 2 列だとジャケットの列が細くなる幅では、縦に積む */
   .rc{grid-template-columns:1fr;max-width:560px;gap:var(--sp-48)}
-  .rc-deck{margin-bottom:0}
+  .rc-now{position:relative;left:auto;top:auto;margin:var(--sp-24) auto 0;translate:none}
   .rc{padding-bottom:104px}
+  .rc-now-t{white-space:normal} /* 縦積みでは札の幅に余りがないので、長い題は折り返す */
 }
 @media (max-width:767px){
   .vs5{padding:var(--sp-64) 20px 0}
