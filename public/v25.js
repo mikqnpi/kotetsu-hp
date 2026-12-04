@@ -43,7 +43,8 @@
   // プレーヤーの盤のラベル：最初は 1 枚目のジャケットの絵（ジャケットは MiqEdit で差し替わるので、ページの絵から取る）
   const setLabel = (rc, li) => { const lab = rc?.querySelector('.rc-label'), img = li?.querySelector('.vs__img'); if (lab && img) lab.style.backgroundImage = `url("${img.currentSrc || img.src}")`; };
   for (const rc of document.querySelectorAll('.rc')) { const first = rc.querySelector('.vs__item'), img = first?.querySelector('.vs__img'); if (img?.complete) setLabel(rc, first); else img?.addEventListener('load', () => { if (!rc.classList.contains('is-on')) setLabel(rc, first); }, { once: true }); }
-  for (const now of document.querySelectorAll('.rc-now-t')) now.dataset.idle = now.textContent;
+  // 盤の下の題：盤に映っているジャケットの題を出す（最初は 1 枚目。題は MiqEdit で変わるので、ページから取る）
+  for (const rc of document.querySelectorAll('.rc')) { const now = rc.querySelector('.rc-now-t'), t = rc.querySelector('.vs__item .vs__t'); if (now && t) now.textContent = now.dataset.idle = t.textContent.trim(); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.vs__play'); if (!b) return;
     const li = b.closest('.vs__item'), a = li?.querySelector('audio.vs__a'); if (!a) return;
@@ -59,7 +60,7 @@
     if (b) { b.setAttribute('aria-label', `${(li.querySelector('.vs__t')?.textContent || '').trim()}は、いま再生できません`); b.setAttribute('aria-disabled', 'true'); }
     if (tm) tm.textContent = '再生不可';
     const rc = li.closest('.rc'); // プレーヤーも止める（読み込みの失敗では pause が来ない）
-    if (rc) { rc.classList.toggle('is-on', !!rc.querySelector('.vs__item.is-playing')); const now = rc.querySelector('.rc-now-t'); if (now && !rc.classList.contains('is-on')) now.textContent = now.dataset.idle || now.textContent; }
+    if (rc) { rc.classList.toggle('is-on', !!rc.querySelector('.vs__item.is-playing')); const now = rc.querySelector('.rc-now-t'); if (now && !rc.classList.contains('is-on')) { now.textContent = now.dataset.idle || now.textContent; setLabel(rc, rc.querySelector('.vs__item')); } }
     const st = li.querySelector('.vs__st'); if (st) st.textContent = `${(li.querySelector('.vs__t')?.textContent || '').trim()}は、いま再生できません。`;
   }, true);
   for (const type of ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata']) {
