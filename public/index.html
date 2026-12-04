@@ -2123,17 +2123,10 @@ a.oc-a:hover .oc-t{color:#b8334b}
 .p-omukae3 .omukae3-slip{bottom:calc(var(--dg) - 8px);rotate:-5deg}
 .p-omukae3 .omukae3-cake{left:6px;bottom:auto;top:calc(var(--sh) + 104px - 72px);width:96px;translate:none}
 }
-/* 下の場面にも同じ太い欧文を通す（見出しの後ろ。下の端はカードの後ろに少し埋まる）。広い画面は左寄せ、狭い画面は中央。読み上げには出さない */
-.p-omukae3 .omukae3-p5::before,.p-omukae3 .omukae3-c5::before{position:absolute;z-index:-1;left:0;right:0;text-align:center;font:400 19vw/1 'Mochiy Pop One',sans-serif;letter-spacing:.02em;white-space:nowrap;color:rgba(216,68,91,.28);pointer-events:none}
-.p-omukae3 .omukae3-p5::before{content:"ABOUT";content:"ABOUT" / "";bottom:calc(100% - .14em - 10px);font-size:15vw}
 .p-omukae3 .omukae3-c5{isolation:isolate}
-.p-omukae3 .omukae3-c5::before{content:"ORDER";content:"ORDER" / "";bottom:calc(100% - .14em - 77px)}
-@media (min-width:900px){.p-omukae3 .omukae3-p5::before,.p-omukae3 .omukae3-c5::before{left:8px;text-align:left;font-size:clamp(76px,6.9vw,100px)}}
 </style><style>
 /* 区切りの帯：PICK UP と作品アーカイブの境目に、少し傾けた苺色のテープを端から端まで貼る（店先の斜めの切り口と同じ向き）。読み上げには出さない */
 .p-omukae3 #archive::before{content:"KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦";content:"KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦ KOTETSU ✦ WANKO CAFE ✦ WELCOME ✦" / "";position:absolute;z-index:2;left:-4%;top:-26px;width:108%;box-sizing:border-box;padding:0 8px;overflow:hidden;white-space:nowrap;text-align:center;font:400 16px/40px 'Mochiy Pop One',sans-serif;letter-spacing:.18em;color:#fff6ea;background:#c93a52;border-block:2px solid var(--cocoa);box-shadow:0 5px 0 rgba(90,58,44,.18);rotate:-1.6deg;pointer-events:none}
-/* 作品アーカイブ：見出しの右に、店先と同じ太い欧文（検索の欄のすぐ上。中身の重なりの順は変えない）。広い画面だけ */
-@media (min-width:1100px){.p-omukae3 #archive::after{content:"WORKS";content:"WORKS" / "";position:absolute;z-index:0;right:max(24px,calc(50% - 592px));top:calc(144px - .86em);font:400 clamp(76px,6.9vw,100px)/1 'Mochiy Pop One',sans-serif;letter-spacing:.02em;white-space:nowrap;color:rgba(216,68,91,.26);pointer-events:none}}
 /* フッター：名前の欧文を大きく、下の縞に半分埋める */
 .p-omukae3 footer{isolation:isolate}
 .p-omukae3 footer::before{content:"KOTETSU";content:"KOTETSU" / "";position:absolute;z-index:-1;left:0;right:0;bottom:calc(28px - .3em);text-align:center;font:400 min(14.4vw,260px)/1 'Mochiy Pop One',sans-serif;letter-spacing:.03em;white-space:nowrap;color:rgba(255,246,234,.1);pointer-events:none}
