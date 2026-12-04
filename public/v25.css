@@ -244,6 +244,7 @@
 @keyframes vs-spin{to{rotate:360deg}}
 .vs__jk{position:relative;z-index:1;display:block;width:72cqi;aspect-ratio:1;rotate:-2deg;background:#fffdf9;border:3px solid var(--cocoa);border-radius:6px;padding:8px;box-shadow:6px 7px 0 var(--cocoa)}
 .vs__item:nth-child(even) .vs__jk{rotate:1.5deg}
+.vs__item:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - var(--sp-48))/2)} /* 本数が奇数（1 本・3 本）のとき、最後の 1 枚は真ん中に */
 .vs__img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
 .vs__body{position:relative;z-index:2;display:grid;gap:var(--sp-4);margin:-14px var(--sp-4) 0;padding:var(--sp-16) var(--sp-16) var(--sp-12);background:#fffdf8;border:2.5px solid var(--cocoa);border-radius:10px;box-shadow:4px 5px 0 rgba(0,0,0,.35)} /* ジャケットの下に差した紙の札 */
 .vs__t{margin:0;font:700 18px/1.5 var(--f-head);color:var(--cocoa)}
@@ -271,6 +272,7 @@
   .vs__ctl{gap:var(--sp-8)}
   .vs__play{width:44px;height:44px}
   .vs__t{font-size:16px}
+  .vs__item:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
   .vs__item.is-playing::before{translate:12cqi 0} /* 画面の端で盤が切れないよう、出す幅を控える */
 }
 
