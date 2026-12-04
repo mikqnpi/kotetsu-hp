@@ -35,8 +35,8 @@
 /* ===== お知らせ（店先の伝言板） ===== */
 .nw5{position:relative;padding:var(--sp-24) var(--gut) var(--sp-24);background:#fbeedd;border-top:2.5px solid var(--cocoa);scroll-margin-top:16px}
 .nw5:focus{outline:none}
-.nw5-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--sp-8) var(--sp-32);width:var(--cw);max-width:960px;margin:0 auto;padding:var(--sp-12) var(--sp-32);background:#fffdf9;border:2.5px solid var(--cocoa);border-radius:14px;box-shadow:4px 5px 0 var(--cocoa)}
-.nw5-h{display:flex;align-items:center;gap:var(--sp-8);margin:0;font:700 20px/1.4 var(--f-head);color:var(--cocoa);white-space:nowrap}
+.nw5-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:var(--sp-8) var(--sp-32);width:var(--cw);max-width:960px;margin:0 auto;padding:var(--sp-12) var(--sp-32);background:#fffdf9;border:2.5px solid var(--cocoa);border-radius:14px;box-shadow:4px 5px 0 var(--cocoa)}
+.nw5-h{display:flex;align-items:center;gap:var(--sp-8);margin:0;padding-top:2px;font:700 20px/1.4 var(--f-head);color:var(--cocoa);white-space:nowrap}
 .news{list-style:none;margin:0;padding:0}
 .news__item{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:var(--sp-16);padding:4px 0;border-bottom:1.5px dashed rgba(90,58,44,.35);font:500 16px/1.7 var(--f-body);color:var(--text)}
 .news__item:last-child{border-bottom:0}
@@ -282,5 +282,5 @@
 /* 日本語の改行を文節で（狭い画面で「シチュエーシ／ョン」と切らない） */
 .vs__t,.tk-list a,.price__d,.rflow__t,.rflow__d{word-break:auto-phrase}
 /* お知らせの文は MiqEdit で書き足され、<wbr> が入らない。全体の keep-all のままだと長い行が「、」の前で切れるので、文節で折り返す（殻の .f4 :is(main,…,#menu-dialog) * は ID を含むので、ID で当てる） */
-.f4 #news .news__t{word-break:auto-phrase}
+.f4 #news .news__t,.f4 #news .news__t *{word-break:normal;word-break:auto-phrase} /* auto-phrase は Chrome 系だけ。ほかのブラウザーは normal（「、」を行頭に置かない）で折り返す */
 @media (prefers-reduced-motion:reduce){.p-omukae3 .wkc .oc-th{transition:none}}
