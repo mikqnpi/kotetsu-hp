@@ -4,20 +4,38 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-03T11:34:36+09:00",
+ "fetchedAt": "2026-12-05T11:48:22+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
   {
-   "id": "jowflwpkm88",
-   "title": "【雀魂／参加者5人コラボ】鳴けるなら鳴くしかない！？強制鳴き麻雀で大混戦！【VTuber／こてつ】",
-   "published": "2026-12-03T08:31:19+09:00",
+   "id": "M2fIlmvOxqI",
+   "title": "【雑談配信／初見さん歓迎】12月も君と楽しく過ごしたい！冬の夜のまったり雑談♡【個人勢VTuber／こてつ】",
+   "published": "2026-12-05T09:02:25+09:00",
    "kind": "upcoming",
    "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/M2fIlmvOxqI/mqdefault.jpg",
+   "start": "2026-12-05T10:30:24.000Z"
+  },
+  {
+   "id": "4_xLbLKHc_Y",
+   "title": "【雑談／初見さん歓迎】お昼休みはこてつカフェで一緒にまったり♡ 金曜日のランチタイム！【VTuber／こてつ】",
+   "published": "2026-12-05T01:44:45+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/4_xLbLKHc_Y/mqdefault.jpg",
+   "start": null
+  },
+  {
+   "id": "jowflwpkm88",
+   "title": "【雀魂／参加者5人コラボ】鳴けるなら鳴くしかない！？強制鳴き麻雀で大混戦！【VTuber／こてつ】",
+   "published": "2026-12-03T23:43:18+09:00",
+   "kind": "video",
+   "channel": "main",
    "thumb": "https://i.ytimg.com/vi/jowflwpkm88/mqdefault.jpg",
-   "start": "2026-12-03T12:00:26.000Z"
+   "start": null
   },
   {
    "id": "ACQOi44oYAI",
@@ -280,10 +298,10 @@
    "y9ypvkHRhUI"
   ],
   "video": [
+   "4_xLbLKHc_Y",
+   "jowflwpkm88",
    "JFRijoslNss",
-   "fxcZWBcZWd0",
-   "Z_Lj1o2yLT8",
-   "3IZLV2QlXeA"
+   "fxcZWBcZWd0"
   ],
   "short": [
    "L_spOA0Avt0",
