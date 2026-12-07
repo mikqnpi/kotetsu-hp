@@ -1,4 +1,4 @@
-// v25 で足した部品の動き。最新の配信・動画・ショートのタブ（JS が無いときは 3 つの一覧を縦に並べて見せる）と、サンプルボイスを同時に 1 本だけ鳴らすこと
+// v25 で足した部品の動き。最新の配信・動画・ショートのタブ（JS が無いときは 3 つの一覧を縦に並べて見せる）、サンプルボイスを同時に 1 本だけ鳴らすこと、動画をページの中で再生すること
 (() => {
   const root = document.getElementById('latest');
   if (!root) return;
@@ -68,4 +68,65 @@
       paint(a);
     }, true);
   }
+})();
+(() => {
+  // 動画のカード（PICK UP・新着・作品アーカイブ・実績）を押したら、ページの中の窓で再生する（youtube-nocookie）。
+  // 修飾キー付き・中ボタンの押し方と、JS が無いときは、今までどおり YouTube を新しいタブで開く。窓を閉じたら iframe を消して音も止める
+  if (!('HTMLDialogElement' in window)) return;
+  const idOf = (href) => {
+    try {
+      const u = new URL(href, location.href);
+      if (!/^(www\.)?youtube\.com$/.test(u.hostname)) return null;
+      if (u.pathname === '/watch') { const v = u.searchParams.get('v'); return /^[\w-]{11}$/.test(v || '') ? { id: v, short: false } : null; }
+      const m = /^\/shorts\/([\w-]{11})$/.exec(u.pathname);
+      return m ? { id: m[1], short: true } : null;
+    } catch { return null; }
+  };
+  let dlg = null;
+  const make = () => {
+    dlg = document.createElement('dialog');
+    dlg.className = 'yt-th';
+    dlg.setAttribute('aria-labelledby', 'yt-th-t');
+    dlg.innerHTML = '<div class="yt-th-h"><p class="yt-th-t" id="yt-th-t"></p><button class="yt-th-x" type="button" aria-label="閉じる">×</button></div><div class="yt-th-f"></div><p class="yt-th-o"><a class="yt-th-a" target="_blank" rel="noopener noreferrer">YouTubeで開く<span class="sr-only">（新しいタブで開く）</span></a></p>';
+    document.body.append(dlg);
+    dlg.querySelector('.yt-th-x').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { dlg.querySelector('.yt-th-f').textContent = ''; });
+  };
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a.op-card, a.oc-a');
+    if (!a || a.closest('[data-hpid]')) return; // MiqEdit の編集画面（要素に data-hpid が付く）では、カードを選べるように窓を開かない
+    const v = idOf(a.href);
+    if (!v) return;
+    e.preventDefault();
+    if (!dlg) make();
+    const t = (a.querySelector('[data-work-title], .op-t, .oc-t')?.textContent || '').trim() || 'YouTube';
+    dlg.classList.toggle('is-short', v.short);
+    dlg.querySelector('.yt-th-t').textContent = t;
+    dlg.querySelector('.yt-th-a').href = a.href;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`;
+    f.title = t;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    const box = dlg.querySelector('.yt-th-f');
+    box.textContent = '';
+    box.append(f);
+    if (!dlg.open) dlg.showModal();
+    dlg.querySelector('.yt-th-x').focus();
+  });
+})();
+(() => {
+  // 依頼ページ：レシートの「DMに書いていただきたいこと」を、1 行ずつの文にしてクリップボードへ写す（項目は HTML にあるので、MiqEdit で直せる）
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const box = b.closest('section') || document, src = box.querySelector('[data-copy-src]'), st = box.querySelector('.rcpt-copy-st');
+    if (!src) return;
+    const text = [...src.querySelectorAll('li')].map((li) => li.textContent.trim()).join('\n') + '\n';
+    const say = (m) => { if (st) st.textContent = m; };
+    if (!navigator.clipboard?.writeText) { say('コピーできませんでした。お手数ですが、上の項目を書き写してください。'); return; }
+    navigator.clipboard.writeText(text).then(() => say('コピーしました。XのDMに貼り付けてお使いください。'), () => say('コピーできませんでした。お手数ですが、上の項目を書き写してください。'));
+  });
 })();

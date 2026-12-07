@@ -282,6 +282,14 @@ try {
       assert.equal(h.split(`<!-- yt:${k.key}:start -->`).length, 2);
     }
   });
+
+  test('F2 新着のカードの味は、作品アーカイブの同じ分類と同じ（配信アーカイブ＝mint、動画とショート＝custard）', () => {
+    const h = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+    const want = {live: 'mint', video: 'custard', short: 'custard'};
+    assert.equal(h.match(/data-panel="stream"[^>]*data-flavor="(\w+)"/)[1], 'mint');
+    assert.equal(h.match(/data-panel="video"[^>]*data-flavor="(\w+)"/)[1], 'custard');
+    for (const k of KINDS) assert.equal(k.flavor, want[k.key], k.key);
+  });
 } finally {
   fs.rmSync(tmpRoot, {recursive: true, force: true});
 }

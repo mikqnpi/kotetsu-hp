@@ -10,7 +10,7 @@ B 案（v24 F10 お出迎え3）を公式サイトにしました（[設計](<do
 | `/samples/` | （`tools/build-site.mjs` が作る） | これまでのデザイン見本。旧 URL（`/v21/`〜`/v24-illust/`）はここへ転送 |
 
 - **`public/` の HTML がそのまま公開される**。`tools/build-site.mjs` は写すだけで書き換えない（MiqEdit は公開中のページと同じ中身のファイルを repo から探すため）。`build.mjs` などのジェネレーターで作り直さない。
-- **MiqEdit で直せるもの**：お知らせ（行の追加・削除・並べ替え）、PICK UP と作品アーカイブ（動画の差し替え・題・説明・カードの追加と削除）、イラスト（絵の差し替え・タグ・制作者名と X のリンク。タグに「サムネイル」を追加済み）、こてつについて、料金の目安、実績。実績は TOP と `/work/` で共有していて、どちらで直しても両方に入る（TOP は各 3 件）。
+- **MiqEdit で直せるもの**：お知らせ（行の追加・削除・並べ替え）、PICK UP と作品アーカイブ（動画の差し替え・題・説明・カードの追加と削除）、イラスト（絵の差し替え・タグ・制作者名と X のリンク。タグに「サムネイル」を追加済み）、こてつについて、料金の目安、実績、依頼ページの「DMに書いていただきたいこと」の項目。実績は TOP と `/work/` で共有していて、どちらで直しても両方に入る（TOP は各 3 件）。
 - **自動更新**：毎朝 6:00 JST に GitHub Actions（`.github/workflows/update-youtube.yml`）が、こてつちゃんねる・こてつぼいすの新着を `public/index.html` の `<!-- yt:…:start -->`〜`<!-- yt:…:end -->` の間と `public/data/youtube.json` に書く。目印の中は毎朝上書きされるので手で直さない。夜宵こた名義・R18 寄りの題は `tools/youtube-exclude.json` で外す。
   - 使う前に：GitHub の Settings → Actions → General で Workflow permissions を「Read and write」にする。`YT_API_KEY`（任意。neko-hp と同じ手順）を Secrets に入れると、配信アーカイブと動画の見分けが正確になる。
   - **MiqEdit の編集は、始めたその日のうちに公開する**。朝 6 時より前に始めた下書きは、ボットが更新した日に公開を断られ、編集し直しになる。

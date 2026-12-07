@@ -70,10 +70,10 @@
 .tk-stub::before,.tk-stub::after{content:"";position:absolute;right:-13px;width:22px;height:22px;border-radius:50%;background:#fbeedd;border:3px solid var(--cocoa)}
 .tk-stub::before{top:-14px;clip-path:inset(50% 0 0 0)}
 .tk-stub::after{bottom:-14px;clip-path:inset(0 0 50% 0)}
-.tk-no{writing-mode:vertical-rl;font:400 22px/1 'Mochiy Pop One',var(--f-head);letter-spacing:.12em;color:var(--cocoa)}
+.tk-no{writing-mode:vertical-rl;font:400 22px/1 var(--f-head);letter-spacing:.12em;color:var(--cocoa)}
 .tk-paw{width:30px;height:30px;color:var(--chip-bg,#b8334b)}
 .tk-main{display:grid;gap:var(--sp-16);padding:var(--sp-32) var(--sp-32) var(--sp-24)}
-.tk-k{margin:0;font:400 28px/1.3 'Mochiy Pop One',var(--f-head);color:var(--chip-bg,#b8334b);letter-spacing:.06em}
+.tk-k{margin:0;font:400 28px/1.3 var(--f-head);color:var(--chip-bg,#b8334b);letter-spacing:.06em}
 .tk-list{list-style:none;margin:0;padding:var(--sp-8) 0 0;border-top:2px dotted rgba(90,58,44,.4)}
 .tk-list li{border-bottom:2px dotted rgba(90,58,44,.4)}
 .tk-list a{display:flex;align-items:center;gap:var(--sp-12);min-height:44px;color:var(--cocoa);font:700 16px/1.5 var(--f-body);text-decoration:none}
@@ -166,7 +166,7 @@
 .rcpt-rail{position:relative;z-index:1;width:min(640px,100%);height:14px;margin:0 auto -6px;border-radius:7px;background:linear-gradient(#f4f4f2,#b9bcbf 55%,#8d9195);border:2.5px solid #5a5f63;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .rcpt{position:relative;z-index:0;max-width:520px;margin:0 auto;padding:var(--sp-32) var(--sp-32) var(--sp-24);background:#fffdf9;border:2px solid rgba(90,58,44,.5);border-bottom:0;rotate:.8deg;filter:drop-shadow(4px 6px 0 rgba(90,58,44,.2))}
 .rcpt::after{content:"";position:absolute;left:-2px;right:-2px;top:100%;height:10px;background:conic-gradient(from -45deg at bottom,#0000,#fffdf9 1deg 89deg,#0000 90deg) 0 0/20px 10px repeat-x}
-.rcpt-shop{display:flex;align-items:center;justify-content:center;gap:var(--sp-8);margin:0;font:400 18px/1.4 'Mochiy Pop One',var(--f-head);color:var(--cocoa)}
+.rcpt-shop{display:flex;align-items:center;justify-content:center;gap:var(--sp-8);margin:0;font:400 18px/1.4 var(--f-head);color:var(--cocoa)}
 .rcpt-cup{width:28px;height:28px}
 .rcpt-h{margin:var(--sp-8) 0 var(--sp-16);padding-bottom:var(--sp-16);border-bottom:2px dashed rgba(90,58,44,.45);font:700 22px/1.4 var(--f-head);color:var(--cocoa);text-align:center;letter-spacing:.1em}
 .rflow{list-style:none;margin:0;padding:0;counter-reset:fl}
@@ -176,7 +176,7 @@
 .rflow__d{margin:0;font:500 14px/1.8 var(--f-body);color:var(--text-2)}
 .rcpt-sub{margin:var(--sp-24) 0 var(--sp-8);font:700 15px/1.5 var(--f-head);color:var(--cocoa)}
 .wk-list{margin:0;padding-left:1.2em;font:500 14px/1.9 var(--f-body);color:var(--text);list-style:"※ "}
-.rcpt-no{margin:var(--sp-24) 0 0;padding-top:var(--sp-12);border-top:2px dashed rgba(90,58,44,.45);font:400 14px/1 'Mochiy Pop One',var(--f-head);letter-spacing:.2em;color:rgba(90,58,44,.6);text-align:center}
+.rcpt-no{margin:var(--sp-24) 0 0;padding-top:var(--sp-12);border-top:2px dashed rgba(90,58,44,.45);font:400 14px/1 var(--f-head);letter-spacing:.2em;color:rgba(90,58,44,.6);text-align:center}
 /* 窓口（TOP の「お仕事のご依頼」と同じ組み） */
 .wk-back{margin:var(--sp-24) 0 0;text-align:center}
 .wk-back a{color:var(--ink);font:700 16px/1.6 var(--f-body);text-underline-offset:4px}
@@ -237,7 +237,7 @@
 /* ===== お知らせ：店先の札（いらっしゃいませ）と同じ、木のクリップで留めた紙 ===== */
 .nw5-in{position:relative;background:#fffdf8;rotate:-.6deg}
 .nw5-in::before{content:"";position:absolute;left:50%;top:-14px;width:64px;height:24px;margin-left:-32px;box-sizing:border-box;border:3px solid var(--cocoa);border-radius:8px;background:linear-gradient(#d9a978,#a8743f)}
-.nw5-h{font:400 22px/1.4 'Mochiy Pop One',var(--f-head)}
+.nw5-h{font:400 22px/1.4 var(--f-head)}
 .nw5-bell{flex:none;width:34px;height:31px;margin:-4px 0 0}
 .news__item{border-bottom-style:dashed}
 @media (max-width:767px){.nw5-in{rotate:none;width:auto}}
@@ -265,6 +265,7 @@
 .vs5-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(42,28,22,.2),rgba(42,28,22,.45) 70%,rgba(42,28,22,.6))}
 .vs5:focus{outline:none}
 .vs5 .hd{position:relative;z-index:1}
+.vs5 .hdt{color:#fff6ea}
 /* 場面：壁の前のカウンター。下の木の天板に、レコードを入れたジャケットが並んで立つ */
 .rc{position:relative;width:var(--cw);max-width:800px;margin:var(--sp-48) auto 0;padding-bottom:72px}
 .rc::after{content:"";position:absolute;z-index:0;left:50%;bottom:0;width:100vw;height:72px;translate:-50% 0;background:linear-gradient(#c99a63 0 14px,#a8743f 14px 60%,#8e6037);border-top:3px solid var(--cocoa);box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
@@ -316,3 +317,39 @@
 .vs__t,.tk-list a,.price__d,.rflow__t,.rflow__d{word-break:auto-phrase}
 /* お知らせの文は MiqEdit で書き足され、<wbr> が入らない。全体の keep-all のままだと長い行が「、」の前で切れるので、文節で折り返す（殻の .f4 :is(main,…,#menu-dialog) * は ID を含むので、ID で当てる） */
 .f4 #news .news__t,.f4 #news .news__t *{word-break:normal;word-break:auto-phrase} /* auto-phrase は Chrome 系だけ。ほかのブラウザーは normal（「、」を行頭に置かない）で折り返す */
+
+/* ===== 動画をページの中で再生する窓（v25.js）。拡大表示（.lb）と同じ、厚紙の台紙にココアのふち ===== */
+.yt-th{width:min(92vw,960px);max-height:94dvh;padding:var(--sp-12) var(--sp-12) var(--sp-16);border:3px solid var(--cocoa);border-radius:var(--r-m,12px);background:#fffdf8;color:var(--cocoa);box-shadow:6px 8px 0 rgba(0,0,0,.45);overflow:auto}
+.yt-th.is-short{width:min(92vw,420px)}
+.yt-th::backdrop{background:rgba(43,28,33,.82)}
+.yt-th-h{display:flex;align-items:flex-start;gap:var(--sp-12);margin:0 0 var(--sp-12)}
+.yt-th-t{flex:1;min-width:0;margin:6px 0 0;font:700 16px/1.6 var(--f-body);word-break:auto-phrase}
+.yt-th-x{flex:none;width:44px;height:44px;border:3px solid var(--cocoa);border-radius:50%;background:#fffdf8;color:var(--cocoa);font-size:22px;line-height:1;cursor:pointer}
+.yt-th-x:focus-visible,.yt-th-a:focus-visible{outline:3px solid var(--strawberry);outline-offset:3px}
+.yt-th-f{position:relative;aspect-ratio:16/9;border:2px solid var(--cocoa);border-radius:6px;overflow:hidden;background:#1a1210}
+.yt-th.is-short .yt-th-f{aspect-ratio:9/16;width:min(100%,calc(72dvh*9/16));margin-inline:auto}
+.yt-th-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-th-o{margin:var(--sp-12) 0 0;text-align:right}
+.yt-th-a{color:var(--cocoa);font:700 15px/1.6 var(--f-body);text-underline-offset:4px}
+
+/* ===== 拡大表示の前後送り（TOP のイラストのスクリプト）。台紙の下に、前へ・何枚目・次へ ===== */
+.lb-nav{display:flex;align-items:center;justify-content:center;gap:var(--sp-16);margin:var(--sp-8) 0 0}
+.lb-nav[hidden]{display:none}
+.lb .lb-nav button{min-width:72px;min-height:44px;padding:0 16px;border:2px solid var(--cocoa);border-radius:999px;background:#fffdf8;color:var(--cocoa);font:700 15px/1 var(--f-body);cursor:pointer}
+.lb .lb-nav button:disabled{opacity:.35;cursor:default}
+.lb .lb-nav button:focus-visible{outline:3px solid var(--strawberry);outline-offset:3px}
+.lb-ct{min-width:4.5em;text-align:center;font:700 14px/1 var(--f-body);color:var(--cocoa);font-variant-numeric:tabular-nums}
+
+/* ===== ショートの印：リンク先が /shorts/ のサムネイルの左下 ===== */
+a[href*="/shorts/"] .ath::after{content:"ショート";position:absolute;left:6px;bottom:6px;z-index:2;padding:2px 7px;border-radius:4px;background:rgba(43,28,24,.84);color:#fff6ea;font:700 11px/1.4 var(--f-body);letter-spacing:.04em;pointer-events:none}
+
+/* ===== 依頼ページ：レシートの「DMに書いていただきたいこと」と、写すボタン（ボタンは JS が読めたときだけ） ===== */
+.rcpt-tpl{list-style:none;margin:0;padding:var(--sp-12) var(--sp-16);background:#fbf3e6;border:2px dashed rgba(90,58,44,.45);border-radius:6px;font:500 15px/1.9 var(--f-body);color:var(--cocoa)}
+.rcpt-copy-w{display:none;margin:var(--sp-12) 0 0;text-align:center}
+.js .rcpt-copy-w{display:block}
+.rcpt-copy{min-height:44px;padding:0 20px;border:2px solid var(--cocoa);border-radius:999px;background:#fffdf9;color:var(--cocoa);font:700 15px/1.2 var(--f-body);cursor:pointer;box-shadow:2px 2px 0 rgba(90,58,44,.3);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.rcpt-copy:hover{transform:translateY(-2px);box-shadow:2px 4px 0 rgba(90,58,44,.3)}
+.rcpt-copy:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(90,58,44,.3)}
+.rcpt-copy:focus-visible{outline:3px solid var(--strawberry);outline-offset:3px}
+.rcpt-copy-st{display:block;min-height:1.6em;margin-top:var(--sp-8);font:700 14px/1.6 var(--f-body);color:#1f5c4c}
+@media (prefers-reduced-motion:reduce){.rcpt-copy{transition:none}.rcpt-copy:hover,.rcpt-copy:active{transform:none}}

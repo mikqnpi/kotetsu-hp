@@ -3,8 +3,8 @@
 // class は op-* と lt-*。MiqEdit の宣言（data-miq-fields の li.gw-it、data-miq-mirror の li.cr-row）には当たらない（docs/v25-production-design.md §4.3）。
 export const KINDS = [
   { key: 'live', label: '配信アーカイブ', flavor: 'mint' },
-  { key: 'video', label: '動画', flavor: 'berry' },
-  { key: 'short', label: 'ショート', flavor: 'choco' },
+  { key: 'video', label: '動画', flavor: 'custard' }, // 作品アーカイブの「動画」と同じ味。ショートも動画の仲間
+  { key: 'short', label: 'ショート', flavor: 'custard' },
 ];
 export const PER_KIND = 4;
 
@@ -25,7 +25,7 @@ export function card(item) {
   if (!k) throw new Error(`youtube-render: 種類が違う：${item.kind}`);
   const t = displayTitle(item.title), day = item.published.slice(0, 10);
   const href = item.kind === 'short' ? `https://www.youtube.com/shorts/${item.id}` : `https://www.youtube.com/watch?v=${item.id}`;
-  return `<li class="op-it lt-it" data-flavor="${k.flavor}"><a class="op-card lt-card" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)}（${k.label}、YouTubeで見る、新しいタブで開く）">
+  return `<li class="op-it lt-it" data-flavor="${k.flavor}"><a class="op-card lt-card" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)}（${k.label}、YouTubeで見る）">
     <span class="op-ph"><span class="ath"><span class="ath-fb" aria-hidden="true">${esc(t)}</span><img src="https://i.ytimg.com/vi/${item.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('is-failed')"></span></span>
     <span class="op-tx"><time class="lt-d" datetime="${day}">${day.replaceAll('-', '.')}</time><span class="op-t clamp2">${esc(t)}</span><span class="op-go">${GO}<span class="go-l">YouTubeで見る</span></span></span>
   </a></li>`;
