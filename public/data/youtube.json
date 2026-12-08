@@ -4,29 +4,29 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-07T11:19:37+09:00",
+ "fetchedAt": "2026-12-08T16:00:09+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
   {
-   "id": "U71sK4klffY",
-   "title": "【Fast Food Simulator】こてつ店員はハンバーガーが作れない！？まったりゲーム＆ゆる雑談！【ファストフードシミュレーター／VTuber】",
-   "published": "2026-12-07T06:14:52+09:00",
-   "kind": "upcoming",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/U71sK4klffY/mqdefault.jpg",
-   "start": "2026-12-07T10:30:48.000Z"
-  },
-  {
    "id": "ktZAhwe7eRc",
    "title": "【絶対、遭遇禁止】遭遇する気配しかしない大冒険！？初見ゲーム実況！【個人VTuber／こてつ】",
-   "published": "2026-12-07T06:08:42+09:00",
-   "kind": "upcoming",
+   "published": "2026-12-08T01:30:29+09:00",
+   "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/ktZAhwe7eRc/mqdefault.jpg",
-   "start": "2026-12-07T03:00:30.000Z"
+   "start": null
+  },
+  {
+   "id": "U71sK4klffY",
+   "title": "【Fast Food Simulator】こてつ店員はハンバーガーが作れない！？まったりゲーム＆ゆる雑談！【ファストフードシミュレーター／VTuber】",
+   "published": "2026-12-07T23:17:26+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/U71sK4klffY/mqdefault.jpg",
+   "start": null
   },
   {
    "id": "-AfTcaTOOw4",
@@ -325,10 +325,10 @@
    "y9ypvkHRhUI"
   ],
   "video": [
+   "ktZAhwe7eRc",
+   "U71sK4klffY",
    "-AfTcaTOOw4",
-   "M2fIlmvOxqI",
-   "4_xLbLKHc_Y",
-   "jowflwpkm88"
+   "M2fIlmvOxqI"
   ],
   "short": [
    "L_spOA0Avt0",
