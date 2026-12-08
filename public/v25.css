@@ -194,7 +194,7 @@
 @media (max-width:767px){
   .wkh{padding:var(--sp-48) 20px 0}
   .wkh-scene{grid-template-columns:1fr;justify-items:center;gap:0;padding-bottom:var(--sp-32)}
-  .wkh-scene .wkh-staff{order:2;width:150px;margin:-8px 0 -8px}
+  .wkh-scene .wkh-staff{order:2;width:150px;margin:var(--sp-16) 0 -8px}
   .wkh-win{left:50%;top:auto;bottom:40px;width:250px;height:190px;translate:-50% 0;border-width:10px}
   .tk{grid-template-columns:64px minmax(0,1fr);margin-bottom:0;rotate:none}
   .tk-no{font-size:16px}
@@ -404,3 +404,8 @@ a[href*="/shorts/"] .ath::after{content:"ショート";position:absolute;left:6p
  .wrow-k{grid-row:auto;margin-bottom:var(--sp-4)}
 }
 @media (prefers-reduced-motion:reduce){.wcard-img{transition:none}.wcard-a:is(:hover,:focus-visible) .wcard-img{translate:none}}
+/* ===== 折り返し（禁則） ===== */
+/* 新着の題はボットが YouTube の題をそのまま書く（<wbr> が無い）。keep-all のままだと長い題は好きな所で切られ、「！」が行頭に来るので、文節で折る（auto-phrase は Chrome 系だけ。ほかは normal と line-break:strict） */
+.f4 #latest .op-t{word-break:normal;word-break:auto-phrase}
+/* TOP の窓口のリンク：2 行になるときは、行の長さをそろえる */
+.p-omukae3 .omukae3-c5-sub{text-wrap:balance}
