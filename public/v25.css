@@ -353,3 +353,54 @@ a[href*="/shorts/"] .ath::after{content:"ショート";position:absolute;left:6p
 .rcpt-copy:focus-visible{outline:3px solid var(--strawberry);outline-offset:3px}
 .rcpt-copy-st{display:block;min-height:1.6em;margin-top:var(--sp-8);font:700 14px/1.6 var(--f-body);color:#1f5c4c}
 @media (prefers-reduced-motion:reduce){.rcpt-copy{transition:none}.rcpt-copy:hover,.rcpt-copy:active{transform:none}}
+
+/* ===== 依頼ページ（ポートフォリオ）：お仕事メニューの区分 ===== */
+/* お仕事メニュー：区分ごとの小見出し（黒板のチョーク）。行（li.price__item）の形は今までと同じ */
+.price-g+.price-g{margin-top:var(--sp-32)}
+.price-gh{margin:0 0 var(--sp-4);padding-bottom:var(--sp-8);border-bottom:2px solid rgba(244,241,234,.55);font:400 22px/1.5 var(--f-chalk);color:#f6d57a;letter-spacing:.06em}
+/* MiqEdit で書き足す文には <wbr> が入らないので、文節で折る（auto-phrase は Chrome 系だけ。ほかは normal） */
+.f4 .wkw :is(.wcard-t,.wcard-d,.wrow-t,.wrow-d),.f4 #services :is(.price-gh,.price__d),.f4 .wkh~#voice :is(.vs__t,.vs__d){word-break:normal;word-break:auto-phrase}
+@media (max-width:767px){
+ .price-gh{font-size:20px}
+}
+
+/* ===== 依頼ページ：声のお仕事の実績・制作と事務のお仕事の実績 = 店の床に並ぶ 2 台目・3 台目のショーケース（上の「これまでの実績」と同じ木枠・棚板・床） ===== */
+/* 床は最後のケースの下だけに描き、ケースは同じ床に並ぶ */
+.p-omukae3 .wkc.oc:has(+ .wkw){padding-bottom:var(--sp-48);background:#f6e6d1}
+.p-omukae3 .wkw{--pad:var(--sp-32);--gx:var(--sp-24);padding:0 var(--gut) 64px;background:linear-gradient(transparent calc(100% - 64px),#c99a63 calc(100% - 64px) calc(100% - 50px),#a8743f calc(100% - 50px),#8e6037),#f6e6d1;scroll-margin-top:16px}
+.p-omukae3 .wkw .cw{position:relative;width:auto;max-width:1080px;margin:0 auto;padding:var(--sp-24) var(--pad) 0;background:#fffaf2;border:10px solid #c99a63;border-bottom:18px solid #8e6037;border-radius:12px 12px 4px 4px;box-shadow:inset 0 0 0 2px var(--cocoa),0 0 0 2.5px var(--cocoa)}
+.p-omukae3 .wkw:has(+ .wkw){padding-bottom:var(--sp-48);background:#f6e6d1}
+.p-omukae3 .wkw-h{margin:0 0 var(--sp-24);padding-bottom:var(--sp-16);border-bottom:2px dashed rgba(90,58,44,.35);text-align:center}
+/* 作品：上の段と同じ品物の形（絵に縁と影、下に題とひとこと）。段の下に棚板を通す */
+.wcards{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-48) var(--gx);list-style:none;margin:0;padding:0 0 32px}
+.wcards::after{content:"";position:absolute;left:calc(var(--pad) * -1);right:calc(var(--pad) * -1);bottom:0;height:14px;background:linear-gradient(#ecc596,#c99a63);border-top:2.5px solid var(--cocoa);border-bottom:2px solid #a8743f;box-shadow:0 4px 0 rgba(90,58,44,.15)}
+.wcard-a{display:flex;flex-direction:column;gap:var(--sp-8);color:var(--cocoa);text-decoration:none}
+.wcard-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--cocoa);border-radius:6px;box-shadow:3px 4px 0 rgba(90,58,44,.2);transition:translate .2s var(--ease)}
+.wcard-a:is(:hover,:focus-visible) .wcard-img{translate:0 -3px}
+.wcard-a:focus-visible{outline:3px solid var(--strawberry);outline-offset:4px;border-radius:6px}
+.wcard-k{align-self:flex-start;padding:1px 9px;border:1.5px solid var(--cocoa);border-radius:999px;background:#fffaf2;font:700 12px/1.6 var(--f-body);color:var(--cocoa)}
+.wcard-t{font:700 16px/1.5 var(--f-body)}
+.wcard-d{font:500 14px/1.6 var(--f-body);color:#6b4a3c}
+/* 文の実績：棚の下の引き出しに入れた伝票（種類の札・題・期間としたこと） */
+.wrows{list-style:none;margin:var(--sp-24) 0 var(--sp-24);padding:0}
+.wrow{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:var(--sp-16);row-gap:2px;padding:var(--sp-12) var(--sp-8);border-bottom:2px dashed rgba(90,58,44,.35)}
+.wrow:first-child{border-top:2px dashed rgba(90,58,44,.35)}
+.wrow p{margin:0}
+.wrow-k{grid-row:span 2;align-self:start;justify-self:start;padding:1px 9px;border:1.5px solid var(--cocoa);border-radius:999px;background:#fffaf2;font:700 12px/1.6 var(--f-body);color:var(--cocoa)}
+.wrow-t{font:700 16px/1.6 var(--f-body);color:var(--cocoa)}
+.wrow-d{font:500 14px/1.6 var(--f-body);color:#6b4a3c}
+@media (max-width:1207px){.wcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
+ .p-omukae3 .wkc.oc:has(+ .wkw),.p-omukae3 .wkw:has(+ .wkw){padding-bottom:var(--sp-32)}
+ .p-omukae3 .wkw{--pad:var(--sp-16);padding-bottom:48px}
+ .p-omukae3 .wkw .cw{border-width:6px;border-bottom-width:14px}
+ .wcards{grid-template-columns:minmax(0,1fr);gap:var(--sp-24)}
+ .wcard-a{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:var(--sp-12);row-gap:4px;align-items:start}
+ .wcard-img{grid-row:span 3}
+ .wcard-k{justify-self:start}
+ .wcard-t{font-size:15px}
+ .wcard-d{font-size:13px}
+ .wrow{grid-template-columns:minmax(0,1fr)}
+ .wrow-k{grid-row:auto;margin-bottom:var(--sp-4)}
+}
+@media (prefers-reduced-motion:reduce){.wcard-img{transition:none}.wcard-a:is(:hover,:focus-visible) .wcard-img{translate:none}}

@@ -95,13 +95,13 @@
   };
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest('a.op-card, a.oc-a');
+    const a = e.target.closest('a.op-card, a.oc-a, a.wcard-a');
     if (!a || a.closest('[data-hpid]')) return; // MiqEdit の編集画面（要素に data-hpid が付く）では、カードを選べるように窓を開かない
     const v = idOf(a.href);
     if (!v) return;
     e.preventDefault();
     if (!dlg) make();
-    const t = (a.querySelector('[data-work-title], .op-t, .oc-t')?.textContent || '').trim() || 'YouTube';
+    const t = (a.querySelector('[data-work-title], .op-t, .oc-t, .wcard-t')?.textContent || '').trim() || 'YouTube';
     dlg.classList.toggle('is-short', v.short);
     dlg.querySelector('.yt-th-t').textContent = t;
     dlg.querySelector('.yt-th-a').href = a.href;
