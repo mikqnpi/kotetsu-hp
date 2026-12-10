@@ -4,12 +4,21 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-08T16:00:09+09:00",
+ "fetchedAt": "2026-12-10T18:15:45+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
+  {
+   "id": "3mmgdMAvlPg",
+   "title": "【コロッケ作り】揚げたてサクサク！全6種類のコロッケを作りたい！【料理ゲーム／VTuberこてつ】",
+   "published": "2026-12-10T09:15:10+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/3mmgdMAvlPg/mqdefault.jpg",
+   "start": null
+  },
   {
    "id": "ktZAhwe7eRc",
    "title": "【絶対、遭遇禁止】遭遇する気配しかしない大冒険！？初見ゲーム実況！【個人VTuber／こてつ】",
@@ -325,10 +334,10 @@
    "y9ypvkHRhUI"
   ],
   "video": [
+   "3mmgdMAvlPg",
    "ktZAhwe7eRc",
    "U71sK4klffY",
-   "-AfTcaTOOw4",
-   "M2fIlmvOxqI"
+   "-AfTcaTOOw4"
   ],
   "short": [
    "L_spOA0Avt0",
