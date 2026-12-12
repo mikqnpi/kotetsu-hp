@@ -4,7 +4,7 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-11T19:49:11+09:00",
+ "fetchedAt": "2026-12-12T19:54:30+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
@@ -13,16 +13,16 @@
   {
    "id": "1faH9aGEn_o",
    "title": "【雑談／PR】ラーメン屋さんとVTuberがコラボ！？「今を楽しめ！」コラボチケット販売中！楽しくおしゃべりしよう♡【個人勢VTuber／こてつ】",
-   "published": "2026-12-11T08:14:28+09:00",
-   "kind": "upcoming",
+   "published": "2026-12-12T10:39:00+09:00",
+   "kind": null,
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/1faH9aGEn_o/mqdefault.jpg",
-   "start": "2026-12-11T11:00:58.000Z"
+   "start": null
   },
   {
    "id": "9RuE9JQ_gjQ",
    "title": "【雑談＆ゲーム実況／PR】人力車で浅草を大暴走！？てんやわんやのお昼休み！【浅草人力車：爆走！危険タクシー／VTuberこてつ】",
-   "published": "2026-12-11T07:53:11+09:00",
+   "published": "2026-12-12T03:26:56+09:00",
    "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/9RuE9JQ_gjQ/mqdefault.jpg",
@@ -314,6 +314,15 @@
    "kind": "short",
    "channel": "voice",
    "thumb": "https://i.ytimg.com/vi/Sn6Ki7xeFq8/mqdefault.jpg",
+   "start": null
+  },
+  {
+   "id": "-oed_2gv80Q",
+   "title": "【メスガキ】ざこ扱いしてくる妹の友達が、なぜか俺に会いに来る…♡【男性向けシチュエーションボイス】",
+   "published": "2026-09-12T21:00:01+09:00",
+   "kind": null,
+   "channel": "voice",
+   "thumb": "https://i.ytimg.com/vi/-oed_2gv80Q/mqdefault.jpg",
    "start": null
   },
   {
