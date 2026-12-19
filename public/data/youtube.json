@@ -4,16 +4,52 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-18T09:17:24+09:00",
+ "fetchedAt": "2026-12-19T09:10:05+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
   {
+   "id": "R983lTOBIUM",
+   "title": "【モンハンワイルズ／参加型】6時間耐久！好きなクエスト貼ってね！初見ハンターさん大歓迎！【MHWilds／VTuber】",
+   "published": "2026-12-18T23:11:36+09:00",
+   "kind": "upcoming",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/R983lTOBIUM/mqdefault.jpg",
+   "start": "2026-12-20T07:00:17.000Z"
+  },
+  {
+   "id": "ykYAbIaQV94",
+   "title": "【歌枠／KARAOKE】Sound Horizon特集！サンホラの名曲を歌と演技で紡ぐ物語の夜へ！【VTuber／こてつ】",
+   "published": "2026-12-18T23:04:03+09:00",
+   "kind": "upcoming",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/ykYAbIaQV94/mqdefault.jpg",
+   "start": "2026-12-19T11:00:45.000Z"
+  },
+  {
+   "id": "I0UnAv402c8",
+   "title": "【ライドリクリスマス歌枠リレー】聖夜の熱血ライブ！アニソン＆懐かしの名曲を全力で歌う！【歌枠／こてつ】",
+   "published": "2026-12-18T22:27:19+09:00",
+   "kind": "upcoming",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/I0UnAv402c8/mqdefault.jpg",
+   "start": "2026-12-27T07:00:49.000Z"
+  },
+  {
+   "id": "QwlKOL3bgd8",
+   "title": "【作業雑談】金曜日の夜は一緒にまったり作業しよ？初見さん・ROMさん歓迎♡【VTuber／こてつ】",
+   "published": "2026-12-18T11:56:20+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/QwlKOL3bgd8/mqdefault.jpg",
+   "start": null
+  },
+  {
    "id": "3arwRk6We_U",
    "title": "【FF14 / FFXIV】星芒祭2026！エオルゼアでクリスマスを楽しもう！ #24【VTuber / こてつ】",
-   "published": "2026-12-17T07:08:20+09:00",
+   "published": "2026-12-18T10:09:59+09:00",
    "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/3arwRk6We_U/mqdefault.jpg",
@@ -107,15 +143,6 @@
    "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/M2fIlmvOxqI/mqdefault.jpg",
-   "start": null
-  },
-  {
-   "id": "4_xLbLKHc_Y",
-   "title": "【雑談／初見さん歓迎】お昼休みはこてつカフェで一緒にまったり♡ 金曜日のランチタイム！【VTuber／こてつ】",
-   "published": "2026-12-05T01:44:45+09:00",
-   "kind": "video",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/4_xLbLKHc_Y/mqdefault.jpg",
    "start": null
   },
   {
@@ -334,10 +361,10 @@
    "y9ypvkHRhUI"
   ],
   "video": [
+   "QwlKOL3bgd8",
    "3arwRk6We_U",
    "FV5uWgtBavw",
-   "vOJBseRcM5U",
-   "UKA_h3YbnPQ"
+   "vOJBseRcM5U"
   ],
   "short": [
    "L_spOA0Avt0",
