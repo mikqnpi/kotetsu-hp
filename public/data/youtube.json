@@ -4,12 +4,30 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-21T09:15:46+09:00",
+ "fetchedAt": "2026-12-22T11:35:04+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
+  {
+   "id": "OqQMDt02BIw",
+   "title": "【アロマキャンドルPR／雑談】私が選んだ5種類の香り♡ キャンドルで癒しのひとときを！【VTuber／こてつ】",
+   "published": "2026-12-22T10:05:50+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/OqQMDt02BIw/mqdefault.jpg",
+   "start": null
+  },
+  {
+   "id": "wY6sT0W03jo",
+   "title": "【セリフ枠／声劇】寒い夜は声でぽかぽか♡ まったりセリフ読み！初見さん大歓迎！【VTuber／こてつ】",
+   "published": "2026-12-22T09:40:24+09:00",
+   "kind": "upcoming",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/wY6sT0W03jo/mqdefault.jpg",
+   "start": "2026-12-22T11:00:15.000Z"
+  },
   {
    "id": "R983lTOBIUM",
    "title": "【モンハンワイルズ／参加型】6時間耐久！好きなクエスト貼ってね！初見ハンターさん大歓迎！【MHWilds／VTuber】",
@@ -116,15 +134,6 @@
    "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/ktZAhwe7eRc/mqdefault.jpg",
-   "start": null
-  },
-  {
-   "id": "U71sK4klffY",
-   "title": "【Fast Food Simulator】こてつ店員はハンバーガーが作れない！？まったりゲーム＆ゆる雑談！【ファストフードシミュレーター／VTuber】",
-   "published": "2026-12-07T23:17:26+09:00",
-   "kind": "video",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/U71sK4klffY/mqdefault.jpg",
    "start": null
   },
   {
@@ -343,10 +352,10 @@
    "y9ypvkHRhUI"
   ],
   "video": [
+   "OqQMDt02BIw",
    "R983lTOBIUM",
    "ykYAbIaQV94",
-   "QwlKOL3bgd8",
-   "3arwRk6We_U"
+   "QwlKOL3bgd8"
   ],
   "short": [
    "L_spOA0Avt0",
