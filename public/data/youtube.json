@@ -4,12 +4,21 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-24T10:13:57+09:00",
+ "fetchedAt": "2026-12-25T10:07:53+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
+  {
+   "id": "zkOCjWJmS44",
+   "title": "【男性向けシチュボ】頑張り屋な君へ。優しい犬系彼女の「甘えてもいいんだよ？」【甘々／癒し】#shorts",
+   "published": "2026-12-24T17:30:11+09:00",
+   "kind": "short",
+   "channel": "voice",
+   "thumb": "https://i.ytimg.com/vi/zkOCjWJmS44/mqdefault.jpg",
+   "start": null
+  },
   {
    "id": "oTYdXVnQTZg",
    "title": "【昼活 / 雑談】クリスマスイブイブ！お昼休みはこてつカフェでまったりしよ？☕ 初見さん大歓迎！【VTuber / こてつ】",
@@ -68,10 +77,10 @@
    "id": "AxONaDbK3tk",
    "title": "【クリスマスイブ雑談】君と開けるクリスマスプレゼント🎄パネル開け＆まったり雑談！初見さん歓迎♡【VTuber／こてつ】",
    "published": "2026-12-23T20:44:26+09:00",
-   "kind": "upcoming",
+   "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/AxONaDbK3tk/mqdefault.jpg",
-   "start": "2026-12-24T11:00:25.000Z"
+   "start": null
   },
   {
    "id": "AXLVd6UhWSo",
@@ -188,15 +197,6 @@
    "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/1faH9aGEn_o/mqdefault.jpg",
-   "start": null
-  },
-  {
-   "id": "9RuE9JQ_gjQ",
-   "title": "【雑談＆ゲーム実況／PR】人力車で浅草を大暴走！？てんやわんやのお昼休み！【浅草人力車：爆走！危険タクシー／VTuberこてつ】",
-   "published": "2026-12-12T03:26:56+09:00",
-   "kind": "video",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/9RuE9JQ_gjQ/mqdefault.jpg",
    "start": null
   },
   {
@@ -387,15 +387,6 @@
    "channel": "voice",
    "thumb": "https://i.ytimg.com/vi/Sn6Ki7xeFq8/mqdefault.jpg",
    "start": null
-  },
-  {
-   "id": "WjRUhAbVcG8",
-   "title": "【メスガキ】散々ざこ扱いしてきた妹の友達、実は俺のことが好きだった…♡【男性向けシチュボ】#shorts #メスガキ #メスガキボイス #ツンデレ #ツンデレボイス #妹の友達 #シチュボ",
-   "published": "2026-09-12T19:00:32+09:00",
-   "kind": "short",
-   "channel": "voice",
-   "thumb": "https://i.ytimg.com/vi/WjRUhAbVcG8/mqdefault.jpg",
-   "start": null
   }
  ],
  "pick": {
@@ -407,15 +398,15 @@
   ],
   "video": [
    "oTYdXVnQTZg",
+   "AxONaDbK3tk",
    "wY6sT0W03jo",
-   "OqQMDt02BIw",
-   "R983lTOBIUM"
+   "OqQMDt02BIw"
   ],
   "short": [
+   "zkOCjWJmS44",
    "AXLVd6UhWSo",
    "1C49V7oW-sg",
-   "L_spOA0Avt0",
-   "OsyEcTxRYb0"
+   "L_spOA0Avt0"
   ]
  }
 }
