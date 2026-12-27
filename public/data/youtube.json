@@ -4,12 +4,30 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-26T09:58:27+09:00",
+ "fetchedAt": "2026-12-27T09:31:06+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
+  {
+   "id": "C-tHR-bXwHk",
+   "title": "【運動雑談】クリスマス明けにゆるっと運動＆ストレッチ！一緒に身体を動かそう🌱こてつ健康部【VTuber／こてつ】",
+   "published": "2026-12-26T16:49:22+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/C-tHR-bXwHk/mqdefault.jpg",
+   "start": null
+  },
+  {
+   "id": "QnFHbc_8nkA",
+   "title": "【クリスマス雑談】君と過ごす特別なクリスマス🎄イラスト紹介＆まったり雑談♡初見さん歓迎！【VTuber／こてつ】",
+   "published": "2026-12-26T10:28:27+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/QnFHbc_8nkA/mqdefault.jpg",
+   "start": null
+  },
   {
    "id": "leQ2YIJDlX8",
    "title": "【男性向けシチュボ】甘えん坊な犬系彼女が今日はいっぱい甘やかされたい♡【甘々／イチャイチャ／癒し】",
@@ -72,24 +90,6 @@
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/g1TCQGlL10g/mqdefault.jpg",
    "start": "2026-12-31T13:00:59.000Z"
-  },
-  {
-   "id": "C-tHR-bXwHk",
-   "title": "【運動雑談】クリスマス明けにゆるっと運動＆ストレッチ！一緒に身体を動かそう🌱こてつ健康部【VTuber／こてつ】",
-   "published": "2026-12-23T20:59:30+09:00",
-   "kind": "upcoming",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/C-tHR-bXwHk/mqdefault.jpg",
-   "start": "2026-12-26T05:00:17.000Z"
-  },
-  {
-   "id": "QnFHbc_8nkA",
-   "title": "【クリスマス雑談】君と過ごす特別なクリスマス🎄イラスト紹介＆まったり雑談♡初見さん歓迎！【VTuber／こてつ】",
-   "published": "2026-12-23T20:52:26+09:00",
-   "kind": "video",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/QnFHbc_8nkA/mqdefault.jpg",
-   "start": null
   },
   {
    "id": "AXLVd6UhWSo",
@@ -179,15 +179,6 @@
    "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/FV5uWgtBavw/mqdefault.jpg",
-   "start": null
-  },
-  {
-   "id": "vOJBseRcM5U",
-   "title": "【シチュエーションボイス】いろんなシチュボを生演技！キミはどんな声がお好き？♡【個人勢VTuber／こてつ】",
-   "published": "2026-12-15T01:41:22+09:00",
-   "kind": "video",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/vOJBseRcM5U/mqdefault.jpg",
    "start": null
   },
   {
@@ -388,10 +379,10 @@
    "y9ypvkHRhUI"
   ],
   "video": [
+   "C-tHR-bXwHk",
+   "QnFHbc_8nkA",
    "leQ2YIJDlX8",
-   "AxONaDbK3tk",
-   "oTYdXVnQTZg",
-   "QnFHbc_8nkA"
+   "AxONaDbK3tk"
   ],
   "short": [
    "zkOCjWJmS44",
