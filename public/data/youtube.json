@@ -4,20 +4,38 @@
   "main": "UCJQTNIuyS_7TRgxDt84FkRQ",
   "voice": "UCD11N42oSh7Sm_RsDH2Lf1w"
  },
- "fetchedAt": "2026-12-30T10:47:22+09:00",
+ "fetchedAt": "2026-12-31T10:31:53+09:00",
  "source": {
   "rss": "ok",
   "api": "none"
  },
  "items": [
   {
-   "id": "AEYZOWZzbGA",
-   "title": "【波乱水世界 #1】クリスマスイベントを遊びたい！海上サバイバルでストーリー攻略！【VTuber／こてつ】#PR #ぶいきゃす",
-   "published": "2026-12-30T10:10:48+09:00",
+   "id": "_AufWGq5HDo",
+   "title": "【波乱水世界 #2】クリスマスイベントを遊びたい！海上サバイバルでストーリー攻略！【VTuber／こてつ】#PR #ぶいきゃす",
+   "published": "2026-12-31T09:38:17+09:00",
    "kind": "upcoming",
    "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/_AufWGq5HDo/mqdefault.jpg",
+   "start": "2026-12-31T03:00:43.000Z"
+  },
+  {
+   "id": "AEYZOWZzbGA",
+   "title": "【波乱水世界 #1】クリスマスイベントを遊びたい！海上サバイバルでストーリー攻略！【VTuber／こてつ】#PR #ぶいきゃす",
+   "published": "2026-12-31T03:20:31+09:00",
+   "kind": "video",
+   "channel": "main",
    "thumb": "https://i.ytimg.com/vi/AEYZOWZzbGA/mqdefault.jpg",
-   "start": "2026-12-30T03:00:56.000Z"
+   "start": null
+  },
+  {
+   "id": "L1sEoL2V7Ks",
+   "title": "【#PR／雑談】VTuberコラボ居酒屋に参加予定！こてつのコラボメニュー紹介＆まったり年末雑談！【こてつ】",
+   "published": "2026-12-30T10:52:57+09:00",
+   "kind": "video",
+   "channel": "main",
+   "thumb": "https://i.ytimg.com/vi/L1sEoL2V7Ks/mqdefault.jpg",
+   "start": null
   },
   {
    "id": "EIElQmDe0U4",
@@ -161,24 +179,6 @@
    "kind": "video",
    "channel": "main",
    "thumb": "https://i.ytimg.com/vi/R983lTOBIUM/mqdefault.jpg",
-   "start": null
-  },
-  {
-   "id": "ykYAbIaQV94",
-   "title": "【歌枠／KARAOKE】Sound Horizon特集！サンホラの名曲を歌と演技で紡ぐ物語の夜へ！【VTuber／こてつ】",
-   "published": "2026-12-20T10:09:56+09:00",
-   "kind": "video",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/ykYAbIaQV94/mqdefault.jpg",
-   "start": null
-  },
-  {
-   "id": "QwlKOL3bgd8",
-   "title": "【作業雑談】金曜日の夜は一緒にまったり作業しよ？初見さん・ROMさん歓迎♡【VTuber／こてつ】",
-   "published": "2026-12-19T10:19:21+09:00",
-   "kind": "video",
-   "channel": "main",
-   "thumb": "https://i.ytimg.com/vi/QwlKOL3bgd8/mqdefault.jpg",
    "start": null
   },
   {
@@ -379,10 +379,10 @@
    "y9ypvkHRhUI"
   ],
   "video": [
+   "AEYZOWZzbGA",
+   "L1sEoL2V7Ks",
    "EIElQmDe0U4",
-   "I0UnAv402c8",
-   "C-tHR-bXwHk",
-   "QnFHbc_8nkA"
+   "I0UnAv402c8"
   ],
   "short": [
    "zkOCjWJmS44",
